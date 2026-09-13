@@ -1,0 +1,930 @@
+[
+ {
+  "name": "Akali",
+  "cost": 1,
+  "url": "https://cdn.metatft.com/file/metatft/champions/tft18_akali.png",
+  "traits": [
+   "Inferno",
+   "Adaptor",
+   "Ravager"
+  ],
+  "name_zh": "阿卡莉",
+  "traits_zh": [
+   "地獄火使者",
+   "幻化者",
+   "劫肆者"
+  ]
+ },
+ {
+  "name": "Camille",
+  "cost": 1,
+  "url": "https://cdn.metatft.com/file/metatft/champions/tft18_camille.png",
+  "traits": [
+   "Coven",
+   "Ravager"
+  ],
+  "name_zh": "卡蜜兒",
+  "traits_zh": [
+   "女巫",
+   "劫肆者"
+  ]
+ },
+ {
+  "name": "Cinderling",
+  "cost": 1,
+  "url": "https://cdn.metatft.com/file/metatft/champions/tft18_cinderling.png",
+  "traits": [
+   "Riftbeast",
+   "Hunter"
+  ],
+  "name_zh": "樹精",
+  "traits_zh": [
+   "峽谷巨獸",
+   "獵手"
+  ]
+ },
+ {
+  "name": "Karma",
+  "cost": 1,
+  "url": "https://cdn.metatft.com/file/metatft/champions/tft18_karma.png",
+  "traits": [
+   "Blossom",
+   "Spellweaver"
+  ],
+  "name_zh": "卡瑪",
+  "traits_zh": [
+   "盛放繁花",
+   "術士"
+  ]
+ },
+ {
+  "name": "Kobuko",
+  "cost": 1,
+  "url": "https://cdn.metatft.com/file/metatft/champions/tft18_kobuko.png",
+  "traits": [
+   "Sprykin",
+   "Brawler"
+  ],
+  "name_zh": "柯布柯",
+  "traits_zh": [
+   "百戰老兵",
+   "武鬥家"
+  ]
+ },
+ {
+  "name": "Leona",
+  "cost": 1,
+  "url": "https://cdn.metatft.com/file/metatft/champions/tft18_leona.png",
+  "traits": [
+   "Solar",
+   "Defender"
+  ],
+  "name_zh": "雷歐娜",
+  "traits_zh": [
+   "日輝之光",
+   "捍衛者"
+  ]
+ },
+ {
+  "name": "Ornn",
+  "cost": 1,
+  "url": "https://cdn.metatft.com/file/metatft/champions/tft18_ornn.png",
+  "traits": [
+   "Elderwood",
+   "Defender"
+  ],
+  "name_zh": "鄂爾",
+  "traits_zh": [
+   "神木精靈",
+   "捍衛者"
+  ]
+ },
+ {
+  "name": "Pebbles",
+  "cost": 1,
+  "url": "https://cdn.metatft.com/file/metatft/champions/tft18_pebbles.png",
+  "traits": [
+   "Riftbeast",
+   "Invoker"
+  ],
+  "name_zh": "小石子",
+  "traits_zh": [
+   "峽谷巨獸",
+   "神諭者"
+  ]
+ },
+ {
+  "name": "Rakan",
+  "cost": 1,
+  "url": "https://cdn.metatft.com/file/metatft/champions/tft18_rakan.png",
+  "traits": [
+   "Fae",
+   "Juggernaut",
+   "Vanguard"
+  ],
+  "name_zh": "銳空",
+  "traits_zh": [
+   "妖精",
+   "重裝戰士",
+   "先鋒戰士"
+  ]
+ },
+ {
+  "name": "Rek'Sai",
+  "cost": 1,
+  "url": "https://cdn.metatft.com/file/metatft/champions/tft18_reksai.png",
+  "traits": [
+   "Blackthorn",
+   "Brawler"
+  ],
+  "name_zh": "雷珂煞",
+  "traits_zh": [
+   "黑荊棘",
+   "武鬥家"
+  ]
+ },
+ {
+  "name": "Varus",
+  "cost": 1,
+  "url": "https://cdn.metatft.com/file/metatft/champions/tft18_varus.png",
+  "traits": [
+   "Inferno",
+   "Rapidfire"
+  ],
+  "name_zh": "法洛士",
+  "traits_zh": [
+   "地獄火使者",
+   "速射"
+  ]
+ },
+ {
+  "name": "Veigar",
+  "cost": 1,
+  "url": "https://cdn.metatft.com/file/metatft/champions/tft18_veigar.png",
+  "traits": [
+   "Blackthorn",
+   "Sprykin",
+   "Spellweaver"
+  ],
+  "name_zh": "維迦",
+  "traits_zh": [
+   "黑荊棘",
+   "百戰老兵",
+   "術士"
+  ]
+ },
+ {
+  "name": "Xayah",
+  "cost": 1,
+  "url": "https://cdn.metatft.com/file/metatft/champions/tft18_xayah.png",
+  "traits": [
+   "Elderwood",
+   "Fae",
+   "Rapidfire"
+  ],
+  "name_zh": "剎雅",
+  "traits_zh": [
+   "神木精靈",
+   "妖精",
+   "速射"
+  ]
+ },
+ {
+  "name": "Yorick",
+  "cost": 1,
+  "url": "https://cdn.metatft.com/file/metatft/champions/tft18_yorick.png",
+  "traits": [
+   "Blossom",
+   "Juggernaut",
+   "Summoner"
+  ],
+  "name_zh": "約瑞科",
+  "traits_zh": [
+   "盛放繁花",
+   "重裝戰士",
+   "喚物大師"
+  ]
+ },
+ {
+  "name": "Alistar",
+  "cost": 2,
+  "url": "https://cdn.metatft.com/file/metatft/champions/tft18_alistar.png",
+  "traits": [
+   "Elderwood",
+   "Brawler"
+  ],
+  "name_zh": "亞歷斯塔",
+  "traits_zh": [
+   "神木精靈",
+   "武鬥家"
+  ]
+ },
+ {
+  "name": "Caitlyn",
+  "cost": 2,
+  "url": "https://cdn.metatft.com/file/metatft/champions/tft18_caitlyn.png",
+  "traits": [
+   "Coven",
+   "Hunter"
+  ],
+  "name_zh": "凱特琳",
+  "traits_zh": [
+   "女巫",
+   "獵手"
+  ]
+ },
+ {
+  "name": "Elise",
+  "cost": 2,
+  "url": "https://cdn.metatft.com/file/metatft/champions/tft18_elise.png",
+  "traits": [
+   "Coven",
+   "Vanguard"
+  ],
+  "name_zh": "伊莉絲",
+  "traits_zh": [
+   "女巫",
+   "先鋒戰士"
+  ]
+ },
+ {
+  "name": "Gromp",
+  "cost": 2,
+  "url": "https://cdn.metatft.com/file/metatft/champions/tft18_gromp.png",
+  "traits": [
+   "Riftbeast",
+   "Adaptor"
+  ],
+  "name_zh": "啾吉",
+  "traits_zh": [
+   "峽谷巨獸",
+   "幻化者"
+  ]
+ },
+ {
+  "name": "Kayle",
+  "cost": 2,
+  "url": "https://cdn.metatft.com/file/metatft/champions/tft18_kayle.png",
+  "traits": [
+   "Solar",
+   "Rapidfire"
+  ],
+  "name_zh": "凱爾",
+  "traits_zh": [
+   "日輝之光",
+   "速射"
+  ]
+ },
+ {
+  "name": "LeBlanc",
+  "cost": 2,
+  "url": "https://cdn.metatft.com/file/metatft/champions/tft18_leblanc.png",
+  "traits": [
+   "Elderwood",
+   "Spellweaver"
+  ],
+  "name_zh": "勒布朗",
+  "traits_zh": [
+   "神木精靈",
+   "術士"
+  ]
+ },
+ {
+  "name": "Murkwolf",
+  "cost": 2,
+  "url": "https://cdn.metatft.com/file/metatft/champions/tft18_murkwolf.png",
+  "traits": [
+   "Riftbeast",
+   "Ravager"
+  ],
+  "name_zh": "魔狼",
+  "traits_zh": [
+   "峽谷巨獸",
+   "劫肆者"
+  ]
+ },
+ {
+  "name": "Scuttlecrab",
+  "cost": 2,
+  "url": "https://cdn.metatft.com/file/metatft/champions/tft18_scuttlecrab.png",
+  "traits": [
+   "Riftbeast",
+   "Juggernaut"
+  ],
+  "name_zh": "河蟹",
+  "traits_zh": [
+   "峽谷巨獸",
+   "重裝戰士"
+  ]
+ },
+ {
+  "name": "Sejuani",
+  "cost": 2,
+  "url": "https://cdn.metatft.com/file/metatft/champions/tft18_sejuani.png",
+  "traits": [
+   "Solar",
+   "Juggernaut"
+  ],
+  "name_zh": "史瓦妮",
+  "traits_zh": [
+   "日輝之光",
+   "重裝戰士"
+  ]
+ },
+ {
+  "name": "Shen",
+  "cost": 2,
+  "url": "https://cdn.metatft.com/file/metatft/champions/tft18_shen.png",
+  "traits": [
+   "Inferno",
+   "Defender"
+  ],
+  "name_zh": "慎",
+  "traits_zh": [
+   "地獄火使者",
+   "捍衛者"
+  ]
+ },
+ {
+  "name": "Teemo",
+  "cost": 2,
+  "url": "https://cdn.metatft.com/file/metatft/champions/tft18_teemo.png",
+  "traits": [
+   "Sprykin",
+   "Invoker"
+  ],
+  "name_zh": "提摩",
+  "traits_zh": [
+   "百戰老兵",
+   "神諭者"
+  ]
+ },
+ {
+  "name": "Warwick",
+  "cost": 2,
+  "url": "https://cdn.metatft.com/file/metatft/champions/tft18_warwick.png",
+  "traits": [
+   "Blackthorn",
+   "Ravager"
+  ],
+  "name_zh": "沃維克",
+  "traits_zh": [
+   "黑荊棘",
+   "劫肆者"
+  ]
+ },
+ {
+  "name": "Yunara",
+  "cost": 2,
+  "url": "https://cdn.metatft.com/file/metatft/champions/tft18_yunara.png",
+  "traits": [
+   "Blossom",
+   "Executioner"
+  ],
+  "name_zh": "尤娜拉",
+  "traits_zh": [
+   "盛放繁花",
+   "處刑者"
+  ]
+ },
+ {
+  "name": "Azir",
+  "cost": 3,
+  "url": "https://cdn.metatft.com/file/metatft/champions/tft18_azir.png",
+  "traits": [
+   "Blackthorn",
+   "Executioner",
+   "Summoner"
+  ],
+  "name_zh": "阿祈爾",
+  "traits_zh": [
+   "黑荊棘",
+   "處刑者",
+   "喚物大師"
+  ]
+ },
+ {
+  "name": "Cassiopeia",
+  "cost": 3,
+  "url": "https://cdn.metatft.com/file/metatft/champions/tft18_cassiopeia.png",
+  "traits": [
+   "Coven",
+   "Spellweaver"
+  ],
+  "name_zh": "卡莎碧雅",
+  "traits_zh": [
+   "女巫",
+   "術士"
+  ]
+ },
+ {
+  "name": "Diana",
+  "cost": 3,
+  "url": "https://cdn.metatft.com/file/metatft/champions/tft18_diana.png",
+  "traits": [
+   "Lunar",
+   "Ravager",
+   "Vanguard"
+  ],
+  "name_zh": "黛安娜",
+  "traits_zh": [
+   "月光使者",
+   "劫肆者",
+   "先鋒戰士"
+  ]
+ },
+ {
+  "name": "Fiddlesticks",
+  "cost": 3,
+  "url": "https://cdn.metatft.com/file/metatft/champions/tft18_fiddlesticks.png",
+  "traits": [
+   "Flora Fatalis",
+   "Defender",
+   "Spellweaver"
+  ],
+  "name_zh": "費德提克",
+  "traits_zh": [
+   "絕命花華",
+   "捍衛者",
+   "術士"
+  ]
+ },
+ {
+  "name": "Hecarim",
+  "cost": 3,
+  "url": "https://cdn.metatft.com/file/metatft/champions/tft18_hecarim.png",
+  "traits": [
+   "Elderwood",
+   "Vanguard"
+  ],
+  "name_zh": "赫克林",
+  "traits_zh": [
+   "神木精靈",
+   "先鋒戰士"
+  ]
+ },
+ {
+  "name": "Kha'Zix",
+  "cost": 3,
+  "url": "https://cdn.metatft.com/file/metatft/champions/tft18_khazix.png",
+  "traits": [
+   "Rival"
+  ],
+  "name_zh": "卡力斯",
+  "traits_zh": [
+   "仇敵"
+  ]
+ },
+ {
+  "name": "Kog'Maw",
+  "cost": 3,
+  "url": "https://cdn.metatft.com/file/metatft/champions/tft18_kogmaw.png",
+  "traits": [
+   "Caustic",
+   "Adaptor",
+   "Invoker"
+  ],
+  "name_zh": "寇格魔",
+  "traits_zh": [
+   "腐蝕",
+   "幻化者",
+   "神諭者"
+  ]
+ },
+ {
+  "name": "Krug",
+  "cost": 3,
+  "url": "https://cdn.metatft.com/file/metatft/champions/tft18_krug.png",
+  "traits": [
+   "Riftbeast",
+   "Brawler"
+  ],
+  "name_zh": "石怪",
+  "traits_zh": [
+   "峽谷巨獸",
+   "武鬥家"
+  ]
+ },
+ {
+  "name": "Mama Beak",
+  "cost": 3,
+  "url": "https://cdn.metatft.com/file/metatft/champions/tft18_mamabeak.png",
+  "traits": [
+   "Riftbeast",
+   "Summoner",
+   "Rapidfire"
+  ],
+  "name_zh": "巨喙鳥媽媽",
+  "traits_zh": [
+   "峽谷巨獸",
+   "喚物大師",
+   "速射"
+  ]
+ },
+ {
+  "name": "Master Yi",
+  "cost": 3,
+  "url": "https://cdn.metatft.com/file/metatft/champions/tft18_masteryi.png",
+  "traits": [
+   "Blossom",
+   "Adaptor"
+  ],
+  "name_zh": "易大師",
+  "traits_zh": [
+   "盛放繁花",
+   "幻化者"
+  ]
+ },
+ {
+  "name": "Rammus",
+  "cost": 3,
+  "url": "https://cdn.metatft.com/file/metatft/champions/tft18_rammus.png",
+  "traits": [
+   "Sprykin",
+   "Defender"
+  ],
+  "name_zh": "拉姆斯",
+  "traits_zh": [
+   "百戰老兵",
+   "捍衛者"
+  ]
+ },
+ {
+  "name": "Rengar",
+  "cost": 3,
+  "url": "https://cdn.metatft.com/file/metatft/champions/tft18_rengar.png",
+  "traits": [
+   "Rival"
+  ],
+  "name_zh": "雷葛爾",
+  "traits_zh": [
+   "仇敵"
+  ]
+ },
+ {
+  "name": "Tristana",
+  "cost": 3,
+  "url": "https://cdn.metatft.com/file/metatft/champions/tft18_tristana.png",
+  "traits": [
+   "Fae",
+   "Sprykin",
+   "Hunter"
+  ],
+  "name_zh": "崔絲塔娜",
+  "traits_zh": [
+   "妖精",
+   "百戰老兵",
+   "獵手"
+  ]
+ },
+ {
+  "name": "Vi",
+  "cost": 3,
+  "url": "https://cdn.metatft.com/file/metatft/champions/tft18_vi.png",
+  "traits": [
+   "Primal",
+   "Juggernaut"
+  ],
+  "name_zh": "菲艾",
+  "traits_zh": [
+   "野性",
+   "重裝戰士"
+  ]
+ },
+ {
+  "name": "Ahri",
+  "cost": 4,
+  "url": "https://cdn.metatft.com/file/metatft/champions/tft18_ahri.png",
+  "traits": [
+   "Blossom",
+   "Spellweaver"
+  ],
+  "name_zh": "阿璃",
+  "traits_zh": [
+   "盛放繁花",
+   "術士"
+  ]
+ },
+ {
+  "name": "Amumu",
+  "cost": 4,
+  "url": "https://cdn.metatft.com/file/metatft/champions/tft18_amumu.png",
+  "traits": [
+   "Inferno",
+   "Juggernaut"
+  ],
+  "name_zh": "阿姆姆",
+  "traits_zh": [
+   "地獄火使者",
+   "重裝戰士"
+  ]
+ },
+ {
+  "name": "Aphelios",
+  "cost": 4,
+  "url": "https://cdn.metatft.com/file/metatft/champions/tft18_aphelios.png",
+  "traits": [
+   "Lunar",
+   "Rapidfire"
+  ],
+  "name_zh": "亞菲利歐",
+  "traits_zh": [
+   "月光使者",
+   "速射"
+  ]
+ },
+ {
+  "name": "Brambleback",
+  "cost": 4,
+  "url": "https://cdn.metatft.com/file/metatft/champions/tft18_brambleback.png",
+  "traits": [
+   "Riftbeast",
+   "Ravager"
+  ],
+  "name_zh": "樹精長老",
+  "traits_zh": [
+   "峽谷巨獸",
+   "劫肆者"
+  ]
+ },
+ {
+  "name": "Ezreal",
+  "cost": 4,
+  "url": "https://cdn.metatft.com/file/metatft/champions/tft18_ezreal.png",
+  "traits": [
+   "Elderwood",
+   "Executioner"
+  ],
+  "name_zh": "伊澤瑞爾",
+  "traits_zh": [
+   "神木精靈",
+   "處刑者"
+  ]
+ },
+ {
+  "name": "Lillia",
+  "cost": 4,
+  "url": "https://cdn.metatft.com/file/metatft/champions/tft18_lillia.png",
+  "traits": [
+   "Fae",
+   "Defender"
+  ],
+  "name_zh": "莉莉亞",
+  "traits_zh": [
+   "妖精",
+   "捍衛者"
+  ]
+ },
+ {
+  "name": "Malphite",
+  "cost": 4,
+  "url": "https://cdn.metatft.com/file/metatft/champions/tft18_malphite.png",
+  "traits": [
+   "Blackthorn",
+   "Monolith"
+  ],
+  "name_zh": "墨菲特",
+  "traits_zh": [
+   "黑荊棘",
+   "巨岩壁壘"
+  ]
+ },
+ {
+  "name": "Morgana",
+  "cost": 4,
+  "url": "https://cdn.metatft.com/file/metatft/champions/tft18_morgana.png",
+  "traits": [
+   "Coven",
+   "Invoker"
+  ],
+  "name_zh": "魔甘娜",
+  "traits_zh": [
+   "女巫",
+   "神諭者"
+  ]
+ },
+ {
+  "name": "Nidalee",
+  "cost": 4,
+  "url": "https://cdn.metatft.com/file/metatft/champions/tft18_nidalee.png",
+  "traits": [
+   "Primal",
+   "Adaptor"
+  ],
+  "name_zh": "奈德麗",
+  "traits_zh": [
+   "野性",
+   "幻化者"
+  ]
+ },
+ {
+  "name": "Sentinel",
+  "cost": 4,
+  "url": "https://cdn.metatft.com/file/metatft/champions/tft18_sentinel.png",
+  "traits": [
+   "Riftbeast",
+   "Vanguard",
+   "Invoker"
+  ],
+  "name_zh": "守望者",
+  "traits_zh": [
+   "峽谷巨獸",
+   "先鋒戰士",
+   "神諭者"
+  ]
+ },
+ {
+  "name": "Sett",
+  "cost": 4,
+  "url": "https://cdn.metatft.com/file/metatft/champions/tft18_sett.png",
+  "traits": [
+   "Blossom",
+   "Brawler"
+  ],
+  "name_zh": "賽特",
+  "traits_zh": [
+   "盛放繁花",
+   "武鬥家"
+  ]
+ },
+ {
+  "name": "Sivir",
+  "cost": 4,
+  "url": "https://cdn.metatft.com/file/metatft/champions/tft18_sivir.png",
+  "traits": [
+   "Primal",
+   "Hunter"
+  ],
+  "name_zh": "希維爾",
+  "traits_zh": [
+   "野性",
+   "獵手"
+  ]
+ },
+ {
+  "name": "Soraka",
+  "cost": 4,
+  "url": "https://cdn.metatft.com/file/metatft/champions/tft18_soraka.png",
+  "traits": [
+   "Flora Fatalis",
+   "Executioner"
+  ],
+  "name_zh": "索拉卡",
+  "traits_zh": [
+   "絕命花華",
+   "處刑者"
+  ]
+ },
+ {
+  "name": "Zyra",
+  "cost": 4,
+  "url": "https://cdn.metatft.com/file/metatft/champions/tft18_zyra.png",
+  "traits": [
+   "Thornmaiden",
+   "Summoner"
+  ],
+  "name_zh": "枷蘿",
+  "traits_zh": [
+   "荊棘少女",
+   "喚物大師"
+  ]
+ },
+ {
+  "name": "Alune",
+  "cost": 5,
+  "url": "https://cdn.metatft.com/file/metatft/champions/tft18_alune.png",
+  "traits": [
+   "Attuned",
+   "Lunar",
+   "Spellweaver"
+  ],
+  "name_zh": "亞盧妮",
+  "traits_zh": [
+   "調節",
+   "月光使者",
+   "術士"
+  ]
+ },
+ {
+  "name": "Ashe",
+  "cost": 5,
+  "url": "https://cdn.metatft.com/file/metatft/champions/tft18_ashe.png",
+  "traits": [
+   "Blossom",
+   "Hunter"
+  ],
+  "name_zh": "艾希",
+  "traits_zh": [
+   "盛放繁花",
+   "獵手"
+  ]
+ },
+ {
+  "name": "Draven",
+  "cost": 5,
+  "url": "https://cdn.metatft.com/file/metatft/champions/tft18_draven.png",
+  "traits": [
+   "Bounty Seeker"
+  ],
+  "name_zh": "達瑞文",
+  "traits_zh": [
+   "賞金獵手"
+  ]
+ },
+ {
+  "name": "Elder Dragon",
+  "cost": 5,
+  "url": "https://cdn.metatft.com/file/metatft/champions/tft18_elderdragon.png",
+  "traits": [
+   "Apex Predator",
+   "Riftbeast"
+  ],
+  "name_zh": "遠古巨龍",
+  "traits_zh": [
+   "頂尖掠食者",
+   "峽谷巨獸"
+  ]
+ },
+ {
+  "name": "Gnar",
+  "cost": 5,
+  "url": "https://cdn.metatft.com/file/metatft/champions/tft18_gnar.png",
+  "traits": [
+   "Elderwood",
+   "Sprykin",
+   "Brawler"
+  ],
+  "name_zh": "吶兒",
+  "traits_zh": [
+   "神木精靈",
+   "百戰老兵",
+   "武鬥家"
+  ]
+ },
+ {
+  "name": "Ivern",
+  "cost": 5,
+  "url": "https://cdn.metatft.com/file/metatft/champions/tft18_ivern.png",
+  "traits": [
+   "Greenfather"
+  ],
+  "name_zh": "埃爾文",
+  "traits_zh": [
+   "綠林"
+  ]
+ },
+ {
+  "name": "Kennen",
+  "cost": 5,
+  "url": "https://cdn.metatft.com/file/metatft/champions/tft18_kennen.png",
+  "traits": [
+   "Inferno",
+   "Executioner"
+  ],
+  "name_zh": "凱能",
+  "traits_zh": [
+   "地獄火使者",
+   "處刑者"
+  ]
+ },
+ {
+  "name": "Lux",
+  "cost": 5,
+  "url": "https://cdn.metatft.com/file/metatft/champions/tft18_lux_base.png",
+  "traits": [
+   "Avatar"
+  ],
+  "name_zh": "拉克絲",
+  "traits_zh": [
+   "聖靈使"
+  ]
+ },
+ {
+  "name": "Maokai",
+  "cost": 5,
+  "url": "https://cdn.metatft.com/file/metatft/champions/tft18_maokai.png",
+  "traits": [
+   "Old Growth",
+   "Juggernaut"
+  ],
+  "name_zh": "茂凱",
+  "traits_zh": [
+   "原始林",
+   "重裝戰士"
+  ]
+ },
+ {
+  "name": "Taric",
+  "cost": 5,
+  "url": "https://cdn.metatft.com/file/metatft/champions/tft18_taric.png",
+  "traits": [
+   "Emerald Aspect",
+   "Vanguard"
+  ],
+  "name_zh": "塔里克",
+  "traits_zh": [
+   "翡翠化身",
+   "先鋒戰士"
+  ]
+ }
+]

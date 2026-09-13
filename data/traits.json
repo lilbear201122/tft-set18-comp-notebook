@@ -1,0 +1,649 @@
+[
+ {
+  "name": "Elderwood",
+  "name_zh": "神木精靈",
+  "url": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_elderwood.png",
+  "tiers": [
+   {
+    "min": 3,
+    "color": "bronze"
+   },
+   {
+    "min": 5,
+    "color": "silver"
+   },
+   {
+    "min": 7,
+    "color": "gold"
+   },
+   {
+    "min": 9,
+    "color": "gold"
+   },
+   {
+    "min": 11,
+    "color": "prism"
+   }
+  ],
+  "file": "assets/traits/elderwood.png"
+ },
+ {
+  "name": "Avatar",
+  "name_zh": "聖靈使",
+  "url": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_avatar.png",
+  "tiers": [
+   {
+    "min": 1,
+    "color": "unique"
+   }
+  ],
+  "file": "assets/traits/avatar.png"
+ },
+ {
+  "name": "Ravager",
+  "name_zh": "劫肆者",
+  "url": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_ravager.png",
+  "tiers": [
+   {
+    "min": 2,
+    "color": "bronze"
+   },
+   {
+    "min": 4,
+    "color": "silver"
+   },
+   {
+    "min": 6,
+    "color": "gold"
+   }
+  ],
+  "file": "assets/traits/ravager.png"
+ },
+ {
+  "name": "Bounty Seeker",
+  "name_zh": "賞金獵手",
+  "url": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_bountyseeker.png",
+  "tiers": [
+   {
+    "min": 1,
+    "color": "unique"
+   }
+  ],
+  "file": "assets/traits/bounty_seeker.png"
+ },
+ {
+  "name": "Solar",
+  "name_zh": "日輝之光",
+  "url": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_solar.png",
+  "tiers": [
+   {
+    "min": 3,
+    "color": "gold"
+   }
+  ],
+  "file": "assets/traits/solar.png"
+ },
+ {
+  "name": "Sprykin",
+  "name_zh": "百戰老兵",
+  "url": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_sprykin.png",
+  "tiers": [
+   {
+    "min": 3,
+    "color": "bronze"
+   },
+   {
+    "min": 5,
+    "color": "silver"
+   },
+   {
+    "min": 7,
+    "color": "gold"
+   }
+  ],
+  "file": "assets/traits/sprykin.png"
+ },
+ {
+  "name": "Adaptor",
+  "name_zh": "幻化者",
+  "url": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_adaptor.png",
+  "tiers": [
+   {
+    "min": 2,
+    "color": "bronze"
+   },
+   {
+    "min": 3,
+    "color": "silver"
+   },
+   {
+    "min": 4,
+    "color": "gold"
+   }
+  ],
+  "file": "assets/traits/adaptor.png"
+ },
+ {
+  "name": "Coven",
+  "name_zh": "女巫",
+  "url": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_coven.png",
+  "tiers": [
+   {
+    "min": 3,
+    "color": "bronze"
+   },
+   {
+    "min": 4,
+    "color": "silver"
+   },
+   {
+    "min": 5,
+    "color": "silver"
+   },
+   {
+    "min": 7,
+    "color": "gold"
+   }
+  ],
+  "file": "assets/traits/coven.png"
+ },
+ {
+  "name": "Eclipse",
+  "name_zh": "日蝕",
+  "url": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_eclipse.png",
+  "tiers": [],
+  "file": "assets/traits/eclipse.png"
+ },
+ {
+  "name": "Hunter",
+  "name_zh": "獵手",
+  "url": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_hunter.png",
+  "tiers": [
+   {
+    "min": 2,
+    "color": "bronze"
+   },
+   {
+    "min": 3,
+    "color": "silver"
+   },
+   {
+    "min": 4,
+    "color": "silver"
+   },
+   {
+    "min": 5,
+    "color": "gold"
+   }
+  ],
+  "file": "assets/traits/hunter.png"
+ },
+ {
+  "name": "Old Growth",
+  "name_zh": "原始林",
+  "url": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_oldgrowth.png",
+  "tiers": [
+   {
+    "min": 1,
+    "color": "unique"
+   }
+  ],
+  "file": "assets/traits/old_growth.png"
+ },
+ {
+  "name": "Monolith",
+  "name_zh": "巨岩壁壘",
+  "url": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_monolith.png",
+  "tiers": [
+   {
+    "min": 1,
+    "color": "unique"
+   }
+  ],
+  "file": "assets/traits/monolith.png"
+ },
+ {
+  "name": "Primal",
+  "name_zh": "野性",
+  "url": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_primal.png",
+  "tiers": [
+   {
+    "min": 2,
+    "color": "bronze"
+   },
+   {
+    "min": 4,
+    "color": "gold"
+   }
+  ],
+  "file": "assets/traits/primal.png"
+ },
+ {
+  "name": "Greenfather",
+  "name_zh": "綠林",
+  "url": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_greenfather.png",
+  "tiers": [
+   {
+    "min": 1,
+    "color": "unique"
+   }
+  ],
+  "file": "assets/traits/greenfather.png"
+ },
+ {
+  "name": "Invoker",
+  "name_zh": "神諭者",
+  "url": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_invoker.png",
+  "tiers": [
+   {
+    "min": 2,
+    "color": "bronze"
+   },
+   {
+    "min": 3,
+    "color": "silver"
+   },
+   {
+    "min": 4,
+    "color": "silver"
+   },
+   {
+    "min": 5,
+    "color": "gold"
+   }
+  ],
+  "file": "assets/traits/invoker.png"
+ },
+ {
+  "name": "Rapidfire",
+  "name_zh": "速射",
+  "url": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_rapidfire.png",
+  "tiers": [
+   {
+    "min": 2,
+    "color": "bronze"
+   },
+   {
+    "min": 3,
+    "color": "silver"
+   },
+   {
+    "min": 4,
+    "color": "silver"
+   },
+   {
+    "min": 5,
+    "color": "gold"
+   }
+  ],
+  "file": "assets/traits/rapidfire.png"
+ },
+ {
+  "name": "Juggernaut",
+  "name_zh": "重裝戰士",
+  "url": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_juggernaut.png",
+  "tiers": [
+   {
+    "min": 2,
+    "color": "bronze"
+   },
+   {
+    "min": 4,
+    "color": "silver"
+   },
+   {
+    "min": 6,
+    "color": "gold"
+   }
+  ],
+  "file": "assets/traits/juggernaut.png"
+ },
+ {
+  "name": "Inferno",
+  "name_zh": "地獄火使者",
+  "url": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_inferno.png",
+  "tiers": [
+   {
+    "min": 2,
+    "color": "bronze"
+   },
+   {
+    "min": 3,
+    "color": "silver"
+   },
+   {
+    "min": 5,
+    "color": "gold"
+   },
+   {
+    "min": 7,
+    "color": "gold"
+   }
+  ],
+  "file": "assets/traits/inferno.png"
+ },
+ {
+  "name": "Attuned",
+  "name_zh": "調節",
+  "url": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_attuned.png",
+  "tiers": [
+   {
+    "min": 1,
+    "color": "unique"
+   }
+  ],
+  "file": "assets/traits/attuned.png"
+ },
+ {
+  "name": "Rival",
+  "name_zh": "仇敵",
+  "url": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_rival.png",
+  "tiers": [
+   {
+    "min": 1,
+    "color": "gold"
+   },
+   {
+    "min": 1,
+    "color": "bronze"
+   },
+   {
+    "min": 2,
+    "color": "gold"
+   }
+  ],
+  "file": "assets/traits/rival.png"
+ },
+ {
+  "name": "Vanguard",
+  "name_zh": "先鋒戰士",
+  "url": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_vanguard.png",
+  "tiers": [
+   {
+    "min": 2,
+    "color": "bronze"
+   },
+   {
+    "min": 4,
+    "color": "silver"
+   },
+   {
+    "min": 6,
+    "color": "gold"
+   }
+  ],
+  "file": "assets/traits/vanguard.png"
+ },
+ {
+  "name": "Brawler",
+  "name_zh": "武鬥家",
+  "url": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_brawler.png",
+  "tiers": [
+   {
+    "min": 2,
+    "color": "bronze"
+   },
+   {
+    "min": 4,
+    "color": "silver"
+   },
+   {
+    "min": 6,
+    "color": "gold"
+   }
+  ],
+  "file": "assets/traits/brawler.png"
+ },
+ {
+  "name": "Blackthorn",
+  "name_zh": "黑荊棘",
+  "url": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_oldgod.png",
+  "tiers": [
+   {
+    "min": 2,
+    "color": "bronze"
+   },
+   {
+    "min": 4,
+    "color": "silver"
+   },
+   {
+    "min": 6,
+    "color": "gold"
+   }
+  ],
+  "file": "assets/traits/blackthorn.png"
+ },
+ {
+  "name": "Executioner",
+  "name_zh": "處刑者",
+  "url": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_executioner.png",
+  "tiers": [
+   {
+    "min": 2,
+    "color": "bronze"
+   },
+   {
+    "min": 3,
+    "color": "silver"
+   },
+   {
+    "min": 4,
+    "color": "gold"
+   }
+  ],
+  "file": "assets/traits/executioner.png"
+ },
+ {
+  "name": "Apex Predator",
+  "name_zh": "頂尖掠食者",
+  "url": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_apexpredator.png",
+  "tiers": [
+   {
+    "min": 1,
+    "color": "unique"
+   }
+  ],
+  "file": "assets/traits/apex_predator.png"
+ },
+ {
+  "name": "Riftbeast",
+  "name_zh": "峽谷巨獸",
+  "url": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_riftbeast.png",
+  "tiers": [
+   {
+    "min": 3,
+    "color": "bronze"
+   },
+   {
+    "min": 5,
+    "color": "silver"
+   },
+   {
+    "min": 7,
+    "color": "gold"
+   },
+   {
+    "min": 10,
+    "color": "gold"
+   }
+  ],
+  "file": "assets/traits/riftbeast.png"
+ },
+ {
+  "name": "Caustic",
+  "name_zh": "腐蝕",
+  "url": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_caustic.png",
+  "tiers": [
+   {
+    "min": 1,
+    "color": "unique"
+   }
+  ],
+  "file": "assets/traits/caustic.png"
+ },
+ {
+  "name": "Fae",
+  "name_zh": "妖精",
+  "url": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_fae.png",
+  "tiers": [
+   {
+    "min": 2,
+    "color": "bronze"
+   },
+   {
+    "min": 4,
+    "color": "gold"
+   }
+  ],
+  "file": "assets/traits/fae.png"
+ },
+ {
+  "name": "Lunar",
+  "name_zh": "月光使者",
+  "url": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_lunar.png",
+  "tiers": [
+   {
+    "min": 2,
+    "color": "bronze"
+   },
+   {
+    "min": 3,
+    "color": "silver"
+   },
+   {
+    "min": 4,
+    "color": "silver"
+   },
+   {
+    "min": 5,
+    "color": "gold"
+   }
+  ],
+  "file": "assets/traits/lunar.png"
+ },
+ {
+  "name": "Defender",
+  "name_zh": "捍衛者",
+  "url": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_defender.png",
+  "tiers": [
+   {
+    "min": 2,
+    "color": "bronze"
+   },
+   {
+    "min": 4,
+    "color": "silver"
+   },
+   {
+    "min": 6,
+    "color": "gold"
+   }
+  ],
+  "file": "assets/traits/defender.png"
+ },
+ {
+  "name": "Spellweaver",
+  "name_zh": "術士",
+  "url": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_spellweaver.png",
+  "tiers": [
+   {
+    "min": 2,
+    "color": "bronze"
+   },
+   {
+    "min": 4,
+    "color": "silver"
+   },
+   {
+    "min": 6,
+    "color": "gold"
+   }
+  ],
+  "file": "assets/traits/spellweaver.png"
+ },
+ {
+  "name": "Thornmaiden",
+  "name_zh": "荊棘少女",
+  "url": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_zyraorigin.png",
+  "tiers": [
+   {
+    "min": 1,
+    "color": "unique"
+   }
+  ],
+  "file": "assets/traits/thornmaiden.png"
+ },
+ {
+  "name": "Flora Fatalis",
+  "name_zh": "絕命花華",
+  "url": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_florafatalis.png",
+  "tiers": [
+   {
+    "min": 1,
+    "color": "bronze"
+   },
+   {
+    "min": 2,
+    "color": "gold"
+   }
+  ],
+  "file": "assets/traits/flora_fatalis.png"
+ },
+ {
+  "name": "Summoner",
+  "name_zh": "喚物大師",
+  "url": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_summoner.png",
+  "tiers": [
+   {
+    "min": 2,
+    "color": "bronze"
+   },
+   {
+    "min": 3,
+    "color": "gold"
+   }
+  ],
+  "file": "assets/traits/summoner.png"
+ },
+ {
+  "name": "Blossom",
+  "name_zh": "盛放繁花",
+  "url": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_blossom.png",
+  "tiers": [
+   {
+    "min": 3,
+    "color": "bronze"
+   },
+   {
+    "min": 5,
+    "color": "silver"
+   },
+   {
+    "min": 7,
+    "color": "gold"
+   },
+   {
+    "min": 9,
+    "color": "gold"
+   },
+   {
+    "min": 11,
+    "color": "prism"
+   }
+  ],
+  "file": "assets/traits/blossom.png"
+ },
+ {
+  "name": "Emerald Aspect",
+  "name_zh": "翡翠化身",
+  "url": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_emeraldaspect.png",
+  "tiers": [
+   {
+    "min": 1,
+    "color": "unique"
+   }
+  ],
+  "file": "assets/traits/emerald_aspect.png"
+ }
+]

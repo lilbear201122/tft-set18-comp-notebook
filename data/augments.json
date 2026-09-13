@@ -1,0 +1,1416 @@
+[
+ {
+  "name": "Advanced Loan",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/advancedloan_ii.png",
+  "name_zh": "進階貸款",
+  "file": "assets/augments/advanced_loan.png"
+ },
+ {
+  "name": "Advanced Loan+",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/advancedloan_ii.png",
+  "name_zh": "進階貸款",
+  "file": "assets/augments/advanced_loan.png"
+ },
+ {
+  "name": "Arcane Viktor-y",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/arcaneviktory_ii.png",
+  "name_zh": "奧術：維克特必勝",
+  "file": "assets/augments/arcane_viktor_y.png"
+ },
+ {
+  "name": "Partial Ascension",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/ascension1.png",
+  "name_zh": "不完全飛昇",
+  "file": "assets/augments/partial_ascension.png"
+ },
+ {
+  "name": "Augmented Power",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/powerup_i.png",
+  "name_zh": "增幅之力",
+  "file": "assets/augments/augmented_power.png"
+ },
+ {
+  "name": "Backline Blueprint",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/backlineblueprint_ii.png",
+  "name_zh": "後排藍圖",
+  "file": "assets/augments/backline_blueprint.png"
+ },
+ {
+  "name": "Birthday Present",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/golden-gifts-iii.png",
+  "name_zh": "生日禮物",
+  "file": "assets/augments/birthday_present.png"
+ },
+ {
+  "name": "Bodyguard Training",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/bodyguardstraining_ii.png",
+  "name_zh": "保鑣訓練",
+  "file": "assets/augments/bodyguard_training.png"
+ },
+ {
+  "name": "Booster Pack",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/boosterpack1_ii.png",
+  "name_zh": "強化包",
+  "file": "assets/augments/booster_pack.png"
+ },
+ {
+  "name": "Booster Pack+",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/boosterpack1_ii.png",
+  "name_zh": "強化包",
+  "file": "assets/augments/booster_pack.png"
+ },
+ {
+  "name": "Booster Pack++",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/boosterpack1_ii.png",
+  "name_zh": "強化包",
+  "file": "assets/augments/booster_pack.png"
+ },
+ {
+  "name": "Boxing Lessons",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/boxinglessons_i.png",
+  "name_zh": "拳擊訓練",
+  "file": "assets/augments/boxing_lessons.png"
+ },
+ {
+  "name": "Bronze For Life II",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/bronzeforlife_iii.png",
+  "name_zh": "銅級之命II",
+  "file": "assets/augments/bronze_for_life_ii.png"
+ },
+ {
+  "name": "Build A Bud",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/constructacompanion_iii.png",
+  "name_zh": "開局新手包",
+  "file": "assets/augments/build_a_bud.png"
+ },
+ {
+  "name": "Calculated Loss",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/calculatedloss2.png",
+  "name_zh": "這次戰敗也在計算之中",
+  "file": "assets/augments/calculated_loss.png"
+ },
+ {
+  "name": "Called Shot",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/calledshot_i.png",
+  "name_zh": "打擊宣言",
+  "file": "assets/augments/called_shot.png"
+ },
+ {
+  "name": "Capital Gains II",
+  "rarity": "Gold",
+  "url": null,
+  "name_zh": "資本利得II",
+  "file": null
+ },
+ {
+  "name": "Celestial Blessing III",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/celestialblessing3.png",
+  "name_zh": "天賜聖典 III",
+  "file": "assets/augments/celestial_blessing_iii.png"
+ },
+ {
+  "name": "Challenger's Grace",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/choiceui/precisiongrace_ii.png",
+  "name_zh": "挑戰者恩惠",
+  "file": "assets/augments/challenger_s_grace.png"
+ },
+ {
+  "name": "Champ Delivery++",
+  "rarity": "Silver",
+  "url": null,
+  "name_zh": "英雄外送++",
+  "file": null
+ },
+ {
+  "name": "Clear Mind",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/clearmind2.png",
+  "name_zh": "清晰思緒",
+  "file": "assets/augments/clear_mind.png"
+ },
+ {
+  "name": "Clockwork Accelerator",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/clockworkaccelerator_ii.png",
+  "name_zh": "發條加速器",
+  "file": "assets/augments/clockwork_accelerator.png"
+ },
+ {
+  "name": "Cluttered Mind",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/dizzy-ii.png",
+  "name_zh": "思緒雜亂",
+  "file": "assets/augments/cluttered_mind.png"
+ },
+ {
+  "name": "Cognitive Tax+",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/cognitivetax_i.png",
+  "name_zh": "智商稅",
+  "file": "assets/augments/cognitive_tax.png"
+ },
+ {
+  "name": "Comeback Story",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/comebackstory_iii.png",
+  "name_zh": "逆轉佳話",
+  "file": "assets/augments/comeback_story.png"
+ },
+ {
+  "name": "Commerce Core",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/trade3.png",
+  "name_zh": "貿易核心",
+  "file": "assets/augments/commerce_core.png"
+ },
+ {
+  "name": "Forge A Friend",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/constructacompanion_iii.png",
+  "name_zh": "鑄造朋友",
+  "file": "assets/augments/forge_a_friend.png"
+ },
+ {
+  "name": "Corrosion",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/corrosion_i.png",
+  "name_zh": "腐蝕",
+  "file": "assets/augments/corrosion.png"
+ },
+ {
+  "name": "Cursed Crown",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/cursedcrown-iii.png",
+  "name_zh": "詛咒之冠",
+  "file": "assets/augments/cursed_crown.png"
+ },
+ {
+  "name": "Silver Destiny++",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/silverdestiny_i.png",
+  "name_zh": "銀色命運",
+  "file": "assets/augments/silver_destiny.png"
+ },
+ {
+  "name": "Double Trouble",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/double-trouble-ii.png",
+  "name_zh": "出雙入對",
+  "file": "assets/augments/double_trouble.png"
+ },
+ {
+  "name": "Early Learnings",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/earlylearning_ii.png",
+  "name_zh": "早期教育",
+  "file": "assets/augments/early_learnings.png"
+ },
+ {
+  "name": "Electrocharge II",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/electrocharge-ii.png",
+  "name_zh": "電光反擊 II",
+  "file": "assets/augments/electrocharge_ii.png"
+ },
+ {
+  "name": "Epic Rolldown",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/epicrolldown_ii.png",
+  "name_zh": "史詩重抽",
+  "file": "assets/augments/epic_rolldown.png"
+ },
+ {
+  "name": "Epoch+",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/epoch_ii.png",
+  "name_zh": "紀元+",
+  "file": "assets/augments/epoch.png"
+ },
+ {
+  "name": "Explosive Growth+",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/explosivegrowth_ii.png",
+  "name_zh": "爆炸性成長+",
+  "file": "assets/augments/explosive_growth.png"
+ },
+ {
+  "name": "Feeling Lucky",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/feelinglucky_i.png",
+  "name_zh": "鴻運當頭",
+  "file": "assets/augments/feeling_lucky.png"
+ },
+ {
+  "name": "Find Your Center",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/findyourcenter_i.png",
+  "name_zh": "中堅自強",
+  "file": "assets/augments/find_your_center.png"
+ },
+ {
+  "name": "Focused Fire",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/marksman_i.png",
+  "name_zh": "集中火力",
+  "file": "assets/augments/focused_fire.png"
+ },
+ {
+  "name": "Frontline Foundation",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/frontlinefoundation_ii.png",
+  "name_zh": "前線基礎",
+  "file": "assets/augments/frontline_foundation.png"
+ },
+ {
+  "name": "Future Focused",
+  "rarity": "Silver",
+  "url": null,
+  "name_zh": "著眼未來",
+  "file": null
+ },
+ {
+  "name": "Gain 21 Gold",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/windfall2.png",
+  "name_zh": "獲得21金錢",
+  "file": "assets/augments/gain_21_gold.png"
+ },
+ {
+  "name": "Giant and Mighty",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/giantandmighty_iii.png",
+  "name_zh": "巨大強悍",
+  "file": "assets/augments/giant_and_mighty.png"
+ },
+ {
+  "name": "Gilded Steel",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/gildedsteel_ii.png",
+  "name_zh": "不破金鋼",
+  "file": "assets/augments/gilded_steel.png"
+ },
+ {
+  "name": "Glass Cannon II",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/glasscannon_ii.png",
+  "name_zh": "玻璃大砲II",
+  "file": "assets/augments/glass_cannon_ii.png"
+ },
+ {
+  "name": "Going Long",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/going-long-iii.png",
+  "name_zh": "長久之計",
+  "file": "assets/augments/going_long.png"
+ },
+ {
+  "name": "Group Hug I",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/grouphug1_i.png",
+  "name_zh": "大家來抱抱 I",
+  "file": "assets/augments/group_hug_i.png"
+ },
+ {
+  "name": "Group Hug II",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/grouphug2_ii.png",
+  "name_zh": "大家來抱抱 II",
+  "file": "assets/augments/group_hug_ii.png"
+ },
+ {
+  "name": "Hard Bargain",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/hardbargain_ii.png",
+  "name_zh": "討價還價",
+  "file": "assets/augments/hard_bargain.png"
+ },
+ {
+  "name": "Healing Orbs II",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/healing-orbs-ii.png",
+  "name_zh": "治療靈球 II",
+  "file": "assets/augments/healing_orbs_ii.png"
+ },
+ {
+  "name": "Hedge Fund",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/richgetricher3.png",
+  "name_zh": "避險基金+",
+  "file": "assets/augments/hedge_fund.png"
+ },
+ {
+  "name": "Hold the Line",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/holdtheline_iii.png",
+  "name_zh": "堅守前線",
+  "file": "assets/augments/hold_the_line.png"
+ },
+ {
+  "name": "Hustler",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/hyperroll2.png",
+  "name_zh": "私房錢",
+  "file": "assets/augments/hustler.png"
+ },
+ {
+  "name": "Investment Strategy II",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/investmentstrategy_iii.png",
+  "name_zh": "投資策略II",
+  "file": "assets/augments/investment_strategy_ii.png"
+ },
+ {
+  "name": "It's Me, Baby",
+  "rarity": "Gold",
+  "url": null,
+  "name_zh": "是我，寶貝",
+  "file": null
+ },
+ {
+  "name": "Jeweled Lotus II",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/jeweled-lotus-iii.png",
+  "name_zh": "珠光蓮花II",
+  "file": "assets/augments/jeweled_lotus_ii.png"
+ },
+ {
+  "name": "Kick Start",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/kickstart_i.png",
+  "name_zh": "加速開始",
+  "file": "assets/augments/kick_start.png"
+ },
+ {
+  "name": "Kingslayer",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/kingslayer_i.png",
+  "name_zh": "弒君之道",
+  "file": "assets/augments/kingslayer.png"
+ },
+ {
+  "name": "Late Game Scaling",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/lategamescaling_ii.png",
+  "name_zh": "大器晚成",
+  "file": "assets/augments/late_game_scaling.png"
+ },
+ {
+  "name": "Late Game Specialist",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/late-game-specialist-i.png",
+  "name_zh": "專打後期",
+  "file": "assets/augments/late_game_specialist.png"
+ },
+ {
+  "name": "Level Up!",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/levelup2.png",
+  "name_zh": "升級。",
+  "file": "assets/augments/level_up.png"
+ },
+ {
+  "name": "Twin Guardians",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/twinguardians_i.png",
+  "name_zh": "雙生守衛",
+  "file": "assets/augments/twin_guardians.png"
+ },
+ {
+  "name": "Makeshift Armor II",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/makeshift2.png",
+  "name_zh": "臨時戰甲 II",
+  "file": "assets/augments/makeshift_armor_ii.png"
+ },
+ {
+  "name": "Malicious Monetization",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/mirroredmonetization_ii.png",
+  "name_zh": "惡性經營",
+  "file": "assets/augments/malicious_monetization.png"
+ },
+ {
+  "name": "Missed Connections",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missed-connections-i.png",
+  "name_zh": "就差你一個",
+  "file": "assets/augments/missed_connections.png"
+ },
+ {
+  "name": "Money Monsoon",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/moneymonsoon_iii.png",
+  "name_zh": "天外橫財",
+  "file": "assets/augments/money_monsoon.png"
+ },
+ {
+  "name": "Money Hungry+",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/moneyhungry2_ii.png",
+  "name_zh": "貪財+",
+  "file": "assets/augments/money_hungry.png"
+ },
+ {
+  "name": "Nesting Dolls",
+  "rarity": "Prismatic",
+  "url": null,
+  "name_zh": "套娃",
+  "file": null
+ },
+ {
+  "name": "NO SCOUT NO PIVOT",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/noscoutnopivot_ii.png",
+  "name_zh": "不偵察不換陣容",
+  "file": "assets/augments/no_scout_no_pivot.png"
+ },
+ {
+  "name": "Pandora's Bench",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/pandoras-bench-ii.png",
+  "name_zh": "潘朵拉的備戰區",
+  "file": "assets/augments/pandora_s_bench.png"
+ },
+ {
+  "name": "Patience Is A Virtue",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/patienceisavirtue_i.png",
+  "name_zh": "耐心是美德",
+  "file": "assets/augments/patience_is_a_virtue.png"
+ },
+ {
+  "name": "Patient Study",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/learning-from-experience-ii.png",
+  "name_zh": "耐心學習",
+  "file": "assets/augments/patient_study.png"
+ },
+ {
+  "name": "Plot Armor",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/plotarmor_ii.png",
+  "name_zh": "主角威能",
+  "file": "assets/augments/plot_armor.png"
+ },
+ {
+  "name": "Prismatic Ticket",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/goldenticket3.png",
+  "name_zh": "稜鏡票券",
+  "file": "assets/augments/prismatic_ticket.png"
+ },
+ {
+  "name": "Quick Streaks",
+  "rarity": "Silver",
+  "url": null,
+  "name_zh": "接二連三",
+  "file": null
+ },
+ {
+  "name": "Rolling For Days",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/rolling-for-days-i.png",
+  "name_zh": "抽好抽滿",
+  "file": "assets/augments/rolling_for_days.png"
+ },
+ {
+  "name": "Shopping Spree",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/silver-ticket-iii.png",
+  "name_zh": "買不手軟",
+  "file": "assets/augments/shopping_spree.png"
+ },
+ {
+  "name": "Silver Spoon",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/silver-spoon-i.png",
+  "name_zh": "銀湯匙",
+  "file": "assets/augments/silver_spoon.png"
+ },
+ {
+  "name": "Slice of Life",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/slice_of_life_i.png",
+  "name_zh": "循序漸進",
+  "file": "assets/augments/slice_of_life.png"
+ },
+ {
+  "name": "Soul Awakening",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/awakenedsoul_iii.png",
+  "name_zh": "魂力覺醒",
+  "file": "assets/augments/soul_awakening.png"
+ },
+ {
+  "name": "Stand United",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/standunited1.png",
+  "name_zh": "並肩作戰",
+  "file": "assets/augments/stand_united.png"
+ },
+ {
+  "name": "Subscription Service",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/subscriptionservice_iii.png",
+  "name_zh": "訂閱服務",
+  "file": "assets/augments/subscription_service.png"
+ },
+ {
+  "name": "Time Skip",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/timeskip_ii.png",
+  "name_zh": "時光跳躍",
+  "file": "assets/augments/time_skip.png"
+ },
+ {
+  "name": "TONS of Stats!",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/tons-of-stats-ii.png",
+  "name_zh": "能力值大補包",
+  "file": "assets/augments/tons_of_stats.png"
+ },
+ {
+  "name": "Trade Sector+",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/trade2.png",
+  "name_zh": "貿易大亨+",
+  "file": "assets/augments/trade_sector.png"
+ },
+ {
+  "name": "Twin Guardians",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/twinguardians_i.png",
+  "name_zh": "雙生守衛",
+  "file": "assets/augments/twin_guardians.png"
+ },
+ {
+  "name": "Upward Mobility",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/upwardmobility_iii.png",
+  "name_zh": "向上流動",
+  "file": "assets/augments/upward_mobility.png"
+ },
+ {
+  "name": "Verticality III",
+  "rarity": "Prismatic",
+  "url": null,
+  "name_zh": "特性參天III",
+  "file": null
+ },
+ {
+  "name": "Worth the Wait II",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/worththewait_iii.png",
+  "name_zh": "值得等待II",
+  "file": "assets/augments/worth_the_wait_ii.png"
+ },
+ {
+  "name": "Young and Wild and Free",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/young-and-wild-and-free-i.png",
+  "name_zh": "自由奔放",
+  "file": "assets/augments/young_and_wild_and_free.png"
+ },
+ {
+  "name": "Backup Bows",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/recurvewrecker_i.png",
+  "name_zh": "備用弓箭",
+  "file": "assets/augments/backup_bows.png"
+ },
+ {
+  "name": "Band of Thieves II++",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/bandthieves3.png",
+  "name_zh": "神偷軍團 II+",
+  "file": "assets/augments/band_of_thieves_ii.png"
+ },
+ {
+  "name": "Baron's Lair",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/thebaronslair_iii.png",
+  "name_zh": "巴龍巢穴",
+  "file": "assets/augments/baron_s_lair.png"
+ },
+ {
+  "name": "Belt Overflow",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/beltoverflow_iii.png",
+  "name_zh": "腰帶多多",
+  "file": "assets/augments/belt_overflow.png"
+ },
+ {
+  "name": "Birthday Reunion",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/birthdayreunion_ii.png",
+  "name_zh": "生日團聚",
+  "file": "assets/augments/birthday_reunion.png"
+ },
+ {
+  "name": "Buried Treasures III",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/buried-treasures-iii.png",
+  "name_zh": "地底寶藏 III",
+  "file": "assets/augments/buried_treasures_iii.png"
+ },
+ {
+  "name": "Call To Chaos",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/calltochaos_iii.png",
+  "name_zh": "混沌召喚",
+  "file": "assets/augments/call_to_chaos.png"
+ },
+ {
+  "name": "Caretaker's Ally",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/caretaker_s-chosen-i.png",
+  "name_zh": "守望者之友",
+  "file": "assets/augments/caretaker_s_ally.png"
+ },
+ {
+  "name": "Carve a Path",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/carveapath_i.png",
+  "name_zh": "殺出血路",
+  "file": "assets/augments/carve_a_path.png"
+ },
+ {
+  "name": "Staffsmith",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/rodsmith_ii.png",
+  "name_zh": "杖匠",
+  "file": "assets/augments/staffsmith.png"
+ },
+ {
+  "name": "Swordsmith",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/swordsmith_ii.png",
+  "name_zh": "劍匠",
+  "file": "assets/augments/swordsmith.png"
+ },
+ {
+  "name": "Cognitive Overload",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/cognitiveoverload_ii.png",
+  "name_zh": "認知超載",
+  "file": "assets/augments/cognitive_overload.png"
+ },
+ {
+  "name": "Component Buffet",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/the-customer-is-always-right-i.png",
+  "name_zh": "組件自助餐",
+  "file": "assets/augments/component_buffet.png"
+ },
+ {
+  "name": "Component Quest",
+  "rarity": "Prismatic",
+  "url": null,
+  "name_zh": "組件任務",
+  "file": null
+ },
+ {
+  "name": "Cooking Pot",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/cookingpot_ii.png",
+  "name_zh": "烹飪鍋",
+  "file": "assets/augments/cooking_pot.png"
+ },
+ {
+  "name": "Coronation",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/coronation_iii.png",
+  "name_zh": "加冕",
+  "file": "assets/augments/coronation.png"
+ },
+ {
+  "name": "Crafted Crafting",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/craftedcrafting_i.png",
+  "name_zh": "精心製作",
+  "file": "assets/augments/crafted_crafting.png"
+ },
+ {
+  "name": "Cry Me A River",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/crymeariver_ii.png",
+  "name_zh": "淚如泉湧",
+  "file": "assets/augments/cry_me_a_river.png"
+ },
+ {
+  "name": "Cybernetic Implants",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/cybernetic2.png",
+  "name_zh": "模控機械移植",
+  "file": "assets/augments/cybernetic_implants.png"
+ },
+ {
+  "name": "Cybernetic Uplink",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/cybernetic-uplink-ii.png",
+  "name_zh": "模控機械上鏈",
+  "file": "assets/augments/cybernetic_uplink.png"
+ },
+ {
+  "name": "Deadlier Blades",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/deadlierblades_ii.png",
+  "name_zh": "更致命之刃",
+  "file": "assets/augments/deadlier_blades.png"
+ },
+ {
+  "name": "Deadlier Caps",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/deadliercaps_ii.png",
+  "name_zh": "致死之帽",
+  "file": "assets/augments/deadlier_caps.png"
+ },
+ {
+  "name": "Dummify",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/dummify_i.png",
+  "name_zh": "鈍化",
+  "file": "assets/augments/dummify.png"
+ },
+ {
+  "name": "Exclusive Customization",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/exclusivecustomization_ii.png",
+  "name_zh": "量身訂做",
+  "file": "assets/augments/exclusive_customization.png"
+ },
+ {
+  "name": "Expedition",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/expedition_i.png",
+  "name_zh": "遠征",
+  "file": "assets/augments/expedition.png"
+ },
+ {
+  "name": "Extra Buckles",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/extrabuckles_i.png",
+  "name_zh": "額外扣環",
+  "file": "assets/augments/extra_buckles.png"
+ },
+ {
+  "name": "Flexible",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/flexible_ii.png",
+  "name_zh": "靈活變通",
+  "file": "assets/augments/flexible.png"
+ },
+ {
+  "name": "Flowing Tears",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/griefofthegreatgoddess_i.png",
+  "name_zh": "淚光閃閃",
+  "file": "assets/augments/flowing_tears.png"
+ },
+ {
+  "name": "Forged In Strength",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/forgedinstrength_iii.png",
+  "name_zh": "力量鍛造",
+  "file": "assets/augments/forged_in_strength.png"
+ },
+ {
+  "name": "The Golden Egg",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/the-golden-egg-iii.png",
+  "name_zh": "黃金蛋",
+  "file": "assets/augments/the_golden_egg.png"
+ },
+ {
+  "name": "Golden Gamble++",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/goldengamble_iii.png",
+  "name_zh": "黃金豪賭",
+  "file": "assets/augments/golden_gamble.png"
+ },
+ {
+  "name": "Hard Commit",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/hardcommit_iii.png",
+  "name_zh": "強力投入",
+  "file": "assets/augments/hard_commit.png"
+ },
+ {
+  "name": "Heart of Steel",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/healthygains_ii.png",
+  "name_zh": "心之抗防",
+  "file": "assets/augments/heart_of_steel.png"
+ },
+ {
+  "name": "Heroic Grab Bag++",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/heroic-grab-bag-ii.png",
+  "name_zh": "英雄禮包+",
+  "file": "assets/augments/heroic_grab_bag.png"
+ },
+ {
+  "name": "Infinity Protection",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/infinityprotection_ii.png",
+  "name_zh": "無限守護",
+  "file": "assets/augments/infinity_protection.png"
+ },
+ {
+  "name": "Invested++",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/invested-iii.png",
+  "name_zh": "投資",
+  "file": "assets/augments/invested.png"
+ },
+ {
+  "name": "Iron Assets",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/iron-assets-i.png",
+  "name_zh": "鋼鐵素材",
+  "file": "assets/augments/iron_assets.png"
+ },
+ {
+  "name": "Item Grab Bag I",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/itemgrabbag1.png",
+  "name_zh": "道具組合包I",
+  "file": "assets/augments/item_grab_bag_i.png"
+ },
+ {
+  "name": "Latent Forge",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/long-time-crafting-i.png",
+  "name_zh": "潛在火爐",
+  "file": "assets/augments/latent_forge.png"
+ },
+ {
+  "name": "Legion Of Threes",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/legionofthrees_ii.png",
+  "name_zh": "「三」之軍團",
+  "file": "assets/augments/legion_of_threes.png"
+ },
+ {
+  "name": "Living Forge",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/living-forge-iii.png",
+  "name_zh": "活火爐",
+  "file": "assets/augments/living_forge.png"
+ },
+ {
+  "name": "Lucky Gloves+",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/lucky-gloves-iii.png",
+  "name_zh": "好運手套+",
+  "file": "assets/augments/lucky_gloves.png"
+ },
+ {
+  "name": "Luxury Subscription",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/luxurysubscription_iii.png",
+  "name_zh": "訂購奢侈品",
+  "file": "assets/augments/luxury_subscription.png"
+ },
+ {
+  "name": "Magic Roll",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/a-magical-roll-ii.png",
+  "name_zh": "魔法擲骰",
+  "file": "assets/augments/magic_roll.png"
+ },
+ {
+  "name": "Slightly Magic Roll",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/slightlymagicroll_i.png",
+  "name_zh": "一點點重抽魔法",
+  "file": "assets/augments/slightly_magic_roll.png"
+ },
+ {
+  "name": "Max Build",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/maxbuild_ii.png",
+  "name_zh": "頂裝",
+  "file": "assets/augments/max_build.png"
+ },
+ {
+  "name": "Min-Max",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/minmax_iii.png",
+  "name_zh": "最大最小化",
+  "file": "assets/augments/min_max.png"
+ },
+ {
+  "name": "Nesting Anvils+",
+  "rarity": "Prismatic",
+  "url": null,
+  "name_zh": "套娃鐵砧",
+  "file": null
+ },
+ {
+  "name": "One Buff Two Buff",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/onebufftwobuff_iii.png",
+  "name_zh": "一個Buff，兩個Buff",
+  "file": "assets/augments/one_buff_two_buff.png"
+ },
+ {
+  "name": "Pandora's Items III",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/pandora3.png",
+  "name_zh": "潘朵拉的道具 III",
+  "file": "assets/augments/pandora_s_items_iii.png"
+ },
+ {
+  "name": "Pilfer",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/pilfer_ii.png",
+  "name_zh": "盜取",
+  "file": "assets/augments/pilfer.png"
+ },
+ {
+  "name": "Portable Forge",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/portableforge2.png",
+  "name_zh": "攜帶型打鐵舖++",
+  "file": "assets/augments/portable_forge.png"
+ },
+ {
+  "name": "Promised Protection",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/promisedprotection_ii.png",
+  "name_zh": "誓言守護",
+  "file": "assets/augments/promised_protection.png"
+ },
+ {
+  "name": "Radiant Rascal",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/roll-the-dice-iii.png",
+  "name_zh": "聖光無賴",
+  "file": "assets/augments/radiant_rascal.png"
+ },
+ {
+  "name": "Radiant Relics",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/radiantrelic-iii.png",
+  "name_zh": "聖物抉擇",
+  "file": "assets/augments/radiant_relics.png"
+ },
+ {
+  "name": "Recombobulator",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/recombobulator-i.png",
+  "name_zh": "重整裝置",
+  "file": "assets/augments/recombobulator.png"
+ },
+ {
+  "name": "Replication",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/replication-ii.png",
+  "name_zh": "複製",
+  "file": "assets/augments/replication.png"
+ },
+ {
+  "name": "Retribution",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/retribution_iii.png",
+  "name_zh": "復仇",
+  "file": "assets/augments/retribution.png"
+ },
+ {
+  "name": "Salvage Bin+",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/salvage2.png",
+  "name_zh": "回收再利用+",
+  "file": "assets/augments/salvage_bin.png"
+ },
+ {
+  "name": "Seraphim's Staff",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/seraphimsstaff_ii.png",
+  "name_zh": "熾天使之杖",
+  "file": "assets/augments/seraphim_s_staff.png"
+ },
+ {
+  "name": "Shimmerscale Essence",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/shimmerscaleessence_iii.png",
+  "name_zh": "微光龍鱗精粹",
+  "file": "assets/augments/shimmerscale_essence.png"
+ },
+ {
+  "name": "Slammin'+",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/slammin_ii.png",
+  "name_zh": "砸起來",
+  "file": "assets/augments/slammin.png"
+ },
+ {
+  "name": "Small Grab Bag",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/smallgrabbag_i.png",
+  "name_zh": "小型禮包",
+  "file": "assets/augments/small_grab_bag.png"
+ },
+ {
+  "name": "Solo Leveling",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/sololeveling_ii.png",
+  "name_zh": "獨自升等",
+  "file": "assets/augments/solo_leveling.png"
+ },
+ {
+  "name": "Solo Plate",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/soloplate_ii.png",
+  "name_zh": "單人磐核",
+  "file": "assets/augments/solo_plate.png"
+ },
+ {
+  "name": "Speedy Double Kill",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/speedydoublekill_ii.png",
+  "name_zh": "疾速雙殺",
+  "file": "assets/augments/speedy_double_kill.png"
+ },
+ {
+  "name": "Spirit Of Redemption",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/spiritofredemption_ii.png",
+  "name_zh": "靈魂救贖",
+  "file": "assets/augments/spirit_of_redemption.png"
+ },
+ {
+  "name": "Spreading Roots+",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/spreadingroots_ii.png",
+  "name_zh": "荊棘蔓延",
+  "file": "assets/augments/spreading_roots.png"
+ },
+ {
+  "name": "Sweet Treats",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/sweettreats_iii.png",
+  "name_zh": "美味甜點",
+  "file": "assets/augments/sweet_treats.png"
+ },
+ {
+  "name": "Sword Overflow",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/bladeoverflow_iii.png",
+  "name_zh": "刀劍湧流",
+  "file": "assets/augments/sword_overflow.png"
+ },
+ {
+  "name": "Tactician's Kitchen",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/tacticianskitchen_iii.png",
+  "name_zh": "棋手廚房",
+  "file": "assets/augments/tactician_s_kitchen.png"
+ },
+ {
+  "name": "Team Building",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/building-an-army-i.png",
+  "name_zh": "建立團隊",
+  "file": "assets/augments/team_building.png"
+ },
+ {
+  "name": "The Golden Dragon",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/thegoldendragon_ii.png",
+  "name_zh": "黃金巨龍",
+  "file": "assets/augments/the_golden_dragon.png"
+ },
+ {
+  "name": "The Tower",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/thetower_i.png",
+  "name_zh": "防禦高塔",
+  "file": "assets/augments/the_tower.png"
+ },
+ {
+  "name": "The Trait Tree+",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/thetraittree_iii.png",
+  "name_zh": "特性神木+",
+  "file": "assets/augments/the_trait_tree.png"
+ },
+ {
+  "name": "Trait Ladder",
+  "rarity": "Prismatic",
+  "url": null,
+  "name_zh": "特性階梯",
+  "file": null
+ },
+ {
+  "name": "U.R.F",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/ultrarapidfire_ii.png",
+  "name_zh": "阿福快打",
+  "file": "assets/augments/u_r_f.png"
+ },
+ {
+  "name": "Urf's Grab Bag",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/urfs-grab-bag-iii.png",
+  "name_zh": "阿福大禮包",
+  "file": "assets/augments/urf_s_grab_bag.png"
+ },
+ {
+  "name": "Wand Overflow",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/wandoverflow_iii.png",
+  "name_zh": "魔杖湧流",
+  "file": "assets/augments/wand_overflow.png"
+ },
+ {
+  "name": "Warpath",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/warpath_ii.png",
+  "name_zh": "刃馬合一",
+  "file": "assets/augments/warpath.png"
+ },
+ {
+  "name": "We Stick Together",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/westicktogether_iii.png",
+  "name_zh": "攜手同行",
+  "file": "assets/augments/we_stick_together.png"
+ },
+ {
+  "name": "Woven Magic",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/wovenmagic_iii.png",
+  "name_zh": "魔力編織",
+  "file": "assets/augments/woven_magic.png"
+ },
+ {
+  "name": "Big Grab Bag",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/grab-bag-ii.png",
+  "name_zh": "大禮包",
+  "file": "assets/augments/big_grab_bag.png"
+ },
+ {
+  "name": "Bonus Gift+",
+  "rarity": "Gold",
+  "url": null,
+  "name_zh": "額外禮物+",
+  "file": null
+ },
+ {
+  "name": "Branching Out+",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/branching-out-i.png",
+  "name_zh": "斜槓英雄+",
+  "file": "assets/augments/branching_out.png"
+ },
+ {
+  "name": "Duo Queue",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/duoqueue_ii.png",
+  "name_zh": "雙排",
+  "file": "assets/augments/duo_queue.png"
+ },
+ {
+  "name": "FOURcing",
+  "rarity": "Gold",
+  "url": null,
+  "name_zh": "四之力",
+  "file": null
+ },
+ {
+  "name": "Good For Something I",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/good-for-something-i.png",
+  "name_zh": "死得有價值I",
+  "file": "assets/augments/good_for_something_i.png"
+ },
+ {
+  "name": "Loaded Dice",
+  "rarity": "Silver",
+  "url": null,
+  "name_zh": "灌鉛骰子",
+  "file": null
+ },
+ {
+  "name": "Ones Two Three",
+  "rarity": "Silver",
+  "url": null,
+  "name_zh": "一、二、三",
+  "file": null
+ },
+ {
+  "name": "One, Two, Five!",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/one-two-five-i.png",
+  "name_zh": "一、二、五！",
+  "file": "assets/augments/one_two_five.png"
+ },
+ {
+  "name": "Residual Magic ++",
+  "rarity": "Silver",
+  "url": null,
+  "name_zh": "殘餘魔法",
+  "file": null
+ },
+ {
+  "name": "Weight The Worth",
+  "rarity": "Gold",
+  "url": null,
+  "name_zh": "衡量價值",
+  "file": null
+ },
+ {
+  "name": "Wisp Rebate+",
+  "rarity": "Silver",
+  "url": null,
+  "name_zh": "神火返利",
+  "file": null
+ },
+ {
+  "name": "Master of All Origins",
+  "rarity": "Prismatic",
+  "url": null,
+  "name_zh": "全來源大師",
+  "file": null
+ },
+ {
+  "name": "Item Extraction",
+  "rarity": "Gold",
+  "url": null,
+  "name_zh": "道具抽取",
+  "file": null
+ },
+ {
+  "name": "Blossom's Call",
+  "rarity": "Gold",
+  "url": null,
+  "name_zh": "繁花之喚",
+  "file": null
+ },
+ {
+  "name": "Coven Acolyte",
+  "rarity": "Gold",
+  "url": null,
+  "name_zh": "巫會使徒",
+  "file": null
+ },
+ {
+  "name": "Dark Ritual",
+  "rarity": "Gold",
+  "url": null,
+  "name_zh": "暗黑儀式",
+  "file": null
+ },
+ {
+  "name": "Nature's Shelter",
+  "rarity": "Gold",
+  "url": null,
+  "name_zh": "自然庇護",
+  "file": null
+ },
+ {
+  "name": "Embiggen",
+  "rarity": "Gold",
+  "url": null,
+  "name_zh": "妖精巨化",
+  "file": null
+ },
+ {
+  "name": "Consuming Flora",
+  "rarity": "Gold",
+  "url": null,
+  "name_zh": "奪命花華",
+  "file": null
+ },
+ {
+  "name": "Consuming Flora",
+  "rarity": "Gold",
+  "url": null,
+  "name_zh": "奪命花華",
+  "file": null
+ },
+ {
+  "name": "Flame On",
+  "rarity": "Silver",
+  "url": null,
+  "name_zh": "開火",
+  "file": null
+ },
+ {
+  "name": "Sun and Moon",
+  "rarity": "Gold",
+  "url": null,
+  "name_zh": "太陽與月亮+",
+  "file": null
+ },
+ {
+  "name": "Sun and Moon+",
+  "rarity": "Gold",
+  "url": null,
+  "name_zh": "太陽與月亮+",
+  "file": null
+ },
+ {
+  "name": "Beast Within+",
+  "rarity": "Gold",
+  "url": null,
+  "name_zh": "獸性大發",
+  "file": null
+ },
+ {
+  "name": "Omega Riftbeast",
+  "rarity": "Gold",
+  "url": null,
+  "name_zh": "戰爭機器 峽谷巨獸",
+  "file": null
+ },
+ {
+  "name": "Unrivaled",
+  "rarity": "Gold",
+  "url": null,
+  "name_zh": "領先群雄",
+  "file": null
+ },
+ {
+  "name": "Chosen of the Sun",
+  "rarity": "Gold",
+  "url": null,
+  "name_zh": "烈陽驕子",
+  "file": null
+ },
+ {
+  "name": "Small Furry Friend",
+  "rarity": "Gold",
+  "url": null,
+  "name_zh": "毛茸茸小夥伴",
+  "file": null
+ },
+ {
+  "name": "Starring Up",
+  "rarity": "Prismatic",
+  "url": "https://cdn.metatft.com/file/metatft/augments/t_augmenticon_starringup.png",
+  "name_zh": null,
+  "file": "assets/augments/starring_up.png"
+ }
+]

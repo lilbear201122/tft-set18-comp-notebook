@@ -1,0 +1,982 @@
+[
+ {
+  "name": "Radiant Health Potion",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_healthpotion18_radiant.png",
+  "category": "radiant",
+  "name_zh": "聖光生命藥水",
+  "file": "assets/items/radiant_health_potion.png"
+ },
+ {
+  "name": "Wit's End",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_artifact_witsend.png",
+  "category": "artifact",
+  "name_zh": "智慧末刃",
+  "file": "assets/items/wit_s_end.png"
+ },
+ {
+  "name": "Flickerblades",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_artifact_navoriflickerblade.png",
+  "category": "artifact",
+  "name_zh": "閃刃",
+  "file": "assets/items/flickerblades.png"
+ },
+ {
+  "name": "Radiant Mana Potion",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_manapotion18_radiant.png",
+  "category": "radiant",
+  "name_zh": "聖光魔力藥水",
+  "file": "assets/items/radiant_mana_potion.png"
+ },
+ {
+  "name": "Radiant Blast Potion",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_blastpotion18_radiant.png",
+  "category": "radiant",
+  "name_zh": "聖光爆炸藥水",
+  "file": "assets/items/radiant_blast_potion.png"
+ },
+ {
+  "name": "Gargoyle Stoneplate",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_gargoylestoneplate.png",
+  "category": "completed",
+  "name_zh": "石像鬼磐核",
+  "file": "assets/items/gargoyle_stoneplate.png"
+ },
+ {
+  "name": "Lightshield Crest",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_artifact_lightshieldcrest.png",
+  "category": "artifact",
+  "name_zh": "光盾之紋",
+  "file": "assets/items/lightshield_crest.png"
+ },
+ {
+  "name": "Lich Bane",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_artifact_lichbane.png",
+  "category": "artifact",
+  "name_zh": "巫妖之禍",
+  "file": "assets/items/lich_bane.png"
+ },
+ {
+  "name": "Radiant Thief's Gloves",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_thiefsglovesradiant.png",
+  "category": "radiant",
+  "name_zh": "聖光竊賊手套",
+  "file": "assets/items/radiant_thief_s_gloves.png"
+ },
+ {
+  "name": "Radiant Blue Buff",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_bluebuffradiant.png",
+  "category": "radiant",
+  "name_zh": "聖光藍Buff",
+  "file": "assets/items/radiant_blue_buff.png"
+ },
+ {
+  "name": "Radiant Adaptive Helm",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_adaptivehelm_radiant.png",
+  "category": "radiant",
+  "name_zh": "聖光適性神盔",
+  "file": "assets/items/radiant_adaptive_helm.png"
+ },
+ {
+  "name": "Hellfire Hatchet",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_artifact_hellfirehatchet.png",
+  "category": "artifact",
+  "name_zh": "獄火手斧",
+  "file": "assets/items/hellfire_hatchet.png"
+ },
+ {
+  "name": "Radiant Bramble Vest",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_bramblevestradiant.png",
+  "category": "radiant",
+  "name_zh": "聖光刺藤胸甲",
+  "file": "assets/items/radiant_bramble_vest.png"
+ },
+ {
+  "name": "Talisman of Ascension",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_item_artifact_talismanofascension.png",
+  "category": "artifact",
+  "name_zh": "昇華護符",
+  "file": "assets/items/talisman_of_ascension.png"
+ },
+ {
+  "name": "Eternal Pact",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_artifact_eternalpact.png",
+  "category": "artifact",
+  "name_zh": "永恆契約",
+  "file": "assets/items/eternal_pact.png"
+ },
+ {
+  "name": "Dawncore",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_artifact_dawncore.png",
+  "category": "artifact",
+  "name_zh": "破曉之核",
+  "file": "assets/items/dawncore.png"
+ },
+ {
+  "name": "Blighting Jewel",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_artifact_blightingjewel.png",
+  "category": "artifact",
+  "name_zh": "枯萎寶石",
+  "file": "assets/items/blighting_jewel.png"
+ },
+ {
+  "name": "Warmogs Armor",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_warmogsarmor.png",
+  "category": "completed",
+  "name_zh": "好戰者鎧甲",
+  "file": "assets/items/warmogs_armor.png"
+ },
+ {
+  "name": "Radiant Guinsoo's Rageblade",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_guinsoosragebladeradiant.png",
+  "category": "radiant",
+  "name_zh": "聖光鬼索的狂暴之刃",
+  "file": "assets/items/radiant_guinsoo_s_rageblade.png"
+ },
+ {
+  "name": "Radiant Giant Slayer",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_giantslayer_radiant.png",
+  "category": "radiant",
+  "name_zh": "聖光巨人殺手",
+  "file": "assets/items/radiant_giant_slayer.png"
+ },
+ {
+  "name": "Seeker's Armguard",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_artifact_seekersarmguard.png",
+  "category": "artifact",
+  "name_zh": "探索者護腕",
+  "file": "assets/items/seeker_s_armguard.png"
+ },
+ {
+  "name": "Spear of Shojin",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_spearofshojin.png",
+  "category": "completed",
+  "name_zh": "精進之矛",
+  "file": "assets/items/spear_of_shojin.png"
+ },
+ {
+  "name": "Gold Collector",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_artifact_goldcollector.png",
+  "category": "artifact",
+  "name_zh": "金幣收藏家",
+  "file": "assets/items/gold_collector.png"
+ },
+ {
+  "name": "Radiant Striker's Flail",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_strikersflailradiant.png",
+  "category": "radiant",
+  "name_zh": "聖光打手連枷",
+  "file": "assets/items/radiant_striker_s_flail.png"
+ },
+ {
+  "name": "Rapid Firecannon",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_artifact_rapidfirecannon.png",
+  "category": "artifact",
+  "name_zh": "衝擊火炮",
+  "file": "assets/items/rapid_firecannon.png"
+ },
+ {
+  "name": "Radiant Rabadon's Deathcap",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_rabadonsdeathcap_radiant.png",
+  "category": "radiant",
+  "name_zh": "聖光死亡之帽",
+  "file": "assets/items/radiant_rabadon_s_deathcap.png"
+ },
+ {
+  "name": "Radiant Sterak's Gage",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_steraksgageradiant.png",
+  "category": "radiant",
+  "name_zh": "聖光史特拉克手套",
+  "file": "assets/items/radiant_sterak_s_gage.png"
+ },
+ {
+  "name": "Radiant Infinity Edge",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_infinityedgeradiant.png",
+  "category": "radiant",
+  "name_zh": "聖光無盡之刃",
+  "file": "assets/items/radiant_infinity_edge.png"
+ },
+ {
+  "name": "Thief's Gloves",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_thiefsgloves.png",
+  "category": "completed",
+  "name_zh": "竊賊手套",
+  "file": "assets/items/thief_s_gloves.png"
+ },
+ {
+  "name": "Radiant Kraken's Fury",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_krakensfury_radiant.png",
+  "category": "radiant",
+  "name_zh": "聖光海妖之怒",
+  "file": "assets/items/radiant_kraken_s_fury.png"
+ },
+ {
+  "name": "Radiant Red Buff",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_redbuffradiant.png",
+  "category": "radiant",
+  "name_zh": "聖光紅Buff",
+  "file": "assets/items/radiant_red_buff.png"
+ },
+ {
+  "name": "Spirit Visage",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_spiritvisage.png",
+  "category": "completed",
+  "name_zh": "振奮盔甲",
+  "file": "assets/items/spirit_visage.png"
+ },
+ {
+  "name": "Guinsoo's Rageblade",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_guinsoosrageblade.png",
+  "category": "completed",
+  "name_zh": "鬼索的狂暴之刃",
+  "file": "assets/items/guinsoo_s_rageblade.png"
+ },
+ {
+  "name": "Radiant Edge of Night",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_edgeofnightradiant.png",
+  "category": "radiant",
+  "name_zh": "聖光夜色緣界",
+  "file": "assets/items/radiant_edge_of_night.png"
+ },
+ {
+  "name": "Radiant Last Whisper",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_lastwhisperradiant.png",
+  "category": "radiant",
+  "name_zh": "聖光最後耳語",
+  "file": "assets/items/radiant_last_whisper.png"
+ },
+ {
+  "name": "Infinity Edge",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_infinityedge.png",
+  "category": "completed",
+  "name_zh": "無盡之刃",
+  "file": "assets/items/infinity_edge.png"
+ },
+ {
+  "name": "Jeweled Gauntlet",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_jeweledgauntlet.png",
+  "category": "completed",
+  "name_zh": "寶石手套",
+  "file": "assets/items/jeweled_gauntlet.png"
+ },
+ {
+  "name": "Radiant Morellonomicon",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_morellonomiconradiant.png",
+  "category": "radiant",
+  "name_zh": "聖光黑魔禁書",
+  "file": "assets/items/radiant_morellonomicon.png"
+ },
+ {
+  "name": "Radiant Titan's Resolve",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_titansresolve_radiant.png",
+  "category": "radiant",
+  "name_zh": "聖光泰坦的決意",
+  "file": "assets/items/radiant_titan_s_resolve.png"
+ },
+ {
+  "name": "Radiant Quicksilver",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_quicksilverradiant.png",
+  "category": "radiant",
+  "name_zh": "聖光水銀兜帽",
+  "file": "assets/items/radiant_quicksilver.png"
+ },
+ {
+  "name": "Radiant Jeweled Gauntlet",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_jeweledgauntletradiant.png",
+  "category": "radiant",
+  "name_zh": "聖光寶石手套",
+  "file": "assets/items/radiant_jeweled_gauntlet.png"
+ },
+ {
+  "name": "Giant Slayer",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_giantslayer.png",
+  "category": "completed",
+  "name_zh": "巨人殺手",
+  "file": "assets/items/giant_slayer.png"
+ },
+ {
+  "name": "Red Buff",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_redbuff.png",
+  "category": "completed",
+  "name_zh": "紅Buff",
+  "file": "assets/items/red_buff.png"
+ },
+ {
+  "name": "Titanic Hydra",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_artifact_titanichydra.png",
+  "category": "artifact",
+  "name_zh": "泰坦九頭蛇",
+  "file": "assets/items/titanic_hydra.png"
+ },
+ {
+  "name": "Protector's Vow",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_protectorsvow.png",
+  "category": "completed",
+  "name_zh": "保衛者之誓",
+  "file": "assets/items/protector_s_vow.png"
+ },
+ {
+  "name": "Void Gauntlet",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_artifact_voidgauntlet.png",
+  "category": "artifact",
+  "name_zh": "虛空武鬥場",
+  "file": "assets/items/void_gauntlet.png"
+ },
+ {
+  "name": "Mittens",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_artifact_mittens.png",
+  "category": "artifact",
+  "name_zh": "縮小手套",
+  "file": "assets/items/mittens.png"
+ },
+ {
+  "name": "Radiant Evenshroud",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_evenshroudradiant.png",
+  "category": "radiant",
+  "name_zh": "聖光均等法衣",
+  "file": "assets/items/radiant_evenshroud.png"
+ },
+ {
+  "name": "Adaptive Helm",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_adaptivehelm.png",
+  "category": "completed",
+  "name_zh": "適性神盔",
+  "file": "assets/items/adaptive_helm.png"
+ },
+ {
+  "name": "Void Staff",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_voidstaff.png",
+  "category": "completed",
+  "name_zh": "虛空之杖",
+  "file": "assets/items/void_staff.png"
+ },
+ {
+  "name": "Sunfire Cape",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_sunfirecape.png",
+  "category": "completed",
+  "name_zh": "日炎斗篷",
+  "file": "assets/items/sunfire_cape.png"
+ },
+ {
+  "name": "Radiant Archangel's Staff",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_archangelsstaffradiant.png",
+  "category": "radiant",
+  "name_zh": "聖光大天使之杖",
+  "file": "assets/items/radiant_archangel_s_staff.png"
+ },
+ {
+  "name": "Crownguard",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_crownguard.png",
+  "category": "completed",
+  "name_zh": "皇冠守衛",
+  "file": "assets/items/crownguard.png"
+ },
+ {
+  "name": "Fishbones",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_artifact_fishbones.png",
+  "category": "artifact",
+  "name_zh": "惡鯊火箭",
+  "file": "assets/items/fishbones.png"
+ },
+ {
+  "name": "Rabadon's Deathcap",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_rabadonsdeathcap.png",
+  "category": "completed",
+  "name_zh": "死亡之帽",
+  "file": "assets/items/rabadon_s_deathcap.png"
+ },
+ {
+  "name": "Blue Buff",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_bluebuff.png",
+  "category": "completed",
+  "name_zh": "藍Buff",
+  "file": "assets/items/blue_buff.png"
+ },
+ {
+  "name": "Zhonya's Paradox",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_artifact_zhonyasparadox.png",
+  "category": "artifact",
+  "name_zh": "中婭悖論之鐘",
+  "file": "assets/items/zhonya_s_paradox.png"
+ },
+ {
+  "name": "The Indomitable",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_artifact_theindomitable.png",
+  "category": "artifact",
+  "name_zh": "不屈鬥魂",
+  "file": "assets/items/the_indomitable.png"
+ },
+ {
+  "name": "Edge of Night",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_edgeofnight.png",
+  "category": "completed",
+  "name_zh": "夜色緣界",
+  "file": "assets/items/edge_of_night.png"
+ },
+ {
+  "name": "Statikk Shiv",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_artifact_statikkshiv.png",
+  "category": "artifact",
+  "name_zh": "史提克彈簧刀",
+  "file": "assets/items/statikk_shiv.png"
+ },
+ {
+  "name": "Radiant Nashor's Tooth",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_nashorstoothradiant.png",
+  "category": "radiant",
+  "name_zh": "聖光納什之牙",
+  "file": "assets/items/radiant_nashor_s_tooth.png"
+ },
+ {
+  "name": "Last Whisper",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_lastwhisper.png",
+  "category": "completed",
+  "name_zh": "最後耳語",
+  "file": "assets/items/last_whisper.png"
+ },
+ {
+  "name": "Striker's Flail",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_strikersflail.png",
+  "category": "completed",
+  "name_zh": "打手連枷",
+  "file": "assets/items/striker_s_flail.png"
+ },
+ {
+  "name": "Infinity Force",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_artifact_infinityforce.png",
+  "category": "artifact",
+  "name_zh": "無盡之力",
+  "file": "assets/items/infinity_force.png"
+ },
+ {
+  "name": "Deathblade",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_deathblade.png",
+  "category": "completed",
+  "name_zh": "死神之刃",
+  "file": "assets/items/deathblade.png"
+ },
+ {
+  "name": "Silvermere Dawn",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_artifact_silvermeredawn.png",
+  "category": "artifact",
+  "name_zh": "銀織黎明",
+  "file": "assets/items/silvermere_dawn.png"
+ },
+ {
+  "name": "Dragon's Claw",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_dragonsclaw.png",
+  "category": "completed",
+  "name_zh": "龍之爪",
+  "file": "assets/items/dragon_s_claw.png"
+ },
+ {
+  "name": "Sterak's Gage",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_steraksgage.png",
+  "category": "completed",
+  "name_zh": "史特拉克手套",
+  "file": "assets/items/sterak_s_gage.png"
+ },
+ {
+  "name": "Radiant Void Staff",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_voidstaffradiant.png",
+  "category": "radiant",
+  "name_zh": "聖光虛空之杖",
+  "file": "assets/items/radiant_void_staff.png"
+ },
+ {
+  "name": "Steadfast Heart",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_steadfastheart.png",
+  "category": "completed",
+  "name_zh": "堅定之心",
+  "file": "assets/items/steadfast_heart.png"
+ },
+ {
+  "name": "Radiant Deathblade",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_deathbladeradiant.png",
+  "category": "radiant",
+  "name_zh": "聖光死神之刃",
+  "file": "assets/items/radiant_deathblade.png"
+ },
+ {
+  "name": "Hextech Gunblade",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_hextechgunblade.png",
+  "category": "completed",
+  "name_zh": "海克斯科技槍刃",
+  "file": "assets/items/hextech_gunblade.png"
+ },
+ {
+  "name": "Evenshroud",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_evenshroud.png",
+  "category": "completed",
+  "name_zh": "均等法衣",
+  "file": "assets/items/evenshroud.png"
+ },
+ {
+  "name": "Morellonomicon",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_morellonomicon.png",
+  "category": "completed",
+  "name_zh": "黑魔禁書",
+  "file": "assets/items/morellonomicon.png"
+ },
+ {
+  "name": "Aegis of Dawn",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_artifact_aegisofdawn.png",
+  "category": "artifact",
+  "name_zh": "黎明聖盾",
+  "file": "assets/items/aegis_of_dawn.png"
+ },
+ {
+  "name": "Radiant Warmog's Armor",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_warmogsarmorradiant.png",
+  "category": "radiant",
+  "name_zh": "聖光好戰者鎧甲",
+  "file": "assets/items/radiant_warmog_s_armor.png"
+ },
+ {
+  "name": "Horizon Focus",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_artifact_horizonfocus.png",
+  "category": "artifact",
+  "name_zh": "視界專注",
+  "file": "assets/items/horizon_focus.png"
+ },
+ {
+  "name": "Radiant Ionic Spark",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_ionicsparkradiant.png",
+  "category": "radiant",
+  "name_zh": "聖光離子星火",
+  "file": "assets/items/radiant_ionic_spark.png"
+ },
+ {
+  "name": "Archangel's Staff",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_archangelsstaff.png",
+  "category": "completed",
+  "name_zh": "大天使之杖",
+  "file": "assets/items/archangel_s_staff.png"
+ },
+ {
+  "name": "Bramble Vest",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_bramblevest.png",
+  "category": "completed",
+  "name_zh": "刺藤胸甲",
+  "file": "assets/items/bramble_vest.png"
+ },
+ {
+  "name": "Hand Of Justice",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_handofjustice.png",
+  "category": "completed",
+  "name_zh": "正義手套",
+  "file": "assets/items/hand_of_justice.png"
+ },
+ {
+  "name": "Radiant Spirit Visage",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_spiritvisage_radiant.png",
+  "category": "radiant",
+  "name_zh": "聖光振奮盔甲",
+  "file": "assets/items/radiant_spirit_visage.png"
+ },
+ {
+  "name": "Kraken's Fury",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_krakensfury.png",
+  "category": "completed",
+  "name_zh": "海妖之怒",
+  "file": "assets/items/kraken_s_fury.png"
+ },
+ {
+  "name": "Titan's Resolve",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_titansresolve.png",
+  "category": "completed",
+  "name_zh": "泰坦的決意",
+  "file": "assets/items/titan_s_resolve.png"
+ },
+ {
+  "name": "Ionic Spark",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_ionicspark.png",
+  "category": "completed",
+  "name_zh": "離子星火",
+  "file": "assets/items/ionic_spark.png"
+ },
+ {
+  "name": "Aegis of Dusk",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_artifact_aegisofdusk.png",
+  "category": "artifact",
+  "name_zh": "黃昏聖盾",
+  "file": "assets/items/aegis_of_dusk.png"
+ },
+ {
+  "name": "Bloodthirster",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_bloodthirster.png",
+  "category": "completed",
+  "name_zh": "嗜血者",
+  "file": "assets/items/bloodthirster.png"
+ },
+ {
+  "name": "Luden's Tempest",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_artifact_ludenstempest.png",
+  "category": "artifact",
+  "name_zh": "盧登驟雨",
+  "file": "assets/items/luden_s_tempest.png"
+ },
+ {
+  "name": "Nashor's Tooth",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_nashorstooth.png",
+  "category": "completed",
+  "name_zh": "納什之牙",
+  "file": "assets/items/nashor_s_tooth.png"
+ },
+ {
+  "name": "Radiant Spear of Shojin",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_spearofshojinradiant.png",
+  "category": "radiant",
+  "name_zh": "聖光精進之矛",
+  "file": "assets/items/radiant_spear_of_shojin.png"
+ },
+ {
+  "name": "Radiant Sunfire Cape",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_sunfirecape_radiant.png",
+  "category": "radiant",
+  "name_zh": "聖光日炎斗篷",
+  "file": "assets/items/radiant_sunfire_cape.png"
+ },
+ {
+  "name": "Quicksilver",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_quicksilver.png",
+  "category": "completed",
+  "name_zh": "水銀兜帽",
+  "file": "assets/items/quicksilver.png"
+ },
+ {
+  "name": "Mogul'sMail",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_artifact_mogulsmail.png",
+  "category": "artifact",
+  "name_zh": "權貴之甲",
+  "file": "assets/items/mogul_smail.png"
+ },
+ {
+  "name": "Radiant Hand of Justice",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_handofjusticeradiant.png",
+  "category": "radiant",
+  "name_zh": "聖光正義手套",
+  "file": "assets/items/radiant_hand_of_justice.png"
+ },
+ {
+  "name": "Manazane",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_artifact_manazane.png",
+  "category": "artifact",
+  "name_zh": "魔力之蘊",
+  "file": "assets/items/manazane.png"
+ },
+ {
+  "name": "Radiant Dragon's Claw",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_dragonsclawradiant.png",
+  "category": "radiant",
+  "name_zh": "聖光龍之爪",
+  "file": "assets/items/radiant_dragon_s_claw.png"
+ },
+ {
+  "name": "Radiant Hextech Gunblade",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_hextechgunbladeradiant.png",
+  "category": "radiant",
+  "name_zh": "聖光海克斯科技槍刃",
+  "file": "assets/items/radiant_hextech_gunblade.png"
+ },
+ {
+  "name": "Forbidden Idol",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_artifact_forbiddenidol.png",
+  "category": "artifact",
+  "name_zh": "禁忌之像",
+  "file": "assets/items/forbidden_idol.png"
+ },
+ {
+  "name": "Executioner Emblem",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_18_emblemexecutioner.png",
+  "category": "emblem",
+  "name_zh": "處刑者徽章",
+  "file": "assets/items/executioner_emblem.png"
+ },
+ {
+  "name": "Brawler Emblem",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_18_emblembrawler.png",
+  "category": "emblem",
+  "name_zh": "武鬥家徽章",
+  "file": "assets/items/brawler_emblem.png"
+ },
+ {
+  "name": "Radiant Protector's Vow",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_protectorsvowradiant.png",
+  "category": "radiant",
+  "name_zh": "聖光保衛者之誓",
+  "file": "assets/items/radiant_protector_s_vow.png"
+ },
+ {
+  "name": "Gambler's Blade",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_artifact_gamblersblade.png",
+  "category": "artifact",
+  "name_zh": "賭徒之刀",
+  "file": "assets/items/gambler_s_blade.png"
+ },
+ {
+  "name": "Flora Fatalis Emblem",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_18_emblemflorafatalisaugment.png",
+  "category": "emblem",
+  "name_zh": "絕命花華徽章",
+  "file": "assets/items/flora_fatalis_emblem.png"
+ },
+ {
+  "name": "Invoker Emblem",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_18_embleminvoker.png",
+  "category": "emblem",
+  "name_zh": "神諭者徽章",
+  "file": "assets/items/invoker_emblem.png"
+ },
+ {
+  "name": "Radiant Gargoyle Stoneplate",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_gargoylestoneplate_radiant.png",
+  "category": "radiant",
+  "name_zh": "聖光石像鬼磐核",
+  "file": "assets/items/radiant_gargoyle_stoneplate.png"
+ },
+ {
+  "name": "Tacticians Crown",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_tacticianscrown.png",
+  "category": "tactician",
+  "name_zh": "棋手皇冠",
+  "file": "assets/items/tacticians_crown.png"
+ },
+ {
+  "name": "Vanguard Emblem",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_18_emblemvanguard.png",
+  "category": "emblem",
+  "name_zh": "先鋒戰士徽章",
+  "file": "assets/items/vanguard_emblem.png"
+ },
+ {
+  "name": "Hunter Emblem",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_18_emblemhunter.png",
+  "category": "emblem",
+  "name_zh": "獵手徽章",
+  "file": "assets/items/hunter_emblem.png"
+ },
+ {
+  "name": "Rapidfire Emblem",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_18_emblemrapidfire.png",
+  "category": "emblem",
+  "name_zh": "速射徽章",
+  "file": "assets/items/rapidfire_emblem.png"
+ },
+ {
+  "name": "Elderwood Emblem",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_18_emblemelderwood.png",
+  "category": "emblem",
+  "name_zh": "神木精靈徽章",
+  "file": "assets/items/elderwood_emblem.png"
+ },
+ {
+  "name": "Fae Emblem",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_18_emblemfae.png",
+  "category": "emblem",
+  "name_zh": "妖精徽章",
+  "file": "assets/items/fae_emblem.png"
+ },
+ {
+  "name": "Defender Emblem",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_18_emblemdefender.png",
+  "category": "emblem",
+  "name_zh": "捍衛者徽章",
+  "file": "assets/items/defender_emblem.png"
+ },
+ {
+  "name": "Juggernaut Emblem",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_18_emblemjuggernaut.png",
+  "category": "emblem",
+  "name_zh": "重裝戰士徽章",
+  "file": "assets/items/juggernaut_emblem.png"
+ },
+ {
+  "name": "Spellweaver Emblem",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_18_emblemspellweaver.png",
+  "category": "emblem",
+  "name_zh": "術士徽章",
+  "file": "assets/items/spellweaver_emblem.png"
+ },
+ {
+  "name": "Lunar Emblem",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_18_emblemlunar.png",
+  "category": "emblem",
+  "name_zh": "月華徽章",
+  "file": "assets/items/lunar_emblem.png"
+ },
+ {
+  "name": "Inferno Emblem",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_18_embleminferno.png",
+  "category": "emblem",
+  "name_zh": "地獄火使者徽章",
+  "file": "assets/items/inferno_emblem.png"
+ },
+ {
+  "name": "Sprykin Emblem",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_18_emblemsprykin.png",
+  "category": "emblem",
+  "name_zh": "百戰老兵徽章",
+  "file": "assets/items/sprykin_emblem.png"
+ },
+ {
+  "name": "Tear Of The Goddess",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_component_tearofthegoddess.png",
+  "category": "component",
+  "name_zh": "女神之淚",
+  "file": "assets/items/tear_of_the_goddess.png"
+ },
+ {
+  "name": "Blossom Emblem",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_18_emblemblossom.png",
+  "category": "emblem",
+  "name_zh": "盛放繁花徽章",
+  "file": "assets/items/blossom_emblem.png"
+ },
+ {
+  "name": "Chain Vest",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_component_chainvest.png",
+  "category": "component",
+  "name_zh": "鎖子甲",
+  "file": "assets/items/chain_vest.png"
+ },
+ {
+  "name": "Tactician's Cape",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_tacticianscape.png",
+  "category": "completed",
+  "name_zh": "棋手披風",
+  "file": "assets/items/tactician_s_cape.png"
+ },
+ {
+  "name": "Primal Emblem",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_18_emblemprimal.png",
+  "category": "emblem",
+  "name_zh": "野性徽章",
+  "file": "assets/items/primal_emblem.png"
+ },
+ {
+  "name": "Negatron Cloak",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_component_negatroncloak.png",
+  "category": "component",
+  "name_zh": "負極斗篷",
+  "file": "assets/items/negatron_cloak.png"
+ },
+ {
+  "name": "Needlessly Large Rod",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_component_needlesslylargerod.png",
+  "category": "component",
+  "name_zh": "巨型魔棒",
+  "file": "assets/items/needlessly_large_rod.png"
+ },
+ {
+  "name": "Recurve Bow",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_component_recurvebow.png",
+  "category": "component",
+  "name_zh": "反曲弓",
+  "file": "assets/items/recurve_bow.png"
+ },
+ {
+  "name": "Ravager Emblem",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_18_emblemslayer.png",
+  "category": "emblem",
+  "name_zh": "劫肆者徽章",
+  "file": "assets/items/ravager_emblem.png"
+ },
+ {
+  "name": "Giant's Belt",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_component_giantsbelt.png",
+  "category": "component",
+  "name_zh": "巨人腰帶",
+  "file": "assets/items/giant_s_belt.png"
+ },
+ {
+  "name": "Sparring Gloves",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_component_sparringgloves.png",
+  "category": "component",
+  "name_zh": "格鬥手套",
+  "file": "assets/items/sparring_gloves.png"
+ },
+ {
+  "name": "Blackthorn Emblem",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_18_emblemblackthorn.png",
+  "category": "emblem",
+  "name_zh": "黑荊棘徽章",
+  "file": "assets/items/blackthorn_emblem.png"
+ },
+ {
+  "name": "Tacticians Shield",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_tacticiansshield.png",
+  "category": "tactician",
+  "name_zh": "棋手之盾",
+  "file": "assets/items/tacticians_shield.png"
+ },
+ {
+  "name": "B.F. Sword",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_component_bfsword.png",
+  "category": "component",
+  "name_zh": "暴風之劍",
+  "file": "assets/items/b_f_sword.png"
+ },
+ {
+  "name": "Health Potion",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_healthpotion18.png",
+  "category": "consumable",
+  "name_zh": "生命藥水",
+  "file": "assets/items/health_potion.png"
+ },
+ {
+  "name": "Blast Potion",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_blastpotion18.png",
+  "category": "consumable",
+  "name_zh": "爆炸藥水",
+  "file": "assets/items/blast_potion.png"
+ },
+ {
+  "name": "Mana Potion",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_manapotion18.png",
+  "category": "consumable",
+  "name_zh": "魔法藥水",
+  "file": "assets/items/mana_potion.png"
+ },
+ {
+  "name": "Frying Pan",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_component_fryingpan.png",
+  "category": "component",
+  "name_zh": "平底鍋",
+  "file": "assets/items/frying_pan.png"
+ },
+ {
+  "name": "Coven Emblem",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_18_emblemcoven.png",
+  "category": "emblem",
+  "name_zh": "女巫徽章",
+  "file": "assets/items/coven_emblem.png"
+ },
+ {
+  "name": "Radiant Crownguard",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_crownguardradiant.png",
+  "category": "radiant",
+  "name_zh": "聖光皇冠守衛",
+  "file": "assets/items/radiant_crownguard.png"
+ },
+ {
+  "name": "Radiant Bloodthirster",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_bloodthirsterradiant.png",
+  "category": "radiant",
+  "name_zh": "聖光嗜血者",
+  "file": "assets/items/radiant_bloodthirster.png"
+ },
+ {
+  "name": "Radiant Steadfast Heart",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_steadfastheartradiant.png",
+  "category": "radiant",
+  "name_zh": "聖光堅定之心",
+  "file": "assets/items/radiant_steadfast_heart.png"
+ },
+ {
+  "name": "Spatula",
+  "url": "https://cdn.metatft.com/file/metatft/items/da_component_spatula.png",
+  "category": "component",
+  "name_zh": "鍋鏟",
+  "file": "assets/items/spatula.png"
+ }
+]

@@ -1,0 +1,1409 @@
+[
+ {
+  "name": "Advanced Loan",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/advancedloan_ii.png",
+  "apiName": "TFT_Augment_AdvancedLoan",
+  "stub": false
+ },
+ {
+  "name": "Advanced Loan+",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/advancedloan_ii.png",
+  "apiName": "TFT_Augment_AdvancedLoan",
+  "stub": false
+ },
+ {
+  "name": "Arcane Viktor-y",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/arcaneviktory_ii.png",
+  "apiName": "TFT_Augment_ArcaneViktory",
+  "stub": false
+ },
+ {
+  "name": "Partial Ascension",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/ascension1.png",
+  "apiName": "TFT9_Augment_Commander_PartialAscension",
+  "stub": false
+ },
+ {
+  "name": "Augmented Power",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/powerup_i.png",
+  "apiName": "TFT_Augment_PowerUp",
+  "stub": false
+ },
+ {
+  "name": "Backline Blueprint",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/backlineblueprint_ii.png",
+  "apiName": "TFT_Augment_BacklineBlueprint",
+  "stub": false
+ },
+ {
+  "name": "Birthday Present",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/golden-gifts-iii.png",
+  "apiName": "TFT7_Augment_BirthdayPresents",
+  "stub": false
+ },
+ {
+  "name": "Bodyguard Training",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/bodyguardstraining_ii.png",
+  "apiName": "TFT_Augment_BodyguardTraining",
+  "stub": false
+ },
+ {
+  "name": "Booster Pack",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/boosterpack1_ii.png",
+  "apiName": "TFT_Augment_BoosterPack",
+  "stub": false
+ },
+ {
+  "name": "Booster Pack+",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/boosterpack1_ii.png",
+  "apiName": "TFT_Augment_BoosterPack",
+  "stub": false
+ },
+ {
+  "name": "Booster Pack++",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/boosterpack1_ii.png",
+  "apiName": "TFT_Augment_BoosterPack",
+  "stub": false
+ },
+ {
+  "name": "Boxing Lessons",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/boxinglessons_i.png",
+  "apiName": "TFT_Augment_BoxingLessons",
+  "stub": false
+ },
+ {
+  "name": "Bronze For Life II",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/bronzeforlife_iii.png",
+  "apiName": "TFT_Augment_BronzeForLife2",
+  "stub": false
+ },
+ {
+  "name": "Build A Bud",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/constructacompanion_iii.png",
+  "apiName": "TFT11_Augment_Buildabud",
+  "stub": false
+ },
+ {
+  "name": "Calculated Loss",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/calculatedloss2.png",
+  "apiName": "TFT6_Augment_CalculatedLoss",
+  "stub": false
+ },
+ {
+  "name": "Called Shot",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/calledshot_i.png",
+  "apiName": "TFT_Augment_CalledShot",
+  "stub": false
+ },
+ {
+  "name": "Capital Gains II",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t2.png",
+  "apiName": "DA_CapitalGainsII",
+  "stub": true
+ },
+ {
+  "name": "Celestial Blessing III",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/celestialblessing3.png",
+  "apiName": "TFT6_Augment_CelestialBlessing3",
+  "stub": false
+ },
+ {
+  "name": "Challenger's Grace",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/choiceui/precisiongrace_ii.png",
+  "apiName": "DA_ChallengersGrace",
+  "stub": false
+ },
+ {
+  "name": "Champ Delivery++",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t1.png",
+  "apiName": "DA_ChampDeliveryPlusPlus",
+  "stub": true
+ },
+ {
+  "name": "Clear Mind",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/clearmind2.png",
+  "apiName": "TFT6_Augment_ClearMind",
+  "stub": false
+ },
+ {
+  "name": "Clockwork Accelerator",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/clockworkaccelerator_ii.png",
+  "apiName": "TFT_Augment_ClockworkAccelerator",
+  "stub": false
+ },
+ {
+  "name": "Cluttered Mind",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/dizzy-ii.png",
+  "apiName": "TFT7_Augment_ClutteredMind",
+  "stub": false
+ },
+ {
+  "name": "Cognitive Tax+",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/cognitivetax_i.png",
+  "apiName": "TFT_Augment_CognitiveTax",
+  "stub": false
+ },
+ {
+  "name": "Comeback Story",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/comebackstory_iii.png",
+  "apiName": "TFT_Augment_ComebackStory",
+  "stub": false
+ },
+ {
+  "name": "Commerce Core",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/trade3.png",
+  "apiName": "TFT6_Augment_TradeSector2",
+  "stub": false
+ },
+ {
+  "name": "Forge A Friend",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/constructacompanion_iii.png",
+  "apiName": "TFT_Augment_ForgeAFriend",
+  "stub": false
+ },
+ {
+  "name": "Corrosion",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/corrosion_i.png",
+  "apiName": "TFT_Augment_Corrosion",
+  "stub": false
+ },
+ {
+  "name": "Cursed Crown",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/cursedcrown-iii.png",
+  "apiName": "TFT7_Augment_CursedCrown",
+  "stub": false
+ },
+ {
+  "name": "Silver Destiny++",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/silverdestiny_i.png",
+  "apiName": "TFT_Augment_SilverDestiny",
+  "stub": false
+ },
+ {
+  "name": "Double Trouble",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/double-trouble-ii.png",
+  "apiName": "TFT6_Augment_Twins2",
+  "stub": false
+ },
+ {
+  "name": "Early Learnings",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/earlylearning_ii.png",
+  "apiName": "TFT_Augment_EarlyLearning",
+  "stub": false
+ },
+ {
+  "name": "Electrocharge II",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/electrocharge-ii.png",
+  "apiName": "TFT6_Augment_Electrocharge2",
+  "stub": false
+ },
+ {
+  "name": "Epic Rolldown",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/epicrolldown_ii.png",
+  "apiName": "TFT_Augment_EpicRolldown",
+  "stub": false
+ },
+ {
+  "name": "Epoch+",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/epoch_ii.png",
+  "apiName": "TFT11_Augment_EpochPlus",
+  "stub": false
+ },
+ {
+  "name": "Explosive Growth+",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/explosivegrowth_ii.png",
+  "apiName": "TFT_Augment_ExplosiveGrowthPlus",
+  "stub": false
+ },
+ {
+  "name": "Feeling Lucky",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/feelinglucky_i.png",
+  "apiName": "TFT_Augment_FeelingLucky",
+  "stub": false
+ },
+ {
+  "name": "Find Your Center",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/findyourcenter_i.png",
+  "apiName": "TFT_Augment_FindYourCenter",
+  "stub": false
+ },
+ {
+  "name": "Focused Fire",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/marksman_i.png",
+  "apiName": "TFT_Augment_MarksMan",
+  "stub": false
+ },
+ {
+  "name": "Frontline Foundation",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/frontlinefoundation_ii.png",
+  "apiName": "TFT_Augment_FrontlineFoundation",
+  "stub": false
+ },
+ {
+  "name": "Future Focused",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t1.png",
+  "apiName": "DA_FutureFocused",
+  "stub": true
+ },
+ {
+  "name": "Gain 21 Gold",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/windfall2.png",
+  "apiName": "DA_GainGold",
+  "stub": false
+ },
+ {
+  "name": "Giant and Mighty",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/giantandmighty_iii.png",
+  "apiName": "TFT_Augment_GiantAndMighty",
+  "stub": false
+ },
+ {
+  "name": "Gilded Steel",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/gildedsteel_ii.png",
+  "apiName": "TFT_Augment_GildedSteel",
+  "stub": false
+ },
+ {
+  "name": "Glass Cannon II",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/glasscannon_ii.png",
+  "apiName": "TFT_Augment_GlassCannonII",
+  "stub": false
+ },
+ {
+  "name": "Going Long",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/going-long-iii.png",
+  "apiName": "TFT10_Augment_GoingLong",
+  "stub": false
+ },
+ {
+  "name": "Group Hug I",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/grouphug1_i.png",
+  "apiName": "TFT_Augment_GroupHug1",
+  "stub": false
+ },
+ {
+  "name": "Group Hug II",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/grouphug2_ii.png",
+  "apiName": "TFT_Augment_GroupHug2",
+  "stub": false
+ },
+ {
+  "name": "Hard Bargain",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/hardbargain_ii.png",
+  "apiName": "TFT_Augment_HardBargain",
+  "stub": false
+ },
+ {
+  "name": "Healing Orbs II",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/healing-orbs-ii.png",
+  "apiName": "TFT9_Augment_HealingOrbsII",
+  "stub": false
+ },
+ {
+  "name": "Hedge Fund",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/richgetricher3.png",
+  "apiName": "TFT9_Augment_HedgeFundPlus",
+  "stub": false
+ },
+ {
+  "name": "Hold the Line",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/holdtheline_iii.png",
+  "apiName": "TFT_Augment_HoldTheLine",
+  "stub": false
+ },
+ {
+  "name": "Hustler",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/hyperroll2.png",
+  "apiName": "TFT6_Augment_HyperRoll",
+  "stub": false
+ },
+ {
+  "name": "Investment Strategy II",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/investmentstrategy_iii.png",
+  "apiName": "TFT_Augment_InvestmentStrategy2",
+  "stub": false
+ },
+ {
+  "name": "It's Me, Baby",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t2.png",
+  "apiName": "DA_ItsMeBaby",
+  "stub": true
+ },
+ {
+  "name": "Jeweled Lotus II",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/jeweled-lotus-iii.png",
+  "apiName": "TFT9_Augment_GreaterJeweledLotus",
+  "stub": false
+ },
+ {
+  "name": "Kick Start",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/kickstart_i.png",
+  "apiName": "TFT_Augment_KickStart",
+  "stub": false
+ },
+ {
+  "name": "Kingslayer",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/kingslayer_i.png",
+  "apiName": "TFT_Augment_Kingslayer",
+  "stub": false
+ },
+ {
+  "name": "Late Game Scaling",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/lategamescaling_ii.png",
+  "apiName": "TFT_Augment_LateGameScaling",
+  "stub": false
+ },
+ {
+  "name": "Late Game Specialist",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/late-game-specialist-i.png",
+  "apiName": "TFT7_Augment_LategameSpecialist",
+  "stub": false
+ },
+ {
+  "name": "Level Up!",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/levelup2.png",
+  "apiName": "TFT9_Augment_LevelUpGold",
+  "stub": false
+ },
+ {
+  "name": "Twin Guardians",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/twinguardians_i.png",
+  "apiName": "TFT_Augment_TwinGuardians",
+  "stub": false
+ },
+ {
+  "name": "Makeshift Armor II",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/makeshift2.png",
+  "apiName": "TFT6_Augment_MakeshiftArmor2",
+  "stub": false
+ },
+ {
+  "name": "Malicious Monetization",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/mirroredmonetization_ii.png",
+  "apiName": "TFT_Augment_MirroredMonetization",
+  "stub": false
+ },
+ {
+  "name": "Missed Connections",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missed-connections-i.png",
+  "apiName": "TFT9_Augment_MissedConnections",
+  "stub": false
+ },
+ {
+  "name": "Money Monsoon",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/moneymonsoon_iii.png",
+  "apiName": "TFT_Augment_MoneyMonsoon",
+  "stub": false
+ },
+ {
+  "name": "Money Hungry+",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/moneyhungry2_ii.png",
+  "apiName": "TFT_Augment_MoneyHungryPlus",
+  "stub": false
+ },
+ {
+  "name": "Nesting Dolls",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t3.png",
+  "apiName": "DA_NestingDollsPlus",
+  "stub": true
+ },
+ {
+  "name": "NO SCOUT NO PIVOT",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/noscoutnopivot_ii.png",
+  "apiName": "TFT_Augment_NoScoutNoPivot",
+  "stub": false
+ },
+ {
+  "name": "Pandora's Bench",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/pandoras-bench-ii.png",
+  "apiName": "TFT7_Augment_PandorasBench",
+  "stub": false
+ },
+ {
+  "name": "Patience Is A Virtue",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/patienceisavirtue_i.png",
+  "apiName": "TFT_Augment_PatienceIsAVirtue",
+  "stub": false
+ },
+ {
+  "name": "Patient Study",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/learning-from-experience-ii.png",
+  "apiName": "TFT9_Augment_LearningFromExperience2",
+  "stub": false
+ },
+ {
+  "name": "Plot Armor",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/plotarmor_ii.png",
+  "apiName": "TFT_Augment_PlotArmor",
+  "stub": false
+ },
+ {
+  "name": "Prismatic Ticket",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/goldenticket3.png",
+  "apiName": "TFT6_Augment_GachaAddict",
+  "stub": false
+ },
+ {
+  "name": "Quick Streaks",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t1.png",
+  "apiName": "DA_QuickStreaks",
+  "stub": true
+ },
+ {
+  "name": "Rolling For Days",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/rolling-for-days-i.png",
+  "apiName": "DA_RollingForDays",
+  "stub": false
+ },
+ {
+  "name": "Shopping Spree",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/silver-ticket-iii.png",
+  "apiName": "TFT9_Augment_HighEndSector",
+  "stub": false
+ },
+ {
+  "name": "Silver Spoon",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/silver-spoon-i.png",
+  "apiName": "TFT9_Augment_SilverSpoon",
+  "stub": false
+ },
+ {
+  "name": "Slice of Life",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/slice_of_life_i.png",
+  "apiName": "TFT_Augment_SliceOfLife",
+  "stub": false
+ },
+ {
+  "name": "Soul Awakening",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/awakenedsoul_iii.png",
+  "apiName": "TFT_Augment_AwakenedSoul",
+  "stub": false
+ },
+ {
+  "name": "Stand United",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/standunited1.png",
+  "apiName": "TFT6_Augment_Diversify1",
+  "stub": false
+ },
+ {
+  "name": "Subscription Service",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/subscriptionservice_iii.png",
+  "apiName": "TFT_Augment_SubscriptionService",
+  "stub": false
+ },
+ {
+  "name": "Time Skip",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/timeskip_ii.png",
+  "apiName": "TFT_Augment_TimeSkip",
+  "stub": false
+ },
+ {
+  "name": "TONS of Stats!",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/tons-of-stats-ii.png",
+  "apiName": "TFTTutorial_Augment_AbilityPwr",
+  "stub": false
+ },
+ {
+  "name": "Trade Sector+",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/trade2.png",
+  "apiName": "TFT6_Augment_TradeSectorPlus",
+  "stub": false
+ },
+ {
+  "name": "Twin Guardians",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/twinguardians_i.png",
+  "apiName": "TFT_Augment_TwinGuardians",
+  "stub": false
+ },
+ {
+  "name": "Upward Mobility",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/upwardmobility_iii.png",
+  "apiName": "TFT_Augment_UpwardMobility",
+  "stub": false
+ },
+ {
+  "name": "Verticality III",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t3.png",
+  "apiName": "DA_VerticalityIII",
+  "stub": true
+ },
+ {
+  "name": "Worth the Wait II",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/worththewait_iii.png",
+  "apiName": "TFT_Augment_WorthTheWaitPrismatic",
+  "stub": false
+ },
+ {
+  "name": "Young and Wild and Free",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/young-and-wild-and-free-i.png",
+  "apiName": "TFT9_Augment_YoungAndWildAndFree",
+  "stub": false
+ },
+ {
+  "name": "Backup Bows",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/recurvewrecker_i.png",
+  "apiName": "TFT_Augment_ComponentQuestBow",
+  "stub": false
+ },
+ {
+  "name": "Band of Thieves II++",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/bandthieves3.png",
+  "apiName": "TFT6_Augment_BandOfThieves2Plus",
+  "stub": false
+ },
+ {
+  "name": "Baron's Lair",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/thebaronslair_iii.png",
+  "apiName": "TFT_Augment_TheBaronsLair",
+  "stub": false
+ },
+ {
+  "name": "Belt Overflow",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/beltoverflow_iii.png",
+  "apiName": "TFT_Augment_BeltOverflow",
+  "stub": false
+ },
+ {
+  "name": "Birthday Reunion",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/birthdayreunion_ii.png",
+  "apiName": "TFT_Augment_BirthdayReunion",
+  "stub": false
+ },
+ {
+  "name": "Buried Treasures III",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/buried-treasures-iii.png",
+  "apiName": "DA_BuriedTreasuresIII",
+  "stub": false
+ },
+ {
+  "name": "Call To Chaos",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/calltochaos_iii.png",
+  "apiName": "TFT11_Augment_Calltochaos",
+  "stub": false
+ },
+ {
+  "name": "Caretaker's Ally",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/caretaker_s-chosen-i.png",
+  "apiName": "DA_18_CaretakersAlly",
+  "stub": false
+ },
+ {
+  "name": "Carve a Path",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/carveapath_i.png",
+  "apiName": "TFT_Augment_ComponentQuestSword_PAIRS",
+  "stub": false
+ },
+ {
+  "name": "Staffsmith",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/rodsmith_ii.png",
+  "apiName": "TFT_Augment_ForgeRod",
+  "stub": false
+ },
+ {
+  "name": "Swordsmith",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/swordsmith_ii.png",
+  "apiName": "TFT_Augment_ForgeSword",
+  "stub": false
+ },
+ {
+  "name": "Cognitive Overload",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/cognitiveoverload_ii.png",
+  "apiName": "TFT_Augment_CognitiveOverload",
+  "stub": false
+ },
+ {
+  "name": "Component Buffet",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/the-customer-is-always-right-i.png",
+  "apiName": "TFT9_Augment_CustomerIsAlwaysRight",
+  "stub": false
+ },
+ {
+  "name": "Component Quest",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t3.png",
+  "apiName": "DA_ComponentQuest",
+  "stub": true
+ },
+ {
+  "name": "Cooking Pot",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/cookingpot_ii.png",
+  "apiName": "TFT_Augment_CookingPot_HR",
+  "stub": false
+ },
+ {
+  "name": "Coronation",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/coronation_iii.png",
+  "apiName": "TFT_Augment_Coronation",
+  "stub": false
+ },
+ {
+  "name": "Crafted Crafting",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/craftedcrafting_i.png",
+  "apiName": "TFT_Augment_CraftedCrafting",
+  "stub": false
+ },
+ {
+  "name": "Cry Me A River",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/crymeariver_ii.png",
+  "apiName": "TFT_Augment_CryMeARiver",
+  "stub": false
+ },
+ {
+  "name": "Cybernetic Implants",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/cybernetic2.png",
+  "apiName": "TFT6_Augment_CyberneticImplants2",
+  "stub": false
+ },
+ {
+  "name": "Cybernetic Uplink",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/cybernetic-uplink-ii.png",
+  "apiName": "TFT6_Augment_CyberneticUplink2",
+  "stub": false
+ },
+ {
+  "name": "Deadlier Blades",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/deadlierblades_ii.png",
+  "apiName": "TFT_Augment_TragicalBlade",
+  "stub": false
+ },
+ {
+  "name": "Deadlier Caps",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/deadliercaps_ii.png",
+  "apiName": "TFT_Augment_DeadlierCaps",
+  "stub": false
+ },
+ {
+  "name": "Dummify",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/dummify_i.png",
+  "apiName": "TFT_Augment_Dummify",
+  "stub": false
+ },
+ {
+  "name": "Exclusive Customization",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/exclusivecustomization_ii.png",
+  "apiName": "TFT_Augment_ExclusiveCustomization",
+  "stub": false
+ },
+ {
+  "name": "Expedition",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/expedition_i.png",
+  "apiName": "TFT_Augment_Expedition",
+  "stub": false
+ },
+ {
+  "name": "Extra Buckles",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/extrabuckles_i.png",
+  "apiName": "TFT_Augment_ComponentQuestBelt_PAIRS",
+  "stub": false
+ },
+ {
+  "name": "Flexible",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/flexible_ii.png",
+  "apiName": "TFT_Augment_Flexible",
+  "stub": false
+ },
+ {
+  "name": "Flowing Tears",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/griefofthegreatgoddess_i.png",
+  "apiName": "TFT_Augment_ComponentQuestTear_PAIRS",
+  "stub": false
+ },
+ {
+  "name": "Forged In Strength",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/forgedinstrength_iii.png",
+  "apiName": "TFT_Augment_ForgedInStrength",
+  "stub": false
+ },
+ {
+  "name": "The Golden Egg",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/the-golden-egg-iii.png",
+  "apiName": "TFT6_Augment_TheGoldenEgg",
+  "stub": false
+ },
+ {
+  "name": "Golden Gamble++",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/goldengamble_iii.png",
+  "apiName": "TFT_Augment_GoldenGamble",
+  "stub": false
+ },
+ {
+  "name": "Hard Commit",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/hardcommit_iii.png",
+  "apiName": "TFT_Augment_HardCommit",
+  "stub": false
+ },
+ {
+  "name": "Heart of Steel",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/healthygains_ii.png",
+  "apiName": "TFT_Augment_WarmogsBuckle",
+  "stub": false
+ },
+ {
+  "name": "Heroic Grab Bag++",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/heroic-grab-bag-ii.png",
+  "apiName": "TFT_Augment_HeroicGrabBagPlus",
+  "stub": false
+ },
+ {
+  "name": "Infinity Protection",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/infinityprotection_ii.png",
+  "apiName": "TFT_Augment_InfinityProtection",
+  "stub": false
+ },
+ {
+  "name": "Invested++",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/invested-iii.png",
+  "apiName": "TFT_Augment_Invested",
+  "stub": false
+ },
+ {
+  "name": "Iron Assets",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/iron-assets-i.png",
+  "apiName": "TFT9_Augment_IronAssets",
+  "stub": false
+ },
+ {
+  "name": "Item Grab Bag I",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/itemgrabbag1.png",
+  "apiName": "DA_ItemGrabBag",
+  "stub": false
+ },
+ {
+  "name": "Latent Forge",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/long-time-crafting-i.png",
+  "apiName": "TFT9_Augment_LongTimeCraftingHR",
+  "stub": false
+ },
+ {
+  "name": "Legion Of Threes",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/legionofthrees_ii.png",
+  "apiName": "TFT_Augment_LegionOfThrees",
+  "stub": false
+ },
+ {
+  "name": "Living Forge",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/living-forge-iii.png",
+  "apiName": "TFT7_Augment_LivingForgeHR",
+  "stub": false
+ },
+ {
+  "name": "Lucky Gloves+",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/lucky-gloves-iii.png",
+  "apiName": "TFT7_Augment_LuckyGlovesPlus",
+  "stub": false
+ },
+ {
+  "name": "Luxury Subscription",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/luxurysubscription_iii.png",
+  "apiName": "TFT_Augment_LuxurySubscription",
+  "stub": false
+ },
+ {
+  "name": "Magic Roll",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/a-magical-roll-ii.png",
+  "apiName": "DA_MagicRoll",
+  "stub": false
+ },
+ {
+  "name": "Slightly Magic Roll",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/slightlymagicroll_i.png",
+  "apiName": "TFT_Augment_MagicRollMinus",
+  "stub": false
+ },
+ {
+  "name": "Max Build",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/maxbuild_ii.png",
+  "apiName": "TFT_Augment_MaxBuild",
+  "stub": false
+ },
+ {
+  "name": "Min-Max",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/minmax_iii.png",
+  "apiName": "TFT_Augment_MinMaxer",
+  "stub": false
+ },
+ {
+  "name": "Nesting Anvils+",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t3.png",
+  "apiName": "DA_NestingAnvils",
+  "stub": true
+ },
+ {
+  "name": "One Buff Two Buff",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/onebufftwobuff_iii.png",
+  "apiName": "TFT_Augment_OneBuffTwoBuff",
+  "stub": false
+ },
+ {
+  "name": "Pandora's Items III",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/pandora3.png",
+  "apiName": "TFT9_Augment_PandorasRadiantBox",
+  "stub": false
+ },
+ {
+  "name": "Pilfer",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/pilfer_ii.png",
+  "apiName": "TFT_Augment_Pilfer",
+  "stub": false
+ },
+ {
+  "name": "Portable Forge",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/portableforge2.png",
+  "apiName": "TFT6_Augment_PortableForgePlusPlus",
+  "stub": false
+ },
+ {
+  "name": "Promised Protection",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/promisedprotection_ii.png",
+  "apiName": "TFT_Augment_PromisedProtection",
+  "stub": false
+ },
+ {
+  "name": "Radiant Rascal",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/roll-the-dice-iii.png",
+  "apiName": "TFT9_Augment_RollTheDice",
+  "stub": false
+ },
+ {
+  "name": "Radiant Relics",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/radiantrelic-iii.png",
+  "apiName": "TFT6_Augment_RadiantRelics",
+  "stub": false
+ },
+ {
+  "name": "Recombobulator",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/recombobulator-i.png",
+  "apiName": "TFT6_Augment_Recombobulator",
+  "stub": false
+ },
+ {
+  "name": "Replication",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/replication-ii.png",
+  "apiName": "TFT_Augment_Replication",
+  "stub": false
+ },
+ {
+  "name": "Retribution",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/retribution_iii.png",
+  "apiName": "TFT_Augment_Retribution",
+  "stub": false
+ },
+ {
+  "name": "Salvage Bin+",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/salvage2.png",
+  "apiName": "TFT8_Augment_SalvageBinPlusHR",
+  "stub": false
+ },
+ {
+  "name": "Seraphim's Staff",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/seraphimsstaff_ii.png",
+  "apiName": "TFT_Augment_SeraphimsStaff",
+  "stub": false
+ },
+ {
+  "name": "Shimmerscale Essence",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/shimmerscaleessence_iii.png",
+  "apiName": "TFT_Augment_ShimmerscaleEssence",
+  "stub": false
+ },
+ {
+  "name": "Slammin'+",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/slammin_ii.png",
+  "apiName": "TFT11_Augment_Slammin",
+  "stub": false
+ },
+ {
+  "name": "Small Grab Bag",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/smallgrabbag_i.png",
+  "apiName": "TFT_Augment_SmallGrabBag",
+  "stub": false
+ },
+ {
+  "name": "Solo Leveling",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/sololeveling_ii.png",
+  "apiName": "TFT_Augment_SoloLeveling",
+  "stub": false
+ },
+ {
+  "name": "Solo Plate",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/soloplate_ii.png",
+  "apiName": "TFT_Augment_ItemGargoyleStoneplate",
+  "stub": false
+ },
+ {
+  "name": "Speedy Double Kill",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/speedydoublekill_ii.png",
+  "apiName": "TFT_Augment_SpeedyDoubleKill",
+  "stub": false
+ },
+ {
+  "name": "Spirit Of Redemption",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/spiritofredemption_ii.png",
+  "apiName": "TFT_Augment_ItemSpiritVisage",
+  "stub": false
+ },
+ {
+  "name": "Spreading Roots+",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/spreadingroots_ii.png",
+  "apiName": "TFT_Augment_SpreadingRoots",
+  "stub": false
+ },
+ {
+  "name": "Sweet Treats",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/sweettreats_iii.png",
+  "apiName": "TFT_Augment_SweetTreats",
+  "stub": false
+ },
+ {
+  "name": "Sword Overflow",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/bladeoverflow_iii.png",
+  "apiName": "TFT_Augment_SwordOverflow",
+  "stub": false
+ },
+ {
+  "name": "Tactician's Kitchen",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/tacticianskitchen_iii.png",
+  "apiName": "TFT_Augment_TacticiansKitchen",
+  "stub": false
+ },
+ {
+  "name": "Team Building",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/building-an-army-i.png",
+  "apiName": "TFT9_Augment_ArmyBuildingHR",
+  "stub": false
+ },
+ {
+  "name": "The Golden Dragon",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/thegoldendragon_ii.png",
+  "apiName": "TFT_Augment_TheGoldenDragon",
+  "stub": false
+ },
+ {
+  "name": "The Tower",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/thetower_i.png",
+  "apiName": "TFT_Augment_TheTower",
+  "stub": false
+ },
+ {
+  "name": "The Trait Tree+",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/thetraittree_iii.png",
+  "apiName": "TFT_Augment_TraitTreePlus",
+  "stub": false
+ },
+ {
+  "name": "Trait Ladder",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t3.png",
+  "apiName": "DA_TraitLadder",
+  "stub": true
+ },
+ {
+  "name": "U.R.F",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/ultrarapidfire_ii.png",
+  "apiName": "TFT16_Augment_UltraRapidFire",
+  "stub": false
+ },
+ {
+  "name": "Urf's Grab Bag",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/urfs-grab-bag-iii.png",
+  "apiName": "TFT7_Augment_UrfsGrabBag2",
+  "stub": false
+ },
+ {
+  "name": "Wand Overflow",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/wandoverflow_iii.png",
+  "apiName": "TFT_Augment_WandOverflow",
+  "stub": false
+ },
+ {
+  "name": "Warpath",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/warpath_ii.png",
+  "apiName": "TFT_Augment_Warpath",
+  "stub": false
+ },
+ {
+  "name": "We Stick Together",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/westicktogether_iii.png",
+  "apiName": "TFT_Augment_WeStickTogether",
+  "stub": false
+ },
+ {
+  "name": "Woven Magic",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/wovenmagic_iii.png",
+  "apiName": "TFT_Augment_TheVidalion",
+  "stub": false
+ },
+ {
+  "name": "Big Grab Bag",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/grab-bag-ii.png",
+  "apiName": "DA_18_BigGrabBag",
+  "stub": false
+ },
+ {
+  "name": "Bonus Gift+",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t2.png",
+  "apiName": "DA_BonusGiftPlus",
+  "stub": true
+ },
+ {
+  "name": "Branching Out+",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/branching-out-i.png",
+  "apiName": "DA_18_BranchingOutPlus",
+  "stub": false
+ },
+ {
+  "name": "Duo Queue",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/duoqueue_ii.png",
+  "apiName": "DA_18_DuoQueue",
+  "stub": false
+ },
+ {
+  "name": "FOURcing",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t2.png",
+  "apiName": "DA_18_FOURcing",
+  "stub": true
+ },
+ {
+  "name": "Good For Something I",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/good-for-something-i.png",
+  "apiName": "DA_18_GoodForSomethingI",
+  "stub": false
+ },
+ {
+  "name": "Loaded Dice",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t1.png",
+  "apiName": "DA_LoadedDice",
+  "stub": true
+ },
+ {
+  "name": "Ones Two Three",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t1.png",
+  "apiName": "DA_18_OnesTwosThree",
+  "stub": true
+ },
+ {
+  "name": "One, Two, Five!",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/one-two-five-i.png",
+  "apiName": "DA_18_OneTwoFive",
+  "stub": false
+ },
+ {
+  "name": "Residual Magic ++",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t1.png",
+  "apiName": "DA_18_ResidualMagic",
+  "stub": true
+ },
+ {
+  "name": "Weight The Worth",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t2.png",
+  "apiName": "DA_18_WeightTheWorth",
+  "stub": true
+ },
+ {
+  "name": "Wisp Rebate+",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t1.png",
+  "apiName": "DA_18_WispRebatePlus",
+  "stub": true
+ },
+ {
+  "name": "Master of All Origins",
+  "rarity": "Prismatic",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t3.png",
+  "apiName": "DA_18_LuxAugmentII",
+  "stub": true
+ },
+ {
+  "name": "Item Extraction",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t2.png",
+  "apiName": "DA_BlackthornTraitAugment",
+  "stub": true
+ },
+ {
+  "name": "Blossom's Call",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t2.png",
+  "apiName": "DA_18_BlossomTraitAugment",
+  "stub": true
+ },
+ {
+  "name": "Coven Acolyte",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t2.png",
+  "apiName": "DA_18_CovenTraitAugment",
+  "stub": true
+ },
+ {
+  "name": "Dark Ritual",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t2.png",
+  "apiName": "DA_18_CovenTraitAugment_LootToAP",
+  "stub": true
+ },
+ {
+  "name": "Nature's Shelter",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t2.png",
+  "apiName": "DA_18_ElderwoodTraitAugment",
+  "stub": true
+ },
+ {
+  "name": "Embiggen",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t2.png",
+  "apiName": "DA_18_FaeTraitAugment",
+  "stub": true
+ },
+ {
+  "name": "Consuming Flora",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t2.png",
+  "apiName": "DA_18_FloraFatalisAugmentPlus",
+  "stub": true
+ },
+ {
+  "name": "Consuming Flora",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t2.png",
+  "apiName": "DA_18_FloraFatalisAugmentPlus",
+  "stub": true
+ },
+ {
+  "name": "Flame On",
+  "rarity": "Silver",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t1.png",
+  "apiName": "DA_18_InfernoTraitAugment",
+  "stub": true
+ },
+ {
+  "name": "Sun and Moon",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t2.png",
+  "apiName": "DA_18_LunarTraitAugmentPlus",
+  "stub": true
+ },
+ {
+  "name": "Sun and Moon+",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t2.png",
+  "apiName": "DA_18_LunarTraitAugmentPlus",
+  "stub": true
+ },
+ {
+  "name": "Beast Within+",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t2.png",
+  "apiName": "DA_18_PrimalAugment_Sivir",
+  "stub": true
+ },
+ {
+  "name": "Omega Riftbeast",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t2.png",
+  "apiName": "DA_18_RiftbeastTraitAugment",
+  "stub": true
+ },
+ {
+  "name": "Unrivaled",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t2.png",
+  "apiName": "DA_18_RivalsAugment",
+  "stub": true
+ },
+ {
+  "name": "Chosen of the Sun",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t2.png",
+  "apiName": "DA_18_SolarTraitAugment",
+  "stub": true
+ },
+ {
+  "name": "Small Furry Friend",
+  "rarity": "Gold",
+  "url": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t2.png",
+  "apiName": "DA_18_SprykinAugment",
+  "stub": true
+ }
+]
