@@ -871,11 +871,17 @@ function migrateRatingFormat(state){
     });
   });
 }
-function load(){
+async function load(){
   try{
     const raw=localStorage.getItem(STORAGE_KEY);
     if(raw) state=JSON.parse(raw);
   }catch(e){}
+  if(!state){
+    try{
+      const res=await fetch(encodeURI('backups/tft-comp-notebook-存檔.json'), {cache:'no-store'});
+      if(res.ok) state=await res.json();
+    }catch(e){}
+  }
   if(!state) state=demoState();
   migrateBenchFormat(state);
   migrateRatingFormat(state);
@@ -1843,8 +1849,7 @@ document.addEventListener('dragover',(e)=>{
 });
 
 /* ---------------- boot ---------------- */
-load();
-renderAll();
+load().then(renderAll);
 
 })();
 </script>

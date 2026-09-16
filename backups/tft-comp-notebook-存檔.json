@@ -1,0 +1,976 @@
+{
+  "activeCompId": "comp7j725t9",
+  "compositions": [
+    {
+      "id": "comp1",
+      "name": "亞菲豹女",
+      "notes": "裝備分配：\n亞菲消耗弓、豹女消耗劍\n\n經濟 > 裝備 > 戰力",
+      "notes2": "",
+      "augmentTiers": {
+        "bronze_for_life_ii": "S",
+        "retribution": "A",
+        "sword_overflow": "S",
+        "future_focused": "S",
+        "carve_a_path": "S",
+        "quick_streaks": "S",
+        "swordsmith": "A",
+        "bodyguard_training": "A",
+        "item_extraction": "S",
+        "speedy_double_kill": "A",
+        "patient_study": "S",
+        "cluttered_mind": "A",
+        "slammin": "A",
+        "solo_plate": "C",
+        "replication": "A"
+      },
+      "activeVariationId": "v1",
+      "variations": [
+        {
+          "id": "v1",
+          "name": "亞菲豹女",
+          "cells": {
+            "6-3": {
+              "champ": "aphelios",
+              "items": [
+                "guinsoo_s_rageblade",
+                "kraken_s_fury"
+              ]
+            },
+            "3-1": {
+              "champ": "diana",
+              "items": []
+            },
+            "0-3": {
+              "champ": "varus",
+              "items": []
+            },
+            "2-1": {
+              "champ": "vi",
+              "items": []
+            },
+            "5-3": {
+              "champ": "nidalee",
+              "items": []
+            },
+            "4-3": {
+              "champ": "kog_maw",
+              "items": []
+            },
+            "1-3": {
+              "champ": "sentinel",
+              "items": []
+            },
+            "3-0": {
+              "champ": "amumu",
+              "items": []
+            }
+          },
+          "bench": {}
+        },
+        {
+          "id": "vif6n1bt",
+          "name": "轉大龍！！！",
+          "cells": {
+            "6-3": {
+              "champ": "draven",
+              "items": []
+            },
+            "4-3": {
+              "champ": "ivern",
+              "items": []
+            },
+            "5-0": {
+              "champ": "amumu",
+              "items": []
+            },
+            "4-0": {
+              "champ": "taric",
+              "items": []
+            },
+            "4-1": {
+              "champ": "kennen",
+              "items": []
+            },
+            "3-1": {
+              "champ": "elder_dragon",
+              "items": []
+            },
+            "3-0": {
+              "champ": "maokai",
+              "items": []
+            },
+            "2-0": {
+              "champ": "sentinel",
+              "items": []
+            }
+          },
+          "bench": {}
+        }
+      ],
+      "tier": "S",
+      "rating": {
+        "ceiling": 4,
+        "floor": 4,
+        "economy": 3,
+        "augmentDep": 2,
+        "popularity": 3
+      }
+    },
+    {
+      "id": "comp7j725t9",
+      "name": "鄂爾阿卡莉",
+      "notes": "不偵查、寶寶學院 + 有裝備 + 有牌在玩\n\n上次看到Rety阿卡莉的神器有小節奏衝\n阿卡莉神器 > 卡蜜兒神器\n\n強度越高的局應該更難受",
+      "notes2": "",
+      "tier": "A",
+      "augmentTiers": {
+        "living_forge": "S",
+        "retribution": "S",
+        "early_learnings": "S",
+        "no_scout_no_pivot": "S"
+      },
+      "activeVariationId": "vc6qmul2",
+      "variations": [
+        {
+          "id": "vc6qmul2",
+          "name": "標準站位",
+          "cells": {
+            "0-3": {
+              "champ": "varus",
+              "items": []
+            },
+            "6-3": {
+              "champ": "leona",
+              "items": []
+            },
+            "3-3": {
+              "champ": "sejuani",
+              "items": []
+            },
+            "3-0": {
+              "champ": "ornn",
+              "items": [
+                "gargoyle_stoneplate",
+                "warmogs_armor",
+                "bramble_vest"
+              ]
+            },
+            "2-3": {
+              "champ": "kayle",
+              "items": []
+            },
+            "1-2": {
+              "champ": "akali",
+              "items": []
+            },
+            "0-2": {
+              "champ": "camille",
+              "items": [
+                "infinity_edge",
+                "edge_of_night"
+              ]
+            }
+          },
+          "bench": {
+            "0": {
+              "champ": "akali",
+              "items": [
+                "rapid_firecannon",
+                "fishbones",
+                "dawncore"
+              ]
+            },
+            "1": {
+              "champ": "akali",
+              "items": [
+                "manazane",
+                "lich_bane",
+                "seeker_s_armguard"
+              ]
+            },
+            "2": {
+              "champ": "camille",
+              "items": [
+                "mittens",
+                "silvermere_dawn",
+                "titanic_hydra"
+              ]
+            }
+          }
+        }
+      ],
+      "rating": {
+        "ceiling": 2,
+        "augmentDep": 3,
+        "popularity": 1,
+        "economy": 1,
+        "floor": 1
+      }
+    },
+    {
+      "id": "comp8afc48z",
+      "name": "石頭處刑",
+      "notes": "裝備 > 經濟 > 戰力\n由於單坦石頭人，石頭人裝備很重要\n現在相較18.1 沒這麼捲了，拿裝連勝\n\nFlex版面的評價是感覺超爛XD",
+      "rating": {
+        "ceiling": 2,
+        "floor": 3,
+        "economy": 2,
+        "augmentDep": 2,
+        "popularity": 1
+      },
+      "augmentTiers": {
+        "staffsmith": "S",
+        "item_extraction": "S"
+      },
+      "activeVariationId": "vh9qvwbz",
+      "variations": [
+        {
+          "id": "vh9qvwbz",
+          "name": "石頭處刑",
+          "cells": {
+            "0-3": {
+              "champ": "azir",
+              "items": []
+            },
+            "3-2": {
+              "champ": "fiddlesticks",
+              "items": []
+            },
+            "6-3": {
+              "champ": "zyra",
+              "items": [
+                "spear_of_shojin",
+                "void_staff",
+                "rabadon_s_deathcap"
+              ]
+            },
+            "5-2": {
+              "champ": "amumu",
+              "items": []
+            },
+            "1-2": {
+              "champ": "shen",
+              "items": []
+            },
+            "3-0": {
+              "champ": "malphite",
+              "items": [
+                "gargoyle_stoneplate",
+                "warmogs_armor",
+                "crownguard"
+              ]
+            },
+            "4-2": {
+              "champ": "yorick",
+              "items": []
+            },
+            "2-2": {
+              "champ": "kennen",
+              "items": []
+            },
+            "5-3": {
+              "champ": "soraka",
+              "items": [
+                "radiant_rabadon_s_deathcap",
+                "radiant_striker_s_flail",
+                "blue_buff"
+              ]
+            }
+          },
+          "bench": {
+            "6": {
+              "champ": "ezreal",
+              "items": []
+            },
+            "7": {
+              "champ": "lillia",
+              "items": []
+            },
+            "8": {
+              "champ": "alune",
+              "items": []
+            }
+          }
+        },
+        {
+          "id": "vx2jloi1",
+          "name": "EZ藍BUFF Flex",
+          "cells": {
+            "3-0": {
+              "champ": "fiddlesticks",
+              "items": []
+            },
+            "6-3": {
+              "champ": "ezreal",
+              "items": []
+            },
+            "0-3": {
+              "champ": "soraka",
+              "items": []
+            },
+            "4-0": {
+              "champ": "ornn",
+              "items": []
+            },
+            "2-0": {
+              "champ": "sentinel",
+              "items": []
+            },
+            "1-0": {
+              "champ": "hecarim",
+              "items": []
+            },
+            "2-3": {
+              "champ": "ahri",
+              "items": []
+            },
+            "4-3": {
+              "champ": "yunara",
+              "items": []
+            },
+            "3-1": {
+              "champ": "kennen",
+              "items": []
+            }
+          },
+          "bench": {
+            "7": {
+              "champ": "lillia",
+              "items": []
+            },
+            "8": {
+              "champ": "alune",
+              "items": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "compfjg00gp",
+      "name": "神諭阿璃",
+      "notes": "賽特坦度 > 藍buff >>>> 石怪\n神諭轉質大變",
+      "rating": {
+        "augmentDep": 2,
+        "popularity": 2,
+        "economy": 2,
+        "floor": 3,
+        "ceiling": 4
+      },
+      "augmentTiers": {},
+      "activeVariationId": "vdgeli87",
+      "variations": [
+        {
+          "id": "vdgeli87",
+          "name": "標準站位",
+          "cells": {
+            "2-0": {
+              "champ": "sett",
+              "items": []
+            },
+            "0-3": {
+              "champ": "karma",
+              "items": []
+            },
+            "3-0": {
+              "champ": "krug",
+              "items": []
+            },
+            "6-3": {
+              "champ": "pebbles",
+              "items": []
+            },
+            "4-0": {
+              "champ": "sentinel",
+              "items": [
+                "radiant_protector_s_vow"
+              ]
+            },
+            "5-0": {
+              "champ": "taric",
+              "items": []
+            },
+            "3-3": {
+              "champ": "ahri",
+              "items": []
+            },
+            "3-2": {
+              "champ": "morgana",
+              "items": []
+            }
+          },
+          "bench": {
+            "0": {
+              "champ": "ashe",
+              "items": []
+            },
+            "1": {
+              "champ": "alune",
+              "items": []
+            },
+            "2": {
+              "champ": "lux",
+              "items": []
+            },
+            "8": {
+              "champ": "hecarim",
+              "items": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "compm4tzwp8",
+      "name": "飛天螳螂",
+      "notes": "開局螳螂順風過度，後期靠擺位（還要再研究怎麼擺）",
+      "rating": {
+        "economy": 3,
+        "augmentDep": 2,
+        "popularity": 1,
+        "floor": 3,
+        "ceiling": 4
+      },
+      "augmentTiers": {},
+      "activeVariationId": "vkv6bjdk",
+      "variations": [
+        {
+          "id": "vziatggp",
+          "name": "世紀和解",
+          "cells": {
+            "6-3": {
+              "champ": "ezreal",
+              "items": []
+            },
+            "0-3": {
+              "champ": "aphelios",
+              "items": []
+            },
+            "1-2": {
+              "champ": "rengar",
+              "items": []
+            },
+            "4-3": {
+              "champ": "leblanc",
+              "items": []
+            },
+            "5-3": {
+              "champ": "diana",
+              "items": []
+            },
+            "0-2": {
+              "champ": "kha_zix",
+              "items": [
+                "ravager_emblem",
+                "executioner_emblem",
+                "spellweaver_emblem"
+              ]
+            },
+            "3-0": {
+              "champ": "hecarim",
+              "items": []
+            }
+          },
+          "bench": {
+            "0": {
+              "champ": "kha_zix",
+              "items": []
+            }
+          }
+        },
+        {
+          "id": "vkv6bjdk",
+          "name": "神木螳螂",
+          "cells": {
+            "0-3": {
+              "champ": "ezreal",
+              "items": [
+                "red_buff"
+              ]
+            },
+            "5-3": {
+              "champ": "fiddlesticks",
+              "items": []
+            },
+            "4-3": {
+              "champ": "ornn",
+              "items": []
+            },
+            "1-0": {
+              "champ": "kha_zix",
+              "items": [
+                "ravager_emblem",
+                "executioner_emblem",
+                "spellweaver_emblem"
+              ]
+            },
+            "2-0": {
+              "champ": "hecarim",
+              "items": [
+                "gargoyle_stoneplate",
+                "warmogs_armor",
+                "crownguard"
+              ]
+            },
+            "3-3": {
+              "champ": "aphelios",
+              "items": []
+            },
+            "1-3": {
+              "champ": "soraka",
+              "items": []
+            },
+            "1-1": {
+              "champ": "diana",
+              "items": [
+                "ionic_spark",
+                "hand_of_justice",
+                "jeweled_gauntlet"
+              ]
+            }
+          },
+          "bench": {
+            "0": {
+              "champ": "kha_zix",
+              "items": [
+                "rabadon_s_deathcap",
+                "hand_of_justice",
+                "edge_of_night"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "compwoh6ff1",
+      "name": "鄂爾小法",
+      "notes": "",
+      "rating": {
+        "ceiling": 2,
+        "floor": 1,
+        "economy": 1,
+        "augmentDep": 2,
+        "popularity": 1
+      },
+      "augmentTiers": {},
+      "activeVariationId": "vz5t3tuc",
+      "variations": [
+        {
+          "id": "vz5t3tuc",
+          "name": "標準站位",
+          "cells": {
+            "0-3": {
+              "champ": "veigar",
+              "items": []
+            },
+            "2-3": {
+              "champ": "ahri",
+              "items": []
+            },
+            "3-0": {
+              "champ": "ornn",
+              "items": []
+            },
+            "1-3": {
+              "champ": "leblanc",
+              "items": []
+            },
+            "3-3": {
+              "champ": "cassiopeia",
+              "items": []
+            },
+            "3-1": {
+              "champ": "rek_sai",
+              "items": []
+            },
+            "4-3": {
+              "champ": "fiddlesticks",
+              "items": []
+            },
+            "5-3": {
+              "champ": "alistar",
+              "items": []
+            },
+            "6-3": {
+              "champ": "alune",
+              "items": []
+            }
+          },
+          "bench": {}
+        }
+      ]
+    },
+    {
+      "id": "compq6m2ed0",
+      "name": "六重牽狗",
+      "notes": "沒轉職就需要很好的節奏以及帶一些低費卡\n玩枷蘿的優點就剩下cp值\n玩艾希上限很高，狂燒\n\n第一波roll down沒大樹沒兩星姆姆就是爛分打滿",
+      "rating": {
+        "ceiling": 5,
+        "floor": 4,
+        "augmentDep": 1,
+        "economy": 2,
+        "popularity": 2
+      },
+      "augmentTiers": {
+        "hold_the_line": "S",
+        "spreading_roots": "S",
+        "comeback_story": "S"
+      },
+      "activeVariationId": "vr0u4xwj",
+      "variations": [
+        {
+          "id": "vr0u4xwj",
+          "name": "牽枷蘿",
+          "cells": {
+            "3-0": {
+              "champ": "rakan",
+              "items": []
+            },
+            "4-0": {
+              "champ": "maokai",
+              "items": []
+            },
+            "5-0": {
+              "champ": "amumu",
+              "items": []
+            },
+            "6-0": {
+              "champ": "yorick",
+              "items": []
+            },
+            "2-0": {
+              "champ": "nidalee",
+              "items": [
+                "juggernaut_emblem"
+              ]
+            },
+            "1-0": {
+              "champ": "vi",
+              "items": []
+            },
+            "0-0": {
+              "champ": "taric",
+              "items": []
+            },
+            "0-3": {
+              "champ": "zyra",
+              "items": [
+                "archangel_s_staff",
+                "void_staff",
+                "blue_buff"
+              ]
+            },
+            "3-1": {
+              "champ": "kennen",
+              "items": []
+            }
+          },
+          "bench": {
+            "0": {
+              "champ": "nidalee",
+              "items": []
+            },
+            "1": {
+              "champ": "alune",
+              "items": []
+            },
+            "6": {
+              "champ": "taric",
+              "items": []
+            },
+            "7": {
+              "champ": "morgana",
+              "items": []
+            },
+            "8": {
+              "champ": "sentinel",
+              "items": []
+            }
+          }
+        },
+        {
+          "id": "vqz70r1q",
+          "name": "牽艾希",
+          "cells": {
+            "3-0": {
+              "champ": "rakan",
+              "items": []
+            },
+            "3-1": {
+              "champ": "kennen",
+              "items": []
+            },
+            "6-3": {
+              "champ": "ashe",
+              "items": [
+                "radiant_red_buff",
+                "spear_of_shojin",
+                "infinity_edge"
+              ]
+            },
+            "4-3": {
+              "champ": "sivir",
+              "items": [
+                "last_whisper"
+              ]
+            },
+            "2-0": {
+              "champ": "vi",
+              "items": []
+            },
+            "1-0": {
+              "champ": "taric",
+              "items": [
+                "juggernaut_emblem"
+              ]
+            },
+            "4-0": {
+              "champ": "amumu",
+              "items": []
+            },
+            "5-0": {
+              "champ": "maokai",
+              "items": [
+                "warmogs_armor",
+                "spirit_visage",
+                "radiant_gargoyle_stoneplate"
+              ]
+            },
+            "0-0": {
+              "champ": "scuttlecrab",
+              "items": []
+            }
+          },
+          "bench": {}
+        }
+      ]
+    },
+    {
+      "id": "compeqmhknk",
+      "name": "95",
+      "notes": "羈絆上前排就是flex版面\n\n重裝缺降療可以補凱能（但凱能不是很強)\n亞盧妮沒裝優先不合二星\n埃爾文太晚可以不上不發育\n若劣勢可以菲艾希維爾質量先不丟\n\n達瑞文版面基本不太玩了\n太吃特定裝團戰又演\n",
+      "rating": {
+        "floor": 4,
+        "economy": 3,
+        "augmentDep": 2,
+        "popularity": 2,
+        "ceiling": 5
+      },
+      "augmentTiers": {},
+      "activeVariationId": "vk0mynrv",
+      "variations": [
+        {
+          "id": "v2vsp9q9",
+          "name": "鬥士先鋒艾希龍",
+          "cells": {
+            "4-0": {
+              "champ": "sett",
+              "items": []
+            },
+            "3-3": {
+              "champ": "ahri",
+              "items": []
+            },
+            "6-3": {
+              "champ": "ashe",
+              "items": []
+            },
+            "4-1": {
+              "champ": "gnar",
+              "items": []
+            },
+            "0-3": {
+              "champ": "alune",
+              "items": []
+            },
+            "2-0": {
+              "champ": "taric",
+              "items": []
+            },
+            "3-1": {
+              "champ": "elder_dragon",
+              "items": []
+            },
+            "3-0": {
+              "champ": "sentinel",
+              "items": []
+            }
+          },
+          "bench": {}
+        },
+        {
+          "id": "veuewa2v",
+          "name": "重裝先鋒牽狗",
+          "cells": {
+            "6-3": {
+              "champ": "ashe",
+              "items": [
+                "infinity_edge",
+                "spear_of_shojin",
+                "red_buff"
+              ]
+            },
+            "0-3": {
+              "champ": "alune",
+              "items": []
+            },
+            "2-0": {
+              "champ": "taric",
+              "items": []
+            },
+            "3-0": {
+              "champ": "sentinel",
+              "items": []
+            },
+            "4-0": {
+              "champ": "maokai",
+              "items": []
+            },
+            "5-0": {
+              "champ": "amumu",
+              "items": [
+                "protector_s_vow",
+                "bramble_vest",
+                "radiant_warmog_s_armor"
+              ]
+            },
+            "3-1": {
+              "champ": "elder_dragon",
+              "items": [
+                "radiant_last_whisper"
+              ]
+            },
+            "4-1": {
+              "champ": "kennen",
+              "items": []
+            },
+            "2-3": {
+              "champ": "ivern",
+              "items": []
+            },
+            "4-3": {
+              "champ": "lux",
+              "items": []
+            }
+          },
+          "bench": {}
+        },
+        {
+          "id": "vk0mynrv",
+          "name": "森林瑞文",
+          "cells": {
+            "3-0": {
+              "champ": "maokai",
+              "items": []
+            },
+            "2-0": {
+              "champ": "alistar",
+              "items": []
+            },
+            "4-3": {
+              "champ": "ezreal",
+              "items": []
+            },
+            "3-1": {
+              "champ": "kennen",
+              "items": []
+            },
+            "4-1": {
+              "champ": "gnar",
+              "items": []
+            },
+            "4-0": {
+              "champ": "amumu",
+              "items": []
+            },
+            "6-3": {
+              "champ": "draven",
+              "items": []
+            },
+            "0-3": {
+              "champ": "ashe",
+              "items": []
+            },
+            "1-3": {
+              "champ": "taric",
+              "items": []
+            },
+            "2-3": {
+              "champ": "alune",
+              "items": []
+            }
+          },
+          "bench": {}
+        }
+      ]
+    },
+    {
+      "id": "compl09aelo",
+      "name": "地獄風火輪",
+      "notes": "",
+      "rating": {
+        "ceiling": 5,
+        "floor": 4,
+        "popularity": 1,
+        "economy": 3,
+        "augmentDep": 2
+      },
+      "augmentTiers": {
+        "u_r_f": "S",
+        "slammin": "A",
+        "explosive_growth": "A",
+        "spreading_roots": "S"
+      },
+      "activeVariationId": "viaajm6w",
+      "variations": [
+        {
+          "id": "viaajm6w",
+          "name": "標準站位",
+          "cells": {
+            "0-3": {
+              "champ": "varus",
+              "items": []
+            },
+            "6-3": {
+              "champ": "ashe",
+              "items": [
+                "inferno_emblem",
+                "spear_of_shojin",
+                "red_buff"
+              ]
+            },
+            "4-3": {
+              "champ": "sivir",
+              "items": []
+            },
+            "5-0": {
+              "champ": "amumu",
+              "items": [
+                "protector_s_vow",
+                "radiant_warmog_s_armor",
+                "radiant_gargoyle_stoneplate"
+              ]
+            },
+            "4-0": {
+              "champ": "vi",
+              "items": []
+            },
+            "3-0": {
+              "champ": "shen",
+              "items": []
+            },
+            "2-0": {
+              "champ": "lillia",
+              "items": []
+            },
+            "3-1": {
+              "champ": "kennen",
+              "items": []
+            }
+          },
+          "bench": {}
+        }
+      ]
+    }
+  ]
+}

@@ -38,6 +38,11 @@
   （用的是 File System Access API，只有 Chrome/Edge 支援；Firefox/Safari 會
   自動退回成一般瀏覽器下載，存到預設下載資料夾）。「匯入 JSON」可以貼文字或
   直接選檔案。
+- **公開存檔自動載入**：`backups/tft-comp-notebook-存檔.json` 有進 git、會
+  被公開發布。任何人第一次打開 GitHub Pages 網址、瀏覽器裡還沒有這個網站的
+  localStorage 資料時，會自動 fetch 這份存檔當初始狀態，不用手動匯入。想更新
+  朋友看到的內容，本機存檔後把 `backups/tft-comp-notebook-存檔.json` 一起
+  `git add -A && git commit && git push` 上去即可。
 
 ## 評分系統
 
@@ -81,7 +86,7 @@ tft-comp-notebook/
 ├── data/                     # 資料處理用的 Python 腳本，改版/重新爬資料才需要動
 │   ├── *.final.json          # 實際被 index.html 讀取／注入的最終資料（champions/items/augments/traits）
 │   └── *.py                  # 爬取、比對中英文、下載圖片、上色的腳本，見下方「資料怎麼更新」
-└── backups/                   # 「存檔」按鈕的預設存檔位置，內容不會進 git（見 .gitignore）
+└── backups/                   # 「存檔」按鈕的預設存檔位置，內容會進 git、對外公開（GitHub Pages 靠這份資料自動載入陣容）
 ```
 
 ## 資料怎麼更新（TFT 改版/新增海克斯強化時）
@@ -106,7 +111,13 @@ tft-comp-notebook/
 
 - **localStorage 是依網域/協定分開的**：`file://` 直接打開、`http://localhost:埠號`、
   還有 GitHub Pages 的網址，三者是三份完全獨立的儲存空間，資料不會互通。想搬
-  資料只能靠「存檔」/「匯入 JSON」。
+  資料只能靠「存檔」/「匯入 JSON」（GitHub Pages 這份例外：只要 localStorage
+  是空的，就會自動 fetch 公開的 `backups/tft-comp-notebook-存檔.json`，見上面
+  「公開存檔自動載入」）。
+- **`backups/tft-comp-notebook-存檔.json` 是公開的**：這個資料夾原本被
+  `.gitignore` 排除，現在為了讓 GitHub Pages 網址能直接讀到最新陣容資料，改成
+  會進 git、對外公開。之後打「存檔」只會更新本機檔案，不會自動 push——要更新
+  朋友看到的版本，記得自己 `git add -A && git commit && git push`。
 - **「存檔」按鈕的一鍵直存只有 Chrome/Edge 支援**（File System Access API），
   Firefox/Safari 會自動退回成一般下載，存到瀏覽器預設下載資料夾，沒辦法用網頁
   的方式指定成 `backups/`（瀏覽器安全限制，任何網頁都不能未經同意寫入任意路徑）。

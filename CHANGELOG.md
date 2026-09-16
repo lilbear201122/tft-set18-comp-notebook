@@ -6,6 +6,20 @@
 
 ---
 
+## 2026-09-16 — 存檔改成公開、GitHub Pages 自動載入
+
+- **取消 `backups/*.json` 的 `.gitignore` 排除**：使用者想直接把存檔分享給朋友，
+  所以 `backups/tft-comp-notebook-存檔.json` 現在會進 git、對外公開（原本因為是
+  個人陣容資料才排除，這次是使用者主動要求要公開）。
+- **`load()` 改成 async，會 fetch 公開存檔當初始狀態**：只有 localStorage 是空的
+  時候才會 fetch `backups/tft-comp-notebook-存檔.json`（`encodeURI` 處理檔名裡的
+  中文字元），fetch 失敗或沒有這個檔案就照舊退回內建示範資料。這樣朋友第一次打開
+  GitHub Pages 網址就能直接看到使用者的陣容，不用手動匯入。開機呼叫改成
+  `load().then(renderAll)`。
+- 之後要更新朋友看到的內容：本機按「存檔」存完之後，記得把
+  `backups/tft-comp-notebook-存檔.json` 一起 `git add -A && git commit && git push`
+  上去，網站不會自動同步本機存檔。
+
 ## 2026-09-13 — 存檔優化、GitHub 發布、文件建立
 
 - **存檔改成一鍵直存**：「匯出 JSON」改名叫「存檔」，用 File System Access API
