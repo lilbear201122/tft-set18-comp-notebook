@@ -1,0 +1,20 @@
+# 陣容筆記本（TFT Set 18）
+
+這個資料夾是獨立的專案（跟上層資料夾的對局紀錄工具無關）——**收到任何跟這個
+陣容筆記本工具有關的請求時，先讀 [README.md](README.md) 了解架構跟已知限制，
+再讀 [CHANGELOG.md](CHANGELOG.md) 看目前做到哪、上一輪改了什麼，然後才動作。**
+
+## 快速提醒
+
+- 只有一個檔案要改：`index.html`。裡面是 vanilla JS（IIFE 包起來）+ inline CSS，
+  沒有建置流程，改完存檔就能直接用瀏覽器開來測試。
+- 測試時用 `mcp__Claude_Browser__preview_start` 開一個本地 http server（不要用
+  `file://` 直接測，這個工具對外部檔案只會顯示靜態快照，JS 不會執行）；每次測完
+  記得把臨時建立的 `.claude/launch.json` 刪掉。
+- 拖曳/雙擊這類原生手勢，瀏覽器自動化工具沒辦法完全模擬真實使用者操作，測試
+  商業邏輯時改用「直接呼叫 `element.ondragstart`/`.ondrop` 搭配假造的
+  `dataTransfer` 物件」，不要只靠 `dispatchEvent` 發合成事件就斷定沒問題。
+- 改完功能後，如果使用者要求要更新到 GitHub Pages 上的版本，記得 `git add -A
+  && git commit && git push`（repo 只包含這個資料夾本身）。
+- 做完一輪有意義的功能調整後，順手在 [CHANGELOG.md](CHANGELOG.md) 最上面補一筆
+  記錄（做了什麼、為什麼），保持這份文件跟實際進度同步。

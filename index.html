@@ -699,7 +699,7 @@ input,textarea,select{font:inherit;}
       <span class="sub">Team Comp Notebook — Set 18 Enchanted Wilds</span>
     </div>
     <div class="top-actions">
-      <button class="btn" id="btnExport">匯出 JSON</button>
+      <button class="btn" id="btnExport" title="第一次點會請你選存檔位置（建議選 backups 資料夾），之後每次點擊都會直接覆蓋存到同一個檔案，不會再跳視窗">存檔</button>
       <button class="btn" id="btnImport">匯入 JSON</button>
       <button class="btn" id="btnResetDemo">重置示範資料</button>
       <button class="btn danger" id="btnClearBoard">清空棋盤</button>
@@ -792,7 +792,10 @@ input,textarea,select{font:inherit;}
   <div class="modal">
     <h3 id="modalTitle">匯出 JSON</h3>
     <textarea id="modalText"></textarea>
+    <input type="file" id="modalFileInput" accept="application/json,.json" style="display:none;">
     <div class="modal-actions">
+      <button class="btn" id="modalFilePick">選擇檔案…</button>
+      <div class="spacer"></div>
       <button class="btn" id="modalCancel">關閉</button>
       <button class="btn primary" id="modalConfirm" style="display:none;">載入</button>
     </div>
@@ -1728,22 +1731,93 @@ const modalTitle=document.getElementById('modalTitle');
 const modalText=document.getElementById('modalText');
 const modalConfirm=document.getElementById('modalConfirm');
 
-document.getElementById('btnExport').onclick=()=>{
-  modalTitle.textContent='匯出 JSON（複製以下內容自行保存）';
-  modalText.value=JSON.stringify(state,null,2);
-  modalText.readOnly=true;
-  modalConfirm.style.display='none';
-  backdrop.classList.add('open');
-  modalText.select();
+/* ---------------- one-click save: remembers a file handle (backups/ folder) via File System Access API,
+   falls back to a plain browser download if the API isn't available (e.g. Firefox/Safari). ---------------- */
+const HANDLE_DB='tftNotebookHandles', HANDLE_STORE='handles', HANDLE_KEY='saveFile';
+function idbGet(key){
+  return new Promise((resolve)=>{
+    const req=indexedDB.open(HANDLE_DB,1);
+    req.onupgradeneeded=()=>req.result.createObjectStore(HANDLE_STORE);
+    req.onsuccess=()=>{
+      const tx=req.result.transaction(HANDLE_STORE,'readonly');
+      const getReq=tx.objectStore(HANDLE_STORE).get(key);
+      getReq.onsuccess=()=>resolve(getReq.result||null);
+      getReq.onerror=()=>resolve(null);
+    };
+    req.onerror=()=>resolve(null);
+  });
+}
+function idbSet(key,val){
+  return new Promise((resolve)=>{
+    const req=indexedDB.open(HANDLE_DB,1);
+    req.onupgradeneeded=()=>req.result.createObjectStore(HANDLE_STORE);
+    req.onsuccess=()=>{
+      const tx=req.result.transaction(HANDLE_STORE,'readwrite');
+      tx.objectStore(HANDLE_STORE).put(val,key);
+      tx.oncomplete=()=>resolve(true);
+      tx.onerror=()=>resolve(false);
+    };
+    req.onerror=()=>resolve(false);
+  });
+}
+async function verifyWritePermission(handle){
+  const opts={mode:'readwrite'};
+  if((await handle.queryPermission(opts))==='granted') return true;
+  if((await handle.requestPermission(opts))==='granted') return true;
+  return false;
+}
+function downloadFallback(){
+  const blob=new Blob([JSON.stringify(state,null,2)], {type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  const ts=new Date().toISOString().slice(0,10);
+  a.href=url;
+  a.download=`tft-comp-notebook-備份-${ts}.json`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url), 1000);
+}
+document.getElementById('btnExport').onclick=async ()=>{
+  if(!window.showSaveFilePicker){ downloadFallback(); return; }
+  try{
+    let handle=await idbGet(HANDLE_KEY);
+    if(handle && await verifyWritePermission(handle)){
+      const writable=await handle.createWritable();
+      await writable.write(JSON.stringify(state,null,2));
+      await writable.close();
+      return;
+    }
+    handle=await window.showSaveFilePicker({
+      id:'tft-comp-notebook-save',
+      suggestedName:'tft-comp-notebook-存檔.json',
+      types:[{description:'JSON', accept:{'application/json':['.json']}}]
+    });
+    const writable=await handle.createWritable();
+    await writable.write(JSON.stringify(state,null,2));
+    await writable.close();
+    await idbSet(HANDLE_KEY, handle);
+  }catch(err){
+    if(err.name!=='AbortError') downloadFallback();
+  }
 };
 document.getElementById('btnImport').onclick=()=>{
-  modalTitle.textContent='匯入 JSON（貼上先前匯出的內容）';
+  modalTitle.textContent='匯入 JSON（選擇檔案，或貼上先前匯出的內容）';
   modalText.value='';
   modalText.readOnly=false;
   modalConfirm.style.display='';
   backdrop.classList.add('open');
 };
 document.getElementById('modalCancel').onclick=()=>backdrop.classList.remove('open');
+document.getElementById('modalFilePick').onclick=()=>document.getElementById('modalFileInput').click();
+document.getElementById('modalFileInput').onchange=(e)=>{
+  const file=e.target.files[0];
+  if(!file) return;
+  const reader=new FileReader();
+  reader.onload=()=>{ modalText.value=reader.result; };
+  reader.readAsText(file);
+  e.target.value='';
+};
 modalConfirm.onclick=()=>{
   try{
     const parsed=JSON.parse(modalText.value);
