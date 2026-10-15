@@ -2,7 +2,7 @@ import os
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(BASE)
-INDEX_PATH = os.path.join(ROOT, "index.html")
+INDEX_PATH = os.path.join(ROOT, "app.js")
 
 with open(os.path.join(BASE, "augments.final.json"), "r", encoding="utf-8") as f:
     augments_json = f.read().strip()
@@ -17,7 +17,7 @@ for i, line in enumerate(lines):
         break
 
 if target_idx is None:
-    raise SystemExit("Could not find 'const AUGMENTS = ' line in index.html")
+    raise SystemExit("Could not find 'const AUGMENTS = ' line in app.js")
 
 old_line = lines[target_idx]
 assert old_line.rstrip().endswith(";"), f"Unexpected line ending: {old_line!r}"
