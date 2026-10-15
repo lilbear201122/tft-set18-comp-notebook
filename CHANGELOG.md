@@ -1,5 +1,11 @@
 # 變更紀錄
 
+## 2026-10-16：陣容代碼表改成自動同步
+
+- `js/data.js` 的 `TEAM_CODE_SET_ID`／`TEAM_CODE_HEX` 不再手動貼：正本是 `陣容代碼工具/champion_teamplanner.json`，
+  `python team_code.py refresh`（或只同步用 `sync`）會自動改寫那兩行。
+  驗證：用目前的資料重新產生，結果跟原本那兩行逐項相同（65 隻英雄，沒有差異）。
+
 ## 2026-10-16：index.html 拆成結構／樣式／程式三種檔
 
 - 原本單一 `index.html`（2205 行）拆成 `index.html`（結構，約 135 行）、`style.css`、`js/` 底下
