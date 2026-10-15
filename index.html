@@ -3,26 +3,115 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>陣容筆記本</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<title>筆記本</title>
 <style>
+/* ===== TFT 工具共用外觀 v1｜安靜版型 + 鮮明配色 =====
+   正本在 Z:\tft\theme\tft-theme.css。各工具裡的是副本，要改先改正本再跑 Z:\tft\theme\apply_theme.py。
+   配色來自巴豆龍介面準則的 vivid（Z:\life-tools\design\palettes\vivid.css，複製過來的，不跟著它變）。 */
+:root {
+  color-scheme: light;
+  --bg: #F4F1EA; --card: #FFFFFF; --sunk: #E8E3D8;
+  --ink: #14171F; --ink2: #4A5160; --muted: #6E7686;
+  --frame: #DAD5C8; --border: rgba(20,23,31,.16); --press: rgba(20,23,31,.06);
+  --grid: #E7E2D6; --axis: #C9C3B4;
+  --accent: #4C4FEF; --on-accent: #FFFFFF; --accent-ink: #3336C4; --tint: #E3E4FD;
+  --pop: #FF8A5B; --pop-tint: #FFE9DF; --pop-ink: #A8431C;
+  --good: #2FBF86; --good-ink: #136B48;
+  --warn: #FFB020; --warn-ink: #8A5A00;
+  --crit: #E5484D; --crit-ink: #B3262B; --crit-tint: #FDD9DA;
+  --s1: #FF7A59; --s2: #3D8BFD; --s3: #9B6BFF; --s4: #1DB98A; --s5: #FFB020; --s6: #8CC63F; --s7: #E86AA6; --s8: #9AA1AE;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0D0F14; --card: #161A22; --sunk: #0A0C10;
+    --ink: #F2F4F8; --ink2: #B4BBC8; --muted: #8D96A6;
+    --frame: #2A303B; --border: rgba(242,244,248,.18); --press: rgba(242,244,248,.08);
+    --grid: #222833; --axis: #38404D;
+    --accent: #8087FF; --on-accent: #0D0F14; --accent-ink: #C9CCFF; --tint: #272B52;
+    --pop: #FF9A70; --pop-tint: #3A241C; --pop-ink: #FFC2A8;
+    --good: #3FD197; --good-ink: #7BE8BD;
+    --warn: #FFC24D; --warn-ink: #FFDB8A;
+    --crit: #FF6B70; --crit-ink: #FF9A9D; --crit-tint: #4A2022;
+    --s1: #FF8A6B; --s2: #5E9CFF; --s3: #AD85FF; --s4: #34CFA0; --s5: #FFC24D; --s6: #9FD45A; --s7: #F07DB3; --s8: #8B93A3;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0D0F14; --card: #161A22; --sunk: #0A0C10;
+  --ink: #F2F4F8; --ink2: #B4BBC8; --muted: #8D96A6;
+  --frame: #2A303B; --border: rgba(242,244,248,.18); --press: rgba(242,244,248,.08);
+  --grid: #222833; --axis: #38404D;
+  --accent: #8087FF; --on-accent: #0D0F14; --accent-ink: #C9CCFF; --tint: #272B52;
+  --pop: #FF9A70; --pop-tint: #3A241C; --pop-ink: #FFC2A8;
+  --good: #3FD197; --good-ink: #7BE8BD;
+  --warn: #FFC24D; --warn-ink: #FFDB8A;
+  --crit: #FF6B70; --crit-ink: #FF9A9D; --crit-tint: #4A2022;
+  --s1: #FF8A6B; --s2: #5E9CFF; --s3: #AD85FF; --s4: #34CFA0; --s5: #FFC24D; --s6: #9FD45A; --s7: #F07DB3; --s8: #8B93A3;
+}
+/* 共用的形狀與字：安靜版型（細線、沒有陰影、圓角 12／20），字用系統字 */
+:root {
+  --bw: 1px;
+  --r-sm: 6px; --r-ctl: 12px; --r-card: 16px; --r-pill: 999px;   /* 圓角只有這四種 */
+  --on-color: #14161c;   /* 放在亮色底（階級色、分類色）上的深色字 */
+  --font-ui: system-ui, -apple-system, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-mono: ui-monospace, Consolas, "JetBrains Mono", monospace;
+  /* 遊戲相關的顏色（海克斯階級、英雄費用、羈絆階級）一律用聯盟戰棋原本的配色，不跟著介面配色變 */
+  --cost1: #8b93a3; --cost2: #4fae6b; --cost3: #4ea3e8; --cost4: #a870e8; --cost5: #d8a44e;
+  --g-silver: #c7d1d9; --g-gold: #f0c04d; --g-prism: #d17ee0;
+}
+
+body { margin: 0; }
+/* 有沒有捲軸都留著捲軸的位置，不然換頁的時候內容會左右跳 7～15px */
+html { scrollbar-gutter: stable; }
+
+/* 三個工具共用的頂端：logo＋「TFT 工具」（連回總入口）｜目前的工具名｜該工具自己的分頁 */
+/* 頂端列的內容要跟頁面內容對齊：預設 1400px；某頁內容區不是這個寬度才在該頁設 --page-max */
+.tft-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; min-height: 56px; padding: 8px max(20px, calc((100% - var(--page-max, 1400px)) / 2 + 20px));
+  background: var(--card); border-bottom: var(--bw) solid var(--border); font-family: var(--font-ui); }
+.tft-bar a { text-decoration: none; }
+.tft-bar .brand { display: flex; align-items: center; gap: 9px; color: var(--ink); }
+.tft-bar .brand img { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--accent); object-fit: cover; }
+.tft-bar .brand b { font-size: 18px; font-weight: 700; letter-spacing: .01em; }
+.tft-bar .brand:hover b { color: var(--accent-ink); }
+.tft-bar .tool { padding-left: 12px; border-left: var(--bw) solid var(--border); color: var(--accent-ink);
+  font-size: 18px; font-weight: 700; line-height: 1.2; letter-spacing: .01em; }
+.tft-bar .spacer { flex: 1; }
+.tft-bar nav { display: flex; gap: 2px; }
+.tft-bar nav a { padding: 5px 12px; border-radius: var(--r-ctl); color: var(--ink2); font-size: 14px; font-weight: 600; line-height: 1.2; }
+.tft-bar nav a:hover { color: var(--ink); background: var(--press); }
+.tft-bar nav a.on { background: var(--tint); color: var(--accent-ink); }
+/* 下拉選單展開的清單：原生清單不認半透明的底，沒指定的話會變成白底淺字，看不到 */
+select option, select optgroup { background-color: var(--card); color: var(--ink); }
+/* 頁面標題列（頂端列下面那一行）：六角形標記＋標題＋（版本標籤）＋副標，右邊放動作按鈕。
+   結構一樣的頁面一律用這個，不要各自寫。內容容器一律 max-width 1400px、左右各 20px（頂端列也是）。 */
+.topbar { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding-bottom: 14px;
+  border-bottom: 1px solid var(--grid); }
+/* 每一格都預留固定的位置，標題幾個字、版本名多長、副標多長，後面的東西都不會跟著移動：
+   標題最多約 7 個字、版本標籤最長約 176px、副標放不下就省略 */
+.topbar .brand { display: flex; align-items: center; gap: 10px; height: 36px; flex: 1; min-width: 0; }
+.topbar .brand .mark { width: 26px; height: 26px; background: var(--accent); display: inline-block; flex: none;
+  clip-path: polygon(50% 1%, 99% 25.5%, 99% 74.5%, 50% 99%, 1% 74.5%, 1% 25.5%); }
+.topbar .brand h1 { font-size: 20px; font-weight: 700; letter-spacing: .02em; margin: 0; min-width: 7em;
+  line-height: 30px; white-space: nowrap; flex: none; }
+.topbar .brand .version-wrap { min-width: 176px; flex: none; }
+.topbar .brand .sub { color: var(--muted); font-size: 12px; line-height: 18px; font-family: var(--font-ui);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.topbar .top-actions { display: flex; gap: 8px; flex: none; }
+.topbar .top-actions .btn { height: 36px; }
+/* ===== 共用外觀到這裡結束 ===== */
+/* 配色、形狀、字、頂端列來自共用外觀（<style> 最前面那一段，正本在 Z:\tft\theme）。
+   下面是這份筆記本自己的名字對到共用外觀的名字；遊戲相關的顏色（費用、階級、羈絆）不動。 */
 :root{
-  --bg:#14161c;
-  --surface:#1c1f28;
-  --surface-2:#242833;
-  --surface-3:#2c313d;
-  --border:#333a4a;
-  --border-soft:#282c37;
-  --text:#e9ebf0;
-  --text-dim:#8f96a8;
-  --text-faint:#5b6274;
-  --gold:#d8a44e;
-  --cyan:#6fb8c9;
-  --cost1:#8b93a3;
-  --cost2:#4fae6b;
-  --cost3:#4ea3e8;
-  --cost4:#a870e8;
-  --cost5:#d8a44e;
+  --surface:var(--card);
+  --surface-2:var(--press);
+  --surface-3:var(--tint);
+  --border-soft:var(--grid);
+  --text:var(--ink);
+  --text-dim:var(--ink2);
+  --text-faint:var(--muted);
+  --gold:var(--accent);
+  --cyan:var(--accent-ink);
   --tier-s:#ff7e83;
   --tier-a:#ffbf7f;
   --tier-b:#ffdf80;
@@ -36,12 +125,11 @@
   --trait-gold:#f0c04d;
   --trait-prism:#d17ee0;
   --trait-unique:#d9a44e;
-  --pin:#8fd17a;
-  --danger:#e2645f;
-  --radius:6px;
-  --font-display:'Rajdhani',sans-serif;
-  --font-body:'Inter',sans-serif;
-  --font-mono:'JetBrains Mono',monospace;
+  --pin:var(--good);
+  --danger:var(--crit);
+  --radius:var(--r-ctl);
+  --font-display:var(--font-ui);
+  --font-body:var(--font-ui);
 }
 
 *{box-sizing:border-box;}
@@ -55,7 +143,7 @@ body{
   min-height:100vh;
 }
 h1,h2,h3,h4,button,.label{font-family:var(--font-display);}
-::selection{background:var(--gold);color:#1a1400;}
+::selection{background:var(--accent);color:var(--on-accent);}
 button{font:inherit;cursor:pointer;}
 input,textarea,select{font:inherit;}
 .mono{font-family:var(--font-mono);}
@@ -70,39 +158,7 @@ input,textarea,select{font:inherit;}
   gap:14px;
 }
 
-/* ---------- top bar ---------- */
-.topbar{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:16px;
-  padding-bottom:14px;
-  border-bottom:1px solid var(--border-soft);
-}
-.brand{
-  display:flex;
-  align-items:baseline;
-  gap:10px;
-}
-.brand .mark{
-  width:26px;height:26px;
-  background:linear-gradient(135deg,var(--gold),#a6772b);
-  clip-path:polygon(50% 1%,99% 25.5%,99% 74.5%,50% 99%,1% 74.5%,1% 25.5%);
-  display:inline-block;
-  flex:none;
-}
-.brand h1{
-  font-size:20px;
-  font-weight:700;
-  letter-spacing:.02em;
-  margin:0;
-}
-.brand .sub{
-  color:var(--text-faint);
-  font-size:12px;
-  font-family:var(--font-body);
-}
-.top-actions{display:flex;gap:8px;}
+/* top bar 的樣式在共用外觀（頁面標題列） */
 
 .btn{
   background:var(--surface-2);
@@ -117,7 +173,7 @@ input,textarea,select{font:inherit;}
 }
 .btn:hover{border-color:var(--text-faint);background:var(--surface-3);}
 .btn:focus-visible{outline:2px solid var(--cyan);outline-offset:1px;}
-.btn.primary{background:linear-gradient(135deg,var(--gold),#b9863a);border-color:transparent;color:#1c1300;}
+.btn.primary{background:var(--accent);border-color:transparent;color:var(--on-accent);}
 .btn.primary:hover{filter:brightness(1.08);}
 .btn.danger{color:var(--danger);}
 .btn.danger:hover{border-color:var(--danger);}
@@ -164,7 +220,7 @@ input,textarea,select{font:inherit;}
   cursor:pointer;
 }
 .version-pill:hover,.version-wrap.open .version-pill{border-color:var(--gold);}
-.version-pill::after{content:' ▾';color:var(--text-faint);font-size:10px;}
+.version-pill::after{content:' ▾';color:var(--text-faint);font-size:11px;}
 .version-name-edit{
   background:var(--surface-2);
   border:1px solid var(--gold);
@@ -191,7 +247,7 @@ input,textarea,select{font:inherit;}
 .version-wrap.open .version-menu{display:block;}
 .version-item{
   display:flex;justify-content:space-between;gap:12px;
-  padding:6px 10px;border-radius:4px;cursor:pointer;
+  padding:6px 10px;border-radius:var(--r-sm);cursor:pointer;
   font-size:13px;color:var(--text-dim);
 }
 .version-item:hover{background:var(--surface-2);color:var(--text);}
@@ -216,7 +272,7 @@ input,textarea,select{font:inherit;}
   color:var(--text-dim);
   border-radius:999px;
   padding:5px 13px;
-  font-size:12.5px;
+  font-size:13px;
   font-weight:600;
   font-family:var(--font-display);
   letter-spacing:.02em;
@@ -224,7 +280,7 @@ input,textarea,select{font:inherit;}
   display:flex;align-items:center;gap:6px;
 }
 .var-chip.active{
-  background:rgba(216,164,78,.14);
+  background:var(--tint);
   border-color:var(--gold);
   color:var(--gold);
 }
@@ -241,7 +297,7 @@ input,textarea,select{font:inherit;}
   border:1px solid var(--cyan);
   border-radius:999px;
   color:var(--text);
-  font-size:12.5px;
+  font-size:13px;
   font-weight:600;
   font-family:var(--font-display);
   letter-spacing:.02em;
@@ -276,10 +332,10 @@ input,textarea,select{font:inherit;}
   border:1px solid var(--border);
   color:var(--text-faint);
 }
-.comp-tier-badge.tier-S{background:var(--tier-s);color:#151a24;border-color:transparent;}
-.comp-tier-badge.tier-A{background:var(--tier-a);color:#151a24;border-color:transparent;}
-.comp-tier-badge.tier-B{background:var(--tier-b);color:#151a24;border-color:transparent;}
-.comp-tier-badge.tier-C{background:var(--tier-c);color:#151a24;border-color:transparent;}
+.comp-tier-badge.tier-S{background:var(--tier-s);color:var(--on-color);border-color:transparent;}
+.comp-tier-badge.tier-A{background:var(--tier-a);color:var(--on-color);border-color:transparent;}
+.comp-tier-badge.tier-B{background:var(--tier-b);color:var(--on-color);border-color:transparent;}
+.comp-tier-badge.tier-C{background:var(--tier-c);color:var(--on-color);border-color:transparent;}
 .comp-tier-badge.tier-X{background:var(--surface-3);color:var(--text-dim);border-color:var(--danger);}
 
 .rating-row{
@@ -294,7 +350,7 @@ input,textarea,select{font:inherit;}
 }
 .rating-scale{display:flex;align-items:center;gap:6px;}
 .rating-end{
-  font-size:10px;
+  font-size:11px;
   color:var(--text-faint);
 }
 .rating-end:first-child{width:64px;flex:none;}
@@ -304,7 +360,7 @@ input,textarea,select{font:inherit;}
   width:22px;height:22px;
   display:flex;align-items:center;justify-content:center;
   font-size:11px;font-weight:700;
-  border-radius:5px;
+  border-radius:var(--r-sm);
   border:1px solid var(--border);
   background:var(--surface-2);
   color:var(--text-faint);
@@ -312,7 +368,7 @@ input,textarea,select{font:inherit;}
   font-family:var(--font-display);
 }
 .rating-btn:hover{border-color:var(--cyan);color:var(--text);}
-.rating-btn.on{background:var(--gold);color:#151a24;border-color:transparent;}
+.rating-btn.on{background:var(--accent);color:var(--on-accent);border-color:transparent;}
 .rating-btn-x{margin-left:3px;}
 .rating-btn-x.on{background:var(--danger);color:#fff;border-color:transparent;}
 
@@ -372,27 +428,21 @@ input,textarea,select{font:inherit;}
   min-width:610px;
   margin:0 auto;
   padding:14px 0 22px;
-  background:
-    radial-gradient(ellipse 70% 60% at 50% 40%, rgba(216,164,78,.05), transparent 70%);
 }
 .hex{
   --glow:transparent;
   position:absolute;
   width:80px;height:92px;
   clip-path:polygon(50% 1%,99% 25.5%,99% 74.5%,50% 99%,1% 74.5%,1% 25.5%);
-  background:linear-gradient(165deg, var(--surface-3), var(--surface-2) 60%);
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.05),
-    inset 0 -8px 14px rgba(0,0,0,.4),
-    0 0 0 2px var(--glow),
-    0 0 16px -4px var(--glow);
+  background:var(--surface-2);
+  box-shadow:0 0 0 2px var(--glow);
   display:flex;
   align-items:center;
   justify-content:center;
   cursor:pointer;
   transition:transform .12s ease, box-shadow .12s ease, background .12s ease;
 }
-.hex:hover{background:linear-gradient(165deg, var(--surface-3), #2f3441 60%);transform:translateY(-2px);}
+.hex:hover{background:var(--surface-3);transform:translateY(-2px);}
 .hex.drag-over{--glow:var(--cyan);transform:translateY(-2px);}
 .unit-slot{position:relative;}
 .unit-avatar{
@@ -403,7 +453,6 @@ input,textarea,select{font:inherit;}
   align-items:center;justify-content:center;
   background:var(--surface-3);
   user-select:none;
-  box-shadow:inset 0 -10px 14px rgba(0,0,0,.28), inset 0 2px 0 rgba(255,255,255,.18);
   overflow:hidden;
 }
 .unit-avatar img{
@@ -420,7 +469,7 @@ input,textarea,select{font:inherit;}
 }
 .item-dot{
   width:15px;height:15px;
-  border-radius:3px;
+  border-radius:var(--r-sm);
   background:var(--surface-3);
   border:1px solid var(--border);
   overflow:hidden;
@@ -436,7 +485,7 @@ input,textarea,select{font:inherit;}
   background:var(--surface-3);
   border:1px solid var(--border);
   color:var(--text-faint);
-  font-size:10px;
+  font-size:11px;
   line-height:1;
   display:none;
   align-items:center;justify-content:center;
@@ -461,7 +510,7 @@ input,textarea,select{font:inherit;}
   position:relative;
   flex:none;
   width:64px;height:73px;
-  border-radius:8px;
+  border-radius:var(--r-ctl);
   background:var(--surface-2);
   border:1px dashed var(--border);
   display:flex;align-items:center;justify-content:center;
@@ -488,10 +537,10 @@ input,textarea,select{font:inherit;}
 .traits-list{display:flex;flex-direction:column;gap:9px;}
 .trait-row{
   display:flex;align-items:center;gap:9px;
-  font-size:12.5px;
+  font-size:13px;
   cursor:pointer;
   padding:3px 5px;margin:-3px -5px;
-  border-radius:5px;
+  border-radius:var(--r-sm);
   transition:background .1s;
 }
 .trait-row:hover{background:var(--surface-2);}
@@ -517,7 +566,7 @@ input,textarea,select{font:inherit;}
 .trait-name{color:var(--text-dim);line-height:1.3;}
 .trait-row:not(.inactive) .trait-name{color:var(--text);font-weight:600;}
 .trait-thresholds{
-  font-family:var(--font-mono);font-size:10.5px;
+  font-family:var(--font-mono);font-size:11px;
   color:var(--text-faint);letter-spacing:.02em;
   margin-top:1px;
 }
@@ -574,7 +623,7 @@ input,textarea,select{font:inherit;}
 .tier-aug-icon img{width:100%;height:100%;object-fit:cover;pointer-events:none;}
 .tier-aug:hover .tier-aug-icon{transform:translateY(-2px);border-color:var(--cyan);}
 .tier-aug-name{
-  font-size:9.5px;text-align:center;color:var(--text-dim);
+  font-size:11px;text-align:center;color:var(--text-dim);
   line-height:1.15;max-width:52px;
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
 }
@@ -624,7 +673,7 @@ input,textarea,select{font:inherit;}
 .mode-toggle{display:flex;gap:4px;background:var(--surface-2);border-radius:var(--radius);padding:3px;}
 .mode-toggle button{
   background:transparent;border:none;color:var(--text-faint);
-  padding:5px 12px;border-radius:4px;font-size:12.5px;font-weight:600;
+  padding:5px 12px;border-radius:var(--r-sm);font-size:13px;font-weight:600;
 }
 .mode-toggle button.active{background:var(--surface-3);color:var(--text);}
 
@@ -636,7 +685,7 @@ input,textarea,select{font:inherit;}
 .swatches{display:flex;flex-wrap:wrap;gap:7px;}
 .unit-swatch{
   position:relative;
-  width:48px;height:42px;border-radius:8px;
+  width:48px;height:42px;border-radius:var(--r-ctl);
   display:flex;align-items:center;justify-content:center;
   border:2px solid transparent;cursor:grab;
   transition:transform .08s;
@@ -649,7 +698,7 @@ input,textarea,select{font:inherit;}
 .unit-swatch.trait-lit{outline:2px solid var(--hl-color);outline-offset:2px;}
 .unit-swatch.trait-dimmed{opacity:.3;}
 .item-swatch{
-  width:38px;height:38px;border-radius:7px;
+  width:38px;height:38px;border-radius:var(--r-ctl);
   background:var(--surface-3);border:2px solid transparent;
   display:flex;align-items:center;justify-content:center;
   cursor:grab;
@@ -664,8 +713,8 @@ input,textarea,select{font:inherit;}
   width:100%;height:100%;
   display:flex;align-items:center;justify-content:center;
   font-family:var(--font-display);font-weight:700;
-  font-size:10px;letter-spacing:.02em;
-  color:#12141a;
+  font-size:11px;letter-spacing:.02em;
+  color:var(--on-color);
   background:var(--rarity-gold);
 }
 .aug-icon-fallback.r-silver{background:var(--rarity-silver);}
@@ -691,7 +740,7 @@ input,textarea,select{font:inherit;}
   padding:10px 12px;
   resize:vertical;
   line-height:1.6;
-  font-size:12.5px;
+  font-size:13px;
 }
 #notesArea::placeholder{color:var(--text-faint);}
 .notes-meta{
@@ -708,7 +757,7 @@ input,textarea,select{font:inherit;}
 .modal{
   background:var(--surface);
   border:1px solid var(--border);
-  border-radius:8px;
+  border-radius:var(--r-ctl);
   padding:18px;
   width:min(560px,90vw);
   max-height:80vh;
@@ -736,13 +785,14 @@ input,textarea,select{font:inherit;}
 </style>
 </head>
 <body>
+<header class="tft-bar"><a class="brand" href="http://127.0.0.1:8765/" title="回到所有工具（需要資料庫網站在跑）"><img src="http://127.0.0.1:8765/logo.png" alt="" onerror="this.remove()"><b>TFT 工具</b></a><span class="tool">筆記本</span><nav><a href="strategy.html#tier" data-tab="tier">分級</a><a href="index.html" class="on">陣容</a><a href="strategy.html#strategy" data-tab="strategy">策略紀錄</a><a href="strategy.html#mech" data-tab="mech">機制</a></nav></header>
 
 <div class="app">
 
   <div class="topbar">
     <div class="brand">
       <span class="mark"></span>
-      <h1>陣容筆記本</h1>
+      <h1>陣容</h1>
       <div class="version-wrap" id="versionWrap">
         <button type="button" class="version-pill" id="versionPill" title="切換／新增版本"></button>
         <div class="version-menu" id="versionMenu"></div>
@@ -750,7 +800,6 @@ input,textarea,select{font:inherit;}
       <span class="sub">Team Comp Notebook — Set 18 Enchanted Wilds</span>
     </div>
     <div class="top-actions">
-      <a class="btn" href="strategy.html" style="text-decoration:none">策略紀錄</a>
       <button class="btn" id="btnExport" title="第一次點會請你選存檔位置（建議選 backups 資料夾），之後每次點擊都會直接覆蓋存到同一個檔案，不會再跳視窗">存檔</button>
       <button class="btn" id="btnImport">匯入 JSON</button>
       <button class="btn" id="btnResetDemo">重置示範資料</button>
@@ -777,7 +826,6 @@ input,textarea,select{font:inherit;}
     </div>
 
     <div class="board-panel">
-      <div class="hint">把左下「單位」清單的英雄拖曳到棋盤格上放置，或直接點擊英雄讓他自動從棋盤左下往右上依序上場（滿了會排到備戰席）；棋盤/備戰席上已放置的英雄也能直接拖曳到別的格子調整站位，拖到另一個已放置的英雄上會直接交換位置，拖到空白處放開可直接移除；道具拖到已放置的英雄上掛上去。在已放置的格子上按右鍵、或再次點擊，都可以直接移除。</div>
       <div class="population-row"><span class="population-badge" id="populationBadge" title="棋盤上的人口數（遠古巨龍佔 2 人口）">人口 0</span><button class="btn small" id="btnTeamCode" title="把棋盤上目前的英雄（不看站位、最多10隻）轉成隊伍規劃器代碼，貼進遊戲「隊伍規劃器」的匯入欄就能用">複製陣容代碼</button></div>
       <div class="board-wrap"><div id="board"></div></div>
       <div class="bench-panel">
@@ -802,7 +850,8 @@ input,textarea,select{font:inherit;}
   <div class="tabbed">
     <div class="tabs">
       <button class="tab-btn active" data-tab="augments">海克斯強化</button>
-      <button class="tab-btn" data-tab="units">單位 / 道具（調整組法）</button>
+      <button class="tab-btn" data-tab="units">單位</button>
+      <button class="tab-btn" data-tab="items">道具</button>
     </div>
     <div class="tab-body">
 
@@ -822,11 +871,7 @@ input,textarea,select{font:inherit;}
 
       <div class="tab-panel" id="tab-units">
         <div class="palette-controls">
-          <div class="mode-toggle" id="paletteModeToggle">
-            <button data-mode="unit" class="active">單位</button>
-            <button data-mode="item">道具</button>
-          </div>
-          <input type="text" id="paletteSearch" placeholder="搜尋單位或道具…">
+          <input type="text" id="paletteSearch" placeholder="搜尋單位…">
           <span class="empty-note" id="selectionHint">未選取</span>
         </div>
         <div id="unitPalette"></div>
@@ -900,7 +945,7 @@ function demoState(){
         activeVariationId:'v1',
         variations:[
           {id:'v1', name:'標準站位', cells:{}, bench:{},
-           notes:'在這裡寫這個組法的重點：核心羈絆、關鍵回合、優先站位…\n\n開始：到「單位/道具」分頁把英雄拖到棋盤上，再到「海克斯強化」分頁把常拿的強化分級。'}
+           notes:'在這裡寫這個組法的重點：核心羈絆、關鍵回合、優先站位…\n\n開始：到「單位」分頁把英雄拖到棋盤上，再到「海克斯強化」分頁把常拿的強化分級。'}
         ]
       }
     ]
@@ -959,11 +1004,47 @@ function migrateRatingFormat(state){
     });
   });
 }
+/* 資料檔：從總入口（tft-comp-db 伺服器）開的時候，筆記本的內容存在 data/notebook-state.json，
+   直接改那個檔案、重新整理就會載入。打不到伺服器（雙擊 file:// 開、伺服器沒開）就只用瀏覽器的
+   localStorage，跟以前一樣。檔案優先：有檔案就以檔案為準，沒有檔案才用目前瀏覽器裡的內容建立它。 */
+const STORE_URL='/api/store/notebook';
+let storeRev=null, storeOk=false, storeTimer=null, storeConflict=false;
+async function storeLoad(){
+  if(!/^https?:$/.test(location.protocol)) return null;
+  try{
+    const r=await fetch(STORE_URL,{cache:'no-store'});
+    if(r.status===404){ storeOk=true; return {missing:true}; }
+    if(!r.ok) return null;
+    const j=await r.json();
+    storeOk=true; storeRev=j.rev;
+    return {data:j.data};
+  }catch(e){ return null; }
+}
+async function storeSend(keepalive){
+  if(!storeOk||storeConflict) return;
+  try{
+    const r=await fetch(STORE_URL,{method:'POST',keepalive:!!keepalive,body:JSON.stringify({rev:storeRev,data:state})});
+    if(r.status===409){
+      storeConflict=true;
+      alert('筆記本的資料檔在別處被改過，這個分頁後來的修改沒有存進檔案。\n請重新整理頁面，會載入檔案裡的版本。');
+    }else if(r.ok){ storeRev=(await r.json()).rev; }
+  }catch(e){}
+}
+function storePush(){
+  if(!storeOk||storeConflict) return;
+  clearTimeout(storeTimer);
+  storeTimer=setTimeout(()=>{ storeTimer=null; storeSend(false); },400);
+}
+/* 關掉分頁時還沒送出的修改，立刻送出去 */
+addEventListener('pagehide',()=>{ if(storeTimer){ clearTimeout(storeTimer); storeTimer=null; storeSend(true); } });
 async function load(){
+  let fromLocal=false;
   try{
     const raw=localStorage.getItem(STORAGE_KEY);
-    if(raw) state=JSON.parse(raw);
+    if(raw){ state=JSON.parse(raw); fromLocal=true; }
   }catch(e){}
+  const st=await storeLoad();
+  if(st && st.data) state=st.data;
   if(!state){
     try{
       const res=await fetch(encodeURI('backups/tft-comp-notebook-存檔.json'), {cache:'no-store'});
@@ -971,10 +1052,31 @@ async function load(){
     }catch(e){}
   }
   if(!state) state=demoState();
+  // 檔案還不存在：用瀏覽器裡自己存的內容建立它（不拿舊存檔或示範資料去建，免得蓋掉真正的資料）
+  const seedStore=!!(st && st.missing && fromLocal);
+  /* 網址帶 ?restore=<backups 裡的檔名> 時，用那份存檔取代目前內容（會先問一次）。
+     用在搬資料：換了網址（file:// ↔ http://）之後，瀏覽器的儲存空間是空的。 */
+  let restored=false;
+  try{
+    const want=new URLSearchParams(location.search).get('restore');
+    if(want && /^[\w.\-]+\.json$/.test(want)){
+      const res=await fetch('backups/'+encodeURIComponent(want), {cache:'no-store'});
+      if(res.ok){
+        const incoming=await res.json();
+        if(confirm('要用「'+want+'」取代目前筆記本裡的內容嗎？（目前的內容會被蓋掉）')){
+          state=incoming; restored=true;
+        }
+      }
+      history.replaceState(null,'',location.pathname);
+    }
+  }catch(e){}
   migrateState(state);
+  if(restored) save();
+  else if(seedStore) storeSend(false);
 }
 function save(){
   try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){}
+  storePush();
 }
 function activeVersion(){
   return state.versions.find(v=>v.id===state.activeVersionId) || state.versions[state.versions.length-1];
@@ -1955,16 +2057,14 @@ document.querySelectorAll('.tab-btn').forEach(btn=>{
     document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
     document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
     btn.classList.add('active');
-    document.getElementById('tab-'+btn.dataset.tab).classList.add('active');
-    currentTab=btn.dataset.tab;
-  };
-});
-document.querySelectorAll('#paletteModeToggle button').forEach(btn=>{
-  btn.onclick=()=>{
-    document.querySelectorAll('#paletteModeToggle button').forEach(b=>b.classList.remove('active'));
-    btn.classList.add('active');
-    paletteMode=btn.dataset.mode;
-    renderPalette();
+    const tab=btn.dataset.tab;   // augments | units | items
+    document.getElementById(tab==='items' ? 'tab-units' : 'tab-'+tab).classList.add('active');
+    currentTab=tab;
+    if(tab==='units' || tab==='items'){
+      paletteMode = tab==='items' ? 'item' : 'unit';
+      document.getElementById('paletteSearch').placeholder = tab==='items' ? '搜尋道具…' : '搜尋單位…';
+      renderPalette();
+    }
   };
 });
 document.querySelectorAll('#rarityToggle button').forEach(btn=>{

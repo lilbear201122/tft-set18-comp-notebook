@@ -5,33 +5,139 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>策略紀錄</title>
 <style>
+/* ===== TFT 工具共用外觀 v1｜安靜版型 + 鮮明配色 =====
+   正本在 Z:\tft\theme\tft-theme.css。各工具裡的是副本，要改先改正本再跑 Z:\tft\theme\apply_theme.py。
+   配色來自巴豆龍介面準則的 vivid（Z:\life-tools\design\palettes\vivid.css，複製過來的，不跟著它變）。 */
+:root {
+  color-scheme: light;
+  --bg: #F4F1EA; --card: #FFFFFF; --sunk: #E8E3D8;
+  --ink: #14171F; --ink2: #4A5160; --muted: #6E7686;
+  --frame: #DAD5C8; --border: rgba(20,23,31,.16); --press: rgba(20,23,31,.06);
+  --grid: #E7E2D6; --axis: #C9C3B4;
+  --accent: #4C4FEF; --on-accent: #FFFFFF; --accent-ink: #3336C4; --tint: #E3E4FD;
+  --pop: #FF8A5B; --pop-tint: #FFE9DF; --pop-ink: #A8431C;
+  --good: #2FBF86; --good-ink: #136B48;
+  --warn: #FFB020; --warn-ink: #8A5A00;
+  --crit: #E5484D; --crit-ink: #B3262B; --crit-tint: #FDD9DA;
+  --s1: #FF7A59; --s2: #3D8BFD; --s3: #9B6BFF; --s4: #1DB98A; --s5: #FFB020; --s6: #8CC63F; --s7: #E86AA6; --s8: #9AA1AE;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0D0F14; --card: #161A22; --sunk: #0A0C10;
+    --ink: #F2F4F8; --ink2: #B4BBC8; --muted: #8D96A6;
+    --frame: #2A303B; --border: rgba(242,244,248,.18); --press: rgba(242,244,248,.08);
+    --grid: #222833; --axis: #38404D;
+    --accent: #8087FF; --on-accent: #0D0F14; --accent-ink: #C9CCFF; --tint: #272B52;
+    --pop: #FF9A70; --pop-tint: #3A241C; --pop-ink: #FFC2A8;
+    --good: #3FD197; --good-ink: #7BE8BD;
+    --warn: #FFC24D; --warn-ink: #FFDB8A;
+    --crit: #FF6B70; --crit-ink: #FF9A9D; --crit-tint: #4A2022;
+    --s1: #FF8A6B; --s2: #5E9CFF; --s3: #AD85FF; --s4: #34CFA0; --s5: #FFC24D; --s6: #9FD45A; --s7: #F07DB3; --s8: #8B93A3;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0D0F14; --card: #161A22; --sunk: #0A0C10;
+  --ink: #F2F4F8; --ink2: #B4BBC8; --muted: #8D96A6;
+  --frame: #2A303B; --border: rgba(242,244,248,.18); --press: rgba(242,244,248,.08);
+  --grid: #222833; --axis: #38404D;
+  --accent: #8087FF; --on-accent: #0D0F14; --accent-ink: #C9CCFF; --tint: #272B52;
+  --pop: #FF9A70; --pop-tint: #3A241C; --pop-ink: #FFC2A8;
+  --good: #3FD197; --good-ink: #7BE8BD;
+  --warn: #FFC24D; --warn-ink: #FFDB8A;
+  --crit: #FF6B70; --crit-ink: #FF9A9D; --crit-tint: #4A2022;
+  --s1: #FF8A6B; --s2: #5E9CFF; --s3: #AD85FF; --s4: #34CFA0; --s5: #FFC24D; --s6: #9FD45A; --s7: #F07DB3; --s8: #8B93A3;
+}
+/* 共用的形狀與字：安靜版型（細線、沒有陰影、圓角 12／20），字用系統字 */
+:root {
+  --bw: 1px;
+  --r-sm: 6px; --r-ctl: 12px; --r-card: 16px; --r-pill: 999px;   /* 圓角只有這四種 */
+  --on-color: #14161c;   /* 放在亮色底（階級色、分類色）上的深色字 */
+  --font-ui: system-ui, -apple-system, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-mono: ui-monospace, Consolas, "JetBrains Mono", monospace;
+  /* 遊戲相關的顏色（海克斯階級、英雄費用、羈絆階級）一律用聯盟戰棋原本的配色，不跟著介面配色變 */
+  --cost1: #8b93a3; --cost2: #4fae6b; --cost3: #4ea3e8; --cost4: #a870e8; --cost5: #d8a44e;
+  --g-silver: #c7d1d9; --g-gold: #f0c04d; --g-prism: #d17ee0;
+}
+
+body { margin: 0; }
+/* 有沒有捲軸都留著捲軸的位置，不然換頁的時候內容會左右跳 7～15px */
+html { scrollbar-gutter: stable; }
+
+/* 三個工具共用的頂端：logo＋「TFT 工具」（連回總入口）｜目前的工具名｜該工具自己的分頁 */
+/* 頂端列的內容要跟頁面內容對齊：預設 1400px；某頁內容區不是這個寬度才在該頁設 --page-max */
+.tft-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; min-height: 56px; padding: 8px max(20px, calc((100% - var(--page-max, 1400px)) / 2 + 20px));
+  background: var(--card); border-bottom: var(--bw) solid var(--border); font-family: var(--font-ui); }
+.tft-bar a { text-decoration: none; }
+.tft-bar .brand { display: flex; align-items: center; gap: 9px; color: var(--ink); }
+.tft-bar .brand img { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--accent); object-fit: cover; }
+.tft-bar .brand b { font-size: 18px; font-weight: 700; letter-spacing: .01em; }
+.tft-bar .brand:hover b { color: var(--accent-ink); }
+.tft-bar .tool { padding-left: 12px; border-left: var(--bw) solid var(--border); color: var(--accent-ink);
+  font-size: 18px; font-weight: 700; line-height: 1.2; letter-spacing: .01em; }
+.tft-bar .spacer { flex: 1; }
+.tft-bar nav { display: flex; gap: 2px; }
+.tft-bar nav a { padding: 5px 12px; border-radius: var(--r-ctl); color: var(--ink2); font-size: 14px; font-weight: 600; line-height: 1.2; }
+.tft-bar nav a:hover { color: var(--ink); background: var(--press); }
+.tft-bar nav a.on { background: var(--tint); color: var(--accent-ink); }
+/* 下拉選單展開的清單：原生清單不認半透明的底，沒指定的話會變成白底淺字，看不到 */
+select option, select optgroup { background-color: var(--card); color: var(--ink); }
+/* 頁面標題列（頂端列下面那一行）：六角形標記＋標題＋（版本標籤）＋副標，右邊放動作按鈕。
+   結構一樣的頁面一律用這個，不要各自寫。內容容器一律 max-width 1400px、左右各 20px（頂端列也是）。 */
+.topbar { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding-bottom: 14px;
+  border-bottom: 1px solid var(--grid); }
+/* 每一格都預留固定的位置，標題幾個字、版本名多長、副標多長，後面的東西都不會跟著移動：
+   標題最多約 7 個字、版本標籤最長約 176px、副標放不下就省略 */
+.topbar .brand { display: flex; align-items: center; gap: 10px; height: 36px; flex: 1; min-width: 0; }
+.topbar .brand .mark { width: 26px; height: 26px; background: var(--accent); display: inline-block; flex: none;
+  clip-path: polygon(50% 1%, 99% 25.5%, 99% 74.5%, 50% 99%, 1% 74.5%, 1% 25.5%); }
+.topbar .brand h1 { font-size: 20px; font-weight: 700; letter-spacing: .02em; margin: 0; min-width: 7em;
+  line-height: 30px; white-space: nowrap; flex: none; }
+.topbar .brand .version-wrap { min-width: 176px; flex: none; }
+.topbar .brand .sub { color: var(--muted); font-size: 12px; line-height: 18px; font-family: var(--font-ui);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.topbar .top-actions { display: flex; gap: 8px; flex: none; }
+.topbar .top-actions .btn { height: 36px; }
+/* ===== 共用外觀到這裡結束 ===== */
+/* 配色、形狀、字、頂端列來自共用外觀（<style> 最前面那一段，正本在 Z:\tft\theme）。
+   下面是這一頁自己的名字對到共用外觀的名字。 */
 :root{
-  --bg:#14161c; --surface:#1c1f28; --surface-2:#242833; --surface-3:#2c313d;
-  --border:#333a4a; --border-soft:#282c37;
-  --text:#e9ebf0; --text-dim:#8f96a8; --text-faint:#5b6274;
-  --gold:#d8a44e; --cyan:#6fb8c9; --green:#8fd17a; --danger:#e2645f;
-  --radius:6px;
+  --surface:var(--card); --surface-2:var(--press); --surface-3:var(--tint);
+  --border-soft:var(--grid);
+  --text:var(--ink); --text-dim:var(--ink2); --text-faint:var(--muted);
+  --gold:var(--accent); --cyan:var(--accent-ink); --green:var(--good); --danger:var(--crit);
+  --radius:var(--r-ctl);
 }
 *{box-sizing:border-box;}
 [hidden]{display:none !important;}
 body{background:var(--bg);color:var(--text);margin:0;min-height:100vh;
-  font:13px/1.55 "Microsoft JhengHei","PingFang TC",system-ui,sans-serif;}
+  font:13px/1.55 var(--font-ui);}
 button,input,textarea,select{font:inherit;color:inherit;}
 button{cursor:pointer;}
-.app{max-width:1200px;margin:0 auto;padding:16px 20px 60px;display:flex;flex-direction:column;gap:14px;}
+.app{max-width:1400px;margin:0 auto;padding:16px 20px 60px;display:flex;flex-direction:column;gap:14px;}
 
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
-  padding-bottom:12px;border-bottom:1px solid var(--border-soft);}
-.topbar h1{font-size:20px;margin:0;}
-.topbar a{color:var(--text-dim);text-decoration:none;font-size:12px;}
-.topbar a:hover{color:var(--text);}
+/* top bar 的樣式在共用外觀（頁面標題列） */
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
 
-.btn{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius);
-  padding:5px 11px;font-size:12px;font-weight:600;}
+.btn{
+  background:var(--surface-2);
+  border:1px solid var(--border);
+  color:var(--text);
+  border-radius:var(--radius);
+  padding:7px 13px;
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:.02em;
+  transition:border-color .12s, background .12s;
+}
 .btn:hover{border-color:var(--text-faint);background:var(--surface-3);}
-.btn.primary{background:linear-gradient(135deg,var(--gold),#b9863a);border-color:transparent;color:#1c1300;}
+.btn.primary{background:var(--accent);border-color:transparent;color:var(--on-accent);}
+.btn.primary:hover{filter:brightness(1.08);}
 .btn.danger{color:var(--danger);}
+.btn.danger:hover{border-color:var(--danger);}
+.btn.small{padding:4px 9px;font-size:12px;}
+.btn.ghost{background:transparent;}
 .btn:focus-visible,.chip:focus-visible{outline:2px solid var(--cyan);outline-offset:1px;}
 input[type=text],textarea,select{background:var(--surface);border:1px solid var(--border);
   border-radius:var(--radius);padding:6px 9px;width:100%;}
@@ -44,10 +150,10 @@ select{width:auto;}
   padding:12px;display:flex;flex-direction:column;gap:12px;position:sticky;top:12px;}
 .side h3{margin:0 0 6px;font-size:12px;color:var(--text-dim);font-weight:600;}
 .chips{display:flex;flex-wrap:wrap;gap:6px;}
-.chip{background:var(--surface-2);border:1px solid var(--border);border-radius:99px;
+.chip{background:var(--surface-2);border:1px solid var(--border);border-radius:999px;
   padding:2px 10px;font-size:12px;}
 .chip:hover{border-color:var(--text-faint);}
-.chip.on{background:var(--gold);border-color:var(--gold);color:#1c1300;font-weight:600;}
+.chip.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600;}
 .chip.tag{font-size:11px;padding:1px 8px;}
 .chip.dim{border-color:var(--c);color:var(--c);}
 .chip.dim.on{background:var(--c);color:#14161c;font-weight:600;}
@@ -60,11 +166,11 @@ select{width:auto;}
 .card.s2{border-left-color:var(--green);}
 .card .head{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;}
 .card .title{font-size:15px;font-weight:700;margin:0;}
-.card .body{white-space:pre-wrap;color:#d4d8e2;}
+.card .body{white-space:pre-wrap;color:var(--ink);}
 .card .meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
 .card .foot{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
   color:var(--text-faint);font-size:11px;}
-.status{border-radius:99px;padding:2px 10px;font-size:12px;font-weight:600;border:1px solid var(--border);
+.status{border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;border:1px solid var(--border);
   background:var(--surface-2);}
 .s0 .status{color:var(--text-dim);}
 .s1 .status{color:var(--cyan);border-color:var(--cyan);}
@@ -76,33 +182,46 @@ select{width:auto;}
 .tagedit .chip{cursor:pointer;}
 .tagedit input{width:140px;}
 .field-label{font-size:11px;color:var(--text-dim);margin:0 0 3px;}
+/* 版本標籤：互動和筆記本一樣（點開選單：切換版本、＋ 新版本、改名、刪除） */
+.version-wrap{position:relative;display:inline-flex;align-self:center;}
+.version-pill{background:transparent;border:1px solid var(--border);color:var(--gold);border-radius:999px;
+  padding:2px 10px;font:600 12px var(--font-ui);letter-spacing:.03em;cursor:pointer;}
+.version-pill:hover,.version-wrap.open .version-pill{border-color:var(--gold);}
+.version-pill::after{content:' ▾';color:var(--text-faint);font-size:11px;}
+.version-name-edit{background:var(--surface-2);border:1px solid var(--gold);color:var(--text);border-radius:999px;
+  padding:2px 10px;font:600 12px var(--font-ui);width:160px;outline:none;}
+.version-menu{display:none;position:absolute;top:calc(100% + 6px);left:0;z-index:50;min-width:230px;
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  box-shadow:0 8px 24px rgba(0,0,0,.45);padding:4px;}
+.version-wrap.open .version-menu{display:block;}
+.version-item{display:flex;justify-content:space-between;gap:12px;padding:6px 10px;border-radius:var(--r-sm);cursor:pointer;
+  font-size:13px;color:var(--text-dim);}
+.version-item:hover{background:var(--surface-2);color:var(--text);}
+.version-item.active{color:var(--gold);}
+.version-item .count{color:var(--text-faint);font-size:11px;}
+.version-actions{display:flex;gap:4px;border-top:1px solid var(--border-soft);margin-top:4px;padding-top:4px;}
+.version-actions .btn{flex:1;white-space:nowrap;}
+.version-actions .hint{padding:4px 8px;font-size:11px;color:var(--text-faint);}
 </style>
 </head>
 <body>
+<header class="tft-bar"><a class="brand" href="http://127.0.0.1:8765/" title="回到所有工具（需要資料庫網站在跑）"><img src="http://127.0.0.1:8765/logo.png" alt="" onerror="this.remove()"><b>TFT 工具</b></a><span class="tool">筆記本</span><nav><a href="strategy.html#tier" data-tab="tier">分級</a><a href="index.html">陣容</a><a href="strategy.html#strategy" data-tab="strategy" class="on">策略紀錄</a><a href="strategy.html#mech" data-tab="mech">機制</a></nav></header>
 <div class="app">
   <div class="topbar">
-    <div class="row">
+    <div class="brand">
+      <span class="mark"></span>
       <h1>策略紀錄</h1>
-      <span class="row" id="verBox"><select id="verSel" aria-label="版本"></select>
-      <button class="btn" id="verNew">＋ 新版本</button></span>
-      <span id="verForm" class="row" hidden>
-        <input type="text" id="verName" placeholder="新版本名稱，例如 18.5" style="width:170px">
-        <button class="btn primary" id="verOk">建立（複製全部卡片）</button>
-        <button class="btn ghost" id="verCancel">取消</button>
+      <span class="version-wrap" id="versionWrap">
+        <button type="button" class="version-pill" id="versionPill" title="切換／新增版本"></button>
+        <div class="version-menu" id="versionMenu"></div>
       </span>
+      <span class="sub">Strategy Notes — Set 18 Enchanted Wilds</span>
     </div>
-    <div class="row">
-      <a href="index.html">← 陣容筆記本</a>
+    <div class="top-actions">
       <button class="btn" id="exportBtn">匯出</button>
       <button class="btn" id="importBtn">匯入</button>
       <input type="file" id="importFile" accept=".json" hidden>
     </div>
-  </div>
-
-  <div class="row" id="tabs">
-    <button class="btn primary" data-tab="strategy" type="button">策略卡</button>
-    <button class="btn" data-tab="tier" type="button">陣容 tier</button>
-    <button class="btn" data-tab="mech" type="button">機制</button>
   </div>
 
   <div id="mechView" hidden></div>
@@ -163,7 +282,7 @@ function augById(id){ return AUGS.find(a=>a.id===id); }
 function augName(id){ const a=augById(id); return a?a.name:id; }
 fetch('data/augments.final.json').then(r=>r.json()).then(j=>{AUGS=j;render();}).catch(()=>{});
 function uid(){return Math.random().toString(36).slice(2,9);}
-function today(){return new Date().toISOString().slice(0,10);}
+function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 /* 維度跟選項以賽季為單位，直接改這裡（跟 Claude 口頭說就會幫你改），頁面上不提供編輯。
    卡片上另外手打的標籤會落在「其他標籤」。 */
 const SEASON='Set 18';
@@ -197,7 +316,38 @@ function load(){
   if(!s.versions.find(v=>v.id===s.current)) s.current=s.versions[s.versions.length-1].id;
   return s;
 }
-function save(){ try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){} }
+/* 資料檔：從總入口（tft-comp-db 伺服器）開的時候，內容存在 data/strategy-state.json，直接改那個檔案、
+   重新整理就會載入。打不到伺服器（雙擊 file:// 開）就只用瀏覽器的 localStorage。檔案優先。 */
+const STORE_URL='/api/store/strategy';
+let storeRev=null, storeOk=false, storeTimer=null, storeConflict=false;
+async function storeLoad(){
+  if(!/^https?:$/.test(location.protocol)) return null;
+  try{
+    const r=await fetch(STORE_URL,{cache:'no-store'});
+    if(r.status===404){ storeOk=true; return {missing:true}; }
+    if(!r.ok) return null;
+    const j=await r.json();
+    storeOk=true; storeRev=j.rev;
+    return {data:j.data};
+  }catch(e){ return null; }
+}
+async function storeSend(keepalive){
+  if(!storeOk||storeConflict) return;
+  try{
+    const r=await fetch(STORE_URL,{method:'POST',keepalive:!!keepalive,body:JSON.stringify({rev:storeRev,data:state})});
+    if(r.status===409){
+      storeConflict=true;
+      alert('策略紀錄的資料檔在別處被改過，這個分頁後來的修改沒有存進檔案。\n請重新整理頁面，會載入檔案裡的版本。');
+    }else if(r.ok){ storeRev=(await r.json()).rev; }
+  }catch(e){}
+}
+function storePush(){
+  if(!storeOk||storeConflict) return;
+  clearTimeout(storeTimer);
+  storeTimer=setTimeout(()=>{ storeTimer=null; storeSend(false); },400);
+}
+addEventListener('pagehide',()=>{ if(storeTimer){ clearTimeout(storeTimer); storeTimer=null; storeSend(true); } });
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){} storePush(); }
 function ver(){ return state.versions.find(v=>v.id===state.current); }
 
 function el(tag,props,...kids){
@@ -403,16 +553,82 @@ function editCard(c){
 }
 
 /* ---------- version bar ---------- */
-function renderVer(){
-  const sel=document.getElementById('verSel'); sel.textContent='';
-  state.versions.forEach(v=>{
-    const o=el('option',{value:v.id,text:v.name+'（'+v.cards.length+'）'});
-    if(v.id===state.current) o.selected=true;
-    sel.append(o);
+/* ---------- 版本：跟筆記本共用 ----------
+   版本清單、名字、目前選哪一個都以筆記本為準；在這裡切換，筆記本也會跟著切。
+   版本的新增、改名、刪除在筆記本做。 */
+let nbBook=null, nbRev=null;   // 筆記本的資料（只用版本清單和目前選的版本）
+async function loadNbBook(){
+  nbBook=null; nbRev=null;
+  if(/^https?:$/.test(location.protocol)){
+    try{ const r=await fetch('/api/store/notebook',{cache:'no-store'}); if(r.ok){ const j=await r.json(); nbBook=j.data; nbRev=j.rev; } }catch(e){}
+  }
+  if(!nbBook){ try{ const raw=localStorage.getItem('tftCompNotebookV3'); if(raw) nbBook=JSON.parse(raw); }catch(e){} }
+  return nbBook;
+}
+function nbVersions(){ return nbBook && Array.isArray(nbBook.versions) && nbBook.versions.length ? nbBook.versions : null; }
+/* 讓策略紀錄的版本跟筆記本一一對上。回傳有沒有改動 */
+function linkVersions(){
+  const nv=nbVersions(); if(!nv) return false;   // 讀不到筆記本：維持原樣
+  let changed=false;
+  // 舊資料：策略紀錄自己的版本（id 不同）用名字對到筆記本的版本，改成同一個 id
+  state.versions.forEach(sv=>{
+    if(nv.some(n=>n.id===sv.id)) return;
+    const hit=nv.find(n=>!state.versions.some(x=>x.id===n.id) && (n.name===sv.name || n.name.startsWith(sv.name+' ')));
+    if(hit){ if(state.current===sv.id) state.current=hit.id; sv.id=hit.id; changed=true; }
   });
+  let prev=null;
+  nv.forEach(n=>{
+    let sv=state.versions.find(v=>v.id===n.id);
+    if(!sv){   // 筆記本多了新版本：複製上一版的卡片（狀態歸零、標承襲）
+      const cards=prev?prev.cards.map(c=>({...c,id:uid(),tags:c.tags.slice(),augs:(c.augs||[]).slice(),status:0,carried:true})):[];
+      sv={id:n.id,name:n.name,cards}; state.versions.push(sv); changed=true;
+    }
+    if(sv.name!==n.name){ sv.name=n.name; changed=true; }
+    prev=sv;
+  });
+  const want=nbBook.activeVersionId;
+  if(want && state.current!==want && state.versions.some(v=>v.id===want)){ state.current=want; changed=true; }
+  if(!state.versions.find(v=>v.id===state.current)){ state.current=state.versions[state.versions.length-1].id; changed=true; }
+  return changed;
+}
+async function switchVersion(id){
+  state.current=id; editingId=null; filter.tags.clear(); filter.augs.clear(); save(); render();
+  if(!nbBook) return;
+  nbBook.activeVersionId=id;
+  try{ localStorage.setItem('tftCompNotebookV3',JSON.stringify(nbBook)); }catch(e){}
+  if(nbRev===null) return;
+  // 筆記本的資料檔：只改「目前選哪個版本」。檔案在別處被改過（409）就重新讀一次再改，不蓋掉別的內容
+  try{
+    for(let i=0;i<2;i++){
+      const r=await fetch('/api/store/notebook',{method:'POST',body:JSON.stringify({rev:nbRev,data:nbBook})});
+      if(r.ok){ nbRev=(await r.json()).rev; return; }
+      if(r.status!==409) return;
+      const g=await fetch('/api/store/notebook',{cache:'no-store'}); if(!g.ok) return;
+      const j=await g.json(); nbBook=j.data; nbRev=j.rev; nbBook.activeVersionId=id;
+    }
+  }catch(e){}
+}
+const versionWrap=document.getElementById('versionWrap');
+function closeVersionMenu(){ versionWrap.classList.remove('open'); }
+function renderVer(){
+  const cur=ver();
+  const pill=document.getElementById('versionPill');
+  pill.textContent=cur.name; pill.style.display='';
+  const menu=document.getElementById('versionMenu'); menu.textContent='';
+  const nv=nbVersions();
+  // 清單順序跟筆記本一樣，新的在上面；讀不到筆記本時退回只列自己的版本
+  const list=(nv?nv.map(n=>state.versions.find(v=>v.id===n.id)).filter(Boolean):state.versions).slice().reverse();
+  list.forEach(v=>{
+    const row=el('div',{class:'version-item'+(v===cur?' active':'')},
+      el('span',{text:v.name}), el('span',{class:'count',text:v.cards.length+' 張卡'}));
+    row.onclick=()=>{ closeVersionMenu(); if(v!==cur) switchVersion(v.id); };
+    menu.append(row);
+  });
+  menu.append(el('div',{class:'version-actions'},
+    el('span',{class:'hint',text:'版本在筆記本新增、改名、刪除；這裡切換，筆記本也會跟著切。'})));
 }
 
-/* ---------- 陣容 tier（讀陣容筆記本的資料，唯讀）---------- */
+/* ---------- 分級（讀筆記本的資料，唯讀）---------- */
 /* 評級公式抄自 index.html 的 COMP_RATING_DIMS / computeCompTier；那邊改了這裡要跟著改 */
 const RATING_DIMS=[
   {key:'ceiling',weight:4.5,max:5,invert:false},
@@ -436,6 +652,9 @@ function compTier(comp){
 let notebookState=null, tierLoaded=false;
 async function loadNotebook(){
   try{ const raw=localStorage.getItem('tftCompNotebookV3'); if(raw) notebookState=JSON.parse(raw); }catch(e){}
+  if(/^https?:$/.test(location.protocol)){
+    try{ const r=await fetch('/api/store/notebook',{cache:'no-store'}); if(r.ok) notebookState=(await r.json()).data; }catch(e){}
+  }
   if(!notebookState){
     try{ const r=await fetch(encodeURI('backups/tft-comp-notebook-存檔.json'),{cache:'no-store'});
       if(r.ok) notebookState=await r.json(); }catch(e){}
@@ -446,7 +665,7 @@ function renderTier(){
   const info=document.getElementById('tierInfo'), tbl=document.getElementById('tierTable');
   tbl.textContent='';
   if(!tierLoaded){ info.textContent='讀取中…'; return; }
-  if(!notebookState){ info.textContent='讀不到陣容筆記本的資料（要先在陣容筆記本存過，或透過網址開啟）。'; return; }
+  if(!notebookState){ info.textContent='讀不到筆記本的資料（要先在筆記本存過，或透過網址開啟）。'; return; }
   let comps=notebookState.compositions;
   let vname='';
   if(Array.isArray(notebookState.versions)){
@@ -454,7 +673,7 @@ function renderTier(){
       ||notebookState.versions[notebookState.versions.length-1];
     comps=v.compositions; vname=v.name;
   }
-  info.textContent='資料來自陣容筆記本'+(vname?'（版本：'+vname+'）':'')+'，唯讀。要改評分請到陣容筆記本。';
+  info.textContent='資料來自筆記本'+(vname?'（版本：'+vname+'）':'')+'，唯讀。要改評分請到筆記本。';
   const groups={S:[],A:[],B:[],C:[],X:[],'未評分':[]};
   (comps||[]).forEach(c=>{ groups[compTier(c)||'未評分'].push(c); });
   const colors={S:'#ff7e83',A:'#ffbf7f',B:'#ffdf80',C:'#cccccc',X:'#d17ee0','未評分':'#5b6274'};
@@ -470,7 +689,7 @@ function renderTier(){
         el('div',{style:'font-weight:700;margin-bottom:4px',text:c.name}),
         el('div',{style:'display:flex;gap:2px;flex-wrap:wrap'},
           champs.map(id=>el('img',{src:'assets/champions/'+id+'.png',width:'26',height:'26',alt:id,title:id,
-            style:'border-radius:4px;background:var(--surface)'}))));
+            style:'border-radius:var(--r-sm);background:var(--surface)'}))));
       body.append(box);
     });
     row.append(body); tbl.append(row);
@@ -513,6 +732,12 @@ const MECH=[
     ['3','一般開','6 件 57%／7 件 43%','6.4'],
     ['4','多裝開','7 件 61%／8 件 39%','7.4'],
     ['5','多裝開','8 件 63%／9 件 37%','8.4']]},
+  {h:'4-2 選海克斯：件數奇偶 → 最後是偶數的機率',
+   note:'推論：兩個散件合成一件，所以想讓最後是偶數。4-2 之後會再進來「4-4 選秀 1 個＋stage 4 野怪」，野怪掉 3 或 5 個（奇數）合計 58%，加上選秀 1 個＝多進來偶數個，所以奇偶多半維持不變。結論：4-2 拿完是偶數比較好（68% vs 43%）；奇數時補一個散件湊偶數合理。只算野怪晶球＋選秀，不含海克斯／商店／鐵砧給的組件。',
+   head:['4-2 拿完時件數','機率','最後偶數','最後奇數'],
+   rows:[
+    ['偶數','49%','68%','32%'],
+    ['奇數','51%','43%','57%']]},
  ]},
 ];
 function renderMech(){
@@ -536,33 +761,17 @@ function showTab(t){
   document.getElementById('strategyView').hidden=t!=='strategy';
   document.getElementById('tierView').hidden=t!=='tier';
   document.getElementById('mechView').hidden=t!=='mech';
-  document.getElementById('verBox').hidden=t!=='strategy';
-  document.querySelectorAll('#tabs .btn').forEach(b=>b.classList.toggle('primary',b.dataset.tab===t));
+  document.querySelector('.topbar h1').textContent={strategy:'策略紀錄',tier:'分級',mech:'機制'}[t]||'策略紀錄';
   if(t==='mech') renderMech();
   if(t==='tier'){ renderTier(); if(!tierLoaded) loadNotebook().then(renderTier); }
 }
-document.querySelectorAll('#tabs .btn').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
 
 function render(){ renderVer(); renderSide(); renderCards(); }
 
 /* ---------- wiring ---------- */
-document.getElementById('verSel').onchange=e=>{
-  state.current=e.target.value; editingId=null; filter.tags.clear(); filter.augs.clear(); save(); render();
-};
-const verForm=document.getElementById('verForm'), verName=document.getElementById('verName');
-document.getElementById('verNew').onclick=()=>{ verForm.hidden=false; verName.focus(); };
-document.getElementById('verCancel').onclick=()=>{ verForm.hidden=true; verName.value=''; };
-function makeVersion(){
-  const name=verName.value.trim(); if(!name) return;
-  const cur=ver();
-  const copy=cur.cards.map(c=>({...c,id:uid(),tags:c.tags.slice(),augs:(c.augs||[]).slice(),status:0,carried:true}));
-  const v={id:uid(),name,cards:copy};
-  state.versions.push(v); state.current=v.id;
-  verForm.hidden=true; verName.value=''; editingId=null; filter.tags.clear();
-  save(); render();
-}
-document.getElementById('verOk').onclick=makeVersion;
-verName.onkeydown=e=>{ if(e.key==='Enter') makeVersion(); };
+document.getElementById('versionPill').onclick=e=>{ e.stopPropagation(); versionWrap.classList.toggle('open'); };
+document.addEventListener('click',e=>{ if(!versionWrap.contains(e.target)) closeVersionMenu(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeVersionMenu(); });
 
 document.getElementById('q').oninput=e=>{ filter.q=e.target.value; renderCards(); };
 document.getElementById('sortSel').onchange=e=>{ filter.sort=e.target.value; renderCards(); };
@@ -603,25 +812,42 @@ function applySeed(seed){
     if(state.removedSeed.includes(sc.id)) return;
     const old=state.versions.flatMap(v=>v.cards).find(c=>c.id===sc.id);
     if(old){
-      /* 種子檔改過（updated 比較新）就同步內容，狀態與你之後的修改不動 */
-      if((sc.updated||'')>(old.updated||'')){
+      /* 種子檔改過才同步內容：比的是「這張卡上次同步到的種子日期」(seedSynced)，不是卡片自己的修改日期，
+         不然使用者改過卡片之後，重新整理就會被種子檔蓋回去。狀態與你之後的修改不動。 */
+      if(old.seedSynced===undefined){ old.seedSynced=sc.updated||''; changed=true; return; }
+      if((sc.updated||'')>old.seedSynced){
         old.title=sc.title; old.body=sc.body;
         if(sc.tags) old.tags=sc.tags;
         if(sc.augs) old.augs=sc.augs;
-        old.updated=sc.updated; changed=true;
+        old.seedSynced=sc.updated; old.updated=sc.updated; changed=true;
       }
       return;
     }
-    const v=state.versions.find(v=>v.name===sc.version)||ver();
+    const v=state.versions.find(v=>v.name===sc.version||v.name.startsWith(sc.version+' '))||ver();
     const {version,...card}=sc;
-    v.cards.unshift({tags:[],augs:[],status:0,carried:false,...card});
+    v.cards.unshift({tags:[],augs:[],status:0,carried:false,...card,seedSynced:sc.updated||''});
     changed=true;
   });
   if(changed){ save(); render(); }
 }
-fetch('strategy-seed.json',{cache:'no-store'}).then(r=>r.json()).then(applySeed).catch(()=>{});
-
+const hadLocal=!!localStorage.getItem(KEY);   // 只有瀏覽器自己存過才拿來建立資料檔
 render();
+/* 分頁（策略紀錄／分級／機制）由頂端列切換，網址的 # 決定目前是哪一個 */
+function tabFromHash(){ const h=location.hash.slice(1); return h==='tier'||h==='mech'?h:'strategy'; }
+function syncBar(t){ document.querySelectorAll('.tft-bar nav a[data-tab]').forEach(a=>a.classList.toggle('on',a.dataset.tab===t)); }
+addEventListener('hashchange',()=>{ const t=tabFromHash(); showTab(t); syncBar(t); });
+{ const t=tabFromHash(); showTab(t); syncBar(t); }
+storeLoad().then(st=>{
+  if(st && st.data){            // 有資料檔：以檔案為準
+    try{localStorage.setItem(KEY,JSON.stringify(st.data));}catch(e){}
+    state=load(); editingId=null; render();
+  }else if(st && st.missing && hadLocal){   // 還沒有資料檔：用目前瀏覽器裡的內容建立
+    storeSend(false);
+  }
+}).then(loadNbBook).then(()=>{
+  if(linkVersions()) save();
+  editingId=null; render();
+}).then(()=>fetch('strategy-seed.json',{cache:'no-store'})).then(r=>r.json()).then(applySeed).catch(()=>{});
 })();
 </script>
 </body>
