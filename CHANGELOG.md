@@ -1,5 +1,13 @@
 # 變更紀錄
 
+## 2026-10-16：strategy.html 同樣拆檔
+
+- 854 行的 `strategy.html` 拆成 `strategy.html`（結構，77 行）、`strategy.css`、`js/strategy/` 底下 7 個檔案
+  （`core`、`list`、`cards`、`versions`、`tier`、`mech`、`boot`，每個 70～120 行）。內容不變，拿掉最外層 IIFE。
+- 驗證：用舊版跟新版分別載入 `#strategy`／`#tier`／`#mech` 三個分頁，頁面文字長度、卡片數、頂端分頁高亮
+  完全相同，主控台沒有錯誤。
+- 共用外觀改貼進 `strategy.css`：`python theme/apply_theme.py tft-comp-notebook/strategy.css`。
+
 ## 2026-10-16：陣容代碼表改成自動同步
 
 - `js/data.js` 的 `TEAM_CODE_SET_ID`／`TEAM_CODE_HEX` 不再手動貼：正本是 `陣容代碼工具/champion_teamplanner.json`，

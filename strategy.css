@@ -1,0 +1,197 @@
+/* ===== TFT 工具共用外觀 v1｜安靜版型 + 鮮明配色 =====
+   正本在 Z:\tft\theme\tft-theme.css。各工具裡的是副本，要改先改正本再跑 Z:\tft\theme\apply_theme.py。
+   配色來自巴豆龍介面準則的 vivid（Z:\life-tools\design\palettes\vivid.css，複製過來的，不跟著它變）。 */
+:root {
+  color-scheme: light;
+  --bg: #F4F1EA; --card: #FFFFFF; --sunk: #E8E3D8;
+  --ink: #14171F; --ink2: #4A5160; --muted: #6E7686;
+  --frame: #DAD5C8; --border: rgba(20,23,31,.16); --press: rgba(20,23,31,.06);
+  --grid: #E7E2D6; --axis: #C9C3B4;
+  --accent: #4C4FEF; --on-accent: #FFFFFF; --accent-ink: #3336C4; --tint: #E3E4FD;
+  --pop: #FF8A5B; --pop-tint: #FFE9DF; --pop-ink: #A8431C;
+  --good: #2FBF86; --good-ink: #136B48;
+  --warn: #FFB020; --warn-ink: #8A5A00;
+  --crit: #E5484D; --crit-ink: #B3262B; --crit-tint: #FDD9DA;
+  --s1: #FF7A59; --s2: #3D8BFD; --s3: #9B6BFF; --s4: #1DB98A; --s5: #FFB020; --s6: #8CC63F; --s7: #E86AA6; --s8: #9AA1AE;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0D0F14; --card: #161A22; --sunk: #0A0C10;
+    --ink: #F2F4F8; --ink2: #B4BBC8; --muted: #8D96A6;
+    --frame: #2A303B; --border: rgba(242,244,248,.18); --press: rgba(242,244,248,.08);
+    --grid: #222833; --axis: #38404D;
+    --accent: #8087FF; --on-accent: #0D0F14; --accent-ink: #C9CCFF; --tint: #272B52;
+    --pop: #FF9A70; --pop-tint: #3A241C; --pop-ink: #FFC2A8;
+    --good: #3FD197; --good-ink: #7BE8BD;
+    --warn: #FFC24D; --warn-ink: #FFDB8A;
+    --crit: #FF6B70; --crit-ink: #FF9A9D; --crit-tint: #4A2022;
+    --s1: #FF8A6B; --s2: #5E9CFF; --s3: #AD85FF; --s4: #34CFA0; --s5: #FFC24D; --s6: #9FD45A; --s7: #F07DB3; --s8: #8B93A3;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0D0F14; --card: #161A22; --sunk: #0A0C10;
+  --ink: #F2F4F8; --ink2: #B4BBC8; --muted: #8D96A6;
+  --frame: #2A303B; --border: rgba(242,244,248,.18); --press: rgba(242,244,248,.08);
+  --grid: #222833; --axis: #38404D;
+  --accent: #8087FF; --on-accent: #0D0F14; --accent-ink: #C9CCFF; --tint: #272B52;
+  --pop: #FF9A70; --pop-tint: #3A241C; --pop-ink: #FFC2A8;
+  --good: #3FD197; --good-ink: #7BE8BD;
+  --warn: #FFC24D; --warn-ink: #FFDB8A;
+  --crit: #FF6B70; --crit-ink: #FF9A9D; --crit-tint: #4A2022;
+  --s1: #FF8A6B; --s2: #5E9CFF; --s3: #AD85FF; --s4: #34CFA0; --s5: #FFC24D; --s6: #9FD45A; --s7: #F07DB3; --s8: #8B93A3;
+}
+/* 共用的形狀與字：安靜版型（細線、沒有陰影、圓角 12／20），字用系統字 */
+:root {
+  --bw: 1px;
+  --r-sm: 6px; --r-ctl: 12px; --r-card: 16px; --r-pill: 999px;   /* 圓角只有這四種 */
+  --on-color: #14161c;   /* 放在亮色底（階級色、分類色）上的深色字 */
+  --font-ui: system-ui, -apple-system, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-mono: ui-monospace, Consolas, "JetBrains Mono", monospace;
+  /* 遊戲相關的顏色（海克斯階級、英雄費用、羈絆階級）一律用聯盟戰棋原本的配色，不跟著介面配色變 */
+  --cost1: #8b93a3; --cost2: #4fae6b; --cost3: #4ea3e8; --cost4: #a870e8; --cost5: #d8a44e;
+  --g-silver: #c7d1d9; --g-gold: #f0c04d; --g-prism: #d17ee0;
+}
+
+body { margin: 0; }
+/* 有沒有捲軸都留著捲軸的位置，不然換頁的時候內容會左右跳 7～15px */
+html { scrollbar-gutter: stable; }
+
+/* 三個工具共用的頂端：logo＋「TFT 工具」（連回總入口）｜目前的工具名｜該工具自己的分頁 */
+/* 頂端列的內容要跟頁面內容對齊：預設 1400px；某頁內容區不是這個寬度才在該頁設 --page-max */
+.tft-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; min-height: 56px; padding: 8px max(20px, calc((100% - var(--page-max, 1400px)) / 2 + 20px));
+  background: var(--card); border-bottom: var(--bw) solid var(--border); font-family: var(--font-ui); }
+.tft-bar a { text-decoration: none; }
+.tft-bar .brand { display: flex; align-items: center; gap: 9px; color: var(--ink); }
+.tft-bar .brand img { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--accent); object-fit: cover; }
+.tft-bar .brand b { font-size: 18px; font-weight: 700; letter-spacing: .01em; }
+.tft-bar .brand:hover b { color: var(--accent-ink); }
+.tft-bar .tool { padding-left: 12px; border-left: var(--bw) solid var(--border); color: var(--accent-ink);
+  font-size: 18px; font-weight: 700; line-height: 1.2; letter-spacing: .01em; }
+.tft-bar .spacer { flex: 1; }
+.tft-bar nav { display: flex; gap: 2px; }
+.tft-bar nav a { padding: 5px 12px; border-radius: var(--r-ctl); color: var(--ink2); font-size: 14px; font-weight: 600; line-height: 1.2; }
+.tft-bar nav a:hover { color: var(--ink); background: var(--press); }
+.tft-bar nav a.on { background: var(--tint); color: var(--accent-ink); }
+/* 下拉選單展開的清單：原生清單不認半透明的底，沒指定的話會變成白底淺字，看不到 */
+select option, select optgroup { background-color: var(--card); color: var(--ink); }
+/* 頁面標題列（頂端列下面那一行）：六角形標記＋標題＋（版本標籤）＋副標，右邊放動作按鈕。
+   結構一樣的頁面一律用這個，不要各自寫。內容容器一律 max-width 1400px、左右各 20px（頂端列也是）。 */
+.topbar { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding-bottom: 14px;
+  border-bottom: 1px solid var(--grid); }
+/* 每一格都預留固定的位置，標題幾個字、版本名多長、副標多長，後面的東西都不會跟著移動：
+   標題最多約 7 個字、版本標籤最長約 176px、副標放不下就省略 */
+.topbar .brand { display: flex; align-items: center; gap: 10px; height: 36px; flex: 1; min-width: 0; }
+.topbar .brand .mark { width: 26px; height: 26px; background: var(--accent); display: inline-block; flex: none;
+  clip-path: polygon(50% 1%, 99% 25.5%, 99% 74.5%, 50% 99%, 1% 74.5%, 1% 25.5%); }
+.topbar .brand h1 { font-size: 20px; font-weight: 700; letter-spacing: .02em; margin: 0; min-width: 7em;
+  line-height: 30px; white-space: nowrap; flex: none; }
+.topbar .brand .version-wrap { min-width: 176px; flex: none; }
+.topbar .brand .sub { color: var(--muted); font-size: 12px; line-height: 18px; font-family: var(--font-ui);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.topbar .top-actions { display: flex; gap: 8px; flex: none; }
+.topbar .top-actions .btn { height: 36px; }
+/* ===== 共用外觀到這裡結束 ===== */
+/* 配色、形狀、字、頂端列來自共用外觀（<style> 最前面那一段，正本在 Z:\tft\theme）。
+   下面是這一頁自己的名字對到共用外觀的名字。 */
+:root{
+  --surface:var(--card); --surface-2:var(--press); --surface-3:var(--tint);
+  --border-soft:var(--grid);
+  --text:var(--ink); --text-dim:var(--ink2); --text-faint:var(--muted);
+  --gold:var(--accent); --cyan:var(--accent-ink); --green:var(--good); --danger:var(--crit);
+  --radius:var(--r-ctl);
+}
+*{box-sizing:border-box;}
+[hidden]{display:none !important;}
+body{background:var(--bg);color:var(--text);margin:0;min-height:100vh;
+  font:13px/1.55 var(--font-ui);}
+button,input,textarea,select{font:inherit;color:inherit;}
+button{cursor:pointer;}
+.app{max-width:1400px;margin:0 auto;padding:16px 20px 60px;display:flex;flex-direction:column;gap:14px;}
+
+/* top bar 的樣式在共用外觀（頁面標題列） */
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+
+.btn{
+  background:var(--surface-2);
+  border:1px solid var(--border);
+  color:var(--text);
+  border-radius:var(--radius);
+  padding:7px 13px;
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:.02em;
+  transition:border-color .12s, background .12s;
+}
+.btn:hover{border-color:var(--text-faint);background:var(--surface-3);}
+.btn.primary{background:var(--accent);border-color:transparent;color:var(--on-accent);}
+.btn.primary:hover{filter:brightness(1.08);}
+.btn.danger{color:var(--danger);}
+.btn.danger:hover{border-color:var(--danger);}
+.btn.small{padding:4px 9px;font-size:12px;}
+.btn.ghost{background:transparent;}
+.btn:focus-visible,.chip:focus-visible{outline:2px solid var(--cyan);outline-offset:1px;}
+input[type=text],textarea,select{background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:6px 9px;width:100%;}
+textarea{resize:vertical;min-height:70px;}
+select{width:auto;}
+
+.layout{display:grid;grid-template-columns:230px 1fr;gap:16px;align-items:start;}
+@media(max-width:760px){.layout{grid-template-columns:1fr;}}
+.side{background:var(--surface);border:1px solid var(--border-soft);border-radius:var(--radius);
+  padding:12px;display:flex;flex-direction:column;gap:12px;position:sticky;top:12px;}
+.side h3{margin:0 0 6px;font-size:12px;color:var(--text-dim);font-weight:600;}
+.chips{display:flex;flex-wrap:wrap;gap:6px;}
+.chip{background:var(--surface-2);border:1px solid var(--border);border-radius:999px;
+  padding:2px 10px;font-size:12px;}
+.chip:hover{border-color:var(--text-faint);}
+.chip.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600;}
+.chip.tag{font-size:11px;padding:1px 8px;}
+.chip.dim{border-color:var(--c);color:var(--c);}
+.chip.dim.on{background:var(--c);color:#14161c;font-weight:600;}
+
+.cards{display:flex;flex-direction:column;gap:10px;}
+.card{background:var(--surface);border:1px solid var(--border-soft);border-left:4px solid var(--border);
+  border-radius:var(--radius);padding:12px 14px;display:flex;flex-direction:column;gap:8px;}
+.card.s0{border-left-color:var(--text-faint);}
+.card.s1{border-left-color:var(--cyan);}
+.card.s2{border-left-color:var(--green);}
+.card .head{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;}
+.card .title{font-size:15px;font-weight:700;margin:0;}
+.card .body{white-space:pre-wrap;color:var(--ink);}
+.card .meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.card .foot{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
+  color:var(--text-faint);font-size:11px;}
+.status{border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;border:1px solid var(--border);
+  background:var(--surface-2);}
+.s0 .status{color:var(--text-dim);}
+.s1 .status{color:var(--cyan);border-color:var(--cyan);}
+.s2 .status{color:var(--green);border-color:var(--green);}
+.carried{color:var(--gold);}
+.empty{color:var(--text-faint);padding:30px;text-align:center;border:1px dashed var(--border);border-radius:var(--radius);}
+.hint{color:var(--text-faint);font-size:11px;}
+.tagedit{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.tagedit .chip{cursor:pointer;}
+.tagedit input{width:140px;}
+.field-label{font-size:11px;color:var(--text-dim);margin:0 0 3px;}
+/* 版本標籤：互動和筆記本一樣（點開選單：切換版本、＋ 新版本、改名、刪除） */
+.version-wrap{position:relative;display:inline-flex;align-self:center;}
+.version-pill{background:transparent;border:1px solid var(--border);color:var(--gold);border-radius:999px;
+  padding:2px 10px;font:600 12px var(--font-ui);letter-spacing:.03em;cursor:pointer;}
+.version-pill:hover,.version-wrap.open .version-pill{border-color:var(--gold);}
+.version-pill::after{content:' ▾';color:var(--text-faint);font-size:11px;}
+.version-name-edit{background:var(--surface-2);border:1px solid var(--gold);color:var(--text);border-radius:999px;
+  padding:2px 10px;font:600 12px var(--font-ui);width:160px;outline:none;}
+.version-menu{display:none;position:absolute;top:calc(100% + 6px);left:0;z-index:50;min-width:230px;
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  box-shadow:0 8px 24px rgba(0,0,0,.45);padding:4px;}
+.version-wrap.open .version-menu{display:block;}
+.version-item{display:flex;justify-content:space-between;gap:12px;padding:6px 10px;border-radius:var(--r-sm);cursor:pointer;
+  font-size:13px;color:var(--text-dim);}
+.version-item:hover{background:var(--surface-2);color:var(--text);}
+.version-item.active{color:var(--gold);}
+.version-item .count{color:var(--text-faint);font-size:11px;}
+.version-actions{display:flex;gap:4px;border-top:1px solid var(--border-soft);margin-top:4px;padding-top:4px;}
+.version-actions .btn{flex:1;white-space:nowrap;}
+.version-actions .hint{padding:4px 8px;font-size:11px;color:var(--text-faint);}

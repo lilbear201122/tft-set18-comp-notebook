@@ -19,8 +19,9 @@
   `dataTransfer` 物件」，不要只靠 `dispatchEvent` 發合成事件就斷定沒問題。
 - 改完功能後，如果使用者要求要更新到 GitHub Pages 上的版本，記得 `git add -A
   && git commit && git push`（repo 只包含這個資料夾本身）。
-- `strategy.html` 是獨立的「策略紀錄」頁（策略卡、陣容 tier、機制三個分頁，
-  維度選項寫在檔案裡的 `DIMS`）。`機制/` 資料夾放機制研究：問到開局／組件數／
+- `strategy.html` 是獨立的「策略紀錄」頁（策略卡、陣容 tier、機制三個分頁），同樣拆成
+  `strategy.html`（結構）、`strategy.css`、`js/strategy/*.js`（core → list → cards → versions →
+  tier → mech → boot，載入順序寫在 html 最下面）。維度選項寫在 `js/strategy/core.js` 的 `DIMS`。`機制/` 資料夾放機制研究：問到開局／組件數／
   最後有幾件裝備這類問題，先讀 [機制/裝備數量.md](機制/裝備數量.md)，要重算跑
   `機制/loot_model.py`。
 - 做完一輪有意義的功能調整後，順手在 [CHANGELOG.md](CHANGELOG.md) 最上面補一筆
