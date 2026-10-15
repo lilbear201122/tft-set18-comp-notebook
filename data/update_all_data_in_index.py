@@ -2,7 +2,7 @@ import os
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(BASE)
-INDEX_PATH = os.path.join(ROOT, "app.js")
+INDEX_PATH = os.path.join(ROOT, "js", "data.js")
 
 files = {
     "const CHAMPIONS = ": "champions.final.json",

@@ -11,7 +11,7 @@
 
 ## 這是什麼
 
-單一 `index.html`（vanilla JS/HTML/CSS，無框架、無建置流程），資料存在瀏覽器
+`index.html` + `style.css` + `js/*.js`（vanilla JS/HTML/CSS，無框架、無建置流程），資料存在瀏覽器
 `localStorage`，每個動作都會自動存檔。核心功能：
 
 - **棋盤 + 備戰席**：7×4 蜂巢棋盤、9 格備戰席。拖曳英雄上場，或直接點單位清單
@@ -43,7 +43,7 @@
   站位、裝備、星級，最多10隻）轉成跟 MetaTFT「複製陣容代碼」同一種格式的
   字串，複製到剪貼簿，貼進遊戲內「隊伍規劃器」的匯入欄就能用。這代碼格式是
   Riot 沒公開文件、社群反查出來的：`02` + 10組英雄代碼（每組3碼16進位，不足
-  補`000`）+ 賽季ID（目前`TFTSet18`）；每隻英雄的代碼寫死在 `index.html` 的
+  補`000`）+ 賽季ID（目前`TFTSet18`）；每隻英雄的代碼寫死在 `js/data.js` 的
   `TEAM_CODE_HEX`，來源是 `../陣容代碼工具/` 的 `team_code.py`/`champion_teamplanner.json`
   （改版換代之後要去那邊重抓，再手動同步這份對照表）。瀏覽器不給自動寫剪貼簿
   權限時會退回彈出視窗顯示代碼，自己全選複製即可。
@@ -91,14 +91,27 @@
 
 ```
 tft-comp-notebook/
-├── index.html              # 唯一需要打開的檔案，整個工具都在這裡
+├── index.html              # 要打開的檔案（只有頁面結構，載入下面的 style.css 與 js/）
+├── style.css               # 樣式（最前面一段是共用外觀）
+├── js/                     # 程式，依功能分檔，載入順序見 index.html 最下面
+│   ├── data.js             #   英雄／裝備／海克斯／羈絆資料、TEAM_CODE_HEX（改版時由 data/ 的腳本灌入）
+│   ├── state.js            #   狀態、存檔、選取
+│   ├── board.js            #   棋盤與羈絆
+│   ├── augments.js         #   海克斯分級表
+│   ├── palette.js          #   英雄／裝備面板、備註
+│   ├── comps.js            #   陣容與組法列
+│   ├── render.js           #   整體重繪
+│   ├── versions.js         #   版本選單
+│   ├── events.js           #   按鈕、分頁、鍵盤事件
+│   ├── save.js             #   匯出匯入、直存檔案
+│   └── boot.js             #   啟動
 ├── assets/
 │   ├── champions/           # 英雄頭像
 │   ├── items/                # 裝備圖示
 │   ├── augments/             # 海克斯強化圖示
 │   └── traits/                # 羈絆圖示（每個羈絆都有 bronze/silver/gold/prism/unique/gray 六種預先上色版本）
 ├── data/                     # 資料處理用的 Python 腳本，改版/重新爬資料才需要動
-│   ├── *.final.json          # 實際被 index.html 讀取／注入的最終資料（champions/items/augments/traits）
+│   ├── *.final.json          # 實際被 js/data.js 讀取／注入的最終資料（champions/items/augments/traits）
 │   └── *.py                  # 爬取、比對中英文、下載圖片、上色的腳本，見下方「資料怎麼更新」
 └── backups/                   # 「存檔」按鈕的預設存檔位置，內容會進 git、對外公開（GitHub Pages 靠這份資料自動載入陣容）
 ```
@@ -116,7 +129,7 @@ tft-comp-notebook/
    ```
 2. 依序跑 `data/` 裡對應的腳本重新產生 `*.final.json`（champions/items/augments/traits）。
 3. 用 `data/update_all_data_in_index.py`（或個別的 `update_augments_in_index.py`）
-   把新的 `*.final.json` 灌回 `index.html` 裡的 `const CHAMPIONS/ITEMS/AUGMENTS/TRAITS = [...]`。
+   把新的 `*.final.json` 灌回 `js/data.js` 裡的 `const CHAMPIONS/ITEMS/AUGMENTS/TRAITS = [...]`。
 4. 少數強化 Riot 官方美術還沒釋出（`icon` 欄位是 `missing-tX`），要找的話去
    DataTFT 的 `https://static.datatft.com/images/hex2/<ApiName>_<tier>_.png`
    碰運氣，通常會有比較能用的示意圖；真的找不到就留給程式的文字色塊 fallback。
@@ -141,7 +154,7 @@ tft-comp-notebook/
 
 ## 更新已發布的網站
 
-改完 `index.html` 之後：
+改完 `index.html`、`style.css` 或 `js/` 之後：
 
 ```bash
 cd tft-comp-notebook

@@ -1,5 +1,16 @@
 # 變更紀錄
 
+## 2026-10-16：index.html 拆成結構／樣式／程式三種檔
+
+- 原本單一 `index.html`（2205 行）拆成 `index.html`（結構，約 135 行）、`style.css`、`js/` 底下
+  11 個依功能分的檔案（`data`、`state`、`board`、`augments`、`palette`、`comps`、`render`、
+  `versions`、`events`、`save`、`boot`）。內容一個字沒改，只是換地方放，並拿掉了最外層的 IIFE。
+- 為什麼：AI 每次修改只要讀小範圍；人也比較好找東西。
+- 注意：載入順序寫在 `index.html` 最下面，順序有意義；`data/` 底下三支灌資料的腳本改灌 `js/data.js`；
+  共用外觀改貼進 `style.css`（`python theme/apply_theme.py tft-comp-notebook/style.css`）。
+- 驗證：拆完後在瀏覽器載入，頁面文字、棋盤格數、頂端分頁與拆之前相同，切換陣容、版本選單、
+  分頁、按鈕事件都正常，主控台沒有錯誤。
+
 ## 2026-10-16：機制分頁加「4-2 件數奇偶」
 
 - `strategy.html` 的機制分頁新增一張卡：4-2 拿完海克斯時件數是偶數還是奇數 → 最後是偶數的機率

@@ -1,0 +1,136 @@
+"use strict";
+/* ---------------- composition / variation bar ---------------- */
+function startVariationRename(v, chip, nm){
+  const input=document.createElement('input');
+  input.className='var-chip-edit';
+  input.value=v.name;
+  chip.replaceChild(input, nm);
+  input.focus(); input.select();
+  const commit=()=>{
+    const val=input.value.trim();
+    if(val) v.name=val;
+    save(); renderAll();
+  };
+  input.onblur=commit;
+  input.onkeydown=(ke)=>{
+    if(ke.key==='Enter'){ ke.preventDefault(); commit(); }
+    else if(ke.key==='Escape'){ ke.preventDefault(); renderAll(); }
+  };
+  input.onclick=(ce)=>ce.stopPropagation();
+}
+/* 分數都照字面意義打：上限/下限是分數越高越好（1-5）；經濟要求/強化裝備依賴度/熱門度是分數越高越差（越貴/越依賴/越熱門），
+   範圍縮成 1-3（細分到 1-5 太難拿捏），invert:true 的維度算分時系統會自動用 (max+1-分數) 反過來算，不用使用者自己換算。
+   強化裝備依賴度多一個 X 選項，直接跳過 1-3 分級，代表「要特定強化才成立、太看運氣」。 */
+const COMP_RATING_DIMS=[
+  {key:'ceiling', label:'上限', weight:4.5, max:5, invert:false, lowHint:'普通', highHint:'版本最強'},
+  {key:'floor', label:'下限', weight:4.5, max:5, invert:false, lowHint:'缺牌就崩', highHint:'缺牌也撐得住',
+   /* 相對標準：跟「筆記裡收錄的其他陣容」比，不是跟理想名次比。滑過分數按鈕/標籤會顯示（完整說明見 評分標準.md） */
+   levels:[
+    '沒成型就是墊底（純賭）',
+    '比多數陣容脆，缺關鍵牌就崩',
+    '一般，缺了核心就只能吃分',
+    '比多數陣容穩，有替代打法或能轉型',
+    '這版最穩的一兩套，缺關鍵牌/裝備也能撐',
+   ]},
+  {key:'popularity', label:'熱門度', weight:0.3125, max:3, invert:true, lowHint:'冷門', highHint:'熱門常被搶'},
+  {key:'economy', label:'經濟要求', weight:0.375, max:3, invert:true, lowHint:'便宜', highHint:'要三星5費/頂裝'},
+  {key:'augmentDep', label:'強化裝備依賴度', weight:0.3125, max:3, invert:true, hasX:true, lowHint:'不挑強化裝備', highHint:'有點挑'},
+];
+const COMP_TIER_ORDER={S:0, A:1, B:2, C:3, X:4};
+function favorableScore(dim, raw){
+  return dim.invert ? (dim.max+1-raw) : raw;
+}
+function computeCompTier(comp){
+  const r=comp.rating||{};
+  if(COMP_RATING_DIMS.some(d=>!r[d.key])) return null; // not fully rated yet
+  if(r.augmentDep==='X') return 'X'; // needs a specific rare augment -- too lucky-dependent to rank normally
+  const totalWeight=COMP_RATING_DIMS.reduce((s,d)=>s+d.weight,0);
+  const weightedFrac=COMP_RATING_DIMS.reduce((s,d)=>{
+    const fav=favorableScore(d,r[d.key]);
+    const frac=(fav-1)/(d.max-1); // normalize each dimension's own scale to 0..1 before weighting
+    return s+frac*d.weight;
+  },0);
+  const avg=1+4*(weightedFrac/totalWeight); // rescale back to a 1..5 display range, 5=most favorable
+  if(avg>=4) return 'S';
+  if(avg>=3) return 'A';
+  if(avg>=2) return 'B';
+  return 'C';
+}
+function renderCompBar(){
+  const wrap=document.getElementById('compSelectWrap');
+  wrap.innerHTML='<select id="compSelect"></select>';
+  const select=document.getElementById('compSelect');
+  const ver=activeVersion();
+  const sorted=[...ver.compositions].sort((a,b)=>{
+    const ta=computeCompTier(a), tb=computeCompTier(b);
+    const ra=ta!=null?COMP_TIER_ORDER[ta]:99;
+    const rb=tb!=null?COMP_TIER_ORDER[tb]:99;
+    return ra-rb;
+  });
+  sorted.forEach(c=>{
+    const opt=document.createElement('option');
+    const t=computeCompTier(c);
+    opt.value=c.id; opt.textContent=(t?'【'+t+'】':'')+c.name;
+    if(c.id===ver.activeCompId) opt.selected=true;
+    select.appendChild(opt);
+  });
+  select.onchange=(e)=>{
+    ver.activeCompId=e.target.value;
+    selectedItem=null;
+    save(); renderAll();
+  };
+
+  const comp=activeComp();
+  const tier=computeCompTier(comp);
+  const badge=document.getElementById('compTierBadge');
+  badge.className='comp-tier-badge'+(tier?' tier-'+tier:'');
+  badge.textContent=tier||'未評分';
+
+  const row=document.getElementById('variationRow');
+  row.innerHTML='';
+  comp.variations.forEach(v=>{
+    const chip=document.createElement('div');
+    chip.className='var-chip'+(v.id===comp.activeVariationId?' active':'');
+    const nm=document.createElement('span'); nm.className='name'; nm.textContent=v.name;
+    nm.title='點擊切換組法';
+    nm.onclick=()=>{ comp.activeVariationId=v.id; save(); renderAll(); };
+    chip.appendChild(nm);
+    if(v.id===pendingVariationEdit){
+      pendingVariationEdit=null;
+      startVariationRename(v, chip, nm);
+    }
+    const edit=document.createElement('span'); edit.className='edit'; edit.textContent='✎';
+    edit.title='重新命名';
+    edit.onclick=(e)=>{ e.stopPropagation(); startVariationRename(v, chip, nm); };
+    chip.appendChild(edit);
+    if(comp.variations.length>1){
+      const x=document.createElement('span'); x.className='x'; x.textContent='✕';
+      x.onclick=(e)=>{
+        e.stopPropagation();
+        comp.variations=comp.variations.filter(vv=>vv.id!==v.id);
+        if(comp.activeVariationId===v.id) comp.activeVariationId=comp.variations[0].id;
+        save(); renderAll();
+      };
+      chip.appendChild(x);
+    }
+    row.appendChild(chip);
+  });
+  const add=document.createElement('div');
+  add.className='var-chip add';
+  add.textContent='＋ 新增組法';
+  add.title='會複製第一個組法的站位當作起點，方便修改';
+  add.onclick=()=>{
+    const base=comp.variations[0];
+    const nv={
+      id:uid('v'), name:'組法 '+(comp.variations.length+1),
+      cells: base ? JSON.parse(JSON.stringify(base.cells)) : {},
+      bench: base ? JSON.parse(JSON.stringify(base.bench)) : {},
+      notes: base ? (base.notes||'') : '',
+    };
+    comp.variations.push(nv);
+    comp.activeVariationId=nv.id;
+    pendingVariationEdit=nv.id;
+    save(); renderAll();
+  };
+  row.appendChild(add);
+}

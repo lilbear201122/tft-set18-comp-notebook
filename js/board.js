@@ -1,0 +1,380 @@
+"use strict";
+/* ---------------- render: board ---------------- */
+function hexPos(col,row){
+  const x = col*HEX_W + (row%2===1 ? HEX_W/2 : 0);
+  const y = row*(HEX_H*0.76);
+  return {x,y};
+}
+function boardHeight(){
+  return (BOARD_ROWS-1)*(HEX_H*0.76) + HEX_H + 10;
+}
+
+function renderBoard(){
+  const board=document.getElementById('board');
+  board.style.height=boardHeight()+'px';
+  board.style.width=(BOARD_COLS*HEX_W+HEX_W/2+10)+'px';
+  board.innerHTML='';
+  const comp=activeComp(); const v=activeVariation(comp);
+
+  for(let col=0; col<BOARD_COLS; col++){
+    for(let row=0; row<BOARD_ROWS; row++){
+      const key=col+'-'+row;
+      const {x,y}=hexPos(col,row);
+      const hex=document.createElement('div');
+      hex.className='hex';
+      hex.style.left=x+'px';
+      hex.style.top=y+'px';
+      const baseZ=BOARD_ROWS-row;
+      hex.dataset.baseZ=baseZ;
+      hex.style.zIndex=baseZ;
+
+      const cellData = v.cells[key];
+      if(cellData){
+        hex.classList.add('filled');
+        const champ=CHAMPIONS.find(c=>c.id===cellData.champ);
+        hex.style.setProperty('--glow', COST_COLORS[champ?champ.cost:1]);
+        hex.appendChild(renderUnitAvatar(cellData));
+        const rx=document.createElement('div');
+        rx.className='remove-x'; rx.textContent='✕';
+        rx.onclick=(e)=>{e.stopPropagation(); delete v.cells[key]; save(); renderAll();};
+        hex.appendChild(rx);
+        hex.draggable=true;
+        hex.ondragstart=(e)=>{
+          e.dataTransfer.setData('text/plain', JSON.stringify({type:'champion', id:cellData.champ, fromGroup:'cells', fromKey:key}));
+          e.dataTransfer.effectAllowed='move';
+          setCleanDragImage(e, hex);
+        };
+        hex.ondragend=(e)=>{
+          if(e.dataTransfer.dropEffect==='none'){ delete v.cells[key]; save(); renderAll(); }
+        };
+        hex.oncontextmenu=(e)=>{ e.preventDefault(); delete v.cells[key]; save(); renderAll(); };
+      }
+
+      hex.onclick=()=>onCellClick(v,'cells',key,cellData);
+      wireDropTarget(hex, (data)=>{
+        if(data.type==='champion') moveOrSwapChampion(v, data, 'cells', key);
+        else if(data.type==='item') attachItemAt(cellData, data.id);
+      });
+      board.appendChild(hex);
+    }
+  }
+  renderPopulation(v);
+}
+
+const EXTRA_POPULATION_COST={elder_dragon:2};
+function championPopulationCost(champId){
+  return EXTRA_POPULATION_COST[champId] || 1;
+}
+
+/* emblem items grant their wearer membership in the matching trait, e.g. "Executioner Emblem" -> "Executioner" */
+const EMBLEM_TRAIT_MAP={};
+ITEMS.forEach(it=>{
+  if(it.cat==='emblem' && it.name_en && it.name_en.endsWith(' Emblem')){
+    EMBLEM_TRAIT_MAP[it.id]=it.name_en.slice(0,-' Emblem'.length);
+  }
+});
+/* some units count as more than one member of a trait (e.g. Elder Dragon counts double for Riftbeast) */
+const TRAIT_COUNT_OVERRIDE={ elder_dragon:{ 'Riftbeast':2 } };
+function traitCountFor(champId, traitNameEn){
+  const o=TRAIT_COUNT_OVERRIDE[champId];
+  return (o && o[traitNameEn]) || 1;
+}
+function effectiveTraitsFor(champ, cellData){
+  const traits=new Set(champ.traits_en||champ.traits);
+  (cellData.items||[]).forEach(itemId=>{
+    const grantedTrait=EMBLEM_TRAIT_MAP[itemId];
+    if(grantedTrait) traits.add(grantedTrait);
+  });
+  return traits;
+}
+function renderPopulation(v){
+  const total=Object.values(v.cells||{}).reduce((sum,cd)=>sum+championPopulationCost(cd.champ),0);
+  document.getElementById('populationBadge').textContent='人口 '+total;
+}
+
+/* 棋盤上目前的英雄（不管站位）-> 隊伍規劃器代碼。裝備/星級不含在代碼裡，
+   這是官方代碼格式本身的限制。棋盤讀取順序跟 renderBoard 一致（左欄由上到下、
+   再換下一欄），純粹是為了穩定排序，不影響貼進遊戲後的結果。 */
+function generateTeamCode(v){
+  const champIds=[];
+  for(let col=0; col<BOARD_COLS; col++){
+    for(let row=0; row<BOARD_ROWS; row++){
+      const cd=v.cells[col+'-'+row];
+      if(cd) champIds.push(cd.champ);
+    }
+  }
+  if(champIds.length===0) return {error:'棋盤是空的，先放幾隻棋子再產生代碼。'};
+
+  let overflow=false;
+  if(champIds.length>10){ overflow=true; champIds.length=10; }
+
+  const hexParts=champIds.map(id=>{
+    const champ=CHAMPIONS.find(c=>c.id===id);
+    return (champ && TEAM_CODE_HEX[champ.name_en]) || '000';
+  });
+  while(hexParts.length<10) hexParts.push('000');
+
+  const code='02'+hexParts.join('')+TEAM_CODE_SET_ID;
+  return {code, overflow};
+}
+
+function renderUnitAvatar(cellData){
+  const champ=CHAMPIONS.find(c=>c.id===cellData.champ);
+  const outer=document.createElement('div');
+  outer.className='unit-slot';
+
+  const wrap=document.createElement('div');
+  wrap.className='unit-avatar';
+  wrap.title=champ?champ.name:'';
+  if(champ){
+    const img=document.createElement('img');
+    img.src=champ.file; img.alt=champ.name; img.draggable=false;
+    wrap.appendChild(img);
+  }
+  outer.appendChild(wrap);
+
+  if(cellData.items && cellData.items.length){
+    const row=document.createElement('div');
+    row.className='item-row';
+    cellData.items.forEach((itemId,idx)=>{
+      const it=ITEMS.find(i=>i.id===itemId);
+      const dot=document.createElement('div');
+      dot.className='item-dot';
+      dot.title=it?it.name:'';
+      if(it){
+        const img=document.createElement('img');
+        img.src=it.file; img.alt=it.name; img.draggable=false;
+        dot.appendChild(img);
+      }
+      dot.onclick=(e)=>{
+        e.stopPropagation();
+        cellData.items.splice(idx,1);
+        save(); renderAll();
+      };
+      row.appendChild(dot);
+    });
+    outer.appendChild(row);
+  }
+  return outer;
+}
+
+function placeChampionAt(v, group, key, champId){
+  v[group][key] = {champ:champId, items:[]};
+  save(); renderAll();
+}
+function nextEmptyBoardKey(v){
+  for(let row=BOARD_ROWS-1; row>=0; row--){
+    for(let col=0; col<BOARD_COLS; col++){
+      const key=col+'-'+row;
+      if(!v.cells[key]) return key;
+    }
+  }
+  return null;
+}
+function nextEmptyBenchKey(v){
+  for(let i=0;i<BENCH_SIZE;i++){ if(!v.bench[i]) return i; }
+  return null;
+}
+function placeChampionNext(champId){
+  const comp=activeComp(); const v=activeVariation(comp);
+  const boardKey=nextEmptyBoardKey(v);
+  if(boardKey){ placeChampionAt(v, 'cells', boardKey, champId); return; }
+  const benchKey=nextEmptyBenchKey(v);
+  if(benchKey!=null){ placeChampionAt(v, 'bench', benchKey, champId); }
+}
+function attachItemAt(existing, itemId){
+  if(!existing) return;
+  existing.items = existing.items||[];
+  if(existing.items.length<3 && !existing.items.includes(itemId)){
+    existing.items.push(itemId);
+    save(); renderAll();
+  }
+}
+
+function onCellClick(v, group, key, existing){
+  if(selectedItem){
+    attachItemAt(existing, selectedItem);
+    return;
+  }
+  if(existing){
+    delete v[group][key];
+    save(); renderAll();
+  }
+}
+
+function readDragPayload(e){
+  try{ return JSON.parse(e.dataTransfer.getData('text/plain')||'{}'); }
+  catch(err){ return {}; }
+}
+function setCleanDragImage(e, container){
+  const img = container.querySelector('img');
+  if(img){
+    e.dataTransfer.setDragImage(img, img.offsetWidth/2, img.offsetHeight/2);
+  }
+}
+function wireDropTarget(el, onDrop){
+  const restoreZ=()=>{ el.style.zIndex = el.dataset.baseZ || ''; };
+  el.ondragover=(e)=>{ e.preventDefault(); e.dataTransfer.dropEffect='move'; el.classList.add('drag-over'); el.style.zIndex=50; };
+  el.ondragleave=()=>{ el.classList.remove('drag-over'); restoreZ(); };
+  el.ondrop=(e)=>{
+    e.preventDefault();
+    el.classList.remove('drag-over');
+    restoreZ();
+    onDrop(readDragPayload(e));
+  };
+}
+function clearDragSource(v, data, destGroup, destKey){
+  if(!data.fromGroup) return;
+  if(data.fromGroup===destGroup && data.fromKey===destKey) return;
+  if(data.fromGroup==='bench') delete v.bench[data.fromKey];
+  else delete v.cells[data.fromKey];
+}
+
+/* Dropping a champion onto an occupied cell/bench slot swaps the two (when dragged
+   from elsewhere on the board/bench); dropping a fresh palette pick still replaces,
+   since there's no prior spot to swap back into. */
+function moveOrSwapChampion(v, data, destGroup, destKey){
+  if(data.fromGroup===destGroup && data.fromKey===destKey) return;
+
+  const sourceCell = data.fromGroup ? v[data.fromGroup][data.fromKey] : null;
+  const carriedItems = (sourceCell && sourceCell.items) || [];
+  const destOccupant = v[destGroup][destKey];
+
+  if(destOccupant && data.fromGroup){
+    // both sides occupied -- swap, carrying each side's items along with it
+    v[data.fromGroup][data.fromKey]=destOccupant;
+  } else if(data.fromGroup){
+    clearDragSource(v, data, destGroup, destKey);
+  }
+  v[destGroup][destKey]={champ:data.id, items:carriedItems};
+  save(); renderAll();
+}
+
+function renderBench(){
+  const bench=document.getElementById('bench');
+  bench.innerHTML='';
+  const comp=activeComp(); const v=activeVariation(comp);
+  v.bench = v.bench || {};
+  for(let i=0;i<BENCH_SIZE;i++){
+    const key=String(i);
+    const slot=document.createElement('div');
+    slot.className='bench-slot';
+    const cellData = v.bench[key];
+    if(cellData){
+      slot.classList.add('filled');
+      slot.appendChild(renderUnitAvatar(cellData));
+      const rx=document.createElement('div');
+      rx.className='remove-x'; rx.textContent='✕';
+      rx.onclick=(e)=>{e.stopPropagation(); delete v.bench[key]; save(); renderAll();};
+      slot.appendChild(rx);
+      slot.draggable=true;
+      slot.ondragstart=(e)=>{
+        e.dataTransfer.setData('text/plain', JSON.stringify({type:'champion', id:cellData.champ, fromGroup:'bench', fromKey:key}));
+        e.dataTransfer.effectAllowed='move';
+        setCleanDragImage(e, slot);
+      };
+      slot.ondragend=(e)=>{
+        if(e.dataTransfer.dropEffect==='none'){ delete v.bench[key]; save(); renderAll(); }
+      };
+      slot.oncontextmenu=(e)=>{ e.preventDefault(); delete v.bench[key]; save(); renderAll(); };
+    }
+    slot.onclick=()=>onCellClick(v,'bench',key,cellData);
+    wireDropTarget(slot, (data)=>{
+      if(data.type==='champion') moveOrSwapChampion(v, data, 'bench', key);
+      else if(data.type==='item') attachItemAt(cellData, data.id);
+    });
+    bench.appendChild(slot);
+  }
+}
+
+/* ---------------- traits ---------------- */
+function traitCurrentTier(trait, count){
+  let best=null;
+  (trait.tiers||[]).forEach(t=>{ if(count>=t.min) best=t; });
+  return best;
+}
+
+function renderTraits(){
+  const comp=activeComp(); const v=activeVariation(comp);
+  const counts={};
+  Object.values(v.cells||{}).forEach(cd=>{
+    const champ=CHAMPIONS.find(c=>c.id===cd.champ);
+    if(champ) effectiveTraitsFor(champ,cd).forEach(t=>counts[t]=(counts[t]||0)+traitCountFor(cd.champ,t));
+  });
+  const list=document.getElementById('traitsList');
+  const entries=Object.keys(counts)
+    .map(nameEn=>({trait:TRAITS.find(t=>t.name_en===nameEn), count:counts[nameEn]}))
+    .filter(e=>e.trait);
+  if(!entries.length){
+    list.innerHTML='<div class="empty-note">棋盤上還沒有單位</div>';
+    return;
+  }
+  entries.forEach(e=>{ e.current=traitCurrentTier(e.trait, e.count); });
+  entries.sort((a,b)=>{
+    const aActive=a.current?1:0, bActive=b.current?1:0;
+    if(aActive!==bActive) return bActive-aActive;
+    if(aActive){
+      const aIdx=a.trait.tiers.indexOf(a.current), bIdx=b.trait.tiers.indexOf(b.current);
+      if(aIdx!==bIdx) return bIdx-aIdx;
+    }
+    return b.count-a.count;
+  });
+
+  list.innerHTML='';
+  entries.forEach(({trait,count,current})=>{
+    const row=document.createElement('div');
+    const hlColor=highlightedTraits.get(trait.name_en);
+    row.className='trait-row'+(current?'':' inactive')+(hlColor?' highlighted':'');
+    if(hlColor) row.style.setProperty('--hl-color', hlColor);
+    row.title='點擊以在下方單位清單標示擁有此羈絆的英雄';
+    row.onclick=()=>{
+      if(highlightedTraits.has(trait.name_en)){
+        highlightedTraits.delete(trait.name_en);
+      } else {
+        const used=new Set(highlightedTraits.values());
+        const color=TRAIT_HIGHLIGHT_PALETTE.find(c=>!used.has(c)) || TRAIT_HIGHLIGHT_PALETTE[highlightedTraits.size % TRAIT_HIGHLIGHT_PALETTE.length];
+        highlightedTraits.set(trait.name_en, color);
+      }
+      renderTraits(); renderPalette();
+    };
+
+    const countBadge=document.createElement('div');
+    countBadge.className='trait-count-badge'+(current?' tier-'+current.color:'');
+    countBadge.textContent=count;
+    row.appendChild(countBadge);
+
+    const icon=document.createElement('img');
+    icon.className='trait-icon';
+    icon.src=(trait.variants && trait.variants[current?current.color:'gray']) || trait.file;
+    icon.alt=trait.name;
+    row.appendChild(icon);
+
+    const info=document.createElement('div');
+    info.className='trait-info';
+    const nm=document.createElement('div');
+    nm.className='trait-name'; nm.textContent=trait.name;
+    info.appendChild(nm);
+
+    if(trait.tiers && trait.tiers.length>1){
+      const seq=document.createElement('div');
+      seq.className='trait-thresholds';
+      trait.tiers.forEach((t,i)=>{
+        if(i>0){ const sep=document.createElement('span'); sep.className='sep'; sep.textContent='›'; seq.appendChild(sep); }
+        const isCurrent=current && t.min===current.min;
+        const s=document.createElement('span');
+        s.className='thr'+(isCurrent?' done tier-'+t.color:'');
+        s.textContent=t.min;
+        seq.appendChild(s);
+      });
+      info.appendChild(seq);
+    } else {
+      const seq=document.createElement('div');
+      seq.className='trait-thresholds';
+      seq.textContent=count+' / '+(trait.tiers[0]?trait.tiers[0].min:1);
+      info.appendChild(seq);
+    }
+
+    row.appendChild(info);
+    list.appendChild(row);
+  });
+}
