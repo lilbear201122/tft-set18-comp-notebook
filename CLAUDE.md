@@ -8,7 +8,7 @@
 
 - 頁面由幾個檔案組成：`index.html`（只有結構）、`style.css`（樣式，最前面一段是共用外觀，
   正本在 `Z:	ft	heme`，用 `apply_theme.py` 更新）、`js/*.js`（依功能分檔，載入順序寫在
-  `index.html` 最下面：data → state → board → augments → palette → comps → render →
+  `index.html` 最下面：data → state → board → augments → palette → comps → links → render →
   versions → events → save → boot）。沒有建置流程，改完存檔就能直接用瀏覽器開來測試。
   JS 檔共用同一個全域範圍（沒有 IIFE），新增檔案要放進 `index.html` 的 script 清單，順序要對。
 - 測試時用 `mcp__Claude_Browser__preview_start` 開一個本地 http server（不要用

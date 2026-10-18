@@ -33,6 +33,7 @@
     <span class="field-label">陣容</span>
     <div class="comp-select-wrap" id="compSelectWrap"><select id="compSelect"></select></div>
     <span class="comp-tier-badge" id="compTierBadge" title="依右側「陣容評分」五維評分自動算出的評級，陣容選單會依這個排序">未評分</span>
+    <span class="comp-stats" id="compStats" style="display:none;"></span>
     <button class="btn small" id="btnRenameComp">重新命名</button>
     <button class="btn small primary" id="btnNewComp">＋ 新增陣容</button>
     <button class="btn small danger ghost" id="btnDeleteComp">刪除此陣容</button>
@@ -60,6 +61,10 @@
       <div class="side-panel">
         <h3>陣容評分</h3>
         <div id="compRating"></div>
+      </div>
+      <div class="side-panel" id="linksPanel" style="display:none;">
+        <h3>規則陣容連結</h3>
+        <div id="linksBody"></div>
       </div>
       <div class="side-panel">
         <h3>筆記</h3>
@@ -126,6 +131,7 @@
 <script src="js/augments.js"></script>
 <script src="js/palette.js"></script>
 <script src="js/comps.js"></script>
+<script src="js/links.js"></script>
 <script src="js/render.js"></script>
 <script src="js/versions.js"></script>
 <script src="js/events.js"></script>

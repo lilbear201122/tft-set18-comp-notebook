@@ -60,4 +60,5 @@ function renderAll(){
   renderAugmentTierBoard();
   renderPalette();
   renderNotes();
+  renderLinks();
 }
