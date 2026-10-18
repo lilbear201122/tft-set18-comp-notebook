@@ -134,4 +134,7 @@ function renderCompBar(){
     save(); renderAll();
   };
   row.appendChild(add);
+  // 組法多到放不下時，把目前的組法捲到中間（捲軸是藏起來的）
+  const act=row.querySelector('.var-chip.active');
+  if(act) row.scrollLeft=Math.max(0, act.offsetLeft-(row.clientWidth-act.offsetWidth)/2);
 }

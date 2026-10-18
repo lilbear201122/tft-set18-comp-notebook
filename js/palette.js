@@ -83,19 +83,16 @@ function renderPalette(){
 }
 
 /* ---------------- notes ---------------- */
-function wireNotesField(field, areaId, savedId){
+function wireNotesField(field, areaId){
   const target=activeVariation(); // notes live on the active variation, so each 組法 has its own
   const area=document.getElementById(areaId);
   if(document.activeElement!==area) area.value=target[field]||'';
   area.oninput=()=>{
     target[field]=area.value;
     save();
-    document.getElementById(savedId).textContent='已自動儲存';
-    clearTimeout(area._t);
-    area._t=setTimeout(()=>{ document.getElementById(savedId).textContent=''; },1200);
   };
 }
 function renderNotes(){
-  wireNotesField('notes','notesArea','notesSaved');
-  wireNotesField('notes2','notesArea2','notesSaved');
+  wireNotesField('notes','notesArea');
+  wireNotesField('notes2','notesArea2');
 }
