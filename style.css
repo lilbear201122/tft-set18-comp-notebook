@@ -878,3 +878,13 @@ input,textarea,select{font:inherit;}
 .var-line .chip-row{flex-wrap:nowrap;overflow-x:auto;min-width:0;position:relative;scrollbar-width:none;}   /* 捲軸藏起來，免得出現時把高度撐高 */
 .var-line .chip-row::-webkit-scrollbar{display:none;}
 .var-line .var-chip{flex:none;}
+/* 筆記兩格：左＝陣容共用（藍紫調）、右＝隨組法（暖橘調），用淡底色與標題色區分 */
+.notes-card{padding-top:10px;}
+.note-cell{display:flex;flex-direction:column;min-width:0;min-height:0;}
+.note-cell h3{margin:0 0 6px;font-size:13px;display:flex;align-items:baseline;gap:6px;}
+.note-cell h3 small{font-size:11px;font-weight:400;color:var(--text-faint);}
+.note-cell.shared h3{color:var(--accent);}
+.note-cell.variant h3{color:var(--pop,#FF8A5B);}
+.note-cell.shared textarea{background:color-mix(in srgb,var(--accent) 7%,var(--surface-2));border-color:color-mix(in srgb,var(--accent) 38%,transparent);}
+.note-cell.variant textarea{background:color-mix(in srgb,var(--pop,#FF8A5B) 7%,var(--surface-2));border-color:color-mix(in srgb,var(--pop,#FF8A5B) 38%,transparent);}
+.note-cell textarea{flex:1;min-height:0;}

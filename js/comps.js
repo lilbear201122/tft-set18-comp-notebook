@@ -126,7 +126,6 @@ function renderCompBar(){
       cells: base ? JSON.parse(JSON.stringify(base.cells)) : {},
       bench: base ? JSON.parse(JSON.stringify(base.bench)) : {},
       notes: base ? (base.notes||'') : '',
-      notes2: base ? (base.notes2||'') : '',
     };
     comp.variations.push(nv);
     comp.activeVariationId=nv.id;

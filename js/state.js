@@ -43,8 +43,18 @@ function migrateVersionFormat(state){
 function allCompositions(state){
   return (state.versions||[]).flatMap(ver=>ver.compositions||[]);
 }
+function migrateNotes2(state){
+  // 之前的第二個筆記格（variation.notes2）併回該組法的筆記，免得資料遺失；現在左格是陣容共用筆記（comp.sharedNotes）
+  allCompositions(state).forEach(comp=>{
+    (comp.variations||[]).forEach(v=>{
+      if(typeof v.notes2==='string' && v.notes2.trim()) v.notes=(v.notes?v.notes.replace(/\s+$/,'')+'\n\n':'')+v.notes2;
+      delete v.notes2;
+    });
+  });
+}
 function migrateState(state){
   migrateVersionFormat(state);
+  migrateNotes2(state);
   migrateBenchFormat(state);
   migrateRatingFormat(state);
   migrateNotesToVariation(state);

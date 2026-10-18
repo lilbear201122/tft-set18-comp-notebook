@@ -83,8 +83,7 @@ function renderPalette(){
 }
 
 /* ---------------- notes ---------------- */
-function wireNotesField(field, areaId){
-  const target=activeVariation(); // notes live on the active variation, so each 組法 has its own
+function wireNotesField(target, field, areaId){   // target: 陣容（共用筆記）或目前組法（組法筆記）
   const area=document.getElementById(areaId);
   if(document.activeElement!==area) area.value=target[field]||'';
   area.oninput=()=>{
@@ -93,6 +92,7 @@ function wireNotesField(field, areaId){
   };
 }
 function renderNotes(){
-  wireNotesField('notes','notesArea');
-  wireNotesField('notes2','notesArea2');
+  const comp=activeComp();
+  wireNotesField(comp, 'sharedNotes', 'notesArea');          // 陣容層級，所有組法共用
+  wireNotesField(activeVariation(comp), 'notes', 'notesArea2'); // 組法層級，隨組法切換
 }

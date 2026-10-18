@@ -65,11 +65,16 @@
       </div>
     </div>
 
-    <div class="side-panel">
-      <h3>筆記</h3>
+    <div class="side-panel notes-card">
       <div class="notes-split">
-        <textarea id="notesArea" placeholder="這個組法的重點筆記：前期怎麼玩、關鍵回合、站位注意事項、優先順位…"></textarea>
-        <textarea id="notesArea2" placeholder="補充筆記…"></textarea>
+        <div class="note-cell shared">
+          <h3>陣容筆記<small>所有組法共用</small></h3>
+          <textarea id="notesArea" placeholder="這個陣容的通用重點：核心羈絆、運營節奏、裝備優先順序…"></textarea>
+        </div>
+        <div class="note-cell variant">
+          <h3>組法筆記<small>隨組法切換</small></h3>
+          <textarea id="notesArea2" placeholder="這個組法的重點：站位、關鍵回合、替換方案…"></textarea>
+        </div>
       </div>
     </div>
     </div>
