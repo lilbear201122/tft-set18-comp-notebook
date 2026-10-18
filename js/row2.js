@@ -1,0 +1,19 @@
+"use strict";
+/* ---------------- 第二排切換：資訊（戰績／筆記／連結）⇄ 單位／道具選擇 ----------------
+   切換鈕壓在第二排左上角；選擇器放在第二排，離棋盤近，不用捲到最底下。 */
+const ROW2_KEY='tftNotebookRow2';
+function setRow2(mode){
+  const grid=document.querySelector('.main-grid');
+  grid.classList.toggle('mode-palette', mode==='palette');
+  document.querySelectorAll('#row2Toggle button').forEach(b=>b.classList.toggle('on', b.dataset.mode===mode));
+  try{ localStorage.setItem(ROW2_KEY, mode); }catch(e){}
+}
+function setPaletteMode(mode){
+  paletteMode=mode;
+  document.querySelectorAll('#paletteModeToggle button').forEach(b=>b.classList.toggle('active', b.dataset.pal===mode));
+  document.getElementById('paletteSearch').placeholder = mode==='item' ? '搜尋道具…' : '搜尋單位…';
+  renderPalette();
+}
+document.querySelectorAll('#row2Toggle button').forEach(b=>{ b.onclick=()=>setRow2(b.dataset.mode); });
+document.querySelectorAll('#paletteModeToggle button').forEach(b=>{ b.onclick=()=>setPaletteMode(b.dataset.pal); });
+try{ if(localStorage.getItem(ROW2_KEY)==='palette') setRow2('palette'); }catch(e){}

@@ -5,9 +5,9 @@ function matchesSearch(entity, q){
   if(!q) return true;
   return entity.name.toLowerCase().includes(q) || (entity.name_en && entity.name_en.toLowerCase().includes(q));
 }
-const ITEM_CATEGORY_ORDER = ['component','completed','artifact','radiant','emblem','tactician','consumable'];
+const ITEM_CATEGORY_ORDER = ['completed','artifact','emblem'];   // 選擇器只列這三類（半成品、聖輝、戰術大師專屬、消耗品不放）
 const ITEM_CATEGORY_LABELS = {
-  component:'半成品', completed:'一般裝備', artifact:'Artifact', radiant:'聖輝裝備',
+  component:'半成品', completed:'一般裝備', artifact:'神器', radiant:'聖輝裝備',
   emblem:'紋章', tactician:'戰術大師專屬', consumable:'消耗品'
 };
 

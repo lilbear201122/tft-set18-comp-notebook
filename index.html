@@ -53,7 +53,10 @@
 
     <div class="center-col">
     <div class="board-panel">
-      <div class="population-row"><span class="population-badge" id="populationBadge" title="棋盤上的人口數（遠古巨龍佔 2 人口）">人口 0</span><button class="btn small" id="btnTeamCode" title="把棋盤上目前的英雄（不看站位、最多10隻）轉成隊伍規劃器代碼，貼進遊戲「隊伍規劃器」的匯入欄就能用">複製陣容代碼</button></div>
+      <div class="population-row"><div class="row2-toggle" id="row2Toggle">
+      <button type="button" data-mode="info" class="on" title="戰績、筆記、規則陣容連結">資訊</button>
+      <button type="button" data-mode="palette" title="單位／道具選擇">單位／道具</button>
+    </div><span class="spacer"></span><span class="population-badge" id="populationBadge" title="棋盤上的人口數（遠古巨龍佔 2 人口）">人口 0</span><button class="btn small" id="btnTeamCode" title="把棋盤上目前的英雄（不看站位、最多10隻）轉成隊伍規劃器代碼，貼進遊戲「隊伍規劃器」的匯入欄就能用">複製陣容代碼</button></div>
       <div class="board-wrap"><div id="board"></div></div>
       <div class="bench-panel">
         <div class="section-label">備戰席</div>
@@ -81,13 +84,25 @@
         <div id="linksBody"></div>
       </div>
     </div>
+    <div class="side-panel palette-card" id="paletteCard">
+      <div class="palette-controls">
+        <div class="mode-toggle" id="paletteModeToggle">
+          <button type="button" data-pal="unit" class="active">單位</button>
+          <button type="button" data-pal="item">道具</button>
+        </div>
+        <input type="text" id="paletteSearch" placeholder="搜尋單位…">
+        <span class="empty-note" id="selectionHint">未選取</span>
+      </div>
+      <div class="palette-scroll">
+        <div id="unitPalette"></div>
+        <div id="itemPalette" style="display:none;"></div>
+      </div>
+    </div>
   </div>
 
   <div class="tabbed">
     <div class="tabs">
       <button class="tab-btn active" data-tab="augments">海克斯</button>
-      <button class="tab-btn" data-tab="units">單位</button>
-      <button class="tab-btn" data-tab="items">道具</button>
     </div>
     <div class="tab-body">
 
@@ -105,14 +120,6 @@
         <div id="augmentTierBoard"></div>
       </div>
 
-      <div class="tab-panel" id="tab-units">
-        <div class="palette-controls">
-          <input type="text" id="paletteSearch" placeholder="搜尋單位…">
-          <span class="empty-note" id="selectionHint">未選取</span>
-        </div>
-        <div id="unitPalette"></div>
-        <div id="itemPalette" style="display:none;"></div>
-      </div>
 
     </div>
   </div>
@@ -144,6 +151,7 @@
 <script src="js/render.js"></script>
 <script src="js/versions.js"></script>
 <script src="js/events.js"></script>
+<script src="js/row2.js"></script>
 <script src="js/save.js"></script>
 <script src="js/boot.js"></script>
 </body>

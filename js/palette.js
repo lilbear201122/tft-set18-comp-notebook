@@ -49,6 +49,7 @@ function renderPalette(){
     const items=catsSeen[cat];
     const group=document.createElement('div');
     group.className='cost-group';
+    group.style.flex=items.length+' 1 0';   // 三類並排，寬度依件數分配，換行數大致相同
     const label=document.createElement('div');
     label.className='glabel'; label.style.color='var(--cyan)';
     label.textContent=ITEM_CATEGORY_LABELS[cat]||cat;

@@ -69,21 +69,6 @@ document.getElementById('btnTeamCode').onclick=async ()=>{
   }
 };
 
-document.querySelectorAll('.tab-btn').forEach(btn=>{
-  btn.onclick=()=>{
-    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
-    document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
-    btn.classList.add('active');
-    const tab=btn.dataset.tab;   // augments | units | items
-    document.getElementById(tab==='items' ? 'tab-units' : 'tab-'+tab).classList.add('active');
-    currentTab=tab;
-    if(tab==='units' || tab==='items'){
-      paletteMode = tab==='items' ? 'item' : 'unit';
-      document.getElementById('paletteSearch').placeholder = tab==='items' ? '搜尋道具…' : '搜尋單位…';
-      renderPalette();
-    }
-  };
-});
 document.querySelectorAll('#rarityToggle button').forEach(btn=>{
   btn.onclick=()=>{
     document.querySelectorAll('#rarityToggle button').forEach(b=>b.classList.remove('active'));
