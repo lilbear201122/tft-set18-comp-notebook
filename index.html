@@ -22,9 +22,6 @@
       <span class="sub">Team Comp Notebook — Set 18 Enchanted Wilds</span>
     </div>
     <div class="top-actions">
-      <button class="btn" id="btnExport" title="第一次點會請你選存檔位置（建議選 backups 資料夾），之後每次點擊都會直接覆蓋存到同一個檔案，不會再跳視窗">存檔</button>
-      <button class="btn" id="btnImport">匯入 JSON</button>
-      <button class="btn" id="btnResetDemo">重置示範資料</button>
       <button class="btn danger" id="btnClearBoard">清空棋盤</button>
     </div>
   </div>
@@ -33,7 +30,6 @@
     <span class="field-label">陣容</span>
     <div class="comp-select-wrap" id="compSelectWrap"><select id="compSelect"></select></div>
     <span class="comp-tier-badge" id="compTierBadge" title="依右側「陣容評分」五維評分自動算出的評級，陣容選單會依這個排序">未評分</span>
-    <span class="comp-stats" id="compStats" style="display:none;"></span>
     <button class="btn small" id="btnRenameComp">重新命名</button>
     <button class="btn small primary" id="btnNewComp">＋ 新增陣容</button>
     <button class="btn small danger ghost" id="btnDeleteComp">刪除此陣容</button>
@@ -43,11 +39,19 @@
   </div>
 
   <div class="main-grid">
-    <div class="traits-panel">
-      <h3>目前羈絆</h3>
-      <div class="traits-list" id="traitsList"></div>
+    <div class="left-col">
+      <div class="traits-panel">
+        <h3>目前羈絆</h3>
+        <div class="traits-list" id="traitsList"></div>
+        <div class="trait-pager" id="traitPager" style="display:none;"></div>
+      </div>
+      <div class="side-panel" id="statsPanel" style="display:none;">
+        <h3>戰績</h3>
+        <div id="statsBody"></div>
+      </div>
     </div>
 
+    <div class="center-col">
     <div class="board-panel">
       <div class="population-row"><span class="population-badge" id="populationBadge" title="棋盤上的人口數（遠古巨龍佔 2 人口）">人口 0</span><button class="btn small" id="btnTeamCode" title="把棋盤上目前的英雄（不看站位、最多10隻）轉成隊伍規劃器代碼，貼進遊戲「隊伍規劃器」的匯入欄就能用">複製陣容代碼</button></div>
       <div class="board-wrap"><div id="board"></div></div>
@@ -55,6 +59,16 @@
         <div class="section-label">備戰席</div>
         <div id="bench"></div>
       </div>
+    </div>
+
+    <div class="side-panel">
+      <h3>筆記</h3>
+      <div class="notes-split">
+        <textarea id="notesArea" placeholder="這個組法的重點筆記：前期怎麼玩、關鍵回合、站位注意事項、優先順位…"></textarea>
+        <textarea id="notesArea2" placeholder="補充筆記…"></textarea>
+      </div>
+      <div class="notes-meta"><span id="notesSaved"></span></div>
+    </div>
     </div>
 
     <div class="sidebar">
@@ -66,17 +80,12 @@
         <h3>規則陣容連結</h3>
         <div id="linksBody"></div>
       </div>
-      <div class="side-panel">
-        <h3>筆記</h3>
-        <textarea id="notesArea" placeholder="這個組法的重點筆記：前期怎麼玩、關鍵回合、站位注意事項、優先順位…"></textarea>
-        <div class="notes-meta"><span>每個組法各自一份，切換組法會跟著換。</span><span id="notesSaved"></span></div>
-      </div>
     </div>
   </div>
 
   <div class="tabbed">
     <div class="tabs">
-      <button class="tab-btn active" data-tab="augments">海克斯強化</button>
+      <button class="tab-btn active" data-tab="augments">海克斯</button>
       <button class="tab-btn" data-tab="units">單位</button>
       <button class="tab-btn" data-tab="items">道具</button>
     </div>

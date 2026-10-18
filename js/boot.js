@@ -1,4 +1,4 @@
 "use strict";
 /* ---------------- boot ---------------- */
-load().then(renderAll);
+load().then(versionsSync).then(renderAll);
 linksLoad().then(renderLinks);

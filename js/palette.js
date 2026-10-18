@@ -96,4 +96,5 @@ function wireNotesField(field, areaId, savedId){
 }
 function renderNotes(){
   wireNotesField('notes','notesArea','notesSaved');
+  wireNotesField('notes2','notesArea2','notesSaved');
 }

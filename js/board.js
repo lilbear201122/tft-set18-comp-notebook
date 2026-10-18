@@ -294,6 +294,22 @@ function traitCurrentTier(trait, count){
   return best;
 }
 
+/* 跟遊戲一樣一頁最多顯示 9 個羈絆，多的用箭頭翻頁 */
+const TRAITS_PER_PAGE=9;
+let traitPage=0, traitPageOwner=null, traitListH=0;
+function renderTraitPager(total, pages){
+  const pager=document.getElementById('traitPager');
+  pager.innerHTML='';
+  pager.style.display=pages>1?'':'none';
+  if(pages<=1) return;
+  // 跟遊戲一樣：清單底下一顆「2+」按鈕，點一下看下一頁；最後一頁點了回第一頁
+  const last=traitPage>=pages-1;
+  const b=document.createElement('button'); b.type='button'; b.className='trait-pager-btn';
+  b.textContent=last?'1':(traitPage+2)+'+';
+  b.title=last?'回第一頁':'看下一頁（第 '+(traitPage+2)+' 頁）';
+  b.onclick=()=>{ traitPage=last?0:traitPage+1; renderTraits(); };
+  pager.append(b);
+}
 function renderTraits(){
   const comp=activeComp(); const v=activeVariation(comp);
   const counts={};
@@ -307,6 +323,7 @@ function renderTraits(){
     .filter(e=>e.trait);
   if(!entries.length){
     list.innerHTML='<div class="empty-note">棋盤上還沒有單位</div>';
+    renderTraitPager(0,1);
     return;
   }
   entries.forEach(e=>{ e.current=traitCurrentTier(e.trait, e.count); });
@@ -320,8 +337,12 @@ function renderTraits(){
     return b.count-a.count;
   });
 
+  const pages=Math.ceil(entries.length/TRAITS_PER_PAGE);
+  if(traitPageOwner!==v.id){ traitPageOwner=v.id; traitPage=0; }   // 換組法回到第一頁
+  traitPage=Math.min(traitPage,pages-1);
+  renderTraitPager(entries.length,pages);
   list.innerHTML='';
-  entries.forEach(({trait,count,current})=>{
+  entries.slice(traitPage*TRAITS_PER_PAGE,(traitPage+1)*TRAITS_PER_PAGE).forEach(({trait,count,current})=>{
     const row=document.createElement('div');
     const hlColor=highlightedTraits.get(trait.name_en);
     row.className='trait-row'+(current?'':' inactive')+(hlColor?' highlighted':'');
@@ -377,4 +398,6 @@ function renderTraits(){
     row.appendChild(info);
     list.appendChild(row);
   });
+  // 翻頁時讓清單高度維持第一頁的高度，版面不會跳動
+  if(pages>1){ if(traitPage===0) traitListH=list.offsetHeight; list.style.minHeight=traitListH+'px'; } else list.style.minHeight='';
 }

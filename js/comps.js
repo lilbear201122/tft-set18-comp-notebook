@@ -34,7 +34,7 @@ const COMP_RATING_DIMS=[
    ]},
   {key:'popularity', label:'熱門度', weight:0.3125, max:3, invert:true, lowHint:'冷門', highHint:'熱門常被搶'},
   {key:'economy', label:'經濟要求', weight:0.375, max:3, invert:true, lowHint:'便宜', highHint:'要三星5費/頂裝'},
-  {key:'augmentDep', label:'強化裝備依賴度', weight:0.3125, max:3, invert:true, hasX:true, lowHint:'不挑強化裝備', highHint:'有點挑'},
+  {key:'augmentDep', label:'強化裝備依賴度', weight:0.3125, max:3, invert:true, hasX:true, lowHint:'不挑', highHint:'有點挑'},
 ];
 const COMP_TIER_ORDER={S:0, A:1, B:2, C:3, X:4};
 function favorableScore(dim, raw){
@@ -126,6 +126,7 @@ function renderCompBar(){
       cells: base ? JSON.parse(JSON.stringify(base.cells)) : {},
       bench: base ? JSON.parse(JSON.stringify(base.bench)) : {},
       notes: base ? (base.notes||'') : '',
+      notes2: base ? (base.notes2||'') : '',
     };
     comp.variations.push(nv);
     comp.activeVariationId=nv.id;

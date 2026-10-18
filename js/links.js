@@ -27,15 +27,34 @@ async function linksStatsLoad(){
 const fmtPct=x=>x==null?'–':Math.round(x*100)+'%';
 function statText(s){ return s.n?('賽事 '+s.n+' 場 · 平均 '+s.avg+' · 前四 '+fmtPct(s.top4)+' · 吃雞 '+fmtPct(s.win)):'沒有對局'; }
 function renderCompStats(){
-  const el=document.getElementById('compStats');
-  if(!el) return;
+  const panel=document.getElementById('statsPanel');
+  if(!panel) return;
   const s=linkStats&&linkStats.comps[activeComp().id];
-  el.style.display=s?'':'none';
+  panel.style.display=s?'':'none';
   if(!s) return;
-  el.textContent=statText(s)+' · 已連 '+s.linked+'/'+s.total+' 個組法';
-  el.title='這個陣容所有組法連到的規則陣容，去重後合併的成績（只算賽事對局）。'
-    +(s.overlap.length?'\n注意：跟「'+s.overlap.join('、')+'」共用部分規則陣容，場數有重疊。':'')
-    +(s.linked<s.total?'\n還有組法沒連結，它們的對局沒算進來。':'');
+  // 標題列：戰績 193 場 ……………… +0.19（比全體平均名次高／低幾名，正的＝比較差）
+  const diff=s.delta==null?null:-s.delta;
+  panel.querySelector('h3').innerHTML='戰績'+(s.n?' <small>'+s.n+' 場</small>':'')
+    +(diff==null?'':'<span class="delta '+(diff>0?'bad':'good')+'" title="跟全體平均名次的差">'+(diff>0?'+':'−')+Math.abs(diff).toFixed(2)+'</span>');
+  const body=document.getElementById('statsBody'); body.innerHTML='';
+  const div=(cls,html)=>{ const d=document.createElement('div'); d.className=cls; if(html!=null) d.innerHTML=html; body.appendChild(d); return d; };
+  if(!s.n){
+    div('stat-note', s.linked?'還沒有賽事對局':'還沒連結規則陣容');
+  }else{
+    const tiles=div('stat-tiles');
+    [['avg',s.avg,'平均名次'],['top4',fmtPct(s.top4),'前四率']].forEach(([k,v,l])=>{
+      tiles.insertAdjacentHTML('beforeend','<div class="stat-tile"><b>'+v+'</b><span>'+l+'</span></div>');
+    });
+    const dist=s.dist||[];          // 伺服器還是舊版（沒回 dist）時不畫分布圖，其他照常
+    const max=Math.max(...dist,1);
+    const hist=div('stat-hist');
+    dist.forEach((c,i)=>{
+      const col=document.createElement('div'); col.className='hcol'+(i<4?' top':'');
+      col.title='第 '+(i+1)+' 名：'+c+' 場（'+fmtPct(c/s.n)+'）';
+      col.innerHTML='<span class="hv">'+fmtPct(c/s.n)+'</span><i style="height:'+Math.max(c/max*100,c?4:0)+'%"></i><span class="hl">'+(i+1)+'</span>';
+      hist.appendChild(col);
+    });
+  }
 }
 async function linksSave(){
   try{
@@ -78,7 +97,7 @@ function renderLinks(fromRefresh){
   if(!panel) return;
   panel.style.display=linkReady?'':'none';
   if(!linkReady) return;
-  renderCompStats();
+  try{ renderCompStats(); }catch(e){ console.error(e); }   // 戰績出錯不能連累連結面板
   const body=document.getElementById('linksBody'); body.innerHTML='';
   const v=activeVariation(), vid=v.id;
   const name=f=>(linkSuggest.comps[f]||{}).name||f;
@@ -97,13 +116,13 @@ function renderLinks(fromRefresh){
   });
   if(!e.confirmed.length){ const n=document.createElement('span'); n.className='empty-note'; n.textContent='還沒連結'; ok.appendChild(n); }
   row('已連結',ok);
-  if(vs&&vs.shared.length){ const n=document.createElement('div'); n.className='empty-note'; n.textContent='共用：跟「'+vs.shared.join('、')+'」連到同一個規則陣容，成績是整類的，不是這個組法單獨的。'; body.appendChild(n); }
+  if(vs&&vs.shared.length){ const n=document.createElement('div'); n.className='empty-note'; n.textContent='共用：'+vs.shared.join('、'); body.appendChild(n); }
 
-  if(!info){ const n=document.createElement('div'); n.className='empty-note'; n.textContent='這個組法還沒存進檔案，稍後會自動比對。'; body.appendChild(n); if(!fromRefresh) linksRefreshSoon(); return; }
+  if(!info){ const n=document.createElement('div'); n.className='empty-note'; n.textContent='比對中…'; body.appendChild(n); if(!fromRefresh) linksRefreshSoon(); return; }
   const sug=info.candidates.filter(f=>!e.confirmed.includes(f)&&!e.rejected.includes(f));
   const sb=box();
   sug.forEach(f=>sb.appendChild(linkChip(name(f),'sug',[['✓','確認連結',()=>linkSet(vid,f,'confirmed')],['✕','不是這個',()=>linkSet(vid,f,'rejected')]])));
-  if(!sug.length){ const n=document.createElement('span'); n.className='empty-note'; n.textContent=info.units?'沒有符合的規則陣容':'棋盤上沒有英雄'; sb.appendChild(n); }
+  if(!sug.length){ const n=document.createElement('span'); n.className='empty-note'; n.textContent=info.units?'無':'棋盤上沒有英雄'; sb.appendChild(n); }
   row('建議（'+linkSuggest.version+'）',sb);
 
   if(e.rejected.length){

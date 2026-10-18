@@ -32,6 +32,12 @@ function migrateVersionFormat(state){
     state.activeVersionId='ver1';
     delete state.compositions; delete state.activeCompId;
   }
+  // 版本名稱 = 規則版本號 + 自己補的描述（例如「18.1 TPC1」）；舊存檔從名稱拆出來
+  state.versions.forEach(v=>{
+    if(v.rulesVersion!==undefined) return;
+    const m=/^(\d+\.\d+)(?:\s+(.*))?$/.exec(v.name||'');
+    if(m){ v.rulesVersion=m[1]; v.note=m[2]||''; }
+  });
   if(!state.versions.some(v=>v.id===state.activeVersionId)) state.activeVersionId=state.versions[state.versions.length-1].id;
 }
 function allCompositions(state){

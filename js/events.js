@@ -45,10 +45,6 @@ document.getElementById('btnClearBoard').onclick=()=>{
   v.cells={}; v.bench={};
   save(); renderAll();
 };
-document.getElementById('btnResetDemo').onclick=()=>{
-  if(!confirm('這會清除目前所有本地資料並還原成示範內容，確定嗎？')) return;
-  state=demoState(); save(); renderAll();
-};
 document.getElementById('btnTeamCode').onclick=async ()=>{
   const v=activeVariation();
   const {code, overflow, error}=generateTeamCode(v);
