@@ -1,6 +1,38 @@
 "use strict";
 /* ---------------- composition / variation bar ---------------- */
+/* 拖曳組法改排序：拖到另一個組法的左半邊＝放它前面，右半邊＝放它後面 */
+let draggingVarId=null;
+function wireVariationDrag(chip, comp, v){
+  chip.draggable=true;
+  chip.ondragstart=(e)=>{
+    draggingVarId=v.id;
+    e.dataTransfer.setData('application/x-variation', v.id);
+    e.dataTransfer.effectAllowed='move';
+    chip.classList.add('dragging');
+  };
+  chip.ondragend=()=>{ draggingVarId=null; document.querySelectorAll('.var-chip').forEach(c=>c.classList.remove('dragging','drop-before','drop-after')); };
+  chip.ondragover=(e)=>{
+    if(!draggingVarId || draggingVarId===v.id) return;
+    e.preventDefault(); e.dataTransfer.dropEffect='move';
+    const r=chip.getBoundingClientRect(), before=e.clientX<r.left+r.width/2;
+    chip.classList.toggle('drop-before',before); chip.classList.toggle('drop-after',!before);
+  };
+  chip.ondragleave=()=>chip.classList.remove('drop-before','drop-after');
+  chip.ondrop=(e)=>{
+    if(!draggingVarId || draggingVarId===v.id) return;
+    e.preventDefault();
+    const r=chip.getBoundingClientRect(), before=e.clientX<r.left+r.width/2;
+    const moving=comp.variations.find(x=>x.id===draggingVarId);
+    if(!moving) return;
+    comp.variations=comp.variations.filter(x=>x.id!==moving.id);
+    const at=comp.variations.findIndex(x=>x.id===v.id);
+    comp.variations.splice(before?at:at+1,0,moving);
+    draggingVarId=null;
+    save(); renderAll();
+  };
+}
 function startVariationRename(v, chip, nm){
+  chip.draggable=false;   // 改名時要能用滑鼠選取文字，不能同時被當成拖曳
   const input=document.createElement('input');
   input.className='var-chip-edit';
   input.value=v.name;
@@ -91,6 +123,7 @@ function renderCompBar(){
   comp.variations.forEach(v=>{
     const chip=document.createElement('div');
     chip.className='var-chip'+(v.id===comp.activeVariationId?' active':'');
+    wireVariationDrag(chip, comp, v);
     const nm=document.createElement('span'); nm.className='name'; nm.textContent=v.name;
     nm.title='點擊切換組法';
     nm.onclick=()=>{ comp.activeVariationId=v.id; save(); renderAll(); };
