@@ -51,7 +51,7 @@ function renderCompStats(){
     dist.forEach((c,i)=>{
       const col=document.createElement('div'); col.className='hcol'+(i<4?' top':'');
       col.title='第 '+(i+1)+' 名：'+c+' 場（'+fmtPct(c/s.n)+'）';
-      col.innerHTML='<span class="hv">'+fmtPct(c/s.n)+'</span><i style="height:'+Math.max(c/max*100,c?4:0)+'%"></i><span class="hl">'+(i+1)+'</span>';
+      col.innerHTML='<span class="hv">'+fmtPct(c/s.n)+'</span><i style="--p:'+(c?Math.max(c/max,.06):0)+'"></i><span class="hl">'+(i+1)+'</span>';
       hist.appendChild(col);
     });
   }

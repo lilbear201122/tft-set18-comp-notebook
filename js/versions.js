@@ -52,8 +52,8 @@ function renderVersionBar(){
 
   const menu=document.getElementById('versionMenu');
   menu.innerHTML='';
-  // newest first: the version you're most likely working on sits on top
-  [...state.versions].reverse().forEach(ver=>{
+  // oldest first, newest at the bottom
+  state.versions.forEach(ver=>{
     const row=document.createElement('div');
     row.className='version-item'+(ver===cur?' active':'');
     const nm=document.createElement('span'); nm.textContent=versionName(ver);

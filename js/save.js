@@ -27,10 +27,19 @@ document.addEventListener('keydown',(e)=>{
   if(e.key==='Escape'){ selectedItem=null; renderPalette(); }
 });
 
-/* mouse wheel doesn't scroll during a native HTML5 drag, so auto-scroll near the viewport edges instead */
-document.addEventListener('dragover',(e)=>{
-  const margin=80, maxSpeed=22;
+/* mouse wheel doesn't scroll during a native HTML5 drag, so auto-scroll near the viewport edges instead.
+   An edge only works after the cursor has been outside it once: the item palette sits at the bottom
+   of the screen, so a drag that starts there must not scroll the page down to the augments. */
+const EDGE_MARGIN=80, EDGE_SPEED=22;
+let edgeArmed={top:false,bottom:false};
+document.addEventListener('dragstart',(e)=>{
   const y=e.clientY, h=window.innerHeight;
-  if(y<margin) window.scrollBy(0, -maxSpeed*(1-y/margin));
-  else if(y>h-margin) window.scrollBy(0, maxSpeed*(1-(h-y)/margin));
+  edgeArmed={top:y>=EDGE_MARGIN, bottom:y<=h-EDGE_MARGIN};
+}, true);
+document.addEventListener('dragover',(e)=>{
+  const y=e.clientY, h=window.innerHeight;
+  if(y>=EDGE_MARGIN) edgeArmed.top=true;
+  if(y<=h-EDGE_MARGIN) edgeArmed.bottom=true;
+  if(y<EDGE_MARGIN && edgeArmed.top) window.scrollBy(0, -EDGE_SPEED*(1-y/EDGE_MARGIN));
+  else if(y>h-EDGE_MARGIN && edgeArmed.bottom) window.scrollBy(0, EDGE_SPEED*(1-(h-y)/EDGE_MARGIN));
 });

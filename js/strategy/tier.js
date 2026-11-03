@@ -18,7 +18,7 @@ function compTier(comp){
     return a+((fav-1)/(d.max-1))*d.weight;
   },0);
   const avg=1+4*(wf/tw);
-  return avg>=4?'S':avg>=3?'A':avg>=2?'B':'C';
+  return avg>=3.75?'S':avg>=3.25?'A':avg>=2.5?'B':'C';
 }
 let notebookState=null, tierLoaded=false;
 async function loadNotebook(){

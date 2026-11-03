@@ -83,9 +83,9 @@ function computeCompTier(comp){
     return s+frac*d.weight;
   },0);
   const avg=1+4*(weightedFrac/totalWeight); // rescale back to a 1..5 display range, 5=most favorable
-  if(avg>=4) return 'S';
-  if(avg>=3) return 'A';
-  if(avg>=2) return 'B';
+  if(avg>=3.75) return 'S';
+  if(avg>=3.25) return 'A';
+  if(avg>=2.5) return 'B';
   return 'C';
 }
 function renderCompBar(){
