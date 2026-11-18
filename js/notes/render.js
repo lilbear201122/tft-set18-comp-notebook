@@ -1,6 +1,7 @@
 "use strict";
 /* ---------------- 英雄筆記：查表、筆記內容、畫面（角色列、主角卡、羈絆卡、數值） ----------------
    資料在 js/notes/data.js（產生的）；筆記存哪裡、什麼時候存由 boot.js 決定，這裡只呼叫 saveNotes()。 */
+const NOTES_SET = NOTES_DATA.set, UNITS = NOTES_DATA.units, TRAITS = NOTES_DATA.traits;
 const U = Object.fromEntries(UNITS.map(u => [u.id, u]));
 const T = Object.fromEntries(TRAITS.map(t => [t.id, t]));
 const MEMBERS = {};   // 每個羈絆有哪些英雄（依費用排）

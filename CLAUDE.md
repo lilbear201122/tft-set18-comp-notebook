@@ -25,6 +25,8 @@
   tier → mech → boot，載入順序寫在 html 最下面）。維度選項寫在 `js/strategy/core.js` 的 `DIMS`。`機制/` 資料夾放機制研究：問到開局／組件數／
   最後有幾件裝備這類問題，先讀 [機制/裝備數量.md](機制/裝備數量.md)，要重算跑
   `機制/loot_model.py`。
+- **裝備（Set 19 起）來自根目錄的小資料庫 `../遊戲資料/`**：`python data/build_items.py --set 19` 產生 `items.final.json`（官方繁中名、分類含輔助裝、屬性、說明數字、合成），再灌回 `js/data.js`。不要再用 Community Dragon 或 build_from_metatft.py 產生裝備。
+- 筆記本頁（index.html）滑鼠停在英雄、羈絆、增幅、裝備圖示上會跳資訊卡（`js/hovercard.js`，樣子比照英雄筆記）。英雄／羈絆資料直接載入英雄筆記的 `js/notes/data.js`（包成 `NOTES_DATA`，避免跟筆記本自己的 `TRAITS` 撞名），增幅說明是 `data.js` AUGMENTS 的 `desc`（MetaTFT 英文、沒數字）。「我的筆記」唯讀，讀 `/api/store/unitnotes`。要顯示卡片的元素加 `data-unit`（apiName）／`data-trait-name`（英文名）／`data-aug`（增幅 id）／`data-item`（裝備 id）。
 - `notes.html` 是「英雄筆記」頁（頂端列分頁「英雄筆記」）：每隻英雄、每個羈絆各一段筆記，選英雄時一起列出它的羈絆筆記。
   設計定案過程在 `../design-prototypes/set19-notes/`（prototype、Gemini／GPT 審查紀錄）。拆成 `notes.html`（結構）、`notes.css`、
   `js/notes/*.js`（data → store → film → stats → render → hover → mention → search → keys → boot）。

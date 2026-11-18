@@ -22,6 +22,7 @@
    ```
    新季只在 PBE 時，網址的 `latest` 改成 `pbe`。腳本找不到該季會直接停下來，列出現有哪幾季。
 2. 依序跑這個資料夾裡對應的腳本重新產生 `*.final.json`（champions/items/augments/traits）。
+   **裝備例外（Set 19 起）**：`items.final.json` 由 `data/build_items.py` 從根目錄 `../遊戲資料/` 產生（先在 Z:	ft 跑 `python 遊戲資料/update.py --set <N> --line pbe`）。
 3. 用 `data/update_all_data_in_index.py`（或個別的 `update_augments_in_index.py`）
    把新的 `*.final.json` 灌回 `js/data.js` 裡的 `const CHAMPIONS/ITEMS/AUGMENTS/TRAITS = [...]`。
 4. 少數強化 Riot 官方美術還沒釋出（`icon` 欄位是 `missing-tX`），要找的話去

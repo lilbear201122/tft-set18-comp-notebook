@@ -17,7 +17,6 @@ function augIconEl(aug){
   const badge=document.createElement('div');
   badge.className='aug-icon-fallback r-'+aug.rarity;
   badge.textContent=aug.name.slice(0,2);
-  badge.title=aug.name+'（暫無圖示）';
   return badge;
 }
 
@@ -44,7 +43,7 @@ function renderAugmentTierBoard(){
     const nm=document.createElement('div');
     nm.className='tier-aug-name'; nm.textContent=a.name;
     el.appendChild(icon); el.appendChild(nm);
-    el.title=a.name+'（拖曳到其他分級，右鍵移除分級）';
+    el.dataset.aug=a.id;   // 滑鼠資訊卡
     el.draggable=true;
     el.ondragstart=(e)=>{
       e.dataTransfer.setData('text/plain', JSON.stringify({type:'augment', id:a.id}));

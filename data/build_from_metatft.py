@@ -10,7 +10,7 @@
   champions.final.json  英雄（多帶 apiName、unlock 解鎖條件）；頭像用 tactics.tools 的方形頭像
   traits.final.json     羈絆門檻與顏色（單人羈絆一律 unique 色）
   augments.final.json   增幅（silver／gold／prism）
-  items.final.json      只換掉紋章：舊季紋章拿掉，改成新季有紋章的羈絆（圖先用羈絆圖示）；其他裝備沿用
+  （裝備不在這裡：改跑 data/build_items.py，資料來自根目錄的 遊戲資料/）
 圖片一律重新下載覆蓋（不跳過已存在的檔案，因為新舊季同名英雄的圖不一樣）。
 """
 import json
@@ -20,6 +20,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 from season import current_set
+from augment_icons_cdragon import real_icon_urls
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(BASE)
@@ -87,6 +88,8 @@ def main():
                            "tiers": sorted(tiers, key=lambda x: x["min"])})
         jobs.append((t["iconUrl"], rel))
 
+    # 增幅圖只用遊戲真圖（Community Dragon）；MetaTFT 的是霓虹佔位圖，對不到真圖就留 null 顯示文字色塊
+    real = real_icon_urls(augs)
     out_augs = []
     seen = set()
     for a in sorted(augs, key=lambda a: a["name"]):
@@ -94,26 +97,23 @@ def main():
         if aid in seen:
             continue
         seen.add(aid)
-        rel = f"assets/augments/{aid}.png"
+        rel = f"assets/augments/{aid}.png" if a["apiName"] in real else None
         out_augs.append({"id": aid, "name": a["name"], "name_en": a["name"],
-                         "rarity": RARITY.get(a["rarity"], "gold"), "file": rel})
-        jobs.append((a["iconUrl"], rel))
+                         "rarity": RARITY.get(a["rarity"], "gold"), "file": rel,
+                         # 滑鼠資訊卡用；MetaTFT 的說明只有英文、數字是空的，dedeved 版比較通順
+                         "desc": a.get("description_dedeved") or a.get("description") or ""})
+        if rel:
+            jobs.append((real[a["apiName"]], rel))
 
-    items = [i for i in load(os.path.join(BASE, "items.final.json")) if i["cat"] != "emblem"]
-    for t in out_traits:
-        src_t = next(x for x in traits if slug(x["name"]) == t["id"])
-        if src_t.get("emblemItem"):
-            items.append({"id": slug(t["name"] + " emblem"), "name": t["name"] + " Emblem",
-                          "name_en": t["name"] + " Emblem", "cat": "emblem", "file": t["file"]})
+    # 裝備（含紋章、輔助裝）不在這裡產生：改由 data/build_items.py 從根目錄的 遊戲資料/ 產生（2026-11-19 起）
 
     with ThreadPoolExecutor(8) as pool:
         fails = [f for f in pool.map(fetch, jobs) if f]
     save("champions.final.json", champs)
     save("traits.final.json", out_traits)
     save("augments.final.json", out_augs)
-    save("items.final.json", items)
-    print(f"Set {set_no}：英雄 {len(champs)}、羈絆 {len(out_traits)}、增幅 {len(out_augs)}、"
-          f"紋章 {sum(1 for i in items if i['cat'] == 'emblem')}；圖片 {len(jobs) - len(fails)}/{len(jobs)}")
+    print(f"Set {set_no}：英雄 {len(champs)}、羈絆 {len(out_traits)}、增幅 {len(out_augs)}；"
+          f"圖片 {len(jobs) - len(fails)}/{len(jobs)}；裝備另跑 python data/build_items.py --set {set_no}")
     for f in fails[:20]:
         print("  下載失敗：", f)
 

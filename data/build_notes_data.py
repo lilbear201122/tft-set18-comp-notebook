@@ -160,9 +160,11 @@ def main():
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, "w", encoding="utf-8") as f:
         f.write(f"/* 自動產生（data/build_notes_data.py --set {set_no}），不要手改。來源：MetaTFT Set {set_no} */\n")
-        f.write("const NOTES_SET = " + json.dumps(int(set_no)) + ";\n")
-        f.write("const UNITS = " + json.dumps(out_units, ensure_ascii=False) + ";\n")
-        f.write("const TRAITS = " + json.dumps(out_traits, ensure_ascii=False) + ";\n")
+        # 包成一個 NOTES_DATA：筆記本頁（index.html）也載入這份做滑鼠資訊卡，它自己已有 TRAITS，分開取名才不會撞
+        f.write("const NOTES_DATA = {\n")
+        f.write("set: " + json.dumps(int(set_no)) + ",\n")
+        f.write("units: " + json.dumps(out_units, ensure_ascii=False) + ",\n")
+        f.write("traits: " + json.dumps(out_traits, ensure_ascii=False) + "\n};\n")
     no_cp = [u["name"] for u in units if not tip_of(champ_tips, u)]
     print(f"英雄技能沒對到 tftips（用 MetaTFT 沒數字的說明）：{no_cp or '無'}")
     print(f"Set {set_no}：英雄 {len(out_units)}、羈絆 {len(out_traits)}（有門檻數字 {sum(1 for t in out_traits if t['levels'])}、"

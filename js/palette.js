@@ -30,7 +30,7 @@ function renderPalette(){
       else if(highlightedTraits.size>0){ el.classList.add('trait-dimmed'); }
       const img=document.createElement('img'); img.src=c.file; img.alt=c.name; img.draggable=false;
       el.appendChild(img);
-      el.title=c.name+' · '+c.traits.join('/')+'（點擊直接上場，從棋盤左下往右上依序放置）';
+      if(c.apiName) el.dataset.unit=c.apiName;   // 滑鼠資訊卡（js/hovercard.js）
       el.draggable=true;
       el.ondragstart=(e)=>{ e.dataTransfer.setData('text/plain', JSON.stringify({type:'champion', id:c.id})); e.dataTransfer.effectAllowed='move'; setCleanDragImage(e, el); };
       el.onclick=()=>{
@@ -61,7 +61,7 @@ function renderPalette(){
       el.className='item-swatch'+(selectedItem===it.id?' selected':'');
       const img=document.createElement('img'); img.src=it.file; img.alt=it.name; img.draggable=false;
       el.appendChild(img);
-      el.title=it.name;
+      el.dataset.item=it.id;   // 滑鼠資訊卡（js/hovercard.js）
       el.draggable=true;
       el.ondragstart=(e)=>{ e.dataTransfer.setData('text/plain', JSON.stringify({type:'item', id:it.id})); e.dataTransfer.effectAllowed='move'; setCleanDragImage(e, el); };
       el.onclick=()=>{

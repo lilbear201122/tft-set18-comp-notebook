@@ -197,3 +197,10 @@
 - 原因：官方繁中要等 Community Dragon 更新；翻譯是機械工作，交給免費 GPT（`~/tools/shared_gpt.py`）不花 Claude 額度。子程序在 Windows 預設用 Big5 輸出，要設 `PYTHONIOENCODING=utf-8` 才讀得回來。
 - 現在的規則：譯文對照檔用英文原文當 key（`data/zh_draft_set19.json`），原文一改就自動退回英文、列進待翻清單，不會顯示過期譯文；名稱保留英文。有官方繁中後整套換掉。
 - 補充（同日）：一批送 35 條時 GPT 常常只翻一半或截斷。現在一批 12 條，並自動檢查每條譯文（數字要對得上、沒翻的小寫英文不能比中文多），不合格的丟掉重翻。
+
+### 增幅圖不用 MetaTFT 的，改用 Community Dragon 真圖
+
+- 日期：2026-11-18
+- 發生什麼：Set 19 增幅圖整片是桃紅／深藍的霓虹圖和灰底「T」，使用者看了覺得噁心、說抓錯。
+- 原因：MetaTFT 新季的增幅圖是自己的示意圖，不是遊戲裡的樣子（Set 18 也踩過一次，當時只手動清掉 33 張）。Community Dragon 雖然還沒有整季資料，items 裡已有新季增幅代號（`DA_xxx`）和沿用舊季的圖。
+- 現在的規則：增幅圖一律走 `data/augment_icons_cdragon.py`（先用代號、再用英文名對 Community Dragon，`missing-t` 也不算）；`build_from_metatft.py` 已改成呼叫它。對不到就留 null 顯示文字色塊，不拿 MetaTFT 的圖補。

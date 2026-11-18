@@ -69,7 +69,8 @@ function championPopulationCost(champId){
 /* emblem items grant their wearer membership in the matching trait, e.g. "Executioner Emblem" -> "Executioner" */
 const EMBLEM_TRAIT_MAP={};
 ITEMS.forEach(it=>{
-  if(it.cat==='emblem' && it.name_en && it.name_en.endsWith(' Emblem')){
+  if(it.cat==='emblem' && it.trait){ EMBLEM_TRAIT_MAP[it.id]=it.trait; }   // build_items.py 已對好羈絆（K/DA ↔ K|DA）
+  else if(it.cat==='emblem' && it.name_en && it.name_en.endsWith(' Emblem')){
     EMBLEM_TRAIT_MAP[it.id]=it.name_en.slice(0,-' Emblem'.length);
   }
 });
@@ -125,7 +126,7 @@ function renderUnitAvatar(cellData){
 
   const wrap=document.createElement('div');
   wrap.className='unit-avatar';
-  wrap.title=champ?champ.name:'';
+  if(champ && champ.apiName) wrap.dataset.unit=champ.apiName;   // 滑鼠資訊卡
   if(champ){
     const img=document.createElement('img');
     img.src=champ.file; img.alt=champ.name; img.draggable=false;
@@ -140,7 +141,7 @@ function renderUnitAvatar(cellData){
       const it=ITEMS.find(i=>i.id===itemId);
       const dot=document.createElement('div');
       dot.className='item-dot';
-      dot.title=it?it.name:'';
+      if(it) dot.dataset.item=it.id;   // 滑鼠資訊卡（js/hovercard.js）
       if(it){
         const img=document.createElement('img');
         img.src=it.file; img.alt=it.name; img.draggable=false;
@@ -347,7 +348,7 @@ function renderTraits(){
     const hlColor=highlightedTraits.get(trait.name_en);
     row.className='trait-row'+(current?'':' inactive')+(hlColor?' highlighted':'');
     if(hlColor) row.style.setProperty('--hl-color', hlColor);
-    row.title='點擊以在下方單位清單標示擁有此羈絆的英雄';
+    row.dataset.traitName=trait.name_en;   // 滑鼠資訊卡
     row.onclick=()=>{
       if(highlightedTraits.has(trait.name_en)){
         highlightedTraits.delete(trait.name_en);
