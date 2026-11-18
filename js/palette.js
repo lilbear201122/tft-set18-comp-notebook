@@ -8,7 +8,8 @@ function renderPalette(){
   itemWrap.style.display = paletteMode==='item' ? '' : 'none';
 
   unitWrap.innerHTML='';
-  for(let cost=1;cost<=5;cost++){
+  const costs=[...new Set(CHAMPIONS.map(c=>c.cost))].sort((a,b)=>a-b);   // 依當季實際有的費用分組（Set 19 有 7 費）
+  for(const cost of costs){
     const champs=CHAMPIONS.filter(c=>c.cost===cost && matchesSearch(c,search));
     if(!champs.length) continue;
     const group=document.createElement('div');

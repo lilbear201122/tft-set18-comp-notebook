@@ -1,76 +1,11 @@
 {
-  "versions": [
-    {
-      "id": "verx0uui8f",
-      "name": "18.4 Rest Patch",
-      "cards": [
-        {
-          "tags": [
-            "多裝開",
-            "1費"
-          ],
-          "augs": [],
-          "status": 0,
-          "carried": false,
-          "id": "seed-onecost-item-open",
-          "title": "五裝開 → 走一費賭陣",
-          "body": "3-1 就有 8～9 件裝，一費賭陣能啟動反打",
-          "updated": "2026-10-15",
-          "seedSynced": "2026-10-16"
-        }
-      ]
-    },
-    {
-      "id": "ver1",
-      "name": "18.2 TPC2",
-      "cards": []
-    },
-    {
-      "id": "vern85baj2",
-      "name": "18.3 TPC3",
-      "cards": []
-    },
-    {
-      "id": "verlpvk3mc",
-      "name": "18.5",
-      "cards": [
-        {
-          "tags": [
-            "多裝開",
-            "1費"
-          ],
-          "augs": [],
-          "status": 0,
-          "carried": false,
-          "id": "argwua8",
-          "title": "五裝開 → 走一費賭陣",
-          "body": "3-1 就有 8～9 件裝，一費賭陣能啟動反打",
-          "updated": "2026-10-20",
-          "seedSynced": "2026-10-16"
-        }
-      ]
-    },
-    {
-      "id": "ver5dp1tat",
-      "name": "18.6",
-      "cards": [
-        {
-          "tags": [
-            "多裝開",
-            "1費"
-          ],
-          "augs": [],
-          "status": 0,
-          "carried": true,
-          "id": "ayh3yiy",
-          "title": "五裝開 → 走一費賭陣",
-          "body": "3-1 就有 8～9 件裝，一費賭陣能啟動反打",
-          "updated": "2026-10-15",
-          "seedSynced": "2026-10-16"
-        }
-      ]
-    }
-  ],
-  "current": "verlpvk3mc",
-  "removedSeed": []
+ "versions": [
+  {
+   "id": "sv19_1",
+   "name": "19.1",
+   "cards": []
+  }
+ ],
+ "current": "sv19_1",
+ "removedSeed": []
 }

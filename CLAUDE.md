@@ -1,4 +1,4 @@
-# 陣容筆記本（TFT Set 18）
+# 陣容筆記本（TFT Set 19）
 
 這個資料夾是獨立的專案（跟上層資料夾的對局紀錄工具無關）——**收到任何跟這個
 陣容筆記本工具有關的請求時，先讀 [README.md](README.md) 的「去哪讀」找到相關文件，
@@ -25,5 +25,13 @@
   tier → mech → boot，載入順序寫在 html 最下面）。維度選項寫在 `js/strategy/core.js` 的 `DIMS`。`機制/` 資料夾放機制研究：問到開局／組件數／
   最後有幾件裝備這類問題，先讀 [機制/裝備數量.md](機制/裝備數量.md)，要重算跑
   `機制/loot_model.py`。
+- `notes.html` 是「英雄筆記」頁（頂端列分頁「英雄筆記」）：每隻英雄、每個羈絆各一段筆記，選英雄時一起列出它的羈絆筆記。
+  設計定案過程在 `../design-prototypes/set19-notes/`（prototype、Gemini／GPT 審查紀錄）。拆成 `notes.html`（結構）、`notes.css`、
+  `js/notes/*.js`（data → store → film → stats → render → hover → mention → search → keys → boot）。
+  - 資料：`js/notes/data.js` 由 `data/build_notes_data.py` 產生（英雄、羈絆、技能、基礎數值、原畫、技能圖示；圖片下載到 `assets/notes/`），不要手改。
+  - 筆記存檔案 `data/unit-notes.json`（伺服器 `/api/store/unitnotes`，跟陣容存檔同一套：版本號防覆蓋、自動留歷史快照）。
+    key 用遊戲內部名稱（`DA_19_Ahri`、`DA_19_KDA`），換中文名也不會掉。沒開伺服器時退回存在瀏覽器。
+  - 外觀是例外：這頁用「立體＋圓體」（使用者 2026-11-18 選定），其他頁還是設計標準 v1 的平面＋系統字；登記在 `theme/DESIGN.md`「已知的例外」。
+  - 換季：`unit-notes.json` 跟其他存檔一樣另存 `*.set<N>.json` 再清空（換季清單）。
 - 踩到坑、做了決定，在 [LESSONS.md](LESSONS.md) 補一條（四行：日期、發生什麼、原因、現在的規則），只記「為什麼」。
   改了什麼交給 git。

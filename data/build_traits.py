@@ -1,6 +1,8 @@
 import json
 import os
 
+from season import current_set, cdragon_set
+
 BASE = os.path.dirname(os.path.abspath(__file__))
 
 # TFT trait "style" enum -> our tier color key
@@ -15,8 +17,9 @@ def load(name):
 en = load("cdragon_en_us.json")
 zh = load("cdragon_zh_tw.json")
 
-en_traits = en["sets"]["18"]["traits"]
-zh_traits = zh["sets"]["18"]["traits"]
+SET = current_set()
+en_traits = cdragon_set(en, SET)["traits"]
+zh_traits = cdragon_set(zh, SET)["traits"]
 zh_by_api = {t["apiName"]: t["name"] for t in zh_traits}
 
 out = []

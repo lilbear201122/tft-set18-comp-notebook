@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-Hant" data-look="depth">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>英雄筆記｜筆記本</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;700&family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="notes.css">
+</head>
+<body>
+<div id="bg"></div>
+<header class="tft-bar">
+  <a class="brand" href="http://127.0.0.1:8765/" title="回到所有工具（需要資料庫網站在跑）"><img src="http://127.0.0.1:8765/logo.png" alt="" onerror="this.remove()"><b>TFT 工具</b></a><span class="tool">筆記本</span><nav><a href="strategy.html#tier" data-tab="tier">分級</a><a href="index.html">陣容</a><a href="strategy.html#strategy" data-tab="strategy">策略紀錄</a><a href="strategy.html#mech" data-tab="mech">機制</a><a href="notes.html" class="on">英雄筆記</a></nav>
+  <span class="spacer"></span>
+  <div class="right">
+    <span class="prog">英雄 <b id="pu"></b> · 羈絆 <b id="pt"></b></span>
+    <button class="btn" id="next" title="跳到下一個還沒寫筆記的">下一個沒寫的<kbd>N</kbd></button>
+    <div class="fakesearch" id="openPal"><span>搜尋英雄、羈絆、4費…</span><kbd>/</kbd></div>
+  </div>
+</header>
+<div class="film glass" id="film"></div>
+<main id="main"></main>
+<div id="hc"></div>
+<div id="mention"></div>
+<div class="pal" id="pal"><div class="box"><div class="top"><input type="text" id="palq" placeholder="英雄、羈絆，或打「4費」…"><label><input type="checkbox" id="palTodo"> 只看沒寫的</label></div>
+  <ul id="pall"></ul><div class="hint">↑↓ 選擇 · Enter 前往 · Shift+Enter 前往並開始寫</div></div></div>
+<!-- 載入順序：資料 → 存檔 → 畫面 → 資訊卡 → @補全 → 搜尋 → 啟動（事件、鍵盤、載入筆記） -->
+<script src="js/notes/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/notes/render.js"></script>
+<script src="js/notes/hover.js"></script>
+<script src="js/notes/mention.js"></script>
+<script src="js/notes/search.js"></script>
+<script src="js/notes/boot.js"></script>
+</body>
+</html>

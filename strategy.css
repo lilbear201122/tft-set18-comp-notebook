@@ -51,6 +51,7 @@
   --font-mono: ui-monospace, Consolas, "JetBrains Mono", monospace;
   /* 遊戲相關的顏色（海克斯階級、英雄費用、羈絆階級）一律用聯盟戰棋原本的配色，不跟著介面配色變 */
   --cost1: #8b93a3; --cost2: #4fae6b; --cost3: #4ea3e8; --cost4: #a870e8; --cost5: #d8a44e;
+  --cost6: #ff7a59; --cost7: var(--cost5);   /* 6、7 費只有部分賽季有；7 費跟 5 費同色，選單裡另外分一行 */
   --g-silver: #c7d1d9; --g-gold: #f0c04d; --g-prism: #d17ee0;
 }
 

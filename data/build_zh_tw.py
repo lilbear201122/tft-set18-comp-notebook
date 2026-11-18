@@ -2,6 +2,8 @@ import json
 import os
 import re
 
+from season import current_set, cdragon_set
+
 BASE = os.path.dirname(os.path.abspath(__file__))
 
 
@@ -20,15 +22,16 @@ def load(name):
 en = load("cdragon_en_us.json")
 zh = load("cdragon_zh_tw.json")
 
-en_champs = en["sets"]["18"]["champions"]
-zh_champs = zh["sets"]["18"]["champions"]
+SET = current_set()
+en_champs = cdragon_set(en, SET)["champions"]
+zh_champs = cdragon_set(zh, SET)["champions"]
 zh_champ_by_api = {c["apiName"]: c["name"] for c in zh_champs}
 en_champ_by_norm = {}
 for c in en_champs:
     en_champ_by_norm.setdefault(norm(c["name"]), c["apiName"])
 
-en_traits = en["sets"]["18"]["traits"]
-zh_traits = zh["sets"]["18"]["traits"]
+en_traits = cdragon_set(en, SET)["traits"]
+zh_traits = cdragon_set(zh, SET)["traits"]
 zh_trait_by_api = {t["apiName"]: t["name"] for t in zh_traits}
 en_trait_by_norm = {norm(t["name"]): t["apiName"] for t in en_traits}
 

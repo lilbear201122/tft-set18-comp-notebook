@@ -17,7 +17,7 @@ function uid(){return Math.random().toString(36).slice(2,9);}
 function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 /* 維度跟選項以賽季為單位，直接改這裡（跟 Claude 口頭說就會幫你改），頁面上不提供編輯。
    卡片上另外手打的標籤會落在「其他標籤」。 */
-const SEASON='Set 18';
+const SEASON='Set 19';
 const DIMS=[
   /* 開局＝stage 1 野怪掉的晶球，換算成「金幣當量＋組件數」（圖：littlebuddybot.com 的
      loot-distribution-system 與 loot-orb-contents，18.3）。
@@ -38,7 +38,7 @@ const DIMS=[
     '2-1 經濟','2-1 裝備','2-1 戰力','3-2 經濟','3-2 裝備','3-2 戰力','4-2 經濟','4-2 裝備','4-2 戰力']},
 ];
 function defaults(){
-  return {versions:[{id:uid(),name:'18.4',cards:[]}],current:null};
+  return {versions:[{id:uid(),name:'19.1',cards:[]}],current:null};
 }
 function load(){
   let s=null;

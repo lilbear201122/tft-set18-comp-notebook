@@ -1,0 +1,2252 @@
+[
+ {
+  "apiName": "DA_19_8Bit",
+  "name": "8-Bit",
+  "description": "Keep score of your team's damage dealt, with Miss Fortune’s damage contributing triple. When you beat a high score, get a prize. Current Score: High Scores:",
+  "description_raw": "Keep score of your team's damage dealt, with Miss Fortune’s damage contributing triple. When you beat a high score, get a prize.        Current Score: <TFTAttribute attributeID=\"TFTTraitAttributes.Stack\"|>    {Set19.Unit.MissFortune.Tooltip.NextBreakpoint}        <colorStat>High Scores:<|>    {Set19.Unit.MissFortune.Tooltip.DimPre1} <TFTCurveTable row=\"BreakpointToPoints\" column=\"1\"{Set19.Unit.MissFortune.Tooltip.Dim1}|>    {Set19.Unit.MissFortune.Tooltip.DimPre2} <TFTCurveTable row=\"BreakpointToPoints\" column=\"2\"{Set19.Unit.MissFortune.Tooltip.Dim2}|>    {Set19.Unit.MissFortune.Tooltip.DimPre3} <TFTCurveTable row=\"BreakpointToPoints\" column=\"3\"{Set19.Unit.MissFortune.Tooltip.Dim3}|>    {Set19.Unit.MissFortune.Tooltip.DimPre4} <TFTCurveTable row=\"BreakpointToPoints\" column=\"4\"{Set19.Unit.MissFortune.Tooltip.Dim4}|>    {Set19.Unit.MissFortune.Tooltip.DimPre5} <TFTCurveTable row=\"BreakpointToPoints\" column=\"5\"{Set19.Unit.MissFortune.Tooltip.Dim5}|>    {Set19.Unit.MissFortune.Tooltip.DimPre6} <TFTCurveTable row=\"BreakpointToPoints\" column=\"6\"{Set19.Unit.MissFortune.Tooltip.Dim6}|>    {Set19.Unit.MissFortune.Tooltip.DimPre7} <TFTCurveTable row=\"BreakpointToPoints\" column=\"7\"{Set19.Unit.MissFortune.Tooltip.Dim7}|>    {Set19.Unit.MissFortune.Tooltip.DimPre8} <TFTCurveTable row=\"BreakpointToPoints\" column=\"8\"{Set19.Unit.MissFortune.Tooltip.Dim8}|>",
+  "description_dedeved": "Keep score of your team's damage dealt. Miss Fortune's damage counts triple. Beat a high score to earn a prize.",
+  "type": "Unique",
+  "typeTags": [],
+  "emblemItem": "",
+  "effects": [
+   {
+    "minUnits": 1,
+    "maxUnits": 999,
+    "style": "bronze",
+    "effect": ""
+   }
+  ],
+  "units": [
+   {
+    "unit": "DA_19_MissFortune",
+    "unit_cost": 5
+   }
+  ],
+  "uuid": "c3ff101e-98ec-4439-88f7-55d53e87fd17",
+  "iconUrl": "https://cdn.metatft.com/file/metatft/traits/da_19_8bit.png"
+ },
+ {
+  "apiName": "DA_19_Arcanist",
+  "name": "Arcanist",
+  "description": "Your team gains Ability Power, Arcanists gain more. (2) (i:scaleAP), (i:scaleAP) for Arcanists (4) (i:scaleAP), (i:scaleAP) for Arcanists (6) (i:scaleAP), (i:scaleAP) for Arcanists",
+  "description_raw": "Your team gains Ability Power, Arcanists gain more.    (2) <TFTCurveTable row=\"NonArcanistAP\" column=\"1\" format=\"percent\" icon=\"Icon.AP\"|>, <TFTCurveTable row=\"ArcanistAP\" column=\"1\" format=\"percent\" icon=\"Icon.AP\"|> for Arcanists  (4) <TFTCurveTable row=\"NonArcanistAP\" column=\"2\" format=\"percent\" icon=\"Icon.AP\"|>, <TFTCurveTable row=\"ArcanistAP\" column=\"2\" format=\"percent\" icon=\"Icon.AP\"|> for Arcanists  (6) <TFTCurveTable row=\"NonArcanistAP\" column=\"3\" format=\"percent\" icon=\"Icon.AP\"|>, <TFTCurveTable row=\"ArcanistAP\" column=\"3\" format=\"percent\" icon=\"Icon.AP\"|> for Arcanists",
+  "description_dedeved": "Your team gains Ability Power, with Arcanists gaining more.",
+  "type": "Class",
+  "typeTags": [],
+  "emblemItem": "Needlessly Large Rod",
+  "effects": [
+   {
+    "minUnits": 2,
+    "maxUnits": 3,
+    "style": "bronze",
+    "effect": ""
+   },
+   {
+    "minUnits": 4,
+    "maxUnits": 5,
+    "style": "silver",
+    "effect": ""
+   },
+   {
+    "minUnits": 6,
+    "maxUnits": 999,
+    "style": "gold",
+    "effect": ""
+   }
+  ],
+  "units": [
+   {
+    "unit": "DA_19_Annie",
+    "unit_cost": 2
+   },
+   {
+    "unit": "DA_19_Karthus",
+    "unit_cost": 2
+   },
+   {
+    "unit": "DA_19_Mel",
+    "unit_cost": 4
+   },
+   {
+    "unit": "DA_19_Swain",
+    "unit_cost": 3
+   },
+   {
+    "unit": "DA_19_Vladimir",
+    "unit_cost": 5
+   },
+   {
+    "unit": "DA_19_Ziggs",
+    "unit_cost": 1
+   },
+   {
+    "unit": "DA_19_Zoe",
+    "unit_cost": 1
+   }
+  ],
+  "uuid": "7c4d9e62-4aaf-49ac-95fd-77b0f052eec2",
+  "iconUrl": "https://cdn.metatft.com/file/metatft/traits/da_19_arcanist.png"
+ },
+ {
+  "apiName": "DA_19_BeachPop",
+  "name": "Beach Pop",
+  "description": "Gain placeable instruments that empower adjacent allies. Empowered allies regenerate Health every seconds. Empowered Beach Pop champions gain Attack Speed and also regenerate Mana every seconds. 3) 1 Instrument; (i:scaleAS), (i:scaleMana) 5) 2 Instruments; (i:scaleAS), (i:scaleMana) 7) AND every seconds, an ocean breeze heals Beach Pop champions for (i:scaleHealth) and grants them (i:scaleMana)",
+  "description_raw": "Gain placeable instruments that empower adjacent allies. Empowered allies regenerate <TFTCurveTable row=\"HPRegen\" format=\"percent\" column=\"1\"|> Health every <TFTCurveTable row=\"RegenEveryXSeconds\" column=\"1\"|> seconds.        Empowered Beach Pop champions gain Attack Speed and also regenerate Mana every <TFTCurveTable row=\"RegenEveryXSeconds\" column=\"1\"|> seconds.    3) 1 Instrument; <TFTCurveTable row=\"AttackSpeed\" column=\"1\" format=\"percent\" icon=\"icon.as\"|>, <TFTCurveTable row=\"ManaRegen\" column=\"1\" icon=\"icon.Mana\"|>  5) 2 Instruments; <TFTCurveTable row=\"AttackSpeed\" column=\"2\" format=\"percent\" icon=\"icon.as\"|>, <TFTCurveTable row=\"ManaRegen\" column=\"2\" icon=\"icon.Mana\"|>  7) AND every <TFTCurveTable row=\"OceanBreezeAfterXSeconds\" column=\"3\"|> seconds, an ocean breeze heals Beach Pop champions for <TFTCurveTable row=\"OceanBreezeHealing\" icon=\"icon.health\" format=\"percent\" column=\"3\"|> and grants them <TFTCurveTable row=\"OceanBreezeMana\" column=\"3\" icon=\"icon.Mana\"|>",
+  "description_dedeved": "Place instruments that empower adjacent allies. Empowered allies regenerate Health periodically. Empowered Beach Pop champions gain Attack Speed and regenerate Mana periodically.",
+  "type": "Band",
+  "typeTags": [],
+  "emblemItem": "Tear Of The Goddess",
+  "effects": [
+   {
+    "minUnits": 3,
+    "maxUnits": 4,
+    "style": "bronze",
+    "effect": ""
+   },
+   {
+    "minUnits": 5,
+    "maxUnits": 6,
+    "style": "gold",
+    "effect": ""
+   },
+   {
+    "minUnits": 7,
+    "maxUnits": 999,
+    "style": "gold",
+    "effect": ""
+   }
+  ],
+  "units": [
+   {
+    "unit": "DA_19_Ashe",
+    "unit_cost": 2
+   },
+   {
+    "unit": "DA_19_Graves",
+    "unit_cost": 4
+   },
+   {
+    "unit": "DA_19_Renekton",
+    "unit_cost": 2
+   },
+   {
+    "unit": "DA_19_Syndra",
+    "unit_cost": 3
+   },
+   {
+    "unit": "DA_19_Taliyah",
+    "unit_cost": 5
+   },
+   {
+    "unit": "DA_19_Taric",
+    "unit_cost": 1
+   },
+   {
+    "unit": "DA_19_Zac",
+    "unit_cost": 4
+   },
+   {
+    "unit": "DA_19_Zoe",
+    "unit_cost": 1
+   }
+  ],
+  "uuid": "e2eb287f-a34e-46ae-8d17-3670ea4f1db0",
+  "iconUrl": "https://cdn.metatft.com/file/metatft/traits/da_19_beachpop.png"
+ },
+ {
+  "apiName": "DA_19_BeatMaster",
+  "name": "Beat Master",
+  "description": "At max Health, Rell mounts up and fully heals over seconds. While mounted, her max Mana is reduced by and every 3rd attack deals || of her total Armor and Magic Resist as magic damage in a line.",
+  "description_raw": "At <TFTCurveTable row=\"Trait_PercentHealthTransform\" format=\"p\"|> max Health, Rell mounts up and fully heals over <TFTCurveTable row=\"Trait_ReviveTime\"|> seconds.        While mounted, her max Mana is reduced by <TFTCurveTable row=\"Trait_MaxManaReduction\"|> and every 3rd attack deals <TFTAttribute attributeID=\"TFTCalculationAttributes.GenericCalc1\"|>|<TFTAttribute attributeID=\"TFTCalculationAttributes.GenericCalc2\"|>|<TFTCurveTable row=\"Trait_LineDamagePercentArmorMR_Level3\" format=\"p\"|> of her total Armor and Magic Resist as magic damage in a line.",
+  "description_dedeved": "When she reaches a Health threshold, Rell mounts up and fully heals over time. While mounted, her max Mana is reduced, and every third attack deals magic damage in a line.",
+  "type": "Unique",
+  "typeTags": [],
+  "emblemItem": "",
+  "effects": [
+   {
+    "minUnits": 1,
+    "maxUnits": 999,
+    "style": "bronze",
+    "effect": ""
+   }
+  ],
+  "units": [
+   {
+    "unit": "DA_19_Rell",
+    "unit_cost": 5
+   }
+  ],
+  "uuid": "3e92947e-51fd-4ec2-8974-c39641a434fd",
+  "iconUrl": "https://cdn.metatft.com/file/metatft/traits/da_19_beatmaster.png"
+ },
+ {
+  "apiName": "DA_19_Bodyguard",
+  "name": "Bodyguard",
+  "description": "While at least one Bodyguard is alive, your team gains Armor and Magic Resist. Bodyguards gain more. (2) (i:scaleArmor)(i:scaleMR) (4) (i:scaleArmor)(i:scaleMR) (6) (i:scaleArmor)(i:scaleMR)",
+  "description_raw": "While at least one Bodyguard is alive, your team gains <TFTCurveTable row=\"NonBodyguardDefenses\" column=\"1\"|> Armor and Magic Resist. Bodyguards gain more.    (2) <TFTCurveTable row=\"TooltipBodyguardExtraDefenses\" column=\"1\" icon=\"icon.Armor, icon.MR\"|>  (4) <TFTCurveTable row=\"TooltipBodyguardExtraDefenses\" column=\"2\" icon=\"icon.Armor, icon.MR\"|>  (6) <TFTCurveTable row=\"TooltipBodyguardExtraDefenses\" column=\"3\" icon=\"icon.Armor, icon.MR\"|>",
+  "description_dedeved": "While at least one Bodyguard is alive, your team gains Armor and Magic Resist. Bodyguards gain additional defenses.",
+  "type": "Class",
+  "typeTags": [],
+  "emblemItem": "Chain Vest",
+  "effects": [
+   {
+    "minUnits": 2,
+    "maxUnits": 3,
+    "style": "bronze",
+    "effect": ""
+   },
+   {
+    "minUnits": 4,
+    "maxUnits": 5,
+    "style": "silver",
+    "effect": ""
+   },
+   {
+    "minUnits": 6,
+    "maxUnits": 999,
+    "style": "gold",
+    "effect": ""
+   }
+  ],
+  "units": [
+   {
+    "unit": "DA_19_Jax",
+    "unit_cost": 2
+   },
+   {
+    "unit": "DA_19_KSante",
+    "unit_cost": 3
+   },
+   {
+    "unit": "DA_19_Kennen",
+    "unit_cost": 1
+   },
+   {
+    "unit": "DA_19_Leona",
+    "unit_cost": 4
+   },
+   {
+    "unit": "DA_19_Lillia",
+    "unit_cost": 1
+   },
+   {
+    "unit": "DA_19_Nasus",
+    "unit_cost": 2
+   },
+   {
+    "unit": "DA_19_Tibbers",
+    "unit_cost": 3
+   }
+  ],
+  "uuid": "da9a950a-997d-4b33-9a8e-fd0c7675d57f",
+  "iconUrl": "https://cdn.metatft.com/file/metatft/traits/da_19_bodyguard.png"
+ },
+ {
+  "apiName": "DA_19_BoyBand",
+  "name": "Boy Band",
+  "description": "Rakan is accompanied by placeable clones that have of his max Health, deal damage, and copy his Completed and Radiant items.",
+  "description_raw": "Rakan is accompanied by <TFTCurveTable row=\"NumClones\"|> placeable clones that have <TFTCurveTable row=\"CloneHealthMulitiplier\" format=\"p\"|> of his max Health, deal <TFTCurveTable row=\"CloneDamageMultiplier\" format=\"p\"|> damage, and copy his Completed and Radiant items.",
+  "description_dedeved": "Rakan is accompanied by placeable clones that scale with him, deal damage, and copy his Completed and Radiant items.",
+  "type": "Unique",
+  "typeTags": [],
+  "emblemItem": "",
+  "effects": [
+   {
+    "minUnits": 1,
+    "maxUnits": 999,
+    "style": "bronze",
+    "effect": ""
+   }
+  ],
+  "units": [
+   {
+    "unit": "DA_19_Rakan",
+    "unit_cost": 7
+   }
+  ],
+  "uuid": "950cb5f2-0a58-4ee2-b3f2-e2a90f77e647",
+  "iconUrl": "https://cdn.metatft.com/file/metatft/traits/da_19_boyband.png"
+ },
+ {
+  "apiName": "DA_19_Choreographer",
+  "name": "Choreographer",
+  "description": "Allies who start in the front 2 rows gain Shield. All other allies gain Damage Amp. Choreographers gain double. (2) Shield; (i:scaleDA) (3) Shield; (i:scaleDA) (4) Shield; (i:scaleDA) (5) Shield; (i:scaleDA)",
+  "description_raw": "Allies who start in the front 2 rows gain Shield. All other allies gain Damage Amp. Choreographers gain double.     (2) <TFTCurveTable row=\"Shield\" column=\"1\"|> Shield; <TFTCurveTable row=\"DamageAmp\" column=\"1\" format=\"percent\" icon=\"icon.DamageAmp\"|>   (3) <TFTCurveTable row=\"Shield\" column=\"2\"|> Shield; <TFTCurveTable row=\"DamageAmp\" column=\"2\" format=\"percent\" icon=\"icon.DamageAmp\"|>   (4) <TFTCurveTable row=\"Shield\" column=\"3\"|> Shield; <TFTCurveTable row=\"DamageAmp\" column=\"3\" format=\"percent\" icon=\"icon.DamageAmp\"|>   (5) <TFTCurveTable row=\"Shield\" column=\"4\"|> Shield; <TFTCurveTable row=\"DamageAmp\" column=\"4\" format=\"percent\" icon=\"icon.DamageAmp\"|>",
+  "description_dedeved": "Allies who start in the front two rows gain a Shield; other allies gain Damage Amp. Choreographers receive double bonuses.",
+  "type": "Class",
+  "typeTags": [],
+  "emblemItem": "",
+  "effects": [
+   {
+    "minUnits": 2,
+    "maxUnits": 2,
+    "style": "bronze",
+    "effect": ""
+   },
+   {
+    "minUnits": 3,
+    "maxUnits": 3,
+    "style": "silver",
+    "effect": ""
+   },
+   {
+    "minUnits": 4,
+    "maxUnits": 4,
+    "style": "silver",
+    "effect": ""
+   },
+   {
+    "minUnits": 5,
+    "maxUnits": 999,
+    "style": "gold",
+    "effect": ""
+   }
+  ],
+  "units": [
+   {
+    "unit": "DA_19_Ahri",
+    "unit_cost": 4
+   },
+   {
+    "unit": "DA_19_Garen",
+    "unit_cost": 4
+   },
+   {
+    "unit": "DA_19_Lulu",
+    "unit_cost": 2
+   },
+   {
+    "unit": "DA_19_Nidalee",
+    "unit_cost": 5
+   },
+   {
+    "unit": "DA_19_Rakan",
+    "unit_cost": 7
+   },
+   {
+    "unit": "DA_19_RenataGlasc",
+    "unit_cost": 2
+   },
+   {
+    "unit": "DA_19_Syndra",
+    "unit_cost": 3
+   },
+   {
+    "unit": "DA_19_Viego",
+    "unit_cost": 3
+   }
+  ],
+  "uuid": "ce516da2-2c30-40a9-a65f-0e623aa2a712",
+  "iconUrl": "https://cdn.metatft.com/file/metatft/traits/da_19_choreographer.png"
+ },
+ {
+  "apiName": "DA_19_Classical",
+  "name": "Classical",
+  "description": "Classical champions Captivate enemies in unique ways. They gain Damage Amp, increased by every seconds an enemy is Captivated. (2) (i:scaleDA); the Captivated deal reduced damage. (4) (i:scaleDA); the Captivated throw roses on death, healing a Classical champion for (i:scaleHealth) (6) (i:scaleDA); the Captivated have a chance to join your bench on death.",
+  "description_raw": "Classical champions <keyword>Captivate<|> enemies in unique ways. They gain Damage Amp, increased by <TFTCurveTable row=\"DAFromCaptivating\" format=\"percent\" column=\"1\"|> every <TFTCurveTable row=\"SecondsPerDA\" column=\"1\"|> seconds an enemy is Captivated.    (2) <TFTCurveTable row=\"VirtuosoDA\" format=\"percent\" column=\"1\" icon=\"icon.damageamp\"|>; the Captivated deal <TFTCurveTable row=\"CaptivateDamageReduction\" format=\"percent\" column=\"1\"|> reduced damage.  (4) <TFTCurveTable row=\"VirtuosoDA\" format=\"percent\" column=\"2\" icon=\"icon.damageamp\"|>; the Captivated throw roses on death, healing a Classical champion for <TFTCurveTable row=\"VirtuosoHeal\" icon=\"icon.Health\" column=\"2\" format=\"percent\"|>  (6) <TFTCurveTable row=\"VirtuosoDA\" format=\"percent\" column=\"3\" icon=\"icon.damageamp\"|>; the Captivated have a <TFTCurveTable row=\"PercentCaptivateToBench\" format=\"percent\" column=\"3\"|> chance to join your bench on death.",
+  "description_dedeved": "Classical champions Captivate enemies in unique ways. They gain Damage Amp that increases while enemies are Captivated.",
+  "type": "Band",
+  "typeTags": [],
+  "emblemItem": "Recurve Bow",
+  "effects": [
+   {
+    "minUnits": 2,
+    "maxUnits": 3,
+    "style": "bronze",
+    "effect": ""
+   },
+   {
+    "minUnits": 4,
+    "maxUnits": 5,
+    "style": "silver",
+    "effect": ""
+   },
+   {
+    "minUnits": 6,
+    "maxUnits": 999,
+    "style": "gold",
+    "effect": ""
+   }
+  ],
+  "units": [
+   {
+    "unit": "DA_19_Jhin",
+    "unit_cost": 4
+   },
+   {
+    "unit": "DA_19_Katarina",
+    "unit_cost": 1
+   },
+   {
+    "unit": "DA_19_Nasus",
+    "unit_cost": 2
+   },
+   {
+    "unit": "DA_19_RenataGlasc",
+    "unit_cost": 2
+   },
+   {
+    "unit": "DA_19_Samira",
+    "unit_cost": 2
+   },
+   {
+    "unit": "DA_19_Thresh",
+    "unit_cost": 4
+   },
+   {
+    "unit": "DA_19_Vladimir",
+    "unit_cost": 5
+   }
+  ],
+  "uuid": "6759a823-ad69-4bc6-9d5d-020b125d0374",
+  "iconUrl": "https://cdn.metatft.com/file/metatft/traits/da_19_classical.png"
+ },
+ {
+  "apiName": "DA_19_Collab",
+  "name": "Collab",
+  "description": "Collab champions become inspired after taking or dealing damage times, gaining Attack Damage and Ability Power. Every inspirations during player combat, gain copies of Collab champions. (|) (3) (i:scaleAD)(i:scaleAP) (5) (i:scaleAD)(i:scaleAP) Each game a different set of champions gain the Collab trait!",
+  "description_raw": "Collab champions become inspired after taking or dealing damage <TFTCurveTable row=\"CollabDamageInstancesToTrigger\"|> times, gaining Attack Damage and Ability Power.        Every <TFTCurveTable row=\"CollabInspirationToCashNum\"|> inspirations during player combat, gain copies of Collab champions. (<TFTAttribute attributeID=\"TFTTraitAttributes.Stack\" precision=\"0\"|>|<TFTCurveTable row=\"CollabInspirationToCashNum\" precision=\"0\"|>)    (3) <TFTCurveTable row=\"CollabInspiredADAP\" format=\"percent\" icon=\"icon.AD, icon.AP\"|>  (5) <TFTCurveTable row=\"CollabInspiredADAP\" icon=\"icon.AD, icon.AP\" format=\"percent\" column=\"2\"|>    <rules>Each game a different set of champions gain the Collab trait!<|>",
+  "description_dedeved": "Repeatedly dealing or taking damage inspires Collab champions, granting Attack Damage and Ability Power. Inspirations can also grant copies of Collab champions during player combat.",
+  "type": "Class",
+  "typeTags": [
+   "FrontlineFoundationBannedTrait",
+   "BacklineBlueprintBannedTrait"
+  ],
+  "emblemItem": "",
+  "effects": [
+   {
+    "minUnits": 3,
+    "maxUnits": 4,
+    "style": "bronze",
+    "effect": ""
+   },
+   {
+    "minUnits": 5,
+    "maxUnits": 999,
+    "style": "gold",
+    "effect": ""
+   }
+  ],
+  "units": [
+   {
+    "unit": "DA_19_Briar",
+    "unit_cost": 3
+   },
+   {
+    "unit": "DA_19_Gragas",
+    "unit_cost": 2
+   },
+   {
+    "unit": "DA_19_Karthus",
+    "unit_cost": 2
+   },
+   {
+    "unit": "DA_19_Sett",
+    "unit_cost": 1
+   },
+   {
+    "unit": "DA_19_Sona",
+    "unit_cost": 7
+   },
+   {
+    "unit": "DA_19_Yuumi",
+    "unit_cost": 4
+   }
+  ],
+  "uuid": "03472a02-502f-44da-a8fe-29c9bf5c2d07",
+  "iconUrl": "https://cdn.metatft.com/file/metatft/traits/da_19_collab.png"
+ },
+ {
+  "apiName": "DA_19_Composer",
+  "name": "Composer",
+  "description": "Mystical Instruments can appear in your shop. There is one of each rarity. For each one you have, your team gains Ability Power. Malzahar gains double. If he has dealt damage and you have all 5 instruments, Malzahar writes his masterpiece, unlocking Baron Nashor. Team Bonus: (i:scaleAP) Damage Dealt: |",
+  "description_raw": "Mystical Instruments can appear in your shop. There is one of each rarity.         For each one you have, your team gains <TFTCurveTable row=\"UniqueTrait_APPerInstrument\" format=\"percent\"|> Ability Power. Malzahar gains double.        If he has dealt <TFTCurveTable row=\"UniqueTrait_DamageDealt_TOOLTIPONLYEDITUNLOCKCONDITION\"|> damage and you have all 5 instruments, Malzahar writes his masterpiece, unlocking Baron Nashor.      <Rules>Team Bonus:<|> <TFTAttribute attributeID=\"TFTCalculationAttributes.GenericCalc1\" style=\"rules\" format=\"percent\"|> <img id=\"Icon.AP\"|>    <Rules>Damage Dealt:<|> <TFTAttribute attributeID=\"TFTTraitAttributes.Stack3\" style=\"rules\"|><Rules>|<|><TFTCurveTable row=\"UniqueTrait_DamageDealt_TOOLTIPONLYEDITUNLOCKCONDITION\" style=\"rules\"|>",
+  "description_dedeved": "Mystical Instruments can appear in your shop, with one of each rarity. Your team gains Ability Power for each instrument you own; Malzahar gains double. Once he has dealt enough damage and you own all five instruments, Malzahar writes his masterpiece and unlocks Baron Nashor.",
+  "type": "Unique",
+  "typeTags": [],
+  "emblemItem": "",
+  "effects": [
+   {
+    "minUnits": 1,
+    "maxUnits": 999,
+    "style": "bronze",
+    "effect": ""
+   }
+  ],
+  "units": [
+   {
+    "unit": "DA_19_Malzahar",
+    "unit_cost": 3
+   }
+  ],
+  "uuid": "1bcb4123-bc04-4633-9e2d-8b7181cca71a",
+  "iconUrl": "https://cdn.metatft.com/file/metatft/traits/da_19_composer.png"
+ },
+ {
+  "apiName": "DA_19_Country",
+  "name": "Country",
+  "description": "Combat Start: If your strongest Alistar has over bonus Health, he gains Durability. Current: Bonus (i:scaleHealth)",
+  "description_raw": "Combat Start: If your strongest Alistar has over <TFTCurveTable row=\"Country_HealthThreshold\"|> bonus Health, he gains <TFTCurveTable row=\"Country_Durability\" format=\"p\"|> Durability.        <Rules>Current:<|> <TFTAttribute style=\"rules\" attributeID=\"TFTTraitAttributes.Stack7\"|> <Rules>Bonus<|> <img id=\"Icon.Health\"|>",
+  "description_dedeved": "At combat start, if your strongest Alistar has enough bonus Health, he gains Durability.",
+  "type": "Unique",
+  "typeTags": [],
+  "emblemItem": "",
+  "effects": [
+   {
+    "minUnits": 1,
+    "maxUnits": 999,
+    "style": "bronze",
+    "effect": ""
+   }
+  ],
+  "units": [
+   {
+    "unit": "DA_19_Alistar",
+    "unit_cost": 4
+   }
+  ],
+  "uuid": "335e183a-159d-4e1e-a34b-476a4bf9a4a9",
+  "iconUrl": "https://cdn.metatft.com/file/metatft/traits/da_19_country.png"
+ },
+ {
+  "apiName": "DA_19_Disco",
+  "name": "Disco",
+  "description": "Your team heals for max Health per second. Enter Disco Fever after casting times, granting your team Attack Speed.",
+  "description_raw": "Your team heals for <TFTCurveTable row=\"PercentHealthPerSecond\" format=\"percent\"|> max Health per second.         Enter Disco Fever after casting <TFTCurveTable row=\"CastRequirement\"|> times, granting your team <TFTCurveTable row=\"PercentAttackSpeed\" format=\"percent\"|> Attack Speed.",
+  "description_dedeved": "Your team heals over time. Casting abilities activates Disco Fever, granting your team Attack Speed.",
+  "type": "Unique",
+  "typeTags": [],
+  "emblemItem": "",
+  "effects": [
+   {
+    "minUnits": 1,
+    "maxUnits": 999,
+    "style": "bronze",
+    "effect": ""
+   }
+  ],
+  "units": [
+   {
+    "unit": "DA_19_NunuWillump",
+    "unit_cost": 5
+   }
+  ],
+  "uuid": "735e0199-23e6-401b-9d38-402c3a509a94",
+  "iconUrl": "https://cdn.metatft.com/file/metatft/traits/da_19_disco.png"
+ },
+ {
+  "apiName": "DA_19_EDM",
+  "name": "EDM",
+  "description": "(2) EDM Abilities become harder, better, faster, and stronger.",
+  "description_raw": "(2) EDM Abilities become harder, better, faster, and stronger.",
+  "description_dedeved": "EDM Abilities become harder, better, faster, and stronger.",
+  "type": "Band",
+  "typeTags": [],
+  "emblemItem": "",
+  "effects": [
+   {
+    "minUnits": 2,
+    "maxUnits": 999,
+    "style": "bronze",
+    "effect": ""
+   }
+  ],
+  "units": [
+   {
+    "unit": "DA_19_Jax",
+    "unit_cost": 2
+   },
+   {
+    "unit": "DA_19_Vi",
+    "unit_cost": 5
+   }
+  ],
+  "uuid": "8c90b23c-4264-45e4-b943-73d538ced4ba",
+  "iconUrl": "https://cdn.metatft.com/file/metatft/traits/da_19_edm.png"
+ },
+ {
+  "apiName": "DA_19_Emo",
+  "name": "Emo",
+  "description": "Amumu gains || Armor and Magic Resist if he starts combat with no adjacent allies.",
+  "description_raw": "Amumu gains <TFTCurveTable row=\"BonusArmorMR\" column=\"1\"|>|<TFTCurveTable row=\"BonusArmorMR\" column=\"2\"|>|<TFTCurveTable row=\"BonusArmorMR\" column=\"3\"|> Armor and Magic Resist if he starts combat with no adjacent allies.",
+  "description_dedeved": "If Amumu starts combat with no adjacent allies, he gains Armor and Magic Resist.",
+  "type": "Unique",
+  "typeTags": [],
+  "emblemItem": "",
+  "effects": [
+   {
+    "minUnits": 1,
+    "maxUnits": 999,
+    "style": "bronze",
+    "effect": ""
+   }
+  ],
+  "units": [
+   {
+    "unit": "DA_19_Amumu",
+    "unit_cost": 3
+   }
+  ],
+  "uuid": "8d296b5d-a4ca-40b8-aa8a-ca14865795d1",
+  "iconUrl": "https://cdn.metatft.com/file/metatft/traits/da_19_emo.png"
+ },
+ {
+  "apiName": "DA_19_Encore",
+  "name": "Encore",
+  "description": "When Encore champions fire projectiles with their abilities, they fire an extra one with reduced effectiveness. (2) effectiveness (4) effectiveness",
+  "description_raw": "When Encore champions fire projectiles with their abilities, they fire an extra one with reduced effectiveness.     (2) <TFTCurveTable row=\"RecastEffectiveness\" column=\"1\" format=\"percent\"|> effectiveness  (4) <TFTCurveTable row=\"RecastEffectiveness\" column=\"2\" format=\"percent\"|> effectiveness",
+  "description_dedeved": "When Encore champions fire ability projectiles, they fire an extra projectile with reduced effectiveness.",
+  "type": "Class",
+  "typeTags": [],
+  "emblemItem": "",
+  "effects": [
+   {
+    "minUnits": 2,
+    "maxUnits": 3,
+    "style": "bronze",
+    "effect": ""
+   },
+   {
+    "minUnits": 4,
+    "maxUnits": 999,
+    "style": "gold",
+    "effect": ""
+   }
+  ],
+  "units": [
+   {
+    "unit": "DA_19_Ezreal",
+    "unit_cost": 2
+   },
+   {
+    "unit": "DA_19_Jhin",
+    "unit_cost": 4
+   },
+   {
+    "unit": "DA_19_Lucian",
+    "unit_cost": 2
+   },
+   {
+    "unit": "DA_19_Neeko",
+    "unit_cost": 1
+   },
+   {
+    "unit": "DA_19_Taliyah",
+    "unit_cost": 5
+   },
+   {
+    "unit": "DA_19_Varus",
+    "unit_cost": 1
+   },
+   {
+    "unit": "DA_19_Yuumi",
+    "unit_cost": 4
+   }
+  ],
+  "uuid": "aba034fb-70ac-4fa0-ae51-49c50cf1a24a",
+  "iconUrl": "https://cdn.metatft.com/file/metatft/traits/da_19_encore.png"
+ },
+ {
+  "apiName": "DA_19_Freestyle",
+  "name": "Freestyle",
+  "description": "Akali gains a different passive on each side of the True Damage record. A-Side prints gold. B-Side restores Player Health.",
+  "description_raw": "Akali gains a different passive on each side of the True Damage record. A-Side prints gold. B-Side restores Player Health.",
+  "description_dedeved": "Akali gains a different passive on each side of the True Damage record. A-Side prints gold; B-Side restores Player Health.",
+  "type": "Unique",
+  "typeTags": [],
+  "emblemItem": "",
+  "effects": [
+   {
+    "minUnits": 1,
+    "maxUnits": 999,
+    "style": "bronze",
+    "effect": ""
+   }
+  ],
+  "units": [
+   {
+    "unit": "DA_19_Akali",
+    "unit_cost": 5
+   }
+  ],
+  "uuid": "1ff87186-10e7-4dd3-b591-77443c96843d",
+  "iconUrl": "https://cdn.metatft.com/file/metatft/traits/da_19_freestyle.png"
+ },
+ {
+  "apiName": "DA_19_Frontman",
+  "name": "Frontman",
+  "description": "Your team gains Health. Frontmen gain more, which increases after the first time they cast. (2) (i:scaleHealth), increased to (i:scaleHealth) (4) (i:scaleHealth), increased to (i:scaleHealth) (6) (i:scaleHealth), increased to (i:scaleHealth)",
+  "description_raw": "Your team gains <TFTCurveTable row=\"AllyMaxHealth\" column=\"1\"|> Health. Frontmen gain more, which increases after the first time they cast.    (2) <TFTCurveTable row=\"TitanPreCast\" format=\"percent\" column=\"1\" icon=\"icon.Health\"|>, increased to <TFTCurveTable row=\"TitanPostCast\" format=\"percent\" column=\"1\" icon=\"icon.Health\"|>  (4) <TFTCurveTable row=\"TitanPreCast\" format=\"percent\" column=\"2\" icon=\"icon.Health\"|>, increased to <TFTCurveTable row=\"TitanPostCast\" format=\"percent\" column=\"2\" icon=\"icon.Health\"|>  (6) <TFTCurveTable row=\"TitanPreCast\" format=\"percent\" column=\"3\" icon=\"icon.Health\"|>, increased to <TFTCurveTable row=\"TitanPostCast\" format=\"percent\" column=\"3\" icon=\"icon.Health\"|>",
+  "description_dedeved": "Your team gains Health. Frontmen gain more, and their bonus increases after their first cast.",
+  "type": "Class",
+  "typeTags": [],
+  "emblemItem": "Giant's Belt",
+  "effects": [
+   {
+    "minUnits": 2,
+    "maxUnits": 3,
+    "style": "bronze",
+    "effect": ""
+   },
+   {
+    "minUnits": 4,
+    "maxUnits": 5,
+    "style": "silver",
+    "effect": ""
+   },
+   {
+    "minUnits": 6,
+    "maxUnits": 999,
+    "style": "gold",
+    "effect": ""
+   }
+  ],
+  "units": [
+   {
+    "unit": "DA_19_Elise",
+    "unit_cost": 1
+   },
+   {
+    "unit": "DA_19_Galio",
+    "unit_cost": 3
+   },
+   {
+    "unit": "DA_19_Illaoi",
+    "unit_cost": 2
+   },
+   {
+    "unit": "DA_19_Kobuko",
+    "unit_cost": 1
+   },
+   {
+    "unit": "DA_19_NunuWillump",
+    "unit_cost": 5
+   },
+   {
+    "unit": "DA_19_Renekton",
+    "unit_cost": 2
+   },
+   {
+    "unit": "DA_19_Sett",
+    "unit_cost": 1
+   },
+   {
+    "unit": "DA_19_Shyvana",
+    "unit_cost": 4
+   },
+   {
+    "unit": "DA_19_Swain",
+    "unit_cost": 3
+   },
+   {
+    "unit": "DA_19_Thresh",
+    "unit_cost": 4
+   }
+  ],
+  "uuid": "a9e35d21-7c6b-442e-9686-c3982d15c86f",
+  "iconUrl": "https://cdn.metatft.com/file/metatft/traits/da_19_frontman.png"
+ },
+ {
+  "apiName": "DA_19_Goth",
+  "name": "Goth",
+  "description": "The first time your strongest Zeri damages an enemy each combat, vampiric bats steal Attack Damage from them, bringing it back to her.",
+  "description_raw": "The first time your strongest Zeri damages an enemy each combat, vampiric bats steal <TFTCurveTable row=\"UniqueTraitADSteal\" format=\"percent\"|> Attack Damage from them, bringing it back to her.",
+  "description_dedeved": "The first time your strongest Zeri damages an enemy each combat, vampiric bats steal Attack Damage from that enemy and return it to her.",
+  "type": "Unique",
+  "typeTags": [],
+  "emblemItem": "",
+  "effects": [
+   {
+    "minUnits": 1,
+    "maxUnits": 999,
+    "style": "bronze",
+    "effect": ""
+   }
+  ],
+  "units": [
+   {
+    "unit": "DA_19_Zeri",
+    "unit_cost": 5
+   }
+  ],
+  "uuid": "20fb74ae-bdc5-4c51-b784-37e754bfd8df",
+  "iconUrl": "https://cdn.metatft.com/file/metatft/traits/da_19_goth.png"
+ },
+ {
+  "apiName": "DA_19_GuFeng",
+  "name": "Gu Feng",
+  "description": "Gu Feng champions gain stats, scaling with your player level. (2) % (i:scaleAD)(i:scaleAP) and (i:scaleArmor)(i:scaleMR) per level. (3) and (i:scaleHealth) per level. (4) Choose between two Scrolls that can be equipped by Gu Feng champions. One of the Scrolls opens a dangerous path to Level 11. Stats: % (i:scaleAD)(i:scaleAP), (i:scaleArmor)(i:scaleMR), (i:scaleHealth)",
+  "description_raw": "Gu Feng champions gain stats, scaling with your player level.    (2) <TFTCurveTable row=\"HeavenscaleStats\" column=\"1\"|>% <img id=\"icon.AD\"|><img id=\"icon.AP\"|> and <TFTCurveTable row=\"HeavenscaleStats\" column=\"1\"|> <img id=\"icon.Armor\"|><img id=\"icon.MR\"|> per level.  (3) and <TFTCurveTable row=\"HeavenscaleHPPercent\" column=\"2\" format=\"percent\"|> <img id=\"icon.Health\"|> per level.  (4) Choose between two Scrolls that can be equipped by Gu Feng champions. One of the Scrolls opens a <colorStatReduced>dangerous<|> path to Level 11.    <rules>Stats:<|> <TFTAttribute attributeID=\"TFTCalculationAttributes.GenericCalc1\" style=\"rules\"|><rules>%<|> <img id=\"icon.AD\"|><img id=\"icon.AP\"|>, <TFTAttribute attributeID=\"TFTCalculationAttributes.GenericCalc1\" style=\"rules\"|> <img id=\"icon.Armor\"|><img id=\"icon.MR\"|><TFTConditionalStyle attributeId=\"TFTLevelAttributes.Level\" value=\"2, 3\" inactiveStyle=\"hide\" activeStyle=\"rules\">, <TFTAttribute attributeID=\"TFTCalculationAttributes.GenericCalc2\" format=\"percentminusone\"|> <img id=\"icon.Health\"|><|>",
+  "description_dedeved": "Gu Feng champions gain stats that scale with your player level. At the highest tier, choose between two Scrolls for Gu Feng champions; one offers a dangerous path to Level 11.",
+  "type": "Band",
+  "typeTags": [],
+  "emblemItem": "",
+  "effects": [
+   {
+    "minUnits": 2,
+    "maxUnits": 2,
+    "style": "bronze",
+    "effect": ""
+   },
+   {
+    "minUnits": 3,
+    "maxUnits": 3,
+    "style": "silver",
+    "effect": ""
+   },
+   {
+    "minUnits": 4,
+    "maxUnits": 999,
+    "style": "gold",
+    "effect": ""
+   }
+  ],
+  "units": [
+   {
+    "unit": "DA_19_Janna",
+    "unit_cost": 5
+   },
+   {
+    "unit": "DA_19_LeeSin",
+    "unit_cost": 5
+   },
+   {
+    "unit": "DA_19_Wukong",
+    "unit_cost": 4
+   },
+   {
+    "unit": "DA_19_Xayah",
+    "unit_cost": 4
+   }
+  ],
+  "uuid": "60a40d13-58dc-4043-bd95-ac1a90be0f6a",
+  "iconUrl": "https://cdn.metatft.com/file/metatft/traits/da_19_gufeng.png"
+ },
+ {
+  "apiName": "DA_19_Heartsteel",
+  "name": "Heartsteel",
+  "description": "(1) Heartsteel members grant your team bonuses. (3) Choose a Bias, empowering their Ability. (5) Choose a 2nd Bias. (7) Heartsteel champions gain an additional of active Heartsteel bonuses. (7) Heartsteel champions gain an additional of active Heartsteel bonuses. Prismatic: Buckle up—HEARTSTEEL IS BACK! Sett: (i:scaleHealth) Kayn: (i:scaleAD) Ezreal: (i:scaleCrit) K'Sante: (i:scaleArmor)(i:scaleMR) Alune: (i:scaleAP) Yone: (i:scaleSV) Aphelios: (i:scaleAS) Emblem: (i:scaleDR) Sona: increased Healing|Shielding",
+  "description_raw": "(1) Heartsteel members grant your team bonuses.  (3) Choose a Bias, empowering their Ability.  (5) Choose a 2nd Bias.  (7) Heartsteel champions gain an additional <TFTCurveTable row=\"StanIncreaseTooltip1\" format=\"percent\"|> of active Heartsteel bonuses.  (7) Heartsteel champions gain an additional <TFTCurveTable row=\"StanIncreaseTooltip1\" format=\"percent\"|> of active Heartsteel bonuses.    <colorRadiant>Prismatic:<|> Buckle up—HEARTSTEEL IS BACK!    <TFTConditionalStyle tag=\"Set19.Trait.Heartsteel.SettActive\" activeStyle=\"TooltipBody\" inactiveStyle=\"dim\">Sett: <TFTCurveTable row=\"SettHealth\" icon=\"Icon.Health\"|><|>    <TFTConditionalStyle tag=\"Set19.Trait.Heartsteel.KaynActive\" activeStyle=\"TooltipBody\" inactiveStyle=\"dim\">Kayn: <TFTCurveTable row=\"KaynAD\" icon=\"Icon.AD\" format=\"percent\"|><|>    <TFTConditionalStyle tag=\"Set19.Trait.Heartsteel.EzrealActive\" activeStyle=\"TooltipBody\" inactiveStyle=\"dim\">Ezreal: <TFTCurveTable row=\"EzrealCritChance\" icon=\"Icon.Critchance\" format=\"percent\"|><|>    <TFTConditionalStyle tag=\"Set19.Trait.Heartsteel.KSanteActive\" activeStyle=\"TooltipBody\" inactiveStyle=\"dim\">K'Sante: <TFTCurveTable row=\"KSanteArmorMR\" icon=\"Icon.Armor, Icon.MR\"|><|>    <TFTConditionalStyle tag=\"Set19.Trait.Heartsteel.AluneActive\" activeStyle=\"TooltipBody\" inactiveStyle=\"dim\">Alune: <TFTCurveTable row=\"AluneAP\" icon=\"Icon.AP\" format=\"percent\"|><|>    <TFTConditionalStyle tag=\"Set19.Trait.Heartsteel.YoneActive\" activeStyle=\"TooltipBody\" inactiveStyle=\"dim\">Yone: <TFTCurveTable row=\"YoneOmnivamp\" icon=\"Icon.Omnivamp\" format=\"percent\"|><|>    <TFTConditionalStyle tag=\"Set19.Trait.Heartsteel.ApheliosActive\" activeStyle=\"TooltipBody\" inactiveStyle=\"dim\">Aphelios: <TFTCurveTable row=\"ApheliosAS\" icon=\"Icon.AS\" format=\"percent\"|><|>    <TFTConditionalStyle tag=\"Set19.Trait.Heartsteel.EmblemActive\" activeStyle=\"TooltipBody\" inactiveStyle=\"dim\">Emblem: <TFTCurveTable row=\"EmblemDurability\" icon=\"Icon.Dura\" format=\"percent\"|><|>    <TFTConditionalStyle tag=\"Set19.Trait.Heartsteel.SonaActive\" activeStyle=\"TooltipBody\" inactiveStyle=\"dim\">Sona: <TFTCurveTable row=\"SonaHealShieldPower\" format=\"percent\"|> increased Healing|Shielding<|>",
+  "description_dedeved": "Heartsteel members grant team bonuses. At higher tiers, choose Biases that empower their Abilities. At the highest tier, Heartsteel champions gain an additional portion of active bonuses. Prismatic: Buckle up—HEARTSTEEL IS BACK!",
+  "type": "Band",
+  "typeTags": [],
+  "emblemItem": "Chain Vest",
+  "effects": [
+   {
+    "minUnits": 1,
+    "maxUnits": 2,
+    "style": "bronze",
+    "effect": ""
+   },
+   {
+    "minUnits": 3,
+    "maxUnits": 4,
+    "style": "silver",
+    "effect": ""
+   },
+   {
+    "minUnits": 5,
+    "maxUnits": 6,
+    "style": "gold",
+    "effect": ""
+   },
+   {
+    "minUnits": 7,
+    "maxUnits": 999,
+    "style": "gold",
+    "effect": ""
+   }
+  ],
+  "units": [
+   {
+    "unit": "DA_19_Alune",
+    "unit_cost": 4
+   },
+   {
+    "unit": "DA_19_Aphelios",
+    "unit_cost": 5
+   },
+   {
+    "unit": "DA_19_Ezreal",
+    "unit_cost": 2
+   },
+   {
+    "unit": "DA_19_KSante",
+    "unit_cost": 3
+   },
+   {
+    "unit": "DA_19_Kayn",
+    "unit_cost": 1
+   },
+   {
+    "unit": "DA_19_Sett",
+    "unit_cost": 1
+   },
+   {
+    "unit": "DA_19_Yone",
+    "unit_cost": 4
+   }
+  ],
+  "uuid": "2a407212-d339-4767-82ec-b7eb3bd03c49",
+  "iconUrl": "https://cdn.metatft.com/file/metatft/traits/da_19_heartsteel.png"
+ },
+ {
+  "apiName": "DA_19_Hitmaker",
+  "name": "Hitmaker",
+  "description": "Hitmakers gain Attack Damage. The Hitmakers with the most items become Big Shots, gaining even more Attack Damage. (2) Big Shot, (i:scaleAD) (4) Big Shots, (i:scaleAD)",
+  "description_raw": "Hitmakers gain <TFTCurveTable row=\"BaseAD\" format=\"percent\" column=\"1\"|> Attack Damage. The Hitmakers with the most items become Big Shots, gaining even more Attack Damage.    (2) <TFTCurveTable row=\"NumHitmakers\" column=\"1\"|> Big Shot, <TFTCurveTable row=\"BonusAD\" format=\"percent\" icon=\"icon.AD\" column=\"1\"|>   (4) <TFTCurveTable row=\"NumHitmakers\" column=\"2\"|> Big Shots, <TFTCurveTable row=\"BonusAD\" format=\"percent\" icon=\"icon.AD\" column=\"2\"|>",
+  "description_dedeved": "Hitmakers gain Attack Damage. Hitmakers with the most items become Big Shots and gain even more.",
+  "type": "Class",
+  "typeTags": [],
+  "emblemItem": "B.F. Sword",
+  "effects": [
+   {
+    "minUnits": 2,
+    "maxUnits": 3,
+    "style": "bronze",
+    "effect": ""
+   },
+   {
+    "minUnits": 4,
+    "maxUnits": 999,
+    "style": "gold",
+    "effect": ""
+   }
+  ],
+  "units": [
+   {
+    "unit": "DA_19_Jinx",
+    "unit_cost": 4
+   },
+   {
+    "unit": "DA_19_Lucian",
+    "unit_cost": 2
+   },
+   {
+    "unit": "DA_19_MissFortune",
+    "unit_cost": 5
+   },
+   {
+    "unit": "DA_19_Senna",
+    "unit_cost": 3
+   },
+   {
+    "unit": "DA_19_Tristana",
+    "unit_cost": 2
+   },
+   {
+    "unit": "DA_19_Xayah",
+    "unit_cost": 4
+   }
+  ],
+  "uuid": "581012a4-80df-44de-b383-6598dbce0073",
+  "iconUrl": "https://cdn.metatft.com/file/metatft/traits/da_19_hitmaker.png"
+ },
+ {
+  "apiName": "DA_19_HypeMan",
+  "name": "Hype Man",
+  "description": "Whenever a Hyperpop champion deals damage or takes damage, store an extra Hyperpop Hype. Hype Stored This Combat:",
+  "description_raw": "Whenever a Hyperpop champion deals <TFTCurveTable row=\"DamageDealtPerHype\" column=\"0\"|> damage or takes <TFTCurveTable row=\"DamageTakenPerHype\" column=\"0\"|> damage, store an extra Hyperpop Hype.        <Rules>Hype Stored This Combat:<|> <TFTAttribute style=\"rules\" attributeID=\"TFTTraitAttributes.Stack\"|>",
+  "description_dedeved": "Whenever a Hyperpop champion deals or takes damage, they store Hype.",
+  "type": "Unique",
+  "typeTags": [],
+  "emblemItem": "",
+  "effects": [
+   {
+    "minUnits": 1,
+    "maxUnits": 999,
+    "style": "bronze",
+    "effect": ""
+   }
+  ],
+  "units": [
+   {
+    "unit": "DA_19_Teemo",
+    "unit_cost": 5
+   }
+  ],
+  "uuid": "269d6d48-de6a-466d-b542-b7c508f94b82",
+  "iconUrl": "https://cdn.metatft.com/file/metatft/traits/da_19_hypeman.png"
+ },
+ {
+  "apiName": "DA_19_Hyperpop",
+  "name": "Hyperpop",
+  "description": "Hyperpop champions gain Health and Attack Speed. After player combat, they generate 4|6|12|40 Hype based on their star level + 1 Hype per takedown. Each time you hit a new Hype Level, gain special rewards! At higher trait tiers, gain more Hype! (2) (i:scaleHealth), (i:scaleAS) (3) (i:scaleHealth), (i:scaleAS), x Hype (4) (i:scaleHealth), (i:scaleAS), x Hype (5) (i:scaleHealth), (i:scaleAS), x Hype",
+  "description_raw": "Hyperpop champions gain Health and Attack Speed. After player combat, they generate 4|6|12|40 Hype based on their star level + 1 Hype per takedown.        Each time you hit a new Hype Level, gain special rewards! At higher trait tiers, gain more Hype!    (2) <TFTCurveTable row=\"BaseHealth\" column=\"1\" icon=\"icon.Health\"|>, <TFTCurveTable row=\"BaseAttackSpeed\" column=\"1\" format=\"percent\" icon=\"icon.AS\"|>  (3) <TFTCurveTable row=\"BaseHealth\" column=\"2\" icon=\"icon.Health\"|>, <TFTCurveTable row=\"BaseAttackSpeed\" column=\"2\" format=\"percent\" icon=\"icon.AS\"|>, <TFTCurveTable row=\"HypeMult\" column=\"2\"|>x Hype  (4) <TFTCurveTable row=\"BaseHealth\" column=\"3\" icon=\"icon.Health\"|>, <TFTCurveTable row=\"BaseAttackSpeed\" column=\"3\" format=\"percent\" icon=\"icon.AS\"|>, <TFTCurveTable row=\"HypeMult\" column=\"3\"|>x Hype  (5) <TFTCurveTable row=\"BaseHealth\" column=\"4\" icon=\"icon.Health\"|>, <TFTCurveTable row=\"BaseAttackSpeed\" column=\"4\" format=\"percent\" icon=\"icon.AS\"|>, <TFTCurveTable row=\"HypeMult\" column=\"4\"|>x Hype",
+  "description_dedeved": "Hyperpop champions gain Health and Attack Speed. They generate Hype after player combat, with extra Hype for takedowns. Reaching a new Hype level grants special rewards; higher trait tiers grant more Hype.",
+  "type": "Band",
+  "typeTags": [],
+  "emblemItem": "",
+  "effects": [
+   {
+    "minUnits": 2,
+    "maxUnits": 2,
+    "style": "bronze",
+    "effect": ""
+   },
+   {
+    "minUnits": 3,
+    "maxUnits": 3,
+    "style": "silver",
+    "effect": ""
+   },
+   {
+    "minUnits": 4,
+    "maxUnits": 4,
+    "style": "silver",
+    "effect": ""
+   },
+   {
+    "minUnits": 5,
+    "maxUnits": 999,
+    "style": "gold",
+    "effect": ""
+   }
+  ],
+  "units": [
+   {
+    "unit": "DA_19_Kobuko",
+    "unit_cost": 1
+   },
+   {
+    "unit": "DA_19_Lulu",
+    "unit_cost": 2
+   },
+   {
+    "unit": "DA_19_Teemo",
+    "unit_cost": 5
+   },
+   {
+    "unit": "DA_19_Tristana",
+    "unit_cost": 2
+   },
+   {
+    "unit": "DA_19_Ziggs",
+    "unit_cost": 1
+   }
+  ],
+  "uuid": "3de978a3-1235-457a-87d1-6909b3667afc",
+  "iconUrl": "https://cdn.metatft.com/file/metatft/traits/da_19_hyperpop.png"
+ },
+ {
+  "apiName": "DA_19_Illbeats",
+  "name": "Illbeats",
+  "description": "Open the Illbeats Mixer to allocate Decibels. Illbeats champions receive different stats based on your mix. Your team gains of the mix. (2) Decibels (3) Decibels (4) Decibels. The mix is stronger. Health: (i:scaleHealth) Attack Damage: (i:scaleAD) Ability Power: (i:scaleAP) Gold Chance on Takedown: (i:scaleGold) (Total Gold: )",
+  "description_raw": "Open the Illbeats Mixer to allocate Decibels. Illbeats champions receive different stats based on your mix. Your team gains <TFTCurveTable row=\"SelflessStatMult\" format=\"percent\"|> of the mix.    (2) <TFTCurveTable row=\"Remix\" column=\"1\"|> Decibels  (3) <TFTCurveTable row=\"Remix\" column=\"2\"|> Decibels  (4) <TFTCurveTable row=\"Remix\" column=\"3\"|> Decibels. The mix is <TFTCurveTable row=\"StatMult\" column=\"3\" format=\"percentMinusOne\"|> stronger.    Health: <TFTAttribute format=\"percent\" precision=\"1\" style=\"\" attributeID=\"TFTCalculationAttributes.HealthCalc1\"|> <img id=\"icon.Health\"|>     Attack Damage: <TFTAttribute format=\"percent\" precision=\"1\" style=\"\" attributeID=\"TFTCalculationAttributes.PhysicalDamageCalc1\"|> <img id=\"icon.AD\"|>    Ability Power: <TFTAttribute format=\"percent\" precision=\"1\" style=\"\" attributeID=\"TFTCalculationAttributes.MagicDamageCalc1\"|> <img id=\"icon.AP\"|>     Gold Chance on Takedown: <TFTAttribute format=\"percent\" precision=\"1\" style=\"\" attributeID=\"TFTCalculationAttributes.GenericCalc2\"|> <img id=\"icon.Coin\"|><TFTConditionalStyle attributeId=\"TFTTraitAttributes.Stack8\" value=\"0\" activeStyle=\"hide\">    <rules>(Total Gold: <|><TFTAttribute attributeID=\"TFTTraitAttributes.Stack8\" style=\"rules\"|><rules>)<|><|>",
+  "description_dedeved": "Open the Illbeats Mixer to allocate Decibels. Illbeats champions receive stats based on your mix, and your team gains a portion of the mix.",
+  "type": "Band",
+  "typeTags": [
+   "HasTraitFunctionButton",
+   "HasClientEditableTraitAttributes"
+  ],
+  "emblemItem": "Giant's Belt",
+  "effects": [
+   {
+    "minUnits": 2,
+    "maxUnits": 2,
+    "style": "bronze",
+    "effect": ""
+   },
+   {
+    "minUnits": 3,
+    "maxUnits": 3,
+    "style": "silver",
+    "effect": ""
+   },
+   {
+    "minUnits": 4,
+    "maxUnits": 999,
+    "style": "gold",
+    "effect": ""
+   }
+  ],
+  "units": [
+   {
+    "unit": "DA_19_Braum",
+    "unit_cost": 3
+   },
+   {
+    "unit": "DA_19_Draven",
+    "unit_cost": 3
+   },
+   {
+    "unit": "DA_19_Illaoi",
+    "unit_cost": 2
+   },
+   {
+    "unit": "DA_19_Yuumi",
+    "unit_cost": 4
+   }
+  ],
+  "uuid": "c322601a-cf94-4f38-9f07-332f6f9d87c2",
+  "iconUrl": "https://cdn.metatft.com/file/metatft/traits/da_19_illbeats.png"
+ },
+ {
+  "apiName": "DA_19_Indie",
+  "name": "Indie",
+  "description": "After combat, Seraphine attracts new followers, granting you a random champion. When you 3-star a champion, she becomes a Rising Star, upgrading her Ability and granting you a special subscriber reward. After 3-starring champions, she becomes a Superstar! Number of 3-stars: (3star)",
+  "description_raw": "After combat, Seraphine attracts new followers, granting you a random champion.          When you 3-star a champion, she becomes a Rising Star, upgrading her Ability and granting you a special subscriber reward.         After 3-starring <TFTCurveTable row=\"RewardsForSecondUpgrade\" column=\"1\"|> champions, she becomes a Superstar!      <rules>Number of 3-stars:<|> <TFTAttribute attributeID=\"TFTTraitAttributes.Stack3\" style=\"rules\"|> <img id=\"Icon.3star\"|>",
+  "description_dedeved": "After combat, Seraphine attracts new followers and grants you a random champion. When you 3-star a champion, she becomes a Rising Star, upgrades her Ability, and grants a special subscriber reward. After 3-starring enough champions, she becomes a Superstar.",
+  "type": "Unique",
+  "typeTags": [],
+  "emblemItem": "",
+  "effects": [
+   {
+    "minUnits": 1,
+    "maxUnits": 999,
+    "style": "bronze",
+    "effect": ""
+   }
+  ],
+  "units": [
+   {
+    "unit": "DA_19_Seraphine",
+    "unit_cost": 2
+   }
+  ],
+  "uuid": "78da5d8c-ddbf-4997-a69e-69f87db3689a",
+  "iconUrl": "https://cdn.metatft.com/file/metatft/traits/da_19_indie.png"
+ },
+ {
+  "apiName": "DA_19_IonicSpark",
+  "name": "Ionic Spark",
+  "description": "Fans cheer on Ionic Spark members with gifts every seconds. Ionic Spark members gain Health. (3) (i:scaleHealth); Letters that restore Health and grant (i:scaleAS) (5) (i:scaleHealth); Personalized gifts that grant (i:scaleAD) or (i:scaleAP) (7) (i:scaleHealth); Every player combats, gain gold and a consumable! (10) Fans rush the stage! Next Delivery: player combats",
+  "description_raw": "Fans cheer on Ionic Spark members with gifts every <TFTCurveTable row=\"LetterFrequency\"|> seconds. Ionic Spark members gain Health.    (3) <TFTCurveTable row=\"BonusHealth\" column=\"1\" icon=\"icon.Health\"|>; Letters that restore <TFTCurveTable row=\"LetterHealPercent\" column=\"1\" format=\"percent\"|> Health and grant <TFTCurveTable row=\"LetterASGain\" icon=\"icon.AS\" column=\"1\" format=\"percent\"|>  (5) <TFTCurveTable row=\"BonusHealth\" column=\"2\" icon=\"icon.Health\"|>; Personalized gifts that grant <TFTCurveTable row=\"PersonalGiftAD\" icon=\"icon.AD\" format=\"percent\"|> or <TFTCurveTable row=\"PersonalGiftAP\" icon=\"icon.AP\" format=\"percent\"|>  (7) <TFTCurveTable row=\"BonusHealth\" column=\"3\" icon=\"icon.Health\"|>; Every <TFTCurveTable row=\"PerformanceNumRounds\" column=\"1\"|> player combats, gain gold and a consumable!  (10) Fans rush the stage!    <TFTConditionalStyle attributeId=\"TFTLevelAttributes.Level\" value=\"3, 4, 5\" activeStyle=\"rules\" inactiveStyle=\"hide\">Next Delivery: <TFTAttribute attributeID=\"TFTCalculationAttributes.GenericCalc2\"|> player combat<TFTConditionalStyle attributeId=\"TFTCalculationAttributes.GenericCalc2\" value=\"1\" activeStyle=\"hide\">s<|><|>",
+  "description_dedeved": "Fans send Ionic Spark members gifts periodically. Ionic Spark members gain Health. At the highest tier, fans rush the stage.",
+  "type": "Origin",
+  "typeTags": [],
+  "emblemItem": "Negatron Cloak",
+  "effects": [
+   {
+    "minUnits": 3,
+    "maxUnits": 4,
+    "style": "bronze",
+    "effect": ""
+   },
+   {
+    "minUnits": 5,
+    "maxUnits": 6,
+    "style": "gold",
+    "effect": ""
+   },
+   {
+    "minUnits": 7,
+    "maxUnits": 9,
+    "style": "gold",
+    "effect": ""
+   },
+   {
+    "minUnits": 10,
+    "maxUnits": 999,
+    "style": "prismatic",
+    "effect": ""
+   }
+  ],
+  "units": [
+   {
+    "unit": "DA_19_Annie",
+    "unit_cost": 2
+   },
+   {
+    "unit": "DA_19_Aurora",
+    "unit_cost": 4
+   },
+   {
+    "unit": "DA_19_Briar",
+    "unit_cost": 3
+   },
+   {
+    "unit": "DA_19_Elise",
+    "unit_cost": 1
+   },
+   {
+    "unit": "DA_19_Gwen",
+    "unit_cost": 5
+   },
+   {
+    "unit": "DA_19_Jinx",
+    "unit_cost": 4
+   },
+   {
+    "unit": "DA_19_Lux",
+    "unit_cost": 2
+   },
+   {
+    "unit": "DA_19_Shyvana",
+    "unit_cost": 4
+   },
+   {
+    "unit": "DA_19_Tibbers",
+    "unit_cost": 3
+   },
+   {
+    "unit": "DA_19_Yunara",
+    "unit_cost": 1
+   }
+  ],
+  "uuid": "d8d505f7-8087-4f6c-868e-cab46f071bad",
+  "iconUrl": "https://cdn.metatft.com/file/metatft/traits/da_19_ionicspark.png"
+ },
+ {
+  "apiName": "DA_19_Jazz",
+  "name": "Jazz",
+  "description": "For each active trait (except uniques), your team gains bonus Health and Damage Amp. (2) (i:scaleHealth), (i:scaleDA) (3) (i:scaleHealth), (i:scaleDA) (4) (i:scaleHealth), (i:scaleDA) Health: Damage Amp:",
+  "description_raw": "For each active trait (except uniques), your team gains bonus Health and Damage Amp.    (2) <TFTCurveTable row=\"JazzHealthPercent\" column=\"1\" format=\"percent\"|> <img id=\"Icon.Health\"|>, <TFTCurveTable row=\"JazzDamageAmp\" column=\"1\" format=\"percent\"|> <img id=\"Icon.DamageAmp\"|>  (3) <TFTCurveTable row=\"JazzHealthPercent\" column=\"2\" format=\"percent\"|> <img id=\"Icon.Health\"|>, <TFTCurveTable row=\"JazzDamageAmp\" column=\"2\" format=\"percent\"|> <img id=\"Icon.DamageAmp\"|>  (4) <TFTCurveTable row=\"JazzHealthPercent\" column=\"3\" format=\"percent\"|> <img id=\"Icon.Health\"|>, <TFTCurveTable row=\"JazzDamageAmp\" column=\"3\" format=\"percent\"|> <img id=\"Icon.DamageAmp\"|>    <rules>Health:<|> <TFTAttribute style=\"rules\" format=\"percentMinusOne\" attributeID=\"TFTCalculationAttributes.HealthCalc1\" precision=\"1\"|>    <rules>Damage Amp:<|> <TFTAttribute style=\"rules\" format=\"percent\" attributeID=\"TFTCalculationAttributes.DamageAmpCalc1\" precision=\"1\"|>",
+  "description_dedeved": "For each active trait (except uniques), your team gains bonus Health and Damage Amp.",
+  "type": "Band",
+  "typeTags": [],
+  "emblemItem": "",
+  "effects": [
+   {
+    "minUnits": 2,
+    "maxUnits": 2,
+    "style": "bronze",
+    "effect": ""
+   },
+   {
+    "minUnits": 3,
+    "maxUnits": 3,
+    "style": "silver",
+    "effect": ""
+   },
+   {
+    "minUnits": 4,
+    "maxUnits": 999,
+    "style": "gold",
+    "effect": ""
+   }
+  ],
+  "units": [
+   {
+    "unit": "DA_19_Bard",
+    "unit_cost": 3
+   },
+   {
+    "unit": "DA_19_Galio",
+    "unit_cost": 3
+   },
+   {
+    "unit": "DA_19_Lucian",
+    "unit_cost": 2
+   },
+   {
+    "unit": "DA_19_Smeech",
+    "unit_cost": 7
+   }
+  ],
+  "uuid": "e0d79de3-f914-406c-84e1-590788c161da",
+  "iconUrl": "https://cdn.metatft.com/file/metatft/traits/da_19_jazz.png"
+ },
+ {
+  "apiName": "DA_19_Juggernaut",
+  "name": "Juggernaut",
+  "description": "Juggernauts gain Durability, increasing based on their missing Health. (2) (i:scaleDR) to (i:scaleDR) (4) (i:scaleDR) to (i:scaleDR) (6) (i:scaleDR) to (i:scaleDR)",
+  "description_raw": "Juggernauts gain Durability, increasing based on their missing Health.    (2) <TFTCurveTable row=\"MinFrontmanDurability\" format=\"percent\" column=\"1\" icon=\"icon.Dura\"|> to <TFTCurveTable row=\"MaxFrontmanDurability\" format=\"percent\" column=\"1\" icon=\"icon.Dura\"|>  (4) <TFTCurveTable row=\"MinFrontmanDurability\" format=\"percent\" column=\"2\" icon=\"icon.Dura\"|> to <TFTCurveTable row=\"MaxFrontmanDurability\" format=\"percent\" column=\"2\" icon=\"icon.Dura\"|>  (6) <TFTCurveTable row=\"MinFrontmanDurability\" format=\"percent\" column=\"3\" icon=\"icon.Dura\"|> to <TFTCurveTable row=\"MaxFrontmanDurability\" format=\"percent\" column=\"3\" icon=\"icon.Dura\"|>",
+  "description_dedeved": "Juggernauts gain Durability, increasing as their Health falls.",
+  "type": "Class",
+  "typeTags": [],
+  "emblemItem": "",
+  "effects": [
+   {
+    "minUnits": 2,
+    "maxUnits": 3,
+    "style": "bronze",
+    "effect": ""
+   },
+   {
+    "minUnits": 4,
+    "maxUnits": 5,
+    "style": "silver",
+    "effect": ""
+   },
+   {
+    "minUnits": 6,
+    "maxUnits": 999,
+    "style": "gold",
+    "effect": ""
+   }
+  ],
+  "units": [
+   {
+    "unit": "DA_19_Annie",
+    "unit_cost": 2
+   },
+   {
+    "unit": "DA_19_Braum",
+    "unit_cost": 3
+   },
+   {
+    "unit": "DA_19_Ekko",
+    "unit_cost": 3
+   },
+   {
+    "unit": "DA_19_Gragas",
+    "unit_cost": 2
+   },
+   {
+    "unit": "DA_19_Olaf",
+    "unit_cost": 1
+   },
+   {
+    "unit": "DA_19_Taric",
+    "unit_cost": 1
+   },
+   {
+    "unit": "DA_19_Vi",
+    "unit_cost": 5
+   },
+   {
+    "unit": "DA_19_Yorick",
+    "unit_cost": 4
+   },
+   {
+    "unit": "DA_19_Zac",
+    "unit_cost": 4
+   }
+  ],
+  "uuid": "127e0908-fdd3-493a-b127-803fd7401cec",
+  "iconUrl": "https://cdn.metatft.com/file/metatft/traits/da_19_juggernaut.png"
+ },
+ {
+  "apiName": "DA_19_KDA",
+  "name": "K|DA",
+  "description": "K|DA champions release new songs based on their total star level. At Combat Start and after seconds, they gain power for each of their songs. (3(Star)) POP|STARS: reduced max Mana. (5(Star)) DRUM GO DUM: (i:scaleHealth) Shield. (7(Star)) VILLAIN: (i:scaleAS) that decays over seconds. (10(Star)) I'LL SHOW YOU: Boost all previous effects by. (13(Star)) WATCH ME: Stun all enemies for seconds. (15(Star)) FIRESTARTER: Enemies take max Health magic damage over seconds. (21(Star)) GIRLS: K|DA members ascend to 4-star.",
+  "description_raw": "K|DA champions release new songs based on their total star level. At Combat Start and after <TFTCurveTable row=\"MidCombatTrigger\"|> seconds, they gain power for each of their songs.    (3<img id=\"icon.Star\"|>) POP|STARS: <TFTCurveTable row=\"ManaReduction\" format=\"p\"|> reduced max Mana.  (5<img id=\"icon.Star\"|>) DRUM GO DUM: <TFTCurveTable row=\"MaxHealthShield\" format=\"p\"|> <img id=\"icon.Health\"|> Shield.  (7<img id=\"icon.Star\"|>) VILLAIN: <TFTCurveTable row=\"DecayingAS\" format=\"p\"|> <img id=\"icon.AS\"|> that decays over <TFTCurveTable row=\"ASDuration\"|> seconds.  (10<img id=\"icon.Star\"|>) I'LL SHOW YOU: Boost all previous effects by <TFTCurveTable row=\"PreviousTraitBoost\" format=\"minus1\"|>.  (13<img id=\"icon.Star\"|>) WATCH ME: Stun all enemies for <TFTCurveTable row=\"StunDuration\"|> seconds.  (15<img id=\"icon.Star\"|>) FIRESTARTER: Enemies take <TFTCurveTable row=\"PercentMaxHealthDamage\" format=\"p\"|> max Health magic damage over <TFTCurveTable row=\"DamageOverSeconds\"|> seconds.  (21<img id=\"icon.Star\"|>) GIRLS: K|DA members ascend to 4-star.",
+  "description_dedeved": "K|DA champions release new songs based on their total star level. At combat start and periodically thereafter, they gain power for each song. At the highest tier, K|DA members ascend to 4-star.",
+  "type": "Band",
+  "typeTags": [],
+  "emblemItem": "Needlessly Large Rod",
+  "effects": [
+   {
+    "minUnits": 3,
+    "maxUnits": 4,
+    "style": "bronze",
+    "effect": ""
+   },
+   {
+    "minUnits": 5,
+    "maxUnits": 6,
+    "style": "gold",
+    "effect": ""
+   },
+   {
+    "minUnits": 7,
+    "maxUnits": 9,
+    "style": "gold",
+    "effect": ""
+   },
+   {
+    "minUnits": 10,
+    "maxUnits": 12,
+    "style": "prismatic",
+    "effect": ""
+   },
+   {
+    "minUnits": 13,
+    "maxUnits": 14,
+    "style": "prismatic",
+    "effect": ""
+   },
+   {
+    "minUnits": 15,
+    "maxUnits": 20,
+    "style": "prismatic",
+    "effect": ""
+   },
+   {
+    "minUnits": 21,
+    "maxUnits": 999,
+    "style": "prismatic",
+    "effect": ""
+   }
+  ],
+  "units": [
+   {
+    "unit": "DA_19_Ahri",
+    "unit_cost": 4
+   },
+   {
+    "unit": "DA_19_Akali",
+    "unit_cost": 5
+   },
+   {
+    "unit": "DA_19_Evelynn",
+    "unit_cost": 3
+   },
+   {
+    "unit": "DA_19_Gragas",
+    "unit_cost": 2
+   },
+   {
+    "unit": "DA_19_KaiSa",
+    "unit_cost": 3
+   },
+   {
+    "unit": "DA_19_Leona",
+    "unit_cost": 4
+   },
+   {
+    "unit": "DA_19_Lillia",
+    "unit_cost": 1
+   },
+   {
+    "unit": "DA_19_Neeko",
+    "unit_cost": 1
+   }
+  ],
+  "uuid": "edf55364-116d-4bd1-9427-05925b7058d6",
+  "iconUrl": "https://cdn.metatft.com/file/metatft/traits/da_19_kda.png"
+ },
+ {
+  "apiName": "DA_19_Manager",
+  "name": "Manager",
+  "description": "Gain a Spotlight Hex. The ally who starts combat in it gains bonuses at Combat Start and every seconds. (2) (i:scaleAD)(i:scaleAP) (3) AND Mana (4) AND they drop Gold! (Total: )",
+  "description_raw": "Gain a Spotlight Hex. The ally who starts combat in it gains bonuses at Combat Start and every <TFTCurveTable row=\"Interval\" column=\"1\"|> seconds.    (2) <TFTCurveTable row=\"ADAP\" icon=\"icon.AD, icon.AP\" column=\"1\" format=\"p\"|>  (3) AND <TFTCurveTable row=\"Mana\" column=\"2\"|> Mana  (4) AND they drop <TFTCurveTable row=\"Gold\" column=\"3\"|> Gold!<TFTConditionalStyle attributeId=\"TFTTraitAttributes.Stack\" value=\"0\" activeStyle=\"hide\" inactiveStyle=\"Rules\"> (Total: <TFTAttribute attributeID=\"TFTTraitAttributes.Stack\"|>)<|>",
+  "description_dedeved": "Gain a Spotlight Hex. The ally who starts combat in it gains bonuses at combat start and periodically thereafter.",
+  "type": "Class",
+  "typeTags": [],
+  "emblemItem": "",
+  "effects": [
+   {
+    "minUnits": 2,
+    "maxUnits": 2,
+    "style": "bronze",
+    "effect": ""
+   },
+   {
+    "minUnits": 3,
+    "maxUnits": 3,
+    "style": "silver",
+    "effect": ""
+   },
+   {
+    "minUnits": 4,
+    "maxUnits": 999,
+    "style": "gold",
+    "effect": ""
+   }
+  ],
+  "units": [
+   {
+    "unit": "DA_19_Alune",
+    "unit_cost": 4
+   },
+   {
+    "unit": "DA_19_DrMundo",
+    "unit_cost": 5
+   },
+   {
+    "unit": "DA_19_Leona",
+    "unit_cost": 4
+   }
+  ],
+  "uuid": "23909ef0-0a40-434f-a3d6-cc9f9937b816",
+  "iconUrl": "https://cdn.metatft.com/file/metatft/traits/da_19_manager.png"
+ },
+ {
+  "apiName": "DA_19_Mariachi",
+  "name": "Mariachi",
+  "description": "When Nidalee casts her Ability while above Health, she transforms into Cougar Form and casts Pounce Party. Otherwise, she casts Dance of Life. Whenever she drops below Health, she leaps away and transforms back to Human form.",
+  "description_raw": "When Nidalee casts her Ability while above <TFTCurveTable row=\"HealthThresholdCougar\" column=\"1\" format=\"percent\"|> Health, she transforms into Cougar Form and casts Pounce Party. Otherwise, she casts Dance of Life.         Whenever she drops below <TFTCurveTable row=\"HealthThresholdHuman\" column=\"1\" format=\"percent\"|> Health, she leaps away and transforms back to Human form.",
+  "description_dedeved": "When Nidalee casts above a Health threshold, she transforms into Cougar Form and casts Pounce Party. Otherwise, she casts Dance of Life. When she falls below a Health threshold, she leaps away and returns to Human form.",
+  "type": "Unique",
+  "typeTags": [],
+  "emblemItem": "",
+  "effects": [
+   {
+    "minUnits": 1,
+    "maxUnits": 999,
+    "style": "bronze",
+    "effect": ""
+   }
+  ],
+  "units": [
+   {
+    "unit": "DA_19_Nidalee",
+    "unit_cost": 5
+   }
+  ],
+  "uuid": "23e42232-0058-4c9e-b20f-044b52f6fc27",
+  "iconUrl": "https://cdn.metatft.com/file/metatft/traits/da_19_mariachi.png"
+ },
+ {
+  "apiName": "DA_19_MelodicHeart",
+  "name": "Melodic Heart",
+  "description": "For the first seconds of combat, your strongest Gwen is surrounded by Mist and cannot be targeted by attacks. Allies gain Durability while within the Mist.",
+  "description_raw": "For the first <TFTCurveTable row=\"UniqueTraitSeconds\"|> seconds of combat, your strongest Gwen is surrounded by Mist and cannot be targeted by attacks. Allies gain <TFTCurveTable row=\"UniqueTraitDR\" format=\"percent\"|> Durability while within the Mist.",
+  "description_dedeved": "For the opening moments of combat, your strongest Gwen is surrounded by Mist and cannot be targeted by attacks. Allies gain Durability while in the Mist.",
+  "type": "Unique",
+  "typeTags": [],
+  "emblemItem": "",
+  "effects": [
+   {
+    "minUnits": 1,
+    "maxUnits": 999,
+    "style": "bronze",
+    "effect": ""
+   }
+  ],
+  "units": [
+   {
+    "unit": "DA_19_Gwen",
+    "unit_cost": 5
+   }
+  ],
+  "uuid": "3c60f154-27ff-4cf1-ad3e-7f0144b1c66f",
+  "iconUrl": "https://cdn.metatft.com/file/metatft/traits/da_19_melodicheart.png"
+ },
+ {
+  "apiName": "DA_19_MysticalInstrument",
+  "name": "Mystical Instrument",
+  "description": "Collect all five Mystical instruments to write Malzahar’s masterpiece and unlock Baron Nashor! Cannot be fielded in combat.",
+  "description_raw": "Collect all five Mystical instruments to write Malzahar’s masterpiece and unlock Baron Nashor!         Cannot be fielded in combat.",
+  "description_dedeved": "Collect all five Mystical Instruments to write Malzahar's masterpiece and unlock Baron Nashor. Mystical Instruments cannot be fielded in combat.",
+  "type": "Class",
+  "typeTags": [],
+  "emblemItem": "",
+  "effects": [],
+  "units": [],
+  "uuid": "b51cab53-e5c3-477f-9c79-d22904a7cb59",
+  "iconUrl": "https://cdn.metatft.com/file/metatft/traits/da_19_mysticalinstrument.png"
+ },
+ {
+  "apiName": "DA_19_OneMonsterBand",
+  "name": "One Monster Band",
+  "description": "Baron Nashor takes up 2 team slots and is unstoppable. After the first time Baron Nashor casts, he envelops the board in song, stealing Attack Damage, Ability Power, Attack Speed, and Critical Strike Chance from all enemies.",
+  "description_raw": "Baron Nashor takes up 2 team slots and is unstoppable.         After the first time Baron Nashor casts, he envelops the board in song, stealing <TFTCurveTable row=\"UniqueTrait_StatSteal\" format=\"p\"|> Attack Damage, Ability Power, Attack Speed, and Critical Strike Chance from all enemies.",
+  "description_dedeved": "Baron Nashor occupies two team slots and is unstoppable. After his first cast, he envelops the board in song and steals Attack Damage, Ability Power, Attack Speed, and Critical Strike Chance from all enemies.",
+  "type": "Unique",
+  "typeTags": [],
+  "emblemItem": "",
+  "effects": [
+   {
+    "minUnits": 1,
+    "maxUnits": 999,
+    "style": "bronze",
+    "effect": ""
+   }
+  ],
+  "units": [
+   {
+    "unit": "DA_19_BaronNashor",
+    "unit_cost": 7
+   }
+  ],
+  "uuid": "e9be5034-4e47-438c-b0d0-03e15472168d",
+  "iconUrl": "https://cdn.metatft.com/file/metatft/traits/da_19_onemonsterband.png"
+ },
+ {
+  "apiName": "DA_19_Pentakill",
+  "name": "Pentakill",
+  "description": "Pentakill members gain Attack Damage and Ability Power. The first few enemies to drop below Health are executed and summon an allied ghoul in their place. (3) (i:scaleAD)(i:scaleAP), enemies (5) (i:scaleAD)(i:scaleAP), enemies (7) (i:scaleAD)(i:scaleAP), enemies. The first enemy to die summons the Iron Maiden instead. (7) (i:scaleAD)(i:scaleAP). MOSH PIT!!!!!!!",
+  "description_raw": "Pentakill members gain Attack Damage and Ability Power.         The first few enemies to drop below <TFTCurveTable row=\"ExecuteThreshold\" format=\"p\"|> Health are executed and summon an allied ghoul in their place.    (3) <TFTCurveTable row=\"ADAP\" column=\"1\" format=\"p\"|> <img id=\"icon.AD\"|><img id=\"icon.AP\"|>, <TFTCurveTable row=\"NumGhouls\" column=\"1\"|> enemies  (5) <TFTCurveTable row=\"ADAP\" column=\"2\" format=\"p\"|> <img id=\"icon.AD\"|><img id=\"icon.AP\"|>, <TFTCurveTable row=\"NumGhouls\" column=\"2\"|> enemies  (7) <TFTCurveTable row=\"ADAP\" column=\"3\" format=\"p\"|> <img id=\"icon.AD\"|><img id=\"icon.AP\"|>, <TFTCurveTable row=\"NumGhouls\" column=\"3\"|> enemies. The first enemy to die summons the Iron Maiden instead.  (7) <TFTCurveTable row=\"ADAP\" column=\"3\" format=\"p\"|> <img id=\"icon.AD\"|><img id=\"icon.AP\"|>. MOSH PIT!!!!!!!",
+  "description_dedeved": "Pentakill members gain Attack Damage and Ability Power. The first few enemies to fall below a Health threshold are executed and replaced by allied ghouls.",
+  "type": "Band",
+  "typeTags": [],
+  "emblemItem": "B.F. Sword",
+  "effects": [
+   {
+    "minUnits": 3,
+    "maxUnits": 4,
+    "style": "bronze",
+    "effect": ""
+   },
+   {
+    "minUnits": 5,
+    "maxUnits": 6,
+    "style": "gold",
+    "effect": ""
+   },
+   {
+    "minUnits": 7,
+    "maxUnits": 999,
+    "style": "gold",
+    "effect": ""
+   }
+  ],
+  "units": [
+   {
+    "unit": "DA_19_Gnar",
+    "unit_cost": 1
+   },
+   {
+    "unit": "DA_19_Karthus",
+    "unit_cost": 2
+   },
+   {
+    "unit": "DA_19_Kayle",
+    "unit_cost": 4
+   },
+   {
+    "unit": "DA_19_Mordekaiser",
+    "unit_cost": 5
+   },
+   {
+    "unit": "DA_19_Olaf",
+    "unit_cost": 1
+   },
+   {
+    "unit": "DA_19_Viego",
+    "unit_cost": 3
+   },
+   {
+    "unit": "DA_19_Yorick",
+    "unit_cost": 4
+   }
+  ],
+  "uuid": "48052780-eb28-43c1-858b-a143b6fce9de",
+  "iconUrl": "https://cdn.metatft.com/file/metatft/traits/da_19_pentakill.png"
+ },
+ {
+  "apiName": "DA_19_Prodigy",
+  "name": "Prodigy",
+  "description": "Your team gains Mana Regen. Prodigies gain more. (2) (i:scaleManaRegen) (3) (i:scaleManaRegen) (4) (i:scaleManaRegen) (5) (i:scaleManaRegen); The lowest Health ally heals for of damage dealt by Prodigies' abilties.",
+  "description_raw": "Your team gains <TFTCurveTable row=\"AllyBonusManaRegen\" column=\"1\"|> Mana Regen. Prodigies gain more.     (2) <TFTCurveTable row=\"ProdigyBonusManaRegen\" column=\"1\" icon=\"icon.ManaRegen\"|>  (3) <TFTCurveTable row=\"ProdigyBonusManaRegen\" column=\"2\" icon=\"icon.ManaRegen\"|>  (4) <TFTCurveTable row=\"ProdigyBonusManaRegen\" column=\"3\" icon=\"icon.ManaRegen\"|>  (5) <TFTCurveTable row=\"ProdigyBonusManaRegen\" column=\"4\" icon=\"icon.ManaRegen\"|>; The lowest Health ally heals for <TFTCurveTable row=\"PercentDamageAllyHeal\" format=\"p\" column=\"4\"|> of damage dealt by Prodigies' abilties.",
+  "description_dedeved": "Your team gains Mana Regen, and Prodigies gain more. At the highest tier, the lowest-Health ally is healed by damage dealt by Prodigies' Abilities.",
+  "type": "Class",
+  "typeTags": [],
+  "emblemItem": "Tear Of The Goddess",
+  "effects": [
+   {
+    "minUnits": 2,
+    "maxUnits": 2,
+    "style": "bronze",
+    "effect": ""
+   },
+   {
+    "minUnits": 3,
+    "maxUnits": 3,
+    "style": "silver",
+    "effect": ""
+   },
+   {
+    "minUnits": 4,
+    "maxUnits": 4,
+    "style": "silver",
+    "effect": ""
+   },
+   {
+    "minUnits": 5,
+    "maxUnits": 999,
+    "style": "gold",
+    "effect": ""
+   }
+  ],
+  "units": [
+   {
+    "unit": "DA_19_Alune",
+    "unit_cost": 4
+   },
+   {
+    "unit": "DA_19_Ekko",
+    "unit_cost": 3
+   },
+   {
+    "unit": "DA_19_Janna",
+    "unit_cost": 5
+   },
+   {
+    "unit": "DA_19_Lux",
+    "unit_cost": 2
+   },
+   {
+    "unit": "DA_19_Malzahar",
+    "unit_cost": 3
+   },
+   {
+    "unit": "DA_19_Neeko",
+    "unit_cost": 1
+   }
+  ],
+  "uuid": "db23bed2-3f79-463b-a3a4-33be3da4df07",
+  "iconUrl": "https://cdn.metatft.com/file/metatft/traits/da_19_prodigy.png"
+ },
+ {
+  "apiName": "DA_19_Producer",
+  "name": "Producer",
+  "description": "When Sona is fielded, choose a band to feature, gaining their trait. Sona converts all bonus Attack Damage and Attack Speed into Ability Power.",
+  "description_raw": "When Sona is fielded, choose a band to feature, gaining their trait.        Sona converts all bonus Attack Damage and Attack Speed into Ability Power.      {Set19.Unit.Sona.Feature.TooltipDescription}",
+  "description_dedeved": "When Sona is fielded, choose a band to feature and gain its trait. Sona converts bonus Attack Damage and Attack Speed into Ability Power.",
+  "type": "Unique",
+  "typeTags": [],
+  "emblemItem": "",
+  "effects": [
+   {
+    "minUnits": 1,
+    "maxUnits": 999,
+    "style": "bronze",
+    "effect": ""
+   }
+  ],
+  "units": [
+   {
+    "unit": "DA_19_Sona",
+    "unit_cost": 7
+   }
+  ],
+  "uuid": "047e99e4-8b0e-447e-b885-6f8817ef7252",
+  "iconUrl": "https://cdn.metatft.com/file/metatft/traits/da_19_producer.png"
+ },
+ {
+  "apiName": "DA_19_RB",
+  "name": "R&B",
+  "description": "(1) Your team takes less damage from abilities. (2) Your strongest Mel and Rell are soul-linked. of damage Mel takes is redirected to Rell. Rell heals for of damage dealt by Mel.",
+  "description_raw": "(1) Your team takes <TFTCurveTable row=\"AbilityDamageBlocked\" format=\"p\" column=\"1\"|> less damage from abilities.  (2) Your strongest Mel and Rell are soul-linked. <TFTCurveTable row=\"DamageRedirection\" format=\"p\" column=\"1\"|> of damage Mel takes is redirected to Rell. Rell heals for <TFTCurveTable row=\"MelGunblade\" format=\"p\" column=\"1\"|> of damage dealt by Mel.",
+  "description_dedeved": "",
+  "type": "Band",
+  "typeTags": [],
+  "emblemItem": "",
+  "effects": [
+   {
+    "minUnits": 1,
+    "maxUnits": 1,
+    "style": "bronze",
+    "effect": ""
+   },
+   {
+    "minUnits": 2,
+    "maxUnits": 999,
+    "style": "bronze",
+    "effect": ""
+   }
+  ],
+  "units": [
+   {
+    "unit": "DA_19_Mel",
+    "unit_cost": 4
+   },
+   {
+    "unit": "DA_19_Rell",
+    "unit_cost": 5
+   }
+  ],
+  "uuid": "3d55a16f-ee0e-45e1-8fbf-5d0259eda137",
+  "iconUrl": "https://cdn.metatft.com/file/metatft/traits/da_19_rb.png"
+ },
+ {
+  "apiName": "DA_19_RecordMogul",
+  "name": "Record Mogul",
+  "description": "Gain a Record Contract now and every rounds. Contracted champions gain Damage Amp and their kills grant Dr. Mundo permanent Health. Total Health: Next Contract: | The Record Contract is returned when the Recording Artist is sold or benched.",
+  "description_raw": "Gain a Record Contract now and every <TFTCurveTable row=\"NumRounds\"|> rounds. Contracted champions gain <TFTCurveTable row=\"HeadlinerDA\" format=\"percent\"|> Damage Amp and their kills grant Dr. Mundo <TFTCurveTable row=\"PermanentHealth\"|> permanent Health.         <rules>Total Health:<|> <TFTAttribute style=\"rules\" attributeId=\"TFTCalculationAttributes.GenericCalc1\"|><rules><|>    <rules>Next Contract:<|> <TFTAttribute style=\"rules\" attributeId=\"TFTTraitAttributes.Stack2\"|><rules>|<|><TFTCurveTable style=\"rules\" row=\"NumRounds\"|>        <Rules>The Record Contract is returned when the Recording Artist is sold or benched.<|>",
+  "description_dedeved": "Gain a Record Contract periodically. Contracted champions gain Damage Amp, and their kills grant Dr. Mundo permanent Health. The contract returns when the Recording Artist is sold or benched.",
+  "type": "Unique",
+  "typeTags": [],
+  "emblemItem": "",
+  "effects": [
+   {
+    "minUnits": 1,
+    "maxUnits": 999,
+    "style": "bronze",
+    "effect": ""
+   }
+  ],
+  "units": [
+   {
+    "unit": "DA_19_DrMundo",
+    "unit_cost": 5
+   }
+  ],
+  "uuid": "ae88051b-216f-4037-b4a0-207e74075c62",
+  "iconUrl": "https://cdn.metatft.com/file/metatft/traits/da_19_recordmogul.png"
+ },
+ {
+  "apiName": "DA_19_Renegade",
+  "name": "Renegade",
+  "description": "Renegades gain Precision, Critical Strike Chance, and Critical Strike Damage. (2) (i:scaleCrit), (i:scaleCritMult) (3) (i:scaleCrit), (i:scaleCritMult) (4) (i:scaleCrit), (i:scaleCritMult) (5) (i:scaleCrit), (i:scaleCritMult) Additionally, Renegades gain Durability.",
+  "description_raw": "Renegades gain <Keyword>Precision<|>, Critical Strike Chance, and Critical Strike Damage.    (2) <TFTCurveTable row=\"CritChance\" format=\"p\" column=\"1\" icon=\"Icon.Critchance\"|>, <TFTCurveTable row=\"CritDamage\" format=\"p\" column=\"1\" icon=\"Icon.Critdmg\"|>  (3) <TFTCurveTable row=\"CritChance\" format=\"p\" column=\"2\" icon=\"Icon.Critchance\"|>, <TFTCurveTable row=\"CritDamage\" format=\"p\" column=\"2\" icon=\"Icon.Critdmg\"|>  (4) <TFTCurveTable row=\"CritChance\" format=\"p\" column=\"3\" icon=\"Icon.Critchance\"|>, <TFTCurveTable row=\"CritDamage\" format=\"p\" column=\"3\" icon=\"Icon.Critdmg\"|>  (5) <TFTCurveTable row=\"CritChance\" format=\"p\" column=\"4\" icon=\"Icon.Critchance\"|>, <TFTCurveTable row=\"CritDamage\" format=\"p\" column=\"4\" icon=\"Icon.Critdmg\"|> Additionally, Renegades gain <TFTCurveTable row=\"Durability\" format=\"p\" column=\"4\"|> Durability.",
+  "description_dedeved": "Renegades gain Precision, Critical Strike Chance, and Critical Strike Damage. At higher tiers, they also gain Durability.",
+  "type": "Class",
+  "typeTags": [],
+  "emblemItem": "Sparring Gloves",
+  "effects": [
+   {
+    "minUnits": 2,
+    "maxUnits": 2,
+    "style": "bronze",
+    "effect": ""
+   },
+   {
+    "minUnits": 3,
+    "maxUnits": 3,
+    "style": "silver",
+    "effect": ""
+   },
+   {
+    "minUnits": 4,
+    "maxUnits": 4,
+    "style": "silver",
+    "effect": ""
+   },
+   {
+    "minUnits": 5,
+    "maxUnits": 999,
+    "style": "gold",
+    "effect": ""
+   }
+  ],
+  "units": [
+   {
+    "unit": "DA_19_Aurora",
+    "unit_cost": 4
+   },
+   {
+    "unit": "DA_19_Evelynn",
+    "unit_cost": 3
+   },
+   {
+    "unit": "DA_19_Graves",
+    "unit_cost": 4
+   },
+   {
+    "unit": "DA_19_Pyke",
+    "unit_cost": 5
+   },
+   {
+    "unit": "DA_19_Qiyana",
+    "unit_cost": 2
+   },
+   {
+    "unit": "DA_19_Samira",
+    "unit_cost": 2
+   }
+  ],
+  "uuid": "0872279d-a441-4d83-bcab-4d221d096a73",
+  "iconUrl": "https://cdn.metatft.com/file/metatft/traits/da_19_renegade.png"
+ },
+ {
+  "apiName": "DA_19_RisingStar",
+  "name": "Rising Star",
+  "description": "After combat, Seraphine attracts new followers, granting you a random champion. When you 3-star a champion, she becomes a Rising Star, upgrading her Ability and granting you a special subscriber reward. After 3-starring champions, she becomes a Superstar! Number of 3-stars: (3star)",
+  "description_raw": "After combat, Seraphine attracts new followers, granting you a random champion.          When you 3-star a champion, she becomes a Rising Star, upgrading her Ability and granting you a special subscriber reward.         After 3-starring <TFTCurveTable row=\"RewardsForSecondUpgrade\" column=\"1\"|> champions, she becomes a Superstar!      <rules>Number of 3-stars:<|> <TFTAttribute attributeID=\"TFTTraitAttributes.Stack3\" style=\"rules\"|> <img id=\"Icon.3star\"|>",
+  "description_dedeved": "After combat, Seraphine attracts new followers and grants you a random champion. When you 3-star a champion, she becomes a Rising Star, upgrades her Ability, and grants a special subscriber reward. After 3-starring enough champions, she becomes a Superstar.",
+  "type": "Unique",
+  "typeTags": [],
+  "emblemItem": "",
+  "effects": [
+   {
+    "minUnits": 1,
+    "maxUnits": 999,
+    "style": "bronze",
+    "effect": ""
+   }
+  ],
+  "units": [],
+  "uuid": "83109687-416b-4d86-b747-71a847974c4d",
+  "iconUrl": "https://cdn.metatft.com/file/metatft/traits/da_19_risingstar.png"
+ },
+ {
+  "apiName": "DA_19_Rock",
+  "name": "Rock",
+  "description": "(3) Summon the Infernal Idol. (4) He heals for of damage dealt by Rock champions. (5) On cast, he fires a massive blast through the most enemies! (7) Every seconds he lives, bolts blast nearby enemies, repeating of damage dealt by Rock champions as magic damage. The Infernal Idol grows stronger based on the star level of your Rock champions.",
+  "description_raw": "(3) Summon the Infernal Idol.   (4) He heals for <TFTCurveTable format=\"p\" row=\"HealPercent\"|> of damage dealt by Rock champions.  (5) On cast, he fires a massive blast through the most enemies!  (7) Every <TFTCurveTable row=\"DamageRepeatDuration\"|> seconds he lives, <TFTCurveTable row=\"DamageRepeatNumTargets\"|> bolts blast nearby enemies, repeating <TFTCurveTable format=\"p\" row=\"DamageRepeatPercent\"|> of damage dealt by Rock champions as magic damage.    <rules>The Infernal Idol grows stronger based on the star level of your Rock champions.<|>",
+  "description_dedeved": "Summon the Infernal Idol. The Idol heals based on damage dealt by Rock champions, and at higher tiers fires massive blasts and periodic bolts. It grows stronger with the star level of your Rock champions.",
+  "type": "Band",
+  "typeTags": [],
+  "emblemItem": "Sparring Gloves",
+  "effects": [
+   {
+    "minUnits": 3,
+    "maxUnits": 3,
+    "style": "bronze",
+    "effect": ""
+   },
+   {
+    "minUnits": 4,
+    "maxUnits": 4,
+    "style": "silver",
+    "effect": ""
+   },
+   {
+    "minUnits": 5,
+    "maxUnits": 6,
+    "style": "gold",
+    "effect": ""
+   },
+   {
+    "minUnits": 7,
+    "maxUnits": 999,
+    "style": "gold",
+    "effect": ""
+   }
+  ],
+  "units": [
+   {
+    "unit": "DA_19_Camille",
+    "unit_cost": 2
+   },
+   {
+    "unit": "DA_19_Locke",
+    "unit_cost": 4
+   },
+   {
+    "unit": "DA_19_Olaf",
+    "unit_cost": 1
+   },
+   {
+    "unit": "DA_19_Pyke",
+    "unit_cost": 5
+   },
+   {
+    "unit": "DA_19_Swain",
+    "unit_cost": 3
+   },
+   {
+    "unit": "DA_19_Varus",
+    "unit_cost": 1
+   },
+   {
+    "unit": "DA_19_Vayne",
+    "unit_cost": 4
+   }
+  ],
+  "uuid": "be2851cb-7269-4b4b-80fd-80c6671222a3",
+  "iconUrl": "https://cdn.metatft.com/file/metatft/traits/da_19_rock.png"
+ },
+ {
+  "apiName": "DA_19_Slayer",
+  "name": "Slayer",
+  "description": "Slayers gain Attack Speed and Omnivamp, which increases up to, based on their missing Health. (2) (i:scaleAS), (i:scaleSV) (4) (i:scaleAS), (i:scaleSV) (6) (i:scaleAS), (i:scaleSV)",
+  "description_raw": "Slayers gain Attack Speed and Omnivamp, which increases up to <TFTCurveTable row=\"IncreaseMaxBasedOnMissingHealth\" column=\"1\" format=\"percent\"|>, based on their missing Health.    (2) <TFTCurveTable row=\"AttackSpeed\" column=\"1\" format=\"percent\" icon=\"Icon.AS\"|>, <TFTCurveTable row=\"Omnivamp\" column=\"1\" format=\"percent\" icon=\"Icon.Omnivamp\"|>  (4) <TFTCurveTable row=\"AttackSpeed\" column=\"2\" format=\"percent\" icon=\"Icon.AS\"|>, <TFTCurveTable row=\"Omnivamp\" column=\"2\" format=\"percent\" icon=\"Icon.Omnivamp\"|>  (6) <TFTCurveTable row=\"AttackSpeed\" column=\"3\" format=\"percent\" icon=\"Icon.AS\"|>, <TFTCurveTable row=\"Omnivamp\" column=\"3\" format=\"percent\" icon=\"Icon.Omnivamp\"|>",
+  "description_dedeved": "Slayers gain Attack Speed and Omnivamp. These bonuses increase as their Health falls.",
+  "type": "Class",
+  "typeTags": [],
+  "emblemItem": "Negatron Cloak",
+  "effects": [
+   {
+    "minUnits": 2,
+    "maxUnits": 3,
+    "style": "bronze",
+    "effect": ""
+   },
+   {
+    "minUnits": 4,
+    "maxUnits": 5,
+    "style": "silver",
+    "effect": ""
+   },
+   {
+    "minUnits": 6,
+    "maxUnits": 999,
+    "style": "gold",
+    "effect": ""
+   }
+  ],
+  "units": [
+   {
+    "unit": "DA_19_Briar",
+    "unit_cost": 3
+   },
+   {
+    "unit": "DA_19_Camille",
+    "unit_cost": 2
+   },
+   {
+    "unit": "DA_19_Katarina",
+    "unit_cost": 1
+   },
+   {
+    "unit": "DA_19_Kayn",
+    "unit_cost": 1
+   },
+   {
+    "unit": "DA_19_Smeech",
+    "unit_cost": 7
+   },
+   {
+    "unit": "DA_19_Viego",
+    "unit_cost": 3
+   },
+   {
+    "unit": "DA_19_Yasuo",
+    "unit_cost": 4
+   },
+   {
+    "unit": "DA_19_Yone",
+    "unit_cost": 4
+   }
+  ],
+  "uuid": "ecd4ae6e-f9af-4c12-a61d-cb185d3cbb59",
+  "iconUrl": "https://cdn.metatft.com/file/metatft/traits/da_19_slayer.png"
+ },
+ {
+  "apiName": "DA_19_Superstar",
+  "name": "Superstar",
+  "description": "After combat, Seraphine attracts new followers, granting you a random champion. When you 3-star a champion, she becomes a Rising Star, upgrading her Ability and granting you a special subscriber reward. After 3-starring champions, she becomes a Superstar! Number of 3-stars: (3star)",
+  "description_raw": "After combat, Seraphine attracts new followers, granting you a random champion.          When you 3-star a champion, she becomes a Rising Star, upgrading her Ability and granting you a special subscriber reward.         After 3-starring <TFTCurveTable row=\"RewardsForSecondUpgrade\" column=\"1\"|> champions, she becomes a Superstar!      <rules>Number of 3-stars:<|> <TFTAttribute attributeID=\"TFTTraitAttributes.Stack3\" style=\"rules\"|> <img id=\"Icon.3star\"|>",
+  "description_dedeved": "After combat, Seraphine attracts new followers and grants you a random champion. When you 3-star a champion, she becomes a Rising Star, upgrades her Ability, and grants a special subscriber reward. After 3-starring enough champions, she becomes a Superstar.",
+  "type": "Unique",
+  "typeTags": [],
+  "emblemItem": "",
+  "effects": [
+   {
+    "minUnits": 1,
+    "maxUnits": 999,
+    "style": "bronze",
+    "effect": ""
+   }
+  ],
+  "units": [],
+  "uuid": "d02c1af0-c260-4a48-bf35-479af46091a0",
+  "iconUrl": "https://cdn.metatft.com/file/metatft/traits/da_19_superstar.png"
+ },
+ {
+  "apiName": "DA_19_Swiftstriker",
+  "name": "Swiftstriker",
+  "description": "Your team gains Attack Speed. Swiftstrikers gain more every seconds, up to times. (2) (i:scaleAS) per stack (3) (i:scaleAS) per stack (4) (i:scaleAS) per stack (5) (i:scaleAS) per stack",
+  "description_raw": "Your team gains <TFTCurveTable row=\"TeamAS\" column=\"1\" format=\"percent\"|> Attack Speed.         Swiftstrikers gain more every <TFTCurveTable row=\"Period\" column=\"1\"|> seconds, up to <TFTCurveTable row=\"Stacks\" column=\"1\"|> times.    (2) <TFTCurveTable row=\"SwiftieAS\" column=\"1\" format=\"percent\" icon=\"Icon.AS\"|> per stack  (3) <TFTCurveTable row=\"SwiftieAS\" column=\"2\" format=\"percent\" icon=\"Icon.AS\"|> per stack  (4) <TFTCurveTable row=\"SwiftieAS\" column=\"3\" format=\"percent\" icon=\"Icon.AS\"|> per stack  (5) <TFTCurveTable row=\"SwiftieAS\" column=\"4\" format=\"percent\" icon=\"Icon.AS\"|> per stack",
+  "description_dedeved": "Your team gains Attack Speed. Swiftstrikers gain more stacks over time.",
+  "type": "Class",
+  "typeTags": [],
+  "emblemItem": "Recurve Bow",
+  "effects": [
+   {
+    "minUnits": 2,
+    "maxUnits": 2,
+    "style": "bronze",
+    "effect": ""
+   },
+   {
+    "minUnits": 3,
+    "maxUnits": 3,
+    "style": "silver",
+    "effect": ""
+   },
+   {
+    "minUnits": 4,
+    "maxUnits": 4,
+    "style": "silver",
+    "effect": ""
+   },
+   {
+    "minUnits": 5,
+    "maxUnits": 999,
+    "style": "gold",
+    "effect": ""
+   }
+  ],
+  "units": [
+   {
+    "unit": "DA_19_Ashe",
+    "unit_cost": 2
+   },
+   {
+    "unit": "DA_19_Bard",
+    "unit_cost": 3
+   },
+   {
+    "unit": "DA_19_Jax",
+    "unit_cost": 2
+   },
+   {
+    "unit": "DA_19_Kayle",
+    "unit_cost": 4
+   },
+   {
+    "unit": "DA_19_Locke",
+    "unit_cost": 4
+   },
+   {
+    "unit": "DA_19_Yunara",
+    "unit_cost": 1
+   },
+   {
+    "unit": "DA_19_Zeri",
+    "unit_cost": 5
+   },
+   {
+    "unit": "DA_19_Ziggs",
+    "unit_cost": 1
+   }
+  ],
+  "uuid": "839a9510-2b78-45e5-8c3d-6561055e3e80",
+  "iconUrl": "https://cdn.metatft.com/file/metatft/traits/da_19_swiftstriker.png"
+ },
+ {
+  "apiName": "DA_19_Synthwave",
+  "name": "Synthwave",
+  "description": "At Health, gain Shield for seconds equal to of Healing and Shielding received this combat. Shield Gained Last Combat:",
+  "description_raw": "At <TFTCurveTable row=\"UniqueTrait_HealthThreshold\" format=\"p\"|> Health, gain Shield for <TFTCurveTable row=\"UniqueTrait_ShieldDuration\"|> seconds equal to <TFTCurveTable row=\"UniqueTrait_PercentHealShieldRepeat\" format=\"p\"|> of Healing and Shielding received this combat.      <TFTConditionalStyle attributeId=\"TFTTraitAttributes.Stack2\" value=\"0\" activeStyle=\"hide\"><rules>Shield Gained Last Combat: <|><TFTAttribute attributeID=\"TFTTraitAttributes.Stack2\" style=\"rules\"|><|>",
+  "description_dedeved": "At a Health threshold, gain a Shield based on the Healing and Shielding received during combat.",
+  "type": "Unique",
+  "typeTags": [],
+  "emblemItem": "",
+  "effects": [
+   {
+    "minUnits": 1,
+    "maxUnits": 999,
+    "style": "bronze",
+    "effect": ""
+   }
+  ],
+  "units": [
+   {
+    "unit": "DA_19_Garen",
+    "unit_cost": 4
+   }
+  ],
+  "uuid": "89afeeb1-6d25-48c2-8875-f0cf134861a6",
+  "iconUrl": "https://cdn.metatft.com/file/metatft/traits/da_19_synthwave.png"
+ },
+ {
+  "apiName": "DA_19_Tango",
+  "name": "Tango",
+  "description": "Twisted Fate marks the nearest ally as his Tango Partner. They ignite with passion, gaining Attack Speed. Their damage % Burns and % Wounds enemies for seconds. Burn: Deals a percent of the target’s max Health as true damage every second. Wound: Reduces healing received.",
+  "description_raw": "Twisted Fate marks the nearest ally as his Tango Partner. They ignite with passion, gaining <TFTCurveTable row=\"TraitAttackSpeed\" format=\"p\"|> Attack Speed. Their damage <TFTCurveTable row=\"BurnPercent\"|>% <keyword>Burns<|> and <TFTCurveTable row=\"WoundPercent\"|>% <keyword>Wounds<|> enemies for <TFTCurveTable row=\"Duration\"|> seconds.      <rules>Burn: Deals a percent of the target’s max Health as true damage every second.<|>    <rules>Wound: Reduces healing received.<|>",
+  "description_dedeved": "Twisted Fate marks the nearest ally as his Tango Partner. They ignite with passion and gain Attack Speed. Their damage Burns and Wounds enemies over time. Burn: Deals a percentage of the target's max Health as true damage each second. Wound: Reduces healing received.",
+  "type": "Unique",
+  "typeTags": [],
+  "emblemItem": "",
+  "effects": [
+   {
+    "minUnits": 1,
+    "maxUnits": 999,
+    "style": "bronze",
+    "effect": ""
+   }
+  ],
+  "units": [
+   {
+    "unit": "DA_19_TwistedFate",
+    "unit_cost": 5
+   }
+  ],
+  "uuid": "8d12632c-ae5a-492c-a69c-378b5776b094",
+  "iconUrl": "https://cdn.metatft.com/file/metatft/traits/da_19_tango.png"
+ },
+ {
+  "apiName": "DA_19_Trickshot",
+  "name": "Trickshot",
+  "description": "Trickshots' Attacks and Abilities ricochet. Each ricochet deals a percentage of the previous bounce's damage. (2) richochet; of previous damage (3) richochet; of previous damage (4) richochet; of previous damage",
+  "description_raw": "Trickshots' Attacks and Abilities ricochet. Each ricochet deals a percentage of the previous bounce's damage.    (2) <TFTCurveTable row=\"NumRichochets\" column=\"1\"|> richochet; <TFTCurveTable row=\"RichochetDamage\" format=\"percent\" column=\"1\"|> of previous damage  (3) <TFTCurveTable row=\"NumRichochets\" column=\"2\"|> richochet; <TFTCurveTable row=\"RichochetDamage\" format=\"percent\" column=\"2\"|> of previous damage  (4) <TFTCurveTable row=\"NumRichochets\" column=\"3\"|> richochet; <TFTCurveTable row=\"RichochetDamage\" format=\"percent\" column=\"3\"|> of previous damage",
+  "description_dedeved": "Trickshots' Attacks and Abilities ricochet. Each ricochet deals a percentage of the previous bounce's damage.",
+  "type": "Class",
+  "typeTags": [],
+  "emblemItem": "",
+  "effects": [
+   {
+    "minUnits": 2,
+    "maxUnits": 2,
+    "style": "bronze",
+    "effect": ""
+   },
+   {
+    "minUnits": 3,
+    "maxUnits": 3,
+    "style": "silver",
+    "effect": ""
+   },
+   {
+    "minUnits": 4,
+    "maxUnits": 999,
+    "style": "gold",
+    "effect": ""
+   }
+  ],
+  "units": [
+   {
+    "unit": "DA_19_Draven",
+    "unit_cost": 3
+   },
+   {
+    "unit": "DA_19_Gnar",
+    "unit_cost": 1
+   },
+   {
+    "unit": "DA_19_KaiSa",
+    "unit_cost": 3
+   },
+   {
+    "unit": "DA_19_Samira",
+    "unit_cost": 2
+   },
+   {
+    "unit": "DA_19_TwistedFate",
+    "unit_cost": 5
+   },
+   {
+    "unit": "DA_19_Vayne",
+    "unit_cost": 4
+   }
+  ],
+  "uuid": "b8349ec3-2652-4faf-9476-a6ae8d0d3527",
+  "iconUrl": "https://cdn.metatft.com/file/metatft/traits/da_19_trickshot.png"
+ },
+ {
+  "apiName": "DA_19_TrueDamage",
+  "name": "True Damage",
+  "description": "While on the A-Side, earn Bling for winning player combat. On the B-Side, earn Bling for losing. Every rounds, choose to convert Bling into rewards or Keep Rising. A-Side: Win 3) True Damage members deal bonus true damage. Gain Bling on kill + if you win combat. 5) true damage. Bling on kill + if you win combat. 5) true damage. Bling on kill + if you win combat. Prismatic: KNOW MY NAME blasts from the record player! True Damage members deal 99% bonus true damage and earn double the bling. B-Side: Lose 3) After losing, gain Bling + per consecutive loss on the B-Side. If you win, lose of your Bling. 5) Each round after combat, heal player Health and gain XP. 5) Each round after combat, heal player Health and gain XP. Prismatic: GIANTS blasts from the record player! True Damage members deal 99% bonus true damage and drop gold on kill.",
+  "description_raw": "While on the A-Side, earn Bling for winning player combat. On the B-Side, earn Bling for losing.        Every <TFTCurveTable row=\"RoundsBetweenCashouts\"|> rounds, choose to convert Bling into rewards or Keep Rising.        <Bright>A-Side: Win<|>    3) True Damage members deal <TFTCurveTable row=\"SideB_BonusTDPercent\" format=\"p\"|> bonus true damage. Gain <TFTCurveTable row=\"SideB_BlingGainOnKill\"|> Bling on kill + <TFTCurveTable row=\"SideB_BlingGainOnWin\" column=\"1\"|> if you win combat.  5) <TFTCurveTable column=\"2\" row=\"SideB_BonusTDPercent\" format=\"p\"|> true damage. <TFTCurveTable column=\"2\" row=\"SideB_BlingGainOnKill\"|> Bling on kill + <TFTCurveTable row=\"SideB_BlingGainOnWin\" column=\"2\"|> if you win combat.  5) <TFTCurveTable column=\"3\" row=\"SideB_BonusTDPercent\" format=\"p\"|> true damage. <TFTCurveTable column=\"3\" row=\"SideB_BlingGainOnKill\"|> Bling on kill + <TFTCurveTable row=\"SideB_BlingGainOnWin\" column=\"3\"|> if you win combat.    <colorRadiant>Prismatic:<|> KNOW MY NAME blasts from the record player!     <rules>True Damage members deal 99% bonus true damage and earn double the bling.<|>      <Bright>B-Side: Lose<|>    3) After losing, gain <TFTCurveTable row=\"SideA_BlingGainOnLoss\"|> Bling + <TFTCurveTable row=\"SideA_RepGainOnLoss\"|> per consecutive loss on the B-Side. If you win, lose <TFTCurveTable row=\"SideA_BlingPercentLossOnWin\" format=\"p\"|> of your Bling.  5) Each round after combat, heal <TFTCurveTable column=\"2\" row=\"SideA_HealEachRound\"|> player Health and gain <TFTCurveTable column=\"2\" row=\"SideA_XPGainEachRound\"|> XP.  5) Each round after combat, heal <TFTCurveTable column=\"3\" row=\"SideA_HealEachRound\"|> player Health and gain <TFTCurveTable column=\"3\" row=\"SideA_XPGainEachRound\"|> XP.     <colorRadiant>Prismatic:<|> GIANTS blasts from the record player!     <rules>True Damage members deal 99% bonus true damage and drop gold on kill.<|>",
+  "description_dedeved": "On A-Side, earn Bling by winning player combat; on B-Side, earn Bling by losing. Periodically, choose to convert Bling into rewards or Keep Rising. At the highest tier, True Damage members deal bonus true damage; one track also grants double Bling, while the other grants gold on kills. Prismatic: KNOW MY NAME and GIANTS blast from the record player.",
+  "type": "Band",
+  "typeTags": [],
+  "emblemItem": "",
+  "effects": [
+   {
+    "minUnits": 3,
+    "maxUnits": 4,
+    "style": "bronze",
+    "effect": ""
+   },
+   {
+    "minUnits": 5,
+    "maxUnits": 999,
+    "style": "gold",
+    "effect": ""
+   }
+  ],
+  "units": [
+   {
+    "unit": "DA_19_Akali",
+    "unit_cost": 5
+   },
+   {
+    "unit": "DA_19_Ekko",
+    "unit_cost": 3
+   },
+   {
+    "unit": "DA_19_Kennen",
+    "unit_cost": 1
+   },
+   {
+    "unit": "DA_19_Qiyana",
+    "unit_cost": 2
+   },
+   {
+    "unit": "DA_19_Senna",
+    "unit_cost": 3
+   },
+   {
+    "unit": "DA_19_Yasuo",
+    "unit_cost": 4
+   }
+  ],
+  "uuid": "84520d85-11a3-4802-a6ad-cbe66a80485a",
+  "iconUrl": "https://cdn.metatft.com/file/metatft/traits/da_19_truedamage.png"
+ },
+ {
+  "apiName": "DA_19_Windblessed",
+  "name": "Windblessed",
+  "description": "Combat Start: Your strongest Janna releases a tornado that travels forward, knocking up enemies in its path for second.",
+  "description_raw": "Combat Start: Your strongest Janna releases a tornado that travels forward, knocking up enemies in its path for <TFTCurveTable row=\"UniqueKnockupDuration\" column=\"1\"|> second.",
+  "description_dedeved": "At combat start, Janna releases a tornado that travels forward and knocks up enemies in its path.",
+  "type": "Unique",
+  "typeTags": [],
+  "emblemItem": "",
+  "effects": [
+   {
+    "minUnits": 1,
+    "maxUnits": 999,
+    "style": "bronze",
+    "effect": ""
+   }
+  ],
+  "units": [
+   {
+    "unit": "DA_19_Janna",
+    "unit_cost": 5
+   }
+  ],
+  "uuid": "ca3a02d7-01ff-4a02-9e82-e779d4924688",
+  "iconUrl": "https://cdn.metatft.com/file/metatft/traits/da_19_windblessed.png"
+ }
+]

@@ -1,0 +1,4145 @@
+[
+ {
+  "apiName": "DA_19_Ahri",
+  "name": "Ahri",
+  "cost": 4,
+  "icon": "",
+  "traits": [
+   {
+    "name": "K|DA",
+    "apiName": "DA_19_KDA"
+   },
+   {
+    "name": "Choreographer",
+    "apiName": "DA_19_Choreographer"
+   }
+  ],
+  "role": "Magic Caster",
+  "code": null,
+  "unlockable": false,
+  "unlockLevel": 0,
+  "unlockCondition": "",
+  "unlockConditionRaw": "",
+  "uuid": "4d3c10a5-b877-4872-931e-ece7b1518999",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 30,
+   "initialMana": 0,
+   "range": 1
+  },
+  "ability": {
+   "name": "Burn it Down",
+   "description": "Passive: Start combat with fox-fires and gain more after casting, up to a limit. Then enter a flow state, moving faster and empowering subsequent casts. Active: Launch all fox-fires at the target, each dealing magic damage. While in the flow state, launch a heart at the target that deals magic damage and split the fox-fires among enemies near the target.",
+   "description_raw": "Passive: Start combat with fox-fires and gain more after casting, up to a limit. Then enter a flow state, moving faster and empowering subsequent casts. Active: Launch all fox-fires at the target, each dealing magic damage. While in the flow state, launch a heart at the target that deals magic damage and split the fox-fires among enemies near the target.",
+   "description_dedeved": "Passive: Start combat with fox-fires and gain more after casting, up to a limit. Then enter a flow state, moving faster and empowering subsequent casts. Active: Launch all fox-fires at the target, each dealing magic damage. While in the flow state, launch a heart at the target that deals magic damage and split the fox-fires among enemies near the target.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Ahri.jpg"
+ },
+ {
+  "apiName": "DA_19_Akali",
+  "name": "Akali",
+  "cost": 5,
+  "icon": "",
+  "traits": [
+   {
+    "name": "K|DA",
+    "apiName": "DA_19_KDA"
+   }
+  ],
+  "role": "Attack Assassin",
+  "code": null,
+  "unlockable": true,
+  "unlockLevel": 0,
+  "unlockCondition": "unique star levels of (KDA) K|DA without (TrueDamage) True Damage Akali unlocked.",
+  "unlockConditionRaw": "<TFTCurveTable row=\"StarLevels\"|> unique star levels of <img id=\"Icon.KDA\"|> K|DA without <img id=\"Icon.TrueDamage\"|> True Damage Akali unlocked.",
+  "uuid": "c3f32e4f-35bc-4103-8976-29420cb2ed7e",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 45,
+   "initialMana": 0,
+   "range": 1
+  },
+  "ability": {
+   "name": "Sk8er Gurl",
+   "description": "Skateboard through the longest line of unpainted enemies, dealing physical damage to enemies hit and painting them and the hexes along the path. Painted enemies and enemies standing in painted hexes are Vulnerable, increasing damage taken. After every 3rd cast, ignite the paint to deal physical damage to all painted enemies and enemies standing in painted hexes.",
+   "description_raw": "Skateboard through the longest line of unpainted enemies, dealing physical damage to enemies hit and painting them and the hexes along the path. Painted enemies and enemies standing in painted hexes are Vulnerable, increasing damage taken. After every 3rd cast, ignite the paint to deal physical damage to all painted enemies and enemies standing in painted hexes.",
+   "description_dedeved": "Skateboard through the longest line of unpainted enemies, dealing physical damage to enemies hit and painting them and the hexes along the path. Painted enemies and enemies standing in painted hexes are Vulnerable, increasing damage taken. After every 3rd cast, ignite the paint to deal physical damage to all painted enemies and enemies standing in painted hexes.",
+   "icon": "",
+   "variables": []
+  },
+  "extraAbilities": {
+   "DA_19_Akali_TrueDamage": {
+    "apiName": "DA_19_Akali_TrueDamage",
+    "name": "Killin' like Domino (True Damage)",
+    "traits": [
+     "True Damage",
+     "Freestyle"
+    ],
+    "description": "Traits: True Damage + Freestyle\n\nB-Side Passive: After every set number of takedowns, gain Player Health. Active: Rapidly slash through the current target, dealing magic damage, increased against Tanks. While casting, gain Durability and become untargetable by attacks. Then blink over the target and throw a bomb that deals magic damage split among nearby enemies.",
+    "description_raw": "B-Side Passive: After every set number of takedowns, gain Player Health. Active: Rapidly slash through the current target, dealing magic damage, increased against Tanks. While casting, gain Durability and become untargetable by attacks. Then blink over the target and throw a bomb that deals magic damage split among nearby enemies.",
+    "icon": "",
+    "variables": [],
+    "splash": "da_19_akali_td"
+   }
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Akali_Kda.jpg"
+ },
+ {
+  "apiName": "DA_19_Alistar",
+  "name": "Alistar",
+  "cost": 4,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Country",
+    "apiName": "DA_19_Country"
+   }
+  ],
+  "role": "Magic Tank",
+  "code": null,
+  "unlockable": true,
+  "unlockLevel": 7,
+  "unlockCondition": "A Chain Vest equipped to a Caster or Marksman.",
+  "unlockConditionRaw": "A Chain Vest equipped to a Caster or Marksman.",
+  "uuid": "e284b6a8-aaf5-4663-be8c-af012d57b072",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 155,
+   "initialMana": 55,
+   "range": 1
+  },
+  "ability": {
+   "name": "Blue Cow Crying in the Rain",
+   "description": "Heal, with the amount increased based on missing Health. Then slam the target, knocking up nearby enemies and dealing magic damage to all enemies hit.",
+   "description_raw": "Heal, with the amount increased based on missing Health. Then slam the target, knocking up nearby enemies and dealing magic damage to all enemies hit.",
+   "description_dedeved": "Heal, with the amount increased based on missing Health. Then slam the target, knocking up nearby enemies and dealing magic damage to all enemies hit.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Alistar.jpg"
+ },
+ {
+  "apiName": "DA_19_Alune",
+  "name": "Alune",
+  "cost": 4,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Heartsteel",
+    "apiName": "DA_19_Heartsteel"
+   },
+   {
+    "name": "Manager",
+    "apiName": "DA_19_Manager"
+   },
+   {
+    "name": "Prodigy",
+    "apiName": "DA_19_Prodigy"
+   }
+  ],
+  "role": "Magic Caster",
+  "code": null,
+  "unlockable": true,
+  "unlockLevel": 7,
+  "unlockCondition": "unique (Heartsteel) Heartsteel or (Prodigy) Prodigy Champions.",
+  "unlockConditionRaw": "<TFTCurveTable row=\"NumChampions\"|> unique <img id=\"Icon.Heartsteel\"|> Heartsteel or <img id=\"Icon.Prodigy\"|> Prodigy Champions.",
+  "uuid": "8d03964a-60dd-4c1c-9fa0-c98ea6e23603",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 65,
+   "initialMana": 20,
+   "range": 1
+  },
+  "ability": {
+   "name": "Spotlight",
+   "description": "Call down a spotlight on the target, dealing magic damage. Nearby enemies split magic damage. If the target dies, excess damage is split among the nearest enemies. Heartsteel Upgrade: Fire blasts at the target that deal magic damage.",
+   "description_raw": "Call down a spotlight on the target, dealing magic damage. Nearby enemies split magic damage. If the target dies, excess damage is split among the nearest enemies. Heartsteel Upgrade: Fire blasts at the target that deal magic damage.",
+   "description_dedeved": "Call down a spotlight on the target, dealing magic damage. Nearby enemies split magic damage. If the target dies, excess damage is split among the nearest enemies. Heartsteel Upgrade: Fire blasts at the target that deal magic damage.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Alune.jpg"
+ },
+ {
+  "apiName": "DA_19_Amumu",
+  "name": "Amumu",
+  "cost": 3,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Emo",
+    "apiName": "DA_19_Emo"
+   }
+  ],
+  "role": "Magic Tank",
+  "code": null,
+  "unlockable": false,
+  "unlockLevel": 0,
+  "unlockCondition": "",
+  "unlockConditionRaw": "",
+  "uuid": "825aa620-7cfb-4943-8a09-9d5b7d8e14f8",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 120,
+   "initialMana": 60,
+   "range": 1
+  },
+  "ability": {
+   "name": "So Sad and Lorn",
+   "description": "Heal and toss bandages at the nearest enemies, dealing magic damage and stunning them.",
+   "description_raw": "Heal and toss bandages at the nearest enemies, dealing magic damage and stunning them.",
+   "description_dedeved": "Heal and toss bandages at the nearest enemies, dealing magic damage and stunning them.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Amumu.jpg"
+ },
+ {
+  "apiName": "DA_19_Annie",
+  "name": "Annie",
+  "cost": 2,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Ionic Spark",
+    "apiName": "DA_19_IonicSpark"
+   },
+   {
+    "name": "Arcanist",
+    "apiName": "DA_19_Arcanist"
+   },
+   {
+    "name": "Juggernaut",
+    "apiName": "DA_19_Juggernaut"
+   }
+  ],
+  "role": "Magic Tank",
+  "code": null,
+  "unlockable": false,
+  "unlockLevel": 0,
+  "unlockCondition": "",
+  "unlockConditionRaw": "",
+  "uuid": "f15762c7-09c2-4e0e-9302-a842370aed03",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 80,
+   "initialMana": 20,
+   "range": 1
+  },
+  "ability": {
+   "name": "We DID Start the Fire",
+   "description": "Gain a shield, then unleash a cone of fire that deals magic damage to enemies and Burns and Wounds them for 4 seconds.",
+   "description_raw": "Gain a shield, then unleash a cone of fire that deals magic damage to enemies and Burns and Wounds them for 4 seconds.",
+   "description_dedeved": "Gain a shield, then unleash a cone of fire that deals magic damage to enemies and Burns and Wounds them for 4 seconds.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Annie.jpg"
+ },
+ {
+  "apiName": "DA_19_Aphelios",
+  "name": "Aphelios",
+  "cost": 5,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Heartsteel",
+    "apiName": "DA_19_Heartsteel"
+   }
+  ],
+  "role": "Attack Marksman",
+  "code": null,
+  "unlockable": true,
+  "unlockLevel": 0,
+  "unlockCondition": "-star Alune or Yone.",
+  "unlockConditionRaw": "<TFTCurveTable row=\"StarLevel\"|>-star Alune or Yone.",
+  "uuid": "1258d964-2e39-4ed3-896c-78b41d039153",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 180,
+   "initialMana": 40,
+   "range": 1
+  },
+  "ability": {
+   "name": "BANG BANG BANGERS",
+   "description": "Passive: Gain a Chakram every set number of attacks, up to a maximum. Attacks deal bonus physical damage for each equipped Chakram. After reaching the maximum, gain bonus Attack Damage and infinite range. Active: Fire bolts at the nearest enemies, dealing physical damage, then split into bolts that damage enemies they pass through. Gain Attack Speed for a duration. Heartsteel Upgrade: Start combat with Chakrams equipped.",
+   "description_raw": "Passive: Gain a Chakram every set number of attacks, up to a maximum. Attacks deal bonus physical damage for each equipped Chakram. After reaching the maximum, gain bonus Attack Damage and infinite range. Active: Fire bolts at the nearest enemies, dealing physical damage, then split into bolts that damage enemies they pass through. Gain Attack Speed for a duration. Heartsteel Upgrade: Start combat with Chakrams equipped.",
+   "description_dedeved": "Passive: Gain a Chakram every set number of attacks, up to a maximum. Attacks deal bonus physical damage for each equipped Chakram. After reaching the maximum, gain bonus Attack Damage and infinite range. Active: Fire bolts at the nearest enemies, dealing physical damage, then split into bolts that damage enemies they pass through. Gain Attack Speed for a duration. Heartsteel Upgrade: Start combat with Chakrams equipped.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Aphelios.jpg"
+ },
+ {
+  "apiName": "DA_19_Ashe",
+  "name": "Ashe",
+  "cost": 2,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Beach Pop",
+    "apiName": "DA_19_BeachPop"
+   },
+   {
+    "name": "Swiftstriker",
+    "apiName": "DA_19_Swiftstriker"
+   }
+  ],
+  "role": "Attack Marksman",
+  "code": null,
+  "unlockable": true,
+  "unlockLevel": 0,
+  "unlockCondition": "A (OceanSong) Beach Pop Champion with items.",
+  "unlockConditionRaw": "A <img id=\"Icon.OceanSong\"|> Beach Pop Champion with <TFTCurveTable row=\"NumItems\"|> items.",
+  "uuid": "b286aba3-742f-446e-abfb-8e5849a8193e",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 60,
+   "initialMana": 20,
+   "range": 1
+  },
+  "ability": {
+   "name": "Feelin' Shot Shot Shot",
+   "description": "Her next attacks gain Attack Speed and become flurries of arrows. Each arrow deals physical damage.",
+   "description_raw": "Her next attacks gain Attack Speed and become flurries of arrows. Each arrow deals physical damage.",
+   "description_dedeved": "Her next attacks gain Attack Speed and become flurries of arrows. Each arrow deals physical damage.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Ashe.jpg"
+ },
+ {
+  "apiName": "DA_19_Aurora",
+  "name": "Aurora",
+  "cost": 4,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Ionic Spark",
+    "apiName": "DA_19_IonicSpark"
+   },
+   {
+    "name": "Renegade",
+    "apiName": "DA_19_Renegade"
+   }
+  ],
+  "role": "Magic Caster",
+  "code": null,
+  "unlockable": false,
+  "unlockLevel": 0,
+  "unlockCondition": "",
+  "unlockConditionRaw": "",
+  "uuid": "8b3ceec7-0cba-42b4-9ae5-2de976ec403c",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 60,
+   "initialMana": 0,
+   "range": 1
+  },
+  "ability": {
+   "name": "Between Worlds Apart",
+   "description": "Blink away and fire a blast through the best line, dealing magic damage to the two highest-Health enemies and less magic damage to the rest. Then blink back.",
+   "description_raw": "Blink away and fire a blast through the best line, dealing magic damage to the two highest-Health enemies and less magic damage to the rest. Then blink back.",
+   "description_dedeved": "Blink away and fire a blast through the best line, dealing magic damage to the two highest-Health enemies and less magic damage to the rest. Then blink back.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Aurora.jpg"
+ },
+ {
+  "apiName": "DA_19_Bard",
+  "name": "Bard",
+  "cost": 3,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Jazz",
+    "apiName": "DA_19_Jazz"
+   },
+   {
+    "name": "Swiftstriker",
+    "apiName": "DA_19_Swiftstriker"
+   }
+  ],
+  "role": "Magic Marksman",
+  "code": null,
+  "unlockable": false,
+  "unlockLevel": 0,
+  "unlockCondition": "",
+  "unlockConditionRaw": "",
+  "uuid": "9ca4b3eb-8e2d-408b-9304-97d31f84f2fc",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 80,
+   "initialMana": 20,
+   "range": 1
+  },
+  "ability": {
+   "name": "Come Chime with Me",
+   "description": "Passive: Gain the Horn of the Traveler. While equipped, casts generate XP and attacks grant bonus Mana. Active: Summon a wave of meeps that deals magic damage to enemies hit, with damage reduced for each enemy it passes through.",
+   "description_raw": "Passive: Gain the Horn of the Traveler. While equipped, casts generate XP and attacks grant bonus Mana. Active: Summon a wave of meeps that deals magic damage to enemies hit, with damage reduced for each enemy it passes through.",
+   "description_dedeved": "Passive: Gain the Horn of the Traveler. While equipped, casts generate XP and attacks grant bonus Mana. Active: Summon a wave of meeps that deals magic damage to enemies hit, with damage reduced for each enemy it passes through.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Bard.jpg"
+ },
+ {
+  "apiName": "DA_19_BaronNashor",
+  "name": "Baron Nashor",
+  "cost": 7,
+  "icon": "",
+  "traits": [
+   {
+    "name": "One Monster Band",
+    "apiName": "DA_19_OneMonsterBand"
+   }
+  ],
+  "role": "Attack Fighter",
+  "code": null,
+  "unlockable": true,
+  "unlockLevel": 0,
+  "unlockCondition": "Collect all members of Baron's ensemble., Deal damage with your strongest Malzahar.",
+  "unlockConditionRaw": "Collect all <TFTCurveTable row=\"NumPieces\"|> members of Baron's ensemble., Deal <TFTCurveTable row=\"MalzaharDamageDealt\"|> damage with your strongest Malzahar.",
+  "uuid": "380efb61-35ea-4e76-bc66-9ee847a15b65",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 120,
+   "initialMana": 80,
+   "range": 1
+  },
+  "ability": {
+   "name": "Assemble the Ensemble",
+   "description": "Summon an 8-member orchestra and a Riff Herald, knocking up all enemies. Deal physical and magic damage split among all enemies. Each minion attacks multiple times, dealing physical damage with each attack.",
+   "description_raw": "Summon an 8-member orchestra and a Riff Herald, knocking up all enemies. Deal physical and magic damage split among all enemies. Each minion attacks multiple times, dealing physical damage with each attack.",
+   "description_dedeved": "Summon an 8-member orchestra and a Riff Herald, knocking up all enemies. Deal physical and magic damage split among all enemies. Each minion attacks multiple times, dealing physical damage with each attack.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_BaronNashor.jpg"
+ },
+ {
+  "apiName": "DA_19_Braum",
+  "name": "Braum",
+  "cost": 3,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Illbeats",
+    "apiName": "DA_19_Illbeats"
+   },
+   {
+    "name": "Juggernaut",
+    "apiName": "DA_19_Juggernaut"
+   }
+  ],
+  "role": "Magic Tank",
+  "code": null,
+  "unlockable": false,
+  "unlockLevel": 0,
+  "unlockCondition": "",
+  "unlockConditionRaw": "",
+  "uuid": "86bfe0df-0384-4219-aba6-660bcf3fdb55",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 135,
+   "initialMana": 75,
+   "range": 1
+  },
+  "ability": {
+   "name": "Percussive Slam",
+   "description": "Gain a shield, then slam the ground, dealing magic damage to adjacent enemies and stunning them.",
+   "description_raw": "Gain a shield, then slam the ground, dealing magic damage to adjacent enemies and stunning them.",
+   "description_dedeved": "Gain a shield, then slam the ground, dealing magic damage to adjacent enemies and stunning them.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Braum.jpg"
+ },
+ {
+  "apiName": "DA_19_Briar",
+  "name": "Briar",
+  "cost": 3,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Ionic Spark",
+    "apiName": "DA_19_IonicSpark"
+   },
+   {
+    "name": "Slayer",
+    "apiName": "DA_19_Slayer"
+   },
+   {
+    "name": "Collab",
+    "apiName": "DA_19_Collab"
+   }
+  ],
+  "role": "Attack Assassin",
+  "code": null,
+  "unlockable": false,
+  "unlockLevel": 0,
+  "unlockCondition": "",
+  "unlockConditionRaw": "",
+  "uuid": "67039c57-1eff-4811-889f-f395e64b0730",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 30,
+   "initialMana": 0,
+   "range": 1
+  },
+  "ability": {
+   "name": "Snack Attack",
+   "description": "Heals and kicks a snack at the furthest enemy within range. Dashes toward it, dealing physical damage in an area. Then chow downs, gaining Attack Speed for the next several attacks and replacing them with slashes that deal physical damage.",
+   "description_raw": "Heals and kicks a snack at the furthest enemy within range. Dashes toward it, dealing physical damage in an area. Then chow downs, gaining Attack Speed for the next several attacks and replacing them with slashes that deal physical damage.",
+   "description_dedeved": "Heals and kicks a snack at the furthest enemy within range. Dashes toward it, dealing physical damage in an area. Then chow downs, gaining Attack Speed for the next several attacks and replacing them with slashes that deal physical damage.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Briar.jpg"
+ },
+ {
+  "apiName": "DA_19_Camille",
+  "name": "Camille",
+  "cost": 2,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Rock",
+    "apiName": "DA_19_Rock"
+   },
+   {
+    "name": "Slayer",
+    "apiName": "DA_19_Slayer"
+   }
+  ],
+  "role": "Attack Fighter",
+  "code": null,
+  "unlockable": false,
+  "unlockLevel": 0,
+  "unlockCondition": "",
+  "unlockConditionRaw": "",
+  "uuid": "7d92e829-64d2-4b11-8de6-3cb07622dd07",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 40,
+   "initialMana": 0,
+   "range": 1
+  },
+  "ability": {
+   "name": "Hookshot Through the Heart",
+   "description": "Passive: When the target dies, hookshot to the next target and deal physical damage to them. Active: Sweep-kick in a cone, dealing physical damage.",
+   "description_raw": "Passive: When the target dies, hookshot to the next target and deal physical damage to them. Active: Sweep-kick in a cone, dealing physical damage.",
+   "description_dedeved": "Passive: When the target dies, hookshot to the next target and deal physical damage to them. Active: Sweep-kick in a cone, dealing physical damage.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Camille.jpg"
+ },
+ {
+  "apiName": "DA_19_DrMundo",
+  "name": "Dr. Mundo",
+  "cost": 5,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Record Mogul",
+    "apiName": "DA_19_RecordMogul"
+   },
+   {
+    "name": "Manager",
+    "apiName": "DA_19_Manager"
+   }
+  ],
+  "role": "Magic Tank",
+  "code": null,
+  "unlockable": false,
+  "unlockLevel": 0,
+  "unlockCondition": "",
+  "unlockConditionRaw": "",
+  "uuid": "eaee660f-a26f-4bd8-b83c-7ac7391d636a",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 80,
+   "initialMana": 20,
+   "range": 1
+  },
+  "ability": {
+   "name": "Big Business",
+   "description": "Passive: While Dr. Mundo has the required amount of max Health, he becomes Pumped Up, gaining max Health and causing attacks to deal bonus magic damage. Active: Restore Health over time and deal magic damage each second to all nearby enemies.",
+   "description_raw": "Passive: While Dr. Mundo has the required amount of max Health, he becomes Pumped Up, gaining max Health and causing attacks to deal bonus magic damage. Active: Restore Health over time and deal magic damage each second to all nearby enemies.",
+   "description_dedeved": "Passive: While Dr. Mundo has the required amount of max Health, he becomes Pumped Up, gaining max Health and causing attacks to deal bonus magic damage. Active: Restore Health over time and deal magic damage each second to all nearby enemies.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_DrMundo.jpg"
+ },
+ {
+  "apiName": "DA_19_Draven",
+  "name": "Draven",
+  "cost": 3,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Illbeats",
+    "apiName": "DA_19_Illbeats"
+   },
+   {
+    "name": "Trickshot",
+    "apiName": "DA_19_Trickshot"
+   }
+  ],
+  "role": "Attack Caster",
+  "code": null,
+  "unlockable": false,
+  "unlockLevel": 0,
+  "unlockCondition": "",
+  "unlockConditionRaw": "",
+  "uuid": "41b01347-ef4e-477c-9813-051dc067a216",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 60,
+   "initialMana": 0,
+   "range": 1
+  },
+  "ability": {
+   "name": "You Spin Me Round (Like An Axe)",
+   "description": "Throws a massive spinning record at the target, dealing physical damage. It leaves behind a vortex that deals physical damage per second, split among enemies within 1 hex.",
+   "description_raw": "Throws a massive spinning record at the target, dealing physical damage. It leaves behind a vortex that deals physical damage per second, split among enemies within 1 hex.",
+   "description_dedeved": "Throws a massive spinning record at the target, dealing physical damage. It leaves behind a vortex that deals physical damage per second, split among enemies within 1 hex.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Draven.jpg"
+ },
+ {
+  "apiName": "DA_19_Ekko",
+  "name": "Ekko",
+  "cost": 3,
+  "icon": "",
+  "traits": [
+   {
+    "name": "True Damage",
+    "apiName": "DA_19_TrueDamage"
+   },
+   {
+    "name": "Juggernaut",
+    "apiName": "DA_19_Juggernaut"
+   },
+   {
+    "name": "Prodigy",
+    "apiName": "DA_19_Prodigy"
+   }
+  ],
+  "role": "Magic Tank",
+  "code": null,
+  "unlockable": false,
+  "unlockLevel": 0,
+  "unlockCondition": "",
+  "unlockConditionRaw": "",
+  "uuid": "74737510-f98b-4a59-9160-f18f840e7b42",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 120,
+   "initialMana": 30,
+   "range": 1
+  },
+  "ability": {
+   "name": "Turn Back Time",
+   "description": "Passive: Rewinds a portion of damage taken over time. Active: Instantly heals all damage being rewound and restores bonus Health, then deals magic damage to the current target.",
+   "description_raw": "Passive: Rewinds a portion of damage taken over time. Active: Instantly heals all damage being rewound and restores bonus Health, then deals magic damage to the current target.",
+   "description_dedeved": "Passive: Rewinds a portion of damage taken over time. Active: Instantly heals all damage being rewound and restores bonus Health, then deals magic damage to the current target.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Ekko.jpg"
+ },
+ {
+  "apiName": "DA_19_Elise",
+  "name": "Elise",
+  "cost": 1,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Ionic Spark",
+    "apiName": "DA_19_IonicSpark"
+   },
+   {
+    "name": "Frontman",
+    "apiName": "DA_19_Frontman"
+   }
+  ],
+  "role": "Magic Tank",
+  "code": null,
+  "unlockable": false,
+  "unlockLevel": 0,
+  "unlockCondition": "",
+  "unlockConditionRaw": "",
+  "uuid": "bf5e7ff4-3eee-4479-8f95-7772614a1704",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 120,
+   "initialMana": 60,
+   "range": 1
+  },
+  "ability": {
+   "name": "Cocoon",
+   "description": "Transform into Spider Form, gaining Health. Fire webbing at the enemy that dealt the most damage this round, stunning the first enemy hit and dealing magic damage. Subsequent casts heal, then fire webbing.",
+   "description_raw": "Transform into Spider Form, gaining Health. Fire webbing at the enemy that dealt the most damage this round, stunning the first enemy hit and dealing magic damage. Subsequent casts heal, then fire webbing.",
+   "description_dedeved": "Transform into Spider Form, gaining Health. Fire webbing at the enemy that dealt the most damage this round, stunning the first enemy hit and dealing magic damage. Subsequent casts heal, then fire webbing.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Elise.jpg"
+ },
+ {
+  "apiName": "DA_19_Evelynn",
+  "name": "Evelynn",
+  "cost": 3,
+  "icon": "",
+  "traits": [
+   {
+    "name": "K|DA",
+    "apiName": "DA_19_KDA"
+   },
+   {
+    "name": "Renegade",
+    "apiName": "DA_19_Renegade"
+   }
+  ],
+  "role": "Magic Fighter",
+  "code": null,
+  "unlockable": true,
+  "unlockLevel": 0,
+  "unlockCondition": "(KDA) K|DA or (Renegade) Renegade Champions.",
+  "unlockConditionRaw": "<TFTCurveTable row=\"NumChamps\"|> <img id=\"Icon.KDA\"|> K|DA or <img id=\"Icon.Renegade\"|> Renegade Champions.",
+  "uuid": "3ae4a0b4-66a5-4a52-83e1-9a13c1606ee9",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 40,
+   "initialMana": 0,
+   "range": 1
+  },
+  "ability": {
+   "name": "Villainous",
+   "description": "Passive: At combat start, teleport behind the current target and become enshrouded for a duration. While enshrouded, become untargetable to attacks and gain Durability if enough other allies are alive. Active: Deal magic damage to the current target and other enemies in a semi-circle, ignoring a portion of their Magic Resist.",
+   "description_raw": "Passive: At combat start, teleport behind the current target and become enshrouded for a duration. While enshrouded, become untargetable to attacks and gain Durability if enough other allies are alive. Active: Deal magic damage to the current target and other enemies in a semi-circle, ignoring a portion of their Magic Resist.",
+   "description_dedeved": "Passive: At combat start, teleport behind the current target and become enshrouded for a duration. While enshrouded, become untargetable to attacks and gain Durability if enough other allies are alive. Active: Deal magic damage to the current target and other enemies in a semi-circle, ignoring a portion of their Magic Resist.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Evelynn.jpg"
+ },
+ {
+  "apiName": "DA_19_Ezreal",
+  "name": "Ezreal",
+  "cost": 2,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Heartsteel",
+    "apiName": "DA_19_Heartsteel"
+   },
+   {
+    "name": "Encore",
+    "apiName": "DA_19_Encore"
+   }
+  ],
+  "role": "Attack Caster",
+  "code": null,
+  "unlockable": false,
+  "unlockLevel": 0,
+  "unlockCondition": "",
+  "unlockConditionRaw": "",
+  "uuid": "f742b3b8-0894-4a32-82f9-772e318d3f55",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 35,
+   "initialMana": 0,
+   "range": 1
+  },
+  "ability": {
+   "name": "Bite the Bullet",
+   "description": "Fire a missile that marks the target, then launch a second blast that detonates the mark, dealing physical damage to the target and units within 1 Hex. Heartsteel Upgrade: The detonation deals increased damage. Every 3rd cast hits enemies within a 2 Hex radius instead.",
+   "description_raw": "Fire a missile that marks the target, then launch a second blast that detonates the mark, dealing physical damage to the target and units within 1 Hex. Heartsteel Upgrade: The detonation deals increased damage. Every 3rd cast hits enemies within a 2 Hex radius instead.",
+   "description_dedeved": "Fire a missile that marks the target, then launch a second blast that detonates the mark, dealing physical damage to the target and units within 1 Hex. Heartsteel Upgrade: The detonation deals increased damage. Every 3rd cast hits enemies within a 2 Hex radius instead.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Ezreal.jpg"
+ },
+ {
+  "apiName": "DA_19_Galio",
+  "name": "Galio",
+  "cost": 3,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Jazz",
+    "apiName": "DA_19_Jazz"
+   },
+   {
+    "name": "Frontman",
+    "apiName": "DA_19_Frontman"
+   }
+  ],
+  "role": "Magic Tank",
+  "code": null,
+  "unlockable": false,
+  "unlockLevel": 7,
+  "unlockCondition": "Have of (Bodyguard) Bodyguard, (Juggernaut) Juggernaut, or (Frontman) Frontman active",
+  "unlockConditionRaw": "Have <TFTCurveTable row=\"NumTraits\"|> of <img id=\"Icon.Bodyguard\"|> Bodyguard, <img id=\"Icon.Juggernaut\"|> Juggernaut, or <img id=\"Icon.Frontman\"|> Frontman active",
+  "uuid": "46d320ee-eca4-41fc-b201-0fc5ea0c221d",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 120,
+   "initialMana": 50,
+   "range": 1
+  },
+  "ability": {
+   "name": "Blow Up a Storm",
+   "description": "Gain a shield for a duration. Fire wind at the enemy who dealt the most damage this fight, dealing magic damage and stunning them for a duration.",
+   "description_raw": "Gain a shield for a duration. Fire wind at the enemy who dealt the most damage this fight, dealing magic damage and stunning them for a duration.",
+   "description_dedeved": "Gain a shield for a duration. Fire wind at the enemy who dealt the most damage this fight, dealing magic damage and stunning them for a duration.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Galio.jpg"
+ },
+ {
+  "apiName": "DA_19_Garen",
+  "name": "Garen",
+  "cost": 4,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Synthwave",
+    "apiName": "DA_19_Synthwave"
+   },
+   {
+    "name": "Choreographer",
+    "apiName": "DA_19_Choreographer"
+   }
+  ],
+  "role": "Attack Tank",
+  "code": null,
+  "unlockable": false,
+  "unlockLevel": 0,
+  "unlockCondition": "",
+  "unlockConditionRaw": "",
+  "uuid": "ae967142-01ec-412a-b8e9-ecb72fdf6c29",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 100,
+   "initialMana": 30,
+   "range": 1
+  },
+  "ability": {
+   "name": "Sword of Truth",
+   "description": "Heal, then fire a wave toward the current target, dealing physical damage to enemies hit and weakening them, reducing their damage dealt.",
+   "description_raw": "Heal, then fire a wave toward the current target, dealing physical damage to enemies hit and weakening them, reducing their damage dealt.",
+   "description_dedeved": "Heal, then fire a wave toward the current target, dealing physical damage to enemies hit and weakening them, reducing their damage dealt.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Garen.jpg"
+ },
+ {
+  "apiName": "DA_19_Gnar",
+  "name": "Gnar",
+  "cost": 1,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Pentakill",
+    "apiName": "DA_19_Pentakill"
+   },
+   {
+    "name": "Trickshot",
+    "apiName": "DA_19_Trickshot"
+   }
+  ],
+  "role": "Hybrid Specialist",
+  "code": null,
+  "unlockable": false,
+  "unlockLevel": 0,
+  "unlockCondition": "",
+  "unlockConditionRaw": "",
+  "uuid": "09871048-912c-4ef2-a739-a7cade849f0a",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 3,
+   "initialMana": 0,
+   "range": 1
+  },
+  "ability": {
+   "name": "Hard Rock",
+   "description": "Passive: Every 3rd attack is replaced with a rock that deals physical damage and grants Gnar Attack Speed.",
+   "description_raw": "Passive: Every 3rd attack is replaced with a rock that deals physical damage and grants Gnar Attack Speed.",
+   "description_dedeved": "Passive: Every 3rd attack is replaced with a rock that deals physical damage and grants Gnar Attack Speed.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Gnar.jpg"
+ },
+ {
+  "apiName": "DA_19_Gragas",
+  "name": "Gragas",
+  "cost": 2,
+  "icon": "",
+  "traits": [
+   {
+    "name": "K|DA",
+    "apiName": "DA_19_KDA"
+   },
+   {
+    "name": "Juggernaut",
+    "apiName": "DA_19_Juggernaut"
+   },
+   {
+    "name": "Collab",
+    "apiName": "DA_19_Collab"
+   }
+  ],
+  "role": "Magic Tank",
+  "code": null,
+  "unlockable": false,
+  "unlockLevel": 0,
+  "unlockCondition": "",
+  "unlockConditionRaw": "",
+  "uuid": "554914f9-b8de-479b-80c6-df8809f81cab",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 80,
+   "initialMana": 30,
+   "range": 1
+  },
+  "ability": {
+   "name": "Fan Clubbing",
+   "description": "Become boisterous, restoring Health each second and dealing bonus magic damage on attack. For each 3-star K/DA ally, both effects increase.",
+   "description_raw": "Become boisterous, restoring Health each second and dealing bonus magic damage on attack. For each 3-star K/DA ally, both effects increase.",
+   "description_dedeved": "Become boisterous, restoring Health each second and dealing bonus magic damage on attack. For each 3-star K/DA ally, both effects increase.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Gragas.jpg"
+ },
+ {
+  "apiName": "DA_19_Graves",
+  "name": "Graves",
+  "cost": 4,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Beach Pop",
+    "apiName": "DA_19_BeachPop"
+   },
+   {
+    "name": "Renegade",
+    "apiName": "DA_19_Renegade"
+   }
+  ],
+  "role": "Attack Fighter",
+  "code": null,
+  "unlockable": false,
+  "unlockLevel": 0,
+  "unlockCondition": "",
+  "unlockConditionRaw": "",
+  "uuid": "f586a47c-a484-4456-8bd3-7c6baddaeb87",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 30,
+   "initialMana": 0,
+   "range": 1
+  },
+  "ability": {
+   "name": "Left Hand Free",
+   "description": "For the next attacks, gain Attack Speed, dash to targets, and fire a cone of bullets that each deal physical damage. On a kill, empower an additional attack.",
+   "description_raw": "For the next attacks, gain Attack Speed, dash to targets, and fire a cone of bullets that each deal physical damage. On a kill, empower an additional attack.",
+   "description_dedeved": "For the next attacks, gain Attack Speed, dash to targets, and fire a cone of bullets that each deal physical damage. On a kill, empower an additional attack.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Graves.jpg"
+ },
+ {
+  "apiName": "DA_19_Gwen",
+  "name": "Gwen",
+  "cost": 5,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Ionic Spark",
+    "apiName": "DA_19_IonicSpark"
+   },
+   {
+    "name": "Melodic Heart",
+    "apiName": "DA_19_MelodicHeart"
+   }
+  ],
+  "role": "Magic Fighter",
+  "code": null,
+  "unlockable": true,
+  "unlockLevel": 0,
+  "unlockCondition": "(IonicSpark) Ionic Spark fans cheer times.",
+  "unlockConditionRaw": "<img id=\"Icon.IonicSpark\"|> Ionic Spark fans cheer <TFTCurveTable row=\"NumCheers\"|> times.",
+  "uuid": "878027f7-9656-44df-9432-b6fce0eb61b2",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 100,
+   "initialMana": 0,
+   "range": 1
+  },
+  "ability": {
+   "name": "Glimmer in the Night",
+   "description": "Passive: Attacks deal bonus magic damage to the target and other enemies in a cone. Dash to new targets. Active: After a short delay, summon a massive pair of scissors to snip a horizontal line on the target, dealing magic damage to all enemies hit, plus damage split between them. If only a limited number of enemies are hit, refund Mana.",
+   "description_raw": "Passive: Attacks deal bonus magic damage to the target and other enemies in a cone. Dash to new targets. Active: After a short delay, summon a massive pair of scissors to snip a horizontal line on the target, dealing magic damage to all enemies hit, plus damage split between them. If only a limited number of enemies are hit, refund Mana.",
+   "description_dedeved": "Passive: Attacks deal bonus magic damage to the target and other enemies in a cone. Dash to new targets. Active: After a short delay, summon a massive pair of scissors to snip a horizontal line on the target, dealing magic damage to all enemies hit, plus damage split between them. If only a limited number of enemies are hit, refund Mana.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Gwen.jpg"
+ },
+ {
+  "apiName": "DA_19_Illaoi",
+  "name": "Illaoi",
+  "cost": 2,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Illbeats",
+    "apiName": "DA_19_Illbeats"
+   },
+   {
+    "name": "Frontman",
+    "apiName": "DA_19_Frontman"
+   }
+  ],
+  "role": "Magic Tank",
+  "code": null,
+  "unlockable": false,
+  "unlockLevel": 0,
+  "unlockCondition": "",
+  "unlockConditionRaw": "",
+  "uuid": "90ed6b4c-5271-4cbe-8d39-bd4b9a21c3ac",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 90,
+   "initialMana": 30,
+   "range": 1
+  },
+  "ability": {
+   "name": "Smash-Hit Royalties",
+   "description": "Active: Heal and deal magic damage in a 2-hex line. Quest: On cast during player combat, gain Fame, with bonus Fame for every 10g you have up to a gold cap. At the Fame threshold, go Platinum, gaining Durability and dropping gold on cast instead.",
+   "description_raw": "Active: Heal and deal magic damage in a 2-hex line. Quest: On cast during player combat, gain Fame, with bonus Fame for every 10g you have up to a gold cap. At the Fame threshold, go Platinum, gaining Durability and dropping gold on cast instead.",
+   "description_dedeved": "Active: Heal and deal magic damage in a 2-hex line. Quest: On cast during player combat, gain Fame, with bonus Fame for every 10g you have up to a gold cap. At the Fame threshold, go Platinum, gaining Durability and dropping gold on cast instead.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Illaoi.jpg"
+ },
+ {
+  "apiName": "DA_19_Janna",
+  "name": "Janna",
+  "cost": 5,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Gu Feng",
+    "apiName": "DA_19_GuFeng"
+   },
+   {
+    "name": "Windblessed",
+    "apiName": "DA_19_Windblessed"
+   },
+   {
+    "name": "Prodigy",
+    "apiName": "DA_19_Prodigy"
+   }
+  ],
+  "role": "Magic Caster",
+  "code": null,
+  "unlockable": true,
+  "unlockLevel": 0,
+  "unlockCondition": "Earn interest while fielding Xayah.",
+  "unlockConditionRaw": "Earn <TFTCurveTable row=\"Interest\"|> interest while fielding Xayah.",
+  "uuid": "1a4d5aa2-9718-434b-b051-72154f40240a",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 45,
+   "initialMana": 0,
+   "range": 1
+  },
+  "ability": {
+   "name": "Hymn of the Heaven's Gale",
+   "description": "Fire celestial dragons at nearby enemies, dealing magic damage. After several casts, envelop the arena in Heaven’s Gale, dealing magic damage to every enemy over time.",
+   "description_raw": "Fire celestial dragons at nearby enemies, dealing magic damage. After several casts, envelop the arena in Heaven’s Gale, dealing magic damage to every enemy over time.",
+   "description_dedeved": "Fire celestial dragons at nearby enemies, dealing magic damage. After several casts, envelop the arena in Heaven’s Gale, dealing magic damage to every enemy over time.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Janna.jpg"
+ },
+ {
+  "apiName": "DA_19_Jax",
+  "name": "Jax",
+  "cost": 2,
+  "icon": "",
+  "traits": [
+   {
+    "name": "EDM",
+    "apiName": "DA_19_EDM"
+   },
+   {
+    "name": "Bodyguard",
+    "apiName": "DA_19_Bodyguard"
+   },
+   {
+    "name": "Swiftstriker",
+    "apiName": "DA_19_Swiftstriker"
+   }
+  ],
+  "role": "Magic Fighter",
+  "code": null,
+  "unlockable": false,
+  "unlockLevel": 0,
+  "unlockCondition": "",
+  "unlockConditionRaw": "",
+  "uuid": "a9009953-573c-40e2-b6ac-94fc655539a1",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 30,
+   "initialMana": 0,
+   "range": 1
+  },
+  "ability": {
+   "name": "Instant Crush",
+   "description": "Bash the current target, dealing magic damage and healing for a percentage of damage dealt. Gain Attack Speed for the rest of combat. EDM Upgrade: Fire beams at nearby enemies, dealing magic damage reduced for each enemy the beams pass through.",
+   "description_raw": "Bash the current target, dealing magic damage and healing for a percentage of damage dealt. Gain Attack Speed for the rest of combat. EDM Upgrade: Fire beams at nearby enemies, dealing magic damage reduced for each enemy the beams pass through.",
+   "description_dedeved": "Bash the current target, dealing magic damage and healing for a percentage of damage dealt. Gain Attack Speed for the rest of combat. EDM Upgrade: Fire beams at nearby enemies, dealing magic damage reduced for each enemy the beams pass through.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Jax.jpg"
+ },
+ {
+  "apiName": "DA_19_Jhin",
+  "name": "Jhin",
+  "cost": 4,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Classical",
+    "apiName": "DA_19_Classical"
+   },
+   {
+    "name": "Encore",
+    "apiName": "DA_19_Encore"
+   }
+  ],
+  "role": "Attack Specialist",
+  "code": null,
+  "unlockable": false,
+  "unlockLevel": 0,
+  "unlockCondition": "",
+  "unlockConditionRaw": "",
+  "uuid": "8f9ed0f1-c51b-435a-910f-d940aeb2b753",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 4,
+   "initialMana": 4,
+   "range": 1
+  },
+  "ability": {
+   "name": "String Quartet",
+   "description": "Passive: Convert bonus Attack Speed into Attack Damage. Attacks summon violins that strike in unison, dealing physical damage and captivating the target. Every fourth attack deals empowered physical damage and resets the violins. From the fourth sequence onward, all violins remain out, Jhin gains infinite range, and his attacks pierce targets, dealing reduced damage with each target hit.",
+   "description_raw": "Passive: Convert bonus Attack Speed into Attack Damage. Attacks summon violins that strike in unison, dealing physical damage and captivating the target. Every fourth attack deals empowered physical damage and resets the violins. From the fourth sequence onward, all violins remain out, Jhin gains infinite range, and his attacks pierce targets, dealing reduced damage with each target hit.",
+   "description_dedeved": "Passive: Convert bonus Attack Speed into Attack Damage. Attacks summon violins that strike in unison, dealing physical damage and captivating the target. Every fourth attack deals empowered physical damage and resets the violins. From the fourth sequence onward, all violins remain out, Jhin gains infinite range, and his attacks pierce targets, dealing reduced damage with each target hit.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Jhin.jpg"
+ },
+ {
+  "apiName": "DA_19_Jinx",
+  "name": "Jinx",
+  "cost": 4,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Ionic Spark",
+    "apiName": "DA_19_IonicSpark"
+   },
+   {
+    "name": "Hitmaker",
+    "apiName": "DA_19_Hitmaker"
+   }
+  ],
+  "role": "Attack Marksman",
+  "code": null,
+  "unlockable": true,
+  "unlockLevel": 7,
+  "unlockCondition": "items on an (IonicSpark) Ionic Spark or (Hitmaker) Hitmaker Champion.",
+  "unlockConditionRaw": "<TFTCurveTable row=\"NumItems\"|> items on an <img id=\"Icon.IonicSpark\"|> Ionic Spark or <img id=\"Icon.Hitmaker\"|> Hitmaker Champion.",
+  "uuid": "cfb30fcc-e57c-49a1-9508-44f8d7029834",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 90,
+   "initialMana": 30,
+   "range": 1
+  },
+  "ability": {
+   "name": "Boom Boom POW POW",
+   "description": "Rapidly fire missiles at nearby enemies, each dealing physical damage.",
+   "description_raw": "Rapidly fire missiles at nearby enemies, each dealing physical damage.",
+   "description_dedeved": "Rapidly fire missiles at nearby enemies, each dealing physical damage.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Jinx.jpg"
+ },
+ {
+  "apiName": "DA_19_KSante",
+  "name": "K'Sante",
+  "cost": 3,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Heartsteel",
+    "apiName": "DA_19_Heartsteel"
+   },
+   {
+    "name": "Bodyguard",
+    "apiName": "DA_19_Bodyguard"
+   }
+  ],
+  "role": "Attack Tank",
+  "code": null,
+  "unlockable": false,
+  "unlockLevel": 0,
+  "unlockCondition": "",
+  "unlockConditionRaw": "",
+  "uuid": "6d81cc3e-b00c-479c-b7f5-d4ffcf0f312e",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 140,
+   "initialMana": 70,
+   "range": 1
+  },
+  "ability": {
+   "name": "In Your House!",
+   "description": "Gain a shield, then charge and push the target, stunning them and other enemies hit before slamming them for physical damage. After charging, taunt nearby enemies. Heartsteel Upgrade: Gain Armor and Magic Resist and deal bonus physical damage on attack.",
+   "description_raw": "Gain a shield, then charge and push the target, stunning them and other enemies hit before slamming them for physical damage. After charging, taunt nearby enemies. Heartsteel Upgrade: Gain Armor and Magic Resist and deal bonus physical damage on attack.",
+   "description_dedeved": "Gain a shield, then charge and push the target, stunning them and other enemies hit before slamming them for physical damage. After charging, taunt nearby enemies. Heartsteel Upgrade: Gain Armor and Magic Resist and deal bonus physical damage on attack.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_KSante.jpg"
+ },
+ {
+  "apiName": "DA_19_KaiSa",
+  "name": "Kai'Sa",
+  "cost": 3,
+  "icon": "",
+  "traits": [
+   {
+    "name": "K|DA",
+    "apiName": "DA_19_KDA"
+   },
+   {
+    "name": "Trickshot",
+    "apiName": "DA_19_Trickshot"
+   }
+  ],
+  "role": "Attack Marksman",
+  "code": null,
+  "unlockable": false,
+  "unlockLevel": 0,
+  "unlockCondition": "",
+  "unlockConditionRaw": "",
+  "uuid": "47c54c26-6c89-432c-812a-4892f7e50532",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 30,
+   "initialMana": 0,
+   "range": 1
+  },
+  "ability": {
+   "name": "Make it Rain",
+   "description": "Passive: Every few attacks, fire missiles that deal physical damage. Active: Gain Attack Speed for the rest of combat.",
+   "description_raw": "Passive: Every few attacks, fire missiles that deal physical damage. Active: Gain Attack Speed for the rest of combat.",
+   "description_dedeved": "Passive: Every few attacks, fire missiles that deal physical damage. Active: Gain Attack Speed for the rest of combat.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_KaiSa.jpg"
+ },
+ {
+  "apiName": "DA_19_Karthus",
+  "name": "Karthus",
+  "cost": 2,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Pentakill",
+    "apiName": "DA_19_Pentakill"
+   },
+   {
+    "name": "Arcanist",
+    "apiName": "DA_19_Arcanist"
+   },
+   {
+    "name": "Collab",
+    "apiName": "DA_19_Collab"
+   }
+  ],
+  "role": "Magic Caster",
+  "code": null,
+  "unlockable": false,
+  "unlockLevel": 0,
+  "unlockCondition": "",
+  "unlockConditionRaw": "",
+  "uuid": "25579b92-a2f7-4b58-82f8-9b237db43530",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 50,
+   "initialMana": 10,
+   "range": 1
+  },
+  "ability": {
+   "name": "Requiem",
+   "description": "After a brief delay, deal magic damage to the current target. If they die, recast this ability at reduced effectiveness.",
+   "description_raw": "After a brief delay, deal magic damage to the current target. If they die, recast this ability at reduced effectiveness.",
+   "description_dedeved": "After a brief delay, deal magic damage to the current target. If they die, recast this ability at reduced effectiveness.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Karthus.jpg"
+ },
+ {
+  "apiName": "DA_19_Katarina",
+  "name": "Katarina",
+  "cost": 1,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Classical",
+    "apiName": "DA_19_Classical"
+   },
+   {
+    "name": "Slayer",
+    "apiName": "DA_19_Slayer"
+   }
+  ],
+  "role": "Magic Fighter",
+  "code": null,
+  "unlockable": false,
+  "unlockLevel": 0,
+  "unlockCondition": "",
+  "unlockConditionRaw": "",
+  "uuid": "73b8674a-b558-4803-b7bd-a3e216eafd45",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 40,
+   "initialMana": 0,
+   "range": 1
+  },
+  "ability": {
+   "name": "Blade Sonata",
+   "description": "Twirl, slashing adjacent enemies for magic damage, then eviscerate the current target for magic damage. Enemies hit are Captivated, and Captivated enemies grant bonuses to Classical champions.",
+   "description_raw": "Twirl, slashing adjacent enemies for magic damage, then eviscerate the current target for magic damage. Enemies hit are Captivated, and Captivated enemies grant bonuses to Classical champions.",
+   "description_dedeved": "Twirl, slashing adjacent enemies for magic damage, then eviscerate the current target for magic damage. Enemies hit are Captivated, and Captivated enemies grant bonuses to Classical champions.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Katarina.jpg"
+ },
+ {
+  "apiName": "DA_19_Kayle",
+  "name": "Kayle",
+  "cost": 4,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Pentakill",
+    "apiName": "DA_19_Pentakill"
+   },
+   {
+    "name": "Swiftstriker",
+    "apiName": "DA_19_Swiftstriker"
+   }
+  ],
+  "role": "Magic Marksman",
+  "code": null,
+  "unlockable": true,
+  "unlockLevel": 7,
+  "unlockCondition": "unique (Pentakill) Pentakill or (Swiftstriker) Swiftstriker Champions.",
+  "unlockConditionRaw": "<TFTCurveTable row=\"NumChampions\"|> unique <img id=\"Icon.Pentakill\"|> Pentakill or <img id=\"Icon.Swiftstriker\"|> Swiftstriker Champions.",
+  "uuid": "89049d15-1187-429a-af21-1126620df2b3",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 50,
+   "initialMana": 0,
+   "range": 1
+  },
+  "ability": {
+   "name": "Stairway to Hell",
+   "description": "Passive: Attacks deal bonus magic damage. Active: Gain Attack Speed and infinite range for a duration, summoning a sword with each attack. Afterwards, rain swords on the target, dealing magic damage to nearby enemies and additional magic damage to the target for each sword.",
+   "description_raw": "Passive: Attacks deal bonus magic damage. Active: Gain Attack Speed and infinite range for a duration, summoning a sword with each attack. Afterwards, rain swords on the target, dealing magic damage to nearby enemies and additional magic damage to the target for each sword.",
+   "description_dedeved": "Passive: Attacks deal bonus magic damage. Active: Gain Attack Speed and infinite range for a duration, summoning a sword with each attack. Afterwards, rain swords on the target, dealing magic damage to nearby enemies and additional magic damage to the target for each sword.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Kayle.jpg"
+ },
+ {
+  "apiName": "DA_19_Kayn",
+  "name": "Kayn",
+  "cost": 1,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Heartsteel",
+    "apiName": "DA_19_Heartsteel"
+   },
+   {
+    "name": "Slayer",
+    "apiName": "DA_19_Slayer"
+   }
+  ],
+  "role": "Attack Fighter",
+  "code": null,
+  "unlockable": false,
+  "unlockLevel": 0,
+  "unlockCondition": "",
+  "unlockConditionRaw": "",
+  "uuid": "45807021-941d-433a-91d1-1796c8fc6649",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 30,
+   "initialMana": 0,
+   "range": 1
+  },
+  "ability": {
+   "name": "Shadow of the Night",
+   "description": "Dash and swipe, dealing physical damage to enemies in a 2-hex line. With the Heartsteel upgrade, transform into the Shadow Assassin at a health threshold, briefly becoming untargetable and dealing bonus magic damage for the rest of combat.",
+   "description_raw": "Dash and swipe, dealing physical damage to enemies in a 2-hex line. With the Heartsteel upgrade, transform into the Shadow Assassin at a health threshold, briefly becoming untargetable and dealing bonus magic damage for the rest of combat.",
+   "description_dedeved": "Dash and swipe, dealing physical damage to enemies in a 2-hex line. With the Heartsteel upgrade, transform into the Shadow Assassin at a health threshold, briefly becoming untargetable and dealing bonus magic damage for the rest of combat.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Kayn.jpg"
+ },
+ {
+  "apiName": "DA_19_Kennen",
+  "name": "Kennen",
+  "cost": 1,
+  "icon": "",
+  "traits": [
+   {
+    "name": "True Damage",
+    "apiName": "DA_19_TrueDamage"
+   },
+   {
+    "name": "Bodyguard",
+    "apiName": "DA_19_Bodyguard"
+   }
+  ],
+  "role": "Manaless Tank Magic",
+  "code": null,
+  "unlockable": false,
+  "unlockLevel": 0,
+  "unlockCondition": "",
+  "unlockConditionRaw": "",
+  "uuid": "fab9966b-b687-40de-955a-301532868b79",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 0,
+   "initialMana": 0,
+   "range": 1
+  },
+  "ability": {
+   "name": "Electric Shock",
+   "description": "Passive: Reduce all incoming damage. Every second, zap adjacent enemies, dealing magic damage.",
+   "description_raw": "Passive: Reduce all incoming damage. Every second, zap adjacent enemies, dealing magic damage.",
+   "description_dedeved": "Passive: Reduce all incoming damage. Every second, zap adjacent enemies, dealing magic damage.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Kennen.jpg"
+ },
+ {
+  "apiName": "DA_19_Kobuko",
+  "name": "Kobuko",
+  "cost": 1,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Hyperpop",
+    "apiName": "DA_19_Hyperpop"
+   },
+   {
+    "name": "Frontman",
+    "apiName": "DA_19_Frontman"
+   }
+  ],
+  "role": "Magic Tank",
+  "code": null,
+  "unlockable": true,
+  "unlockLevel": 0,
+  "unlockCondition": "-star Ziggs with item",
+  "unlockConditionRaw": "<TFTCurveTable row=\"ZiggsStarLevel\"|>-star Ziggs with <TFTCurveTable row=\"NumItemsOnZiggs\"|> item",
+  "uuid": "e1e59de9-d130-4aaf-aed7-3a83dda6eea1",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 90,
+   "initialMana": 40,
+   "range": 1
+  },
+  "ability": {
+   "name": "Pump It Up!",
+   "description": "Passive: Your strongest Kobuko gains bonus Health based on Hyperpop Hype. Active: Amp Up, healing each second for the duration.",
+   "description_raw": "Passive: Your strongest Kobuko gains bonus Health based on Hyperpop Hype. Active: Amp Up, healing each second for the duration.",
+   "description_dedeved": "Passive: Your strongest Kobuko gains bonus Health based on Hyperpop Hype. Active: Amp Up, healing each second for the duration.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Kobuko.jpg"
+ },
+ {
+  "apiName": "DA_19_LeeSin",
+  "name": "Lee Sin",
+  "cost": 5,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Gu Feng",
+    "apiName": "DA_19_GuFeng"
+   }
+  ],
+  "role": "Attack Fighter",
+  "code": null,
+  "unlockable": true,
+  "unlockLevel": 0,
+  "unlockCondition": "Deal player damage while fielding Xayah.",
+  "unlockConditionRaw": "Deal <TFTCurveTable row=\"PlayerDamage\"|> player damage while fielding Xayah.",
+  "uuid": "1f6cc1a6-c04e-46cc-931c-c6678bc96e47",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 50,
+   "initialMana": 0,
+   "range": 1
+  },
+  "ability": {
+   "name": "Celestial Combo To Impress The Heavens",
+   "description": "Unleash a combo attack beginning with Dragon Slam; subsequent casts add moves to the sequence. Dragon Slam deals physical damage to the target and reduced physical damage to nearby enemies. Tempest Spin deals physical damage to the target, knocks them up, and deals reduced physical damage to nearby enemies. Celestial Punch deals physical damage and marks the target; if they are already marked, it strikes their core for bonus true damage.",
+   "description_raw": "Unleash a combo attack beginning with Dragon Slam; subsequent casts add moves to the sequence. Dragon Slam deals physical damage to the target and reduced physical damage to nearby enemies. Tempest Spin deals physical damage to the target, knocks them up, and deals reduced physical damage to nearby enemies. Celestial Punch deals physical damage and marks the target; if they are already marked, it strikes their core for bonus true damage.",
+   "description_dedeved": "Unleash a combo attack beginning with Dragon Slam; subsequent casts add moves to the sequence. Dragon Slam deals physical damage to the target and reduced physical damage to nearby enemies. Tempest Spin deals physical damage to the target, knocks them up, and deals reduced physical damage to nearby enemies. Celestial Punch deals physical damage and marks the target; if they are already marked, it strikes their core for bonus true damage.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_LeeSin.jpg"
+ },
+ {
+  "apiName": "DA_19_Leona",
+  "name": "Leona",
+  "cost": 4,
+  "icon": "",
+  "traits": [
+   {
+    "name": "K|DA",
+    "apiName": "DA_19_KDA"
+   },
+   {
+    "name": "Bodyguard",
+    "apiName": "DA_19_Bodyguard"
+   },
+   {
+    "name": "Manager",
+    "apiName": "DA_19_Manager"
+   }
+  ],
+  "role": "Magic Tank",
+  "code": null,
+  "unlockable": false,
+  "unlockLevel": 0,
+  "unlockCondition": "",
+  "unlockConditionRaw": "",
+  "uuid": "d5254755-4d41-45b0-a452-45815b0f9077",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 100,
+   "initialMana": 40,
+   "range": 1
+  },
+  "ability": {
+   "name": "Coordinated Light Show",
+   "description": "Gain a shield for a duration. Call down beams of light on nearby enemies; each deals magic damage and reduces its target’s Magic Resist.",
+   "description_raw": "Gain a shield for a duration. Call down beams of light on nearby enemies; each deals magic damage and reduces its target’s Magic Resist.",
+   "description_dedeved": "Gain a shield for a duration. Call down beams of light on nearby enemies; each deals magic damage and reduces its target’s Magic Resist.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Leona.jpg"
+ },
+ {
+  "apiName": "DA_19_Lillia",
+  "name": "Lillia",
+  "cost": 1,
+  "icon": "",
+  "traits": [
+   {
+    "name": "K|DA",
+    "apiName": "DA_19_KDA"
+   },
+   {
+    "name": "Bodyguard",
+    "apiName": "DA_19_Bodyguard"
+   }
+  ],
+  "role": "Magic Tank",
+  "code": null,
+  "unlockable": false,
+  "unlockLevel": 0,
+  "unlockCondition": "",
+  "unlockConditionRaw": "",
+  "uuid": "28072f31-6e43-4e2f-9e08-e2639cb7e3f6",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 100,
+   "initialMana": 40,
+   "range": 1
+  },
+  "ability": {
+   "name": "We Love You K|DA",
+   "description": "Heals and strikes the target, dealing magic damage to nearby enemies and weakening them for a duration. Weakening reduces damage dealt.",
+   "description_raw": "Heals and strikes the target, dealing magic damage to nearby enemies and weakening them for a duration. Weakening reduces damage dealt.",
+   "description_dedeved": "Heals and strikes the target, dealing magic damage to nearby enemies and weakening them for a duration. Weakening reduces damage dealt.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Lillia.jpg"
+ },
+ {
+  "apiName": "DA_19_Locke",
+  "name": "Locke",
+  "cost": 4,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Rock",
+    "apiName": "DA_19_Rock"
+   },
+   {
+    "name": "Swiftstriker",
+    "apiName": "DA_19_Swiftstriker"
+   }
+  ],
+  "role": "Magic Assassin",
+  "code": null,
+  "unlockable": false,
+  "unlockLevel": 0,
+  "unlockCondition": "",
+  "unlockConditionRaw": "",
+  "uuid": "d1ce3f6f-5c43-4540-89d1-b7dcb52b01e4",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 30,
+   "initialMana": 0,
+   "range": 1
+  },
+  "ability": {
+   "name": "Pursue Sin (The Soul Nail Song)",
+   "description": "Passive: Attacks deal bonus magic damage. All damage Locke deals to an enemy increases for each mark he has applied to them. Active: Hurl 3 Soul Nails at the furthest enemy within range, dealing magic damage to and marking all enemies hit. Then teleport to that enemy and deal magic damage.",
+   "description_raw": "Passive: Attacks deal bonus magic damage. All damage Locke deals to an enemy increases for each mark he has applied to them. Active: Hurl 3 Soul Nails at the furthest enemy within range, dealing magic damage to and marking all enemies hit. Then teleport to that enemy and deal magic damage.",
+   "description_dedeved": "Passive: Attacks deal bonus magic damage. All damage Locke deals to an enemy increases for each mark he has applied to them. Active: Hurl 3 Soul Nails at the furthest enemy within range, dealing magic damage to and marking all enemies hit. Then teleport to that enemy and deal magic damage.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Locke.jpg"
+ },
+ {
+  "apiName": "DA_19_Lucian",
+  "name": "Lucian",
+  "cost": 2,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Jazz",
+    "apiName": "DA_19_Jazz"
+   },
+   {
+    "name": "Hitmaker",
+    "apiName": "DA_19_Hitmaker"
+   },
+   {
+    "name": "Encore",
+    "apiName": "DA_19_Encore"
+   }
+  ],
+  "role": "Attack Caster",
+  "code": null,
+  "unlockable": false,
+  "unlockLevel": 0,
+  "unlockCondition": "",
+  "unlockConditionRaw": "",
+  "uuid": "d3cc1b8d-6f03-4e4f-9633-124855a5b68b",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 20,
+   "initialMana": 0,
+   "range": 1
+  },
+  "ability": {
+   "name": "Relentless Pursuit",
+   "description": "Dash to a nearby hex, then fire 2 shots at the target, each dealing physical damage.",
+   "description_raw": "Dash to a nearby hex, then fire 2 shots at the target, each dealing physical damage.",
+   "description_dedeved": "Dash to a nearby hex, then fire 2 shots at the target, each dealing physical damage.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Lucian.jpg"
+ },
+ {
+  "apiName": "DA_19_Lulu",
+  "name": "Lulu",
+  "cost": 2,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Hyperpop",
+    "apiName": "DA_19_Hyperpop"
+   },
+   {
+    "name": "Choreographer",
+    "apiName": "DA_19_Choreographer"
+   }
+  ],
+  "role": "Magic Caster",
+  "code": null,
+  "unlockable": true,
+  "unlockLevel": 0,
+  "unlockCondition": "Have your (Glitterbomb) Hyperpop Champions cast times with the trait active.",
+  "unlockConditionRaw": "Have your <img id=\"Icon.Glitterbomb\"|> Hyperpop Champions cast <TFTCurveTable row=\"Casts\"|> times with the trait active.",
+  "uuid": "9d642bcc-1fdf-47f3-8f65-29a67a073ff3",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 50,
+   "initialMana": 0,
+   "range": 1
+  },
+  "ability": {
+   "name": "Hype Girl",
+   "description": "Rotate between two effects: Whimsy! grants an ally decaying Attack Speed and deals magic damage on hit. Wild Growth increases an ally’s Health; while active, adjacent enemies take magic damage each second.",
+   "description_raw": "Rotate between two effects: Whimsy! grants an ally decaying Attack Speed and deals magic damage on hit. Wild Growth increases an ally’s Health; while active, adjacent enemies take magic damage each second.",
+   "description_dedeved": "Rotate between two effects: Whimsy! grants an ally decaying Attack Speed and deals magic damage on hit. Wild Growth increases an ally’s Health; while active, adjacent enemies take magic damage each second.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Lulu.jpg"
+ },
+ {
+  "apiName": "DA_19_Lux",
+  "name": "Lux",
+  "cost": 2,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Ionic Spark",
+    "apiName": "DA_19_IonicSpark"
+   },
+   {
+    "name": "Prodigy",
+    "apiName": "DA_19_Prodigy"
+   }
+  ],
+  "role": "Magic Caster",
+  "code": null,
+  "unlockable": false,
+  "unlockLevel": 0,
+  "unlockCondition": "",
+  "unlockConditionRaw": "",
+  "uuid": "3bbe3c49-8993-4fa9-8345-8fd5d9de7916",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 40,
+   "initialMana": 0,
+   "range": 1
+  },
+  "ability": {
+   "name": "Lux Lux Beam!",
+   "description": "Toss a prism into the air and blast it with a beam of light. The beam splits, dealing magic damage to the target and another nearby enemy. Gain Mana for each enemy killed.",
+   "description_raw": "Toss a prism into the air and blast it with a beam of light. The beam splits, dealing magic damage to the target and another nearby enemy. Gain Mana for each enemy killed.",
+   "description_dedeved": "Toss a prism into the air and blast it with a beam of light. The beam splits, dealing magic damage to the target and another nearby enemy. Gain Mana for each enemy killed.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Lux.jpg"
+ },
+ {
+  "apiName": "DA_19_Malzahar",
+  "name": "Malzahar",
+  "cost": 3,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Composer",
+    "apiName": "DA_19_Composer"
+   },
+   {
+    "name": "Prodigy",
+    "apiName": "DA_19_Prodigy"
+   }
+  ],
+  "role": "Magic Caster",
+  "code": null,
+  "unlockable": false,
+  "unlockLevel": 0,
+  "unlockCondition": "",
+  "unlockConditionRaw": "",
+  "uuid": "35c0b619-c95a-43e6-b08f-421bbaa539ce",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 50,
+   "initialMana": 0,
+   "range": 1
+  },
+  "ability": {
+   "name": "Forbidden Cacophony",
+   "description": "Fire a beam at the target, dealing magic damage over time. The energy rhythmically explodes 4 times, reducing the Magic Resist of enemies in an area and dealing magic damage with each explosion.",
+   "description_raw": "Fire a beam at the target, dealing magic damage over time. The energy rhythmically explodes 4 times, reducing the Magic Resist of enemies in an area and dealing magic damage with each explosion.",
+   "description_dedeved": "Fire a beam at the target, dealing magic damage over time. The energy rhythmically explodes 4 times, reducing the Magic Resist of enemies in an area and dealing magic damage with each explosion.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Malzahar.jpg"
+ },
+ {
+  "apiName": "DA_19_Mel",
+  "name": "Mel",
+  "cost": 4,
+  "icon": "",
+  "traits": [
+   {
+    "name": "R&B",
+    "apiName": "DA_19_RB"
+   },
+   {
+    "name": "Arcanist",
+    "apiName": "DA_19_Arcanist"
+   }
+  ],
+  "role": "Magic Caster",
+  "code": null,
+  "unlockable": false,
+  "unlockLevel": 0,
+  "unlockCondition": "",
+  "unlockConditionRaw": "",
+  "uuid": "52db31a9-ca83-4b72-ba8f-ac4cd9817d52",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 40,
+   "initialMana": 0,
+   "range": 1
+  },
+  "ability": {
+   "name": "Chain of Blues",
+   "description": "Fire missiles split between the closest enemies, dealing magic damage and applying a stack of Blues to each. For every required stack threshold of Blues, enemies take increased damage from this ability.",
+   "description_raw": "Fire missiles split between the closest enemies, dealing magic damage and applying a stack of Blues to each. For every required stack threshold of Blues, enemies take increased damage from this ability.",
+   "description_dedeved": "Fire missiles split between the closest enemies, dealing magic damage and applying a stack of Blues to each. For every required stack threshold of Blues, enemies take increased damage from this ability.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Mel.jpg"
+ },
+ {
+  "apiName": "DA_19_MissFortune",
+  "name": "Miss Fortune",
+  "cost": 5,
+  "icon": "",
+  "traits": [
+   {
+    "name": "8-Bit",
+    "apiName": "DA_19_8Bit"
+   },
+   {
+    "name": "Hitmaker",
+    "apiName": "DA_19_Hitmaker"
+   }
+  ],
+  "role": "Attack Caster",
+  "code": null,
+  "unlockable": false,
+  "unlockLevel": 0,
+  "unlockCondition": "",
+  "unlockConditionRaw": "",
+  "uuid": "6ecacc7f-1d64-48aa-a53f-60f6a2196d91",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 50,
+   "initialMana": 0,
+   "range": 1
+  },
+  "ability": {
+   "name": "Pinball Wizard",
+   "description": "Fire a pinball toward the target, dealing physical damage. It bounces after hitting an enemy, damaging nearby enemies with reduced damage on each hit until it expires. Damage cannot fall below a minimum.",
+   "description_raw": "Fire a pinball toward the target, dealing physical damage. It bounces after hitting an enemy, damaging nearby enemies with reduced damage on each hit until it expires. Damage cannot fall below a minimum.",
+   "description_dedeved": "Fire a pinball toward the target, dealing physical damage. It bounces after hitting an enemy, damaging nearby enemies with reduced damage on each hit until it expires. Damage cannot fall below a minimum.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_MissFortune.jpg"
+ },
+ {
+  "apiName": "DA_19_Mordekaiser",
+  "name": "Mordekaiser",
+  "cost": 5,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Pentakill",
+    "apiName": "DA_19_Pentakill"
+   }
+  ],
+  "role": "Magic Fighter",
+  "code": null,
+  "unlockable": true,
+  "unlockLevel": 0,
+  "unlockCondition": "unique star levels of (Pentakill) Pentakill",
+  "unlockConditionRaw": "<TFTCurveTable row=\"StarLevels\"|> unique star levels of <img id=\"Icon.Pentakill\"|> Pentakill",
+  "uuid": "c20132c8-8721-4e30-ae49-d382989fe7de",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 60,
+   "initialMana": 0,
+   "range": 1
+  },
+  "ability": {
+   "name": "Hand of Doom",
+   "description": "Briefly gain Durability and summon a claw that deals magic damage in a massive line. The closest enemies take more damage and are pulled toward Mordekaiser. For the rest of combat, gain Omnivamp and Attack Range, and replace attacks with a slam that deals magic damage to the target and nearby enemies.",
+   "description_raw": "Briefly gain Durability and summon a claw that deals magic damage in a massive line. The closest enemies take more damage and are pulled toward Mordekaiser. For the rest of combat, gain Omnivamp and Attack Range, and replace attacks with a slam that deals magic damage to the target and nearby enemies.",
+   "description_dedeved": "Briefly gain Durability and summon a claw that deals magic damage in a massive line. The closest enemies take more damage and are pulled toward Mordekaiser. For the rest of combat, gain Omnivamp and Attack Range, and replace attacks with a slam that deals magic damage to the target and nearby enemies.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Mordekaiser.jpg"
+ },
+ {
+  "apiName": "DA_19_Nasus",
+  "name": "Nasus",
+  "cost": 2,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Classical",
+    "apiName": "DA_19_Classical"
+   },
+   {
+    "name": "Bodyguard",
+    "apiName": "DA_19_Bodyguard"
+   }
+  ],
+  "role": "Magic Tank",
+  "code": null,
+  "unlockable": false,
+  "unlockLevel": 0,
+  "unlockCondition": "A (Virtuoso) Classical Champion with items.",
+  "unlockConditionRaw": "A <img id=\"Icon.Virtuoso\"|> Classical Champion with <TFTCurveTable row=\"NumItems\"|> items.",
+  "uuid": "7edb57eb-f395-499a-b253-d0372b6da6bc",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 75,
+   "initialMana": 25,
+   "range": 1
+  },
+  "ability": {
+   "name": "Patron of the Arts",
+   "description": "Create a magnificent hex field that lasts several seconds. While active, heal each second, and allies within the field heal. Enemies take magic damage and are Captivated if they have less maximum Health than Nasus. Captivated enemies grant bonuses to Classical champions.",
+   "description_raw": "Create a magnificent hex field that lasts several seconds. While active, heal each second, and allies within the field heal. Enemies take magic damage and are Captivated if they have less maximum Health than Nasus. Captivated enemies grant bonuses to Classical champions.",
+   "description_dedeved": "Create a magnificent hex field that lasts several seconds. While active, heal each second, and allies within the field heal. Enemies take magic damage and are Captivated if they have less maximum Health than Nasus. Captivated enemies grant bonuses to Classical champions.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Nasus.jpg"
+ },
+ {
+  "apiName": "DA_19_Neeko",
+  "name": "Neeko",
+  "cost": 1,
+  "icon": "",
+  "traits": [
+   {
+    "name": "K|DA",
+    "apiName": "DA_19_KDA"
+   },
+   {
+    "name": "Encore",
+    "apiName": "DA_19_Encore"
+   },
+   {
+    "name": "Prodigy",
+    "apiName": "DA_19_Prodigy"
+   }
+  ],
+  "role": "Magic Caster",
+  "code": null,
+  "unlockable": false,
+  "unlockLevel": 0,
+  "unlockCondition": "",
+  "unlockConditionRaw": "",
+  "uuid": "f6fefbd1-0349-4795-b428-80075f85c124",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 40,
+   "initialMana": 0,
+   "range": 1
+  },
+  "ability": {
+   "name": "K|DA Fan Club",
+   "description": "Convene the K/DA fan club and throw confetti streams at the target, each dealing magic damage. If a stream kills, permanently gain Ability Power.",
+   "description_raw": "Convene the K/DA fan club and throw confetti streams at the target, each dealing magic damage. If a stream kills, permanently gain Ability Power.",
+   "description_dedeved": "Convene the K/DA fan club and throw confetti streams at the target, each dealing magic damage. If a stream kills, permanently gain Ability Power.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Neeko.jpg"
+ },
+ {
+  "apiName": "DA_19_Nidalee",
+  "name": "Nidalee",
+  "cost": 5,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Mariachi",
+    "apiName": "DA_19_Mariachi"
+   },
+   {
+    "name": "Choreographer",
+    "apiName": "DA_19_Choreographer"
+   }
+  ],
+  "role": "Magic Fighter",
+  "code": null,
+  "unlockable": false,
+  "unlockLevel": 0,
+  "unlockCondition": "",
+  "unlockConditionRaw": "",
+  "uuid": "2377648d-bc25-4300-a82a-248551904762",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 45,
+   "initialMana": 20,
+   "range": 1
+  },
+  "ability": {
+   "name": "Pounce Party|Dance of Life",
+   "description": "In Cougar Form, Pounce Party pounces on enemies, dealing magic damage that increases with each pounce. In Human Form, Dance of Life heals, then hurls a javelin at the target for magic damage and scatters flowers around them; after a brief delay, the flowers deal magic damage to enemies nearby.",
+   "description_raw": "In Cougar Form, Pounce Party pounces on enemies, dealing magic damage that increases with each pounce. In Human Form, Dance of Life heals, then hurls a javelin at the target for magic damage and scatters flowers around them; after a brief delay, the flowers deal magic damage to enemies nearby.",
+   "description_dedeved": "In Cougar Form, Pounce Party pounces on enemies, dealing magic damage that increases with each pounce. In Human Form, Dance of Life heals, then hurls a javelin at the target for magic damage and scatters flowers around them; after a brief delay, the flowers deal magic damage to enemies nearby.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Nidalee.jpg"
+ },
+ {
+  "apiName": "DA_19_NunuWillump",
+  "name": "Nunu & Willump",
+  "cost": 5,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Disco",
+    "apiName": "DA_19_Disco"
+   },
+   {
+    "name": "Frontman",
+    "apiName": "DA_19_Frontman"
+   }
+  ],
+  "role": "Magic Specialist",
+  "code": null,
+  "unlockable": false,
+  "unlockLevel": 0,
+  "unlockCondition": "",
+  "unlockConditionRaw": "",
+  "uuid": "e7b2a1a1-d6d0-4058-88c7-c0ae2492038f",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 75,
+   "initialMana": 20,
+   "range": 1
+  },
+  "ability": {
+   "name": "It's the Time to Disco!",
+   "description": "Passive: Gain Mana Regen. Slowly roll a Disco Ball, dealing magic damage to all enemies it passes through. Active: For the rest of combat, move faster and increase the Disco Ball’s size and damage.",
+   "description_raw": "Passive: Gain Mana Regen. Slowly roll a Disco Ball, dealing magic damage to all enemies it passes through. Active: For the rest of combat, move faster and increase the Disco Ball’s size and damage.",
+   "description_dedeved": "Passive: Gain Mana Regen. Slowly roll a Disco Ball, dealing magic damage to all enemies it passes through. Active: For the rest of combat, move faster and increase the Disco Ball’s size and damage.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Nunu.jpg"
+ },
+ {
+  "apiName": "DA_19_Olaf",
+  "name": "Olaf",
+  "cost": 1,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Pentakill",
+    "apiName": "DA_19_Pentakill"
+   },
+   {
+    "name": "Rock",
+    "apiName": "DA_19_Rock"
+   },
+   {
+    "name": "Juggernaut",
+    "apiName": "DA_19_Juggernaut"
+   }
+  ],
+  "role": "Attack Manaless Tank",
+  "code": null,
+  "unlockable": false,
+  "unlockLevel": 0,
+  "unlockCondition": "",
+  "unlockConditionRaw": "",
+  "uuid": "be45a753-8624-4dd2-a95d-bb3cf0c14a3a",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 0,
+   "initialMana": 0,
+   "range": 1
+  },
+  "ability": {
+   "name": "Ragnarok 'n' Roll",
+   "description": "Passive: On attack, heal. On death, instead heal to full and gain Attack Speed, but lose a percentage of maximum Health each second.",
+   "description_raw": "Passive: On attack, heal. On death, instead heal to full and gain Attack Speed, but lose a percentage of maximum Health each second.",
+   "description_dedeved": "Passive: On attack, heal. On death, instead heal to full and gain Attack Speed, but lose a percentage of maximum Health each second.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Olaf.jpg"
+ },
+ {
+  "apiName": "DA_19_Pyke",
+  "name": "Pyke",
+  "cost": 5,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Rock",
+    "apiName": "DA_19_Rock"
+   },
+   {
+    "name": "Renegade",
+    "apiName": "DA_19_Renegade"
+   }
+  ],
+  "role": "Attack Fighter",
+  "code": null,
+  "unlockable": true,
+  "unlockLevel": 7,
+  "unlockCondition": "Have or more Gold at the end of combat.",
+  "unlockConditionRaw": "Have <TFTCurveTable row=\"Gold\"|> or more Gold at the end of combat.",
+  "uuid": "d3823786-5d37-4135-9872-09e09876e0ce",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 30,
+   "initialMana": 0,
+   "range": 1
+  },
+  "ability": {
+   "name": "Execute Gon' Give it to Ya",
+   "description": "Passive: When an enemy drops below the health threshold, instantly cast on them, then dash back to the current target. Active: Deal physical damage to the target and to other enemies in an X shape. Execute enemies below the health threshold.",
+   "description_raw": "Passive: When an enemy drops below the health threshold, instantly cast on them, then dash back to the current target. Active: Deal physical damage to the target and to other enemies in an X shape. Execute enemies below the health threshold.",
+   "description_dedeved": "Passive: When an enemy drops below the health threshold, instantly cast on them, then dash back to the current target. Active: Deal physical damage to the target and to other enemies in an X shape. Execute enemies below the health threshold.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Pyke.jpg"
+ },
+ {
+  "apiName": "DA_19_Qiyana",
+  "name": "Qiyana",
+  "cost": 2,
+  "icon": "",
+  "traits": [
+   {
+    "name": "True Damage",
+    "apiName": "DA_19_TrueDamage"
+   },
+   {
+    "name": "Renegade",
+    "apiName": "DA_19_Renegade"
+   }
+  ],
+  "role": "Attack Fighter",
+  "code": null,
+  "unlockable": false,
+  "unlockLevel": 0,
+  "unlockCondition": "",
+  "unlockConditionRaw": "",
+  "uuid": "b8d7bfa6-54ec-497b-9bec-4e748bbe5799",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 40,
+   "initialMana": 0,
+   "range": 1
+  },
+  "ability": {
+   "name": "Shuffled Playlist",
+   "description": "Passive: Qiyana’s ring changes color periodically, granting her ability different bonus effects. Active: Dash through enemies in a line, dealing physical damage to the target and other enemies hit. Red deals bonus damage; Green heals based on damage dealt; Blue refunds mana; Gold grants gold and randomly applies one of the other effects.",
+   "description_raw": "Passive: Qiyana’s ring changes color periodically, granting her ability different bonus effects. Active: Dash through enemies in a line, dealing physical damage to the target and other enemies hit. Red deals bonus damage; Green heals based on damage dealt; Blue refunds mana; Gold grants gold and randomly applies one of the other effects.",
+   "description_dedeved": "Passive: Qiyana’s ring changes color periodically, granting her ability different bonus effects. Active: Dash through enemies in a line, dealing physical damage to the target and other enemies hit. Red deals bonus damage; Green heals based on damage dealt; Blue refunds mana; Gold grants gold and randomly applies one of the other effects.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Qiyana.jpg"
+ },
+ {
+  "apiName": "DA_19_Rakan",
+  "name": "Rakan",
+  "cost": 7,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Boy Band",
+    "apiName": "DA_19_BoyBand"
+   },
+   {
+    "name": "Choreographer",
+    "apiName": "DA_19_Choreographer"
+   }
+  ],
+  "role": "Magic Assassin",
+  "code": null,
+  "unlockable": true,
+  "unlockLevel": 0,
+  "unlockCondition": "Win combats in a row at Level 8+, Lose combats in a row at Level 8+",
+  "unlockConditionRaw": "Win <TFTCurveTable row=\"Streak\"|> combats in a row at Level 8+, Lose <TFTCurveTable row=\"Streak\"|> combats in a row at Level 8+",
+  "uuid": "4127aa66-098f-40ad-a75e-a480a41f50b7",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 55,
+   "initialMana": 0,
+   "range": 1
+  },
+  "ability": {
+   "name": "Fly like a Peacock",
+   "description": "Dash to a nearby group of enemies, then fling feathers split among enemies within 1 hex, dealing magic damage. Rakan hits enemies within 2 hexes and briefly knocks them up.",
+   "description_raw": "Dash to a nearby group of enemies, then fling feathers split among enemies within 1 hex, dealing magic damage. Rakan hits enemies within 2 hexes and briefly knocks them up.",
+   "description_dedeved": "Dash to a nearby group of enemies, then fling feathers split among enemies within 1 hex, dealing magic damage. Rakan hits enemies within 2 hexes and briefly knocks them up.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Rakan.jpg"
+ },
+ {
+  "apiName": "DA_19_Rell",
+  "name": "Rell",
+  "cost": 5,
+  "icon": "",
+  "traits": [
+   {
+    "name": "R&B",
+    "apiName": "DA_19_RB"
+   },
+   {
+    "name": "Beat Master",
+    "apiName": "DA_19_BeatMaster"
+   }
+  ],
+  "role": "Magic Tank",
+  "code": null,
+  "unlockable": false,
+  "unlockLevel": 0,
+  "unlockCondition": "",
+  "unlockConditionRaw": "",
+  "uuid": "f72ca6c0-fd10-4d7c-bca8-2b115f7ac07a",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 100,
+   "initialMana": 30,
+   "range": 1
+  },
+  "ability": {
+   "name": "Rhythm Blaster | Metal Pony Club",
+   "description": "While unmounted, Rhythm Blaster grants a shield and summons 3 speakers for a duration. Each second, they blast a wave that deals magic damage to enemies hit. While mounted, Metal Pony Club slams into a crowd, dealing magic damage to the center enemy and damage split among enemies within 2 hexes.",
+   "description_raw": "While unmounted, Rhythm Blaster grants a shield and summons 3 speakers for a duration. Each second, they blast a wave that deals magic damage to enemies hit. While mounted, Metal Pony Club slams into a crowd, dealing magic damage to the center enemy and damage split among enemies within 2 hexes.",
+   "description_dedeved": "While unmounted, Rhythm Blaster grants a shield and summons 3 speakers for a duration. Each second, they blast a wave that deals magic damage to enemies hit. While mounted, Metal Pony Club slams into a crowd, dealing magic damage to the center enemy and damage split among enemies within 2 hexes.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Rell.jpg"
+ },
+ {
+  "apiName": "DA_19_RenataGlasc",
+  "name": "Renata Glasc",
+  "cost": 2,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Classical",
+    "apiName": "DA_19_Classical"
+   },
+   {
+    "name": "Choreographer",
+    "apiName": "DA_19_Choreographer"
+   }
+  ],
+  "role": "Magic Caster",
+  "code": null,
+  "unlockable": false,
+  "unlockLevel": 0,
+  "unlockCondition": "items on a (Virtuoso) Classical or (Choreographer) Choreographer Champion.",
+  "unlockConditionRaw": "<TFTCurveTable row=\"NumItems\"|> items on a <img id=\"Icon.Virtuoso\"|> Classical or <img id=\"Icon.Choreographer\"|> Choreographer Champion.",
+  "uuid": "7693fad7-2376-4136-9366-3d2c08707415",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 45,
+   "initialMana": 0,
+   "range": 1
+  },
+  "ability": {
+   "name": "Hostile Measures",
+   "description": "Fires a musical bar at the target, applying Toxin stacks that deal magic damage over time. Also applies Toxin to nearby enemies, prioritizing unpoisoned enemies. Enemies are Captivated when Toxin is applied; the effect lasts longer if their star level is less than or equal to Renata’s. Captivated enemies grant bonuses to Classical champions.",
+   "description_raw": "Fires a musical bar at the target, applying Toxin stacks that deal magic damage over time. Also applies Toxin to nearby enemies, prioritizing unpoisoned enemies. Enemies are Captivated when Toxin is applied; the effect lasts longer if their star level is less than or equal to Renata’s. Captivated enemies grant bonuses to Classical champions.",
+   "description_dedeved": "Fires a musical bar at the target, applying Toxin stacks that deal magic damage over time. Also applies Toxin to nearby enemies, prioritizing unpoisoned enemies. Enemies are Captivated when Toxin is applied; the effect lasts longer if their star level is less than or equal to Renata’s. Captivated enemies grant bonuses to Classical champions.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_RenataGlasc.jpg"
+ },
+ {
+  "apiName": "DA_19_Renekton",
+  "name": "Renekton",
+  "cost": 2,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Beach Pop",
+    "apiName": "DA_19_BeachPop"
+   },
+   {
+    "name": "Frontman",
+    "apiName": "DA_19_Frontman"
+   }
+  ],
+  "role": "Attack Tank",
+  "code": null,
+  "unlockable": false,
+  "unlockLevel": 0,
+  "unlockCondition": "",
+  "unlockConditionRaw": "",
+  "uuid": "3da91fd9-0a8f-4c14-afd3-150557f78a76",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 110,
+   "initialMana": 60,
+   "range": 1
+  },
+  "ability": {
+   "name": "Crocodile Rock",
+   "description": "Grow larger, gaining max Health for the rest of combat. Then spin, dealing physical damage to adjacent enemies.",
+   "description_raw": "Grow larger, gaining max Health for the rest of combat. Then spin, dealing physical damage to adjacent enemies.",
+   "description_dedeved": "Grow larger, gaining max Health for the rest of combat. Then spin, dealing physical damage to adjacent enemies.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Renekton.jpg"
+ },
+ {
+  "apiName": "DA_19_Samira",
+  "name": "Samira",
+  "cost": 2,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Classical",
+    "apiName": "DA_19_Classical"
+   },
+   {
+    "name": "Renegade",
+    "apiName": "DA_19_Renegade"
+   },
+   {
+    "name": "Trickshot",
+    "apiName": "DA_19_Trickshot"
+   }
+  ],
+  "role": "Attack Caster",
+  "code": null,
+  "unlockable": true,
+  "unlockLevel": 0,
+  "unlockCondition": "items on a (Virtuoso) Classical, (Renegade) Renegade, or (Trickshot) Trickshot Champion.",
+  "unlockConditionRaw": "<TFTCurveTable row=\"NumItems\"|> items on a <img id=\"Icon.Virtuoso\"|> Classical, <img id=\"Icon.Renegade\"|> Renegade, or <img id=\"Icon.Trickshot\"|> Trickshot Champion.",
+  "uuid": "0cb5e0fe-73f6-48a9-8e60-40082cf66354",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 60,
+   "initialMana": 0,
+   "range": 1
+  },
+  "ability": {
+   "name": "Bullets N' Roses",
+   "description": "Passive: When Samira critically strikes an enemy, they become Captivated. Active: Fire bullets at the current target, each dealing physical damage. Captivated enemies grant bonuses to Classical champions.",
+   "description_raw": "Passive: When Samira critically strikes an enemy, they become Captivated. Active: Fire bullets at the current target, each dealing physical damage. Captivated enemies grant bonuses to Classical champions.",
+   "description_dedeved": "Passive: When Samira critically strikes an enemy, they become Captivated. Active: Fire bullets at the current target, each dealing physical damage. Captivated enemies grant bonuses to Classical champions.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Samira.jpg"
+ },
+ {
+  "apiName": "DA_19_Senna",
+  "name": "Senna",
+  "cost": 3,
+  "icon": "",
+  "traits": [
+   {
+    "name": "True Damage",
+    "apiName": "DA_19_TrueDamage"
+   },
+   {
+    "name": "Hitmaker",
+    "apiName": "DA_19_Hitmaker"
+   }
+  ],
+  "role": "Attack Caster",
+  "code": null,
+  "unlockable": false,
+  "unlockLevel": 0,
+  "unlockCondition": "",
+  "unlockConditionRaw": "",
+  "uuid": "13d573fc-2977-48c1-8313-d3ecc229c7eb",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 20,
+   "initialMana": 0,
+   "range": 1
+  },
+  "ability": {
+   "name": "Reverberation Devastation",
+   "description": "Blast the target, dealing physical damage and marking them. If they’re already marked, detonate the mark instead, dealing damage. Detonating the mark or killing a marked enemy grants Damage Amp until the end of combat.",
+   "description_raw": "Blast the target, dealing physical damage and marking them. If they’re already marked, detonate the mark instead, dealing damage. Detonating the mark or killing a marked enemy grants Damage Amp until the end of combat.",
+   "description_dedeved": "Blast the target, dealing physical damage and marking them. If they’re already marked, detonate the mark instead, dealing damage. Detonating the mark or killing a marked enemy grants Damage Amp until the end of combat.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Senna.jpg"
+ },
+ {
+  "apiName": "DA_19_Seraphine",
+  "name": "Seraphine",
+  "cost": 2,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Indie",
+    "apiName": "DA_19_Indie"
+   }
+  ],
+  "role": "Magic Caster",
+  "code": null,
+  "unlockable": true,
+  "unlockLevel": 0,
+  "unlockCondition": "Reroll times before Stage 2 Carousel.",
+  "unlockConditionRaw": "Reroll <TFTCurveTable row=\"Rerolls\"|> times before Stage 2 Carousel.",
+  "uuid": "ca2fb4bb-10b2-4583-9d7c-75d0bab04bd5",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 50,
+   "initialMana": 0,
+   "range": 1
+  },
+  "ability": {
+   "name": "Livestream of Note",
+   "description": "Indie: Release a stream of notes at the target while posing for the fans, dealing magic damage over 2.5 seconds. Rising Star: Release bonus notes at nearby enemies. Superstar: Toss high notes at every enemy.",
+   "description_raw": "Indie: Release a stream of notes at the target while posing for the fans, dealing magic damage over 2.5 seconds. Rising Star: Release bonus notes at nearby enemies. Superstar: Toss high notes at every enemy.",
+   "description_dedeved": "Indie: Release a stream of notes at the target while posing for the fans, dealing magic damage over 2.5 seconds. Rising Star: Release bonus notes at nearby enemies. Superstar: Toss high notes at every enemy.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Seraphine.jpg"
+ },
+ {
+  "apiName": "DA_19_Sett",
+  "name": "Sett",
+  "cost": 1,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Heartsteel",
+    "apiName": "DA_19_Heartsteel"
+   },
+   {
+    "name": "Frontman",
+    "apiName": "DA_19_Frontman"
+   },
+   {
+    "name": "Collab",
+    "apiName": "DA_19_Collab"
+   }
+  ],
+  "role": "Attack Tank",
+  "code": null,
+  "unlockable": false,
+  "unlockLevel": 0,
+  "unlockCondition": "",
+  "unlockConditionRaw": "",
+  "uuid": "c82050df-6727-4147-b0a0-87089c478f3c",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 90,
+   "initialMana": 30,
+   "range": 1
+  },
+  "ability": {
+   "name": "Live My Life",
+   "description": "Passive: Gain more maximum Health from all sources. Active: Heal, then strike the target twice, dealing physical damage with each hit. Heartsteel Upgrade: Periodically heal a portion of maximum Health, increased based on missing Health.",
+   "description_raw": "Passive: Gain more maximum Health from all sources. Active: Heal, then strike the target twice, dealing physical damage with each hit. Heartsteel Upgrade: Periodically heal a portion of maximum Health, increased based on missing Health.",
+   "description_dedeved": "Passive: Gain more maximum Health from all sources. Active: Heal, then strike the target twice, dealing physical damage with each hit. Heartsteel Upgrade: Periodically heal a portion of maximum Health, increased based on missing Health.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Sett.jpg"
+ },
+ {
+  "apiName": "DA_19_Shyvana",
+  "name": "Shyvana",
+  "cost": 4,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Ionic Spark",
+    "apiName": "DA_19_IonicSpark"
+   },
+   {
+    "name": "Frontman",
+    "apiName": "DA_19_Frontman"
+   }
+  ],
+  "role": "Magic Tank",
+  "code": null,
+  "unlockable": false,
+  "unlockLevel": 0,
+  "unlockCondition": "",
+  "unlockConditionRaw": "",
+  "uuid": "8a6ab692-8ad4-4fe1-be25-b8e430ffb3d3",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 100,
+   "initialMana": 30,
+   "range": 1
+  },
+  "ability": {
+   "name": "Dragon Force",
+   "description": "Passive: At a health threshold, transform into Dragon Form. While transformed, gain max Health and Attack Speed, and every third attack deals bonus magic damage in a 1-hex area. Active: Gain a Shield for a duration.",
+   "description_raw": "Passive: At a health threshold, transform into Dragon Form. While transformed, gain max Health and Attack Speed, and every third attack deals bonus magic damage in a 1-hex area. Active: Gain a Shield for a duration.",
+   "description_dedeved": "Passive: At a health threshold, transform into Dragon Form. While transformed, gain max Health and Attack Speed, and every third attack deals bonus magic damage in a 1-hex area. Active: Gain a Shield for a duration.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Shyvana.jpg"
+ },
+ {
+  "apiName": "DA_19_Smeech",
+  "name": "Smeech",
+  "cost": 7,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Jazz",
+    "apiName": "DA_19_Jazz"
+   },
+   {
+    "name": "Slayer",
+    "apiName": "DA_19_Slayer"
+   }
+  ],
+  "role": "Attack Specialist",
+  "code": null,
+  "unlockable": true,
+  "unlockLevel": 9,
+  "unlockCondition": "Have or more non-unique traits active",
+  "unlockConditionRaw": "Have <TFTCurveTable row=\"NumTraits\"|> or more non-unique traits active",
+  "uuid": "9b10ed61-ebb3-4cf8-bd60-4c15b5219efc",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 4,
+   "initialMana": 0,
+   "range": 1
+  },
+  "ability": {
+   "name": "Upswing",
+   "description": "Passive: Gain Beats per attack and cast periodically. Active: Gain a shield and deal physical damage to all enemies within 2 hexes, then strike the current target multiple times, dealing physical damage plus additional damage per Beat. After unleashing a set number of Beats, gain an emblem for a trait you don’t have active; the number of Beats required increases.",
+   "description_raw": "Passive: Gain Beats per attack and cast periodically. Active: Gain a shield and deal physical damage to all enemies within 2 hexes, then strike the current target multiple times, dealing physical damage plus additional damage per Beat. After unleashing a set number of Beats, gain an emblem for a trait you don’t have active; the number of Beats required increases.",
+   "description_dedeved": "Passive: Gain Beats per attack and cast periodically. Active: Gain a shield and deal physical damage to all enemies within 2 hexes, then strike the current target multiple times, dealing physical damage plus additional damage per Beat. After unleashing a set number of Beats, gain an emblem for a trait you don’t have active; the number of Beats required increases.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Smeech.jpg"
+ },
+ {
+  "apiName": "DA_19_Sona",
+  "name": "Sona",
+  "cost": 7,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Producer",
+    "apiName": "DA_19_Producer"
+   },
+   {
+    "name": "Collab",
+    "apiName": "DA_19_Collab"
+   }
+  ],
+  "role": "Magic Specialist",
+  "code": null,
+  "unlockable": true,
+  "unlockLevel": 10,
+  "unlockCondition": "(Collab) Collab Champions are inspired times.",
+  "unlockConditionRaw": "<img id=\"Icon.Collab\"|> Collab Champions are inspired <TFTCurveTable row=\"NumInspirations\"|> times.",
+  "uuid": "e6b3f6a7-faac-46c4-8f2a-f6d7f304d949",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 190,
+   "initialMana": 0,
+   "range": 1
+  },
+  "ability": {
+   "name": "feat. Sona",
+   "description": "Passive: Cannot attack. Every few seconds, gains Mana, deals magic damage to nearby enemies, and grants allies a Shield for a duration. Active: Sends a sonic wave across the battlefield, dealing magic damage split among all enemies and Stunning them for a duration. Allies gain a Shield split among them for a duration.",
+   "description_raw": "Passive: Cannot attack. Every few seconds, gains Mana, deals magic damage to nearby enemies, and grants allies a Shield for a duration. Active: Sends a sonic wave across the battlefield, dealing magic damage split among all enemies and Stunning them for a duration. Allies gain a Shield split among them for a duration.",
+   "description_dedeved": "Passive: Cannot attack. Every few seconds, gains Mana, deals magic damage to nearby enemies, and grants allies a Shield for a duration. Active: Sends a sonic wave across the battlefield, dealing magic damage split among all enemies and Stunning them for a duration. Allies gain a Shield split among them for a duration.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Sona.jpg"
+ },
+ {
+  "apiName": "DA_19_Swain",
+  "name": "Swain",
+  "cost": 3,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Rock",
+    "apiName": "DA_19_Rock"
+   },
+   {
+    "name": "Arcanist",
+    "apiName": "DA_19_Arcanist"
+   },
+   {
+    "name": "Frontman",
+    "apiName": "DA_19_Frontman"
+   }
+  ],
+  "role": "Magic Tank",
+  "code": null,
+  "unlockable": false,
+  "unlockLevel": 0,
+  "unlockCondition": "",
+  "unlockConditionRaw": "",
+  "uuid": "f84f3aca-3d8e-483f-b816-103c9eb17f26",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 120,
+   "initialMana": 70,
+   "range": 1
+  },
+  "ability": {
+   "name": "A Cruel Devil's Thesis",
+   "description": "Enter Demon Form, gaining max Health and dealing magic damage to adjacent enemies every second. Subsequent casts heal and increase the damage.",
+   "description_raw": "Enter Demon Form, gaining max Health and dealing magic damage to adjacent enemies every second. Subsequent casts heal and increase the damage.",
+   "description_dedeved": "Enter Demon Form, gaining max Health and dealing magic damage to adjacent enemies every second. Subsequent casts heal and increase the damage.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Swain.jpg"
+ },
+ {
+  "apiName": "DA_19_Syndra",
+  "name": "Syndra",
+  "cost": 3,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Beach Pop",
+    "apiName": "DA_19_BeachPop"
+   },
+   {
+    "name": "Choreographer",
+    "apiName": "DA_19_Choreographer"
+   }
+  ],
+  "role": "Magic Caster",
+  "code": null,
+  "unlockable": false,
+  "unlockLevel": 0,
+  "unlockCondition": "unique star levels of (OceanSong) Beach Pop or (Choreographer) Choreographer.",
+  "unlockConditionRaw": "<TFTCurveTable row=\"StarLevels\"|> unique star levels of <img id=\"Icon.OceanSong\"|> Beach Pop or <img id=\"Icon.Choreographer\"|> Choreographer.",
+  "uuid": "a6b5de25-c170-4309-8c77-4557504e32c5",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 30,
+   "initialMana": 0,
+   "range": 1
+  },
+  "ability": {
+   "name": "Serve's Up",
+   "description": "Spike a volleyball at the target, dealing magic damage. It bounces to the enemy behind them with the fewest items, dealing magic damage.",
+   "description_raw": "Spike a volleyball at the target, dealing magic damage. It bounces to the enemy behind them with the fewest items, dealing magic damage.",
+   "description_dedeved": "Spike a volleyball at the target, dealing magic damage. It bounces to the enemy behind them with the fewest items, dealing magic damage.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Syndra.jpg"
+ },
+ {
+  "apiName": "DA_19_Taliyah",
+  "name": "Taliyah",
+  "cost": 5,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Beach Pop",
+    "apiName": "DA_19_BeachPop"
+   },
+   {
+    "name": "Encore",
+    "apiName": "DA_19_Encore"
+   }
+  ],
+  "role": "Magic Caster",
+  "code": null,
+  "unlockable": true,
+  "unlockLevel": 0,
+  "unlockCondition": "A Champion of each cost starts in a Beach Pop (OceanSong) hex.",
+  "unlockConditionRaw": "A Champion of each cost starts in a Beach Pop <img id=\"Icon.OceanSong\"|> hex.",
+  "uuid": "8dbb440c-66b6-4b62-98f2-0729d0f62156",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 40,
+   "initialMana": 0,
+   "range": 1
+  },
+  "ability": {
+   "name": "Crowd Surfing",
+   "description": "Throws rocks at the target, each dealing magic damage. Every few casts, quickly repositions and surfs in a line, dealing magic damage based on enemies’ max Health and briefly knocking up enemies hit.",
+   "description_raw": "Throws rocks at the target, each dealing magic damage. Every few casts, quickly repositions and surfs in a line, dealing magic damage based on enemies’ max Health and briefly knocking up enemies hit.",
+   "description_dedeved": "Throws rocks at the target, each dealing magic damage. Every few casts, quickly repositions and surfs in a line, dealing magic damage based on enemies’ max Health and briefly knocking up enemies hit.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Taliyah.jpg"
+ },
+ {
+  "apiName": "DA_19_Taric",
+  "name": "Taric",
+  "cost": 1,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Beach Pop",
+    "apiName": "DA_19_BeachPop"
+   },
+   {
+    "name": "Juggernaut",
+    "apiName": "DA_19_Juggernaut"
+   }
+  ],
+  "role": "Magic Tank",
+  "code": null,
+  "unlockable": false,
+  "unlockLevel": 0,
+  "unlockCondition": "",
+  "unlockConditionRaw": "",
+  "uuid": "84127304-52d7-40e4-92a9-2f7ac92abd8d",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 90,
+   "initialMana": 30,
+   "range": 1
+  },
+  "ability": {
+   "name": "Good Reverberations",
+   "description": "Grant a shield to Taric and a nearby damaged ally for a duration.",
+   "description_raw": "Grant a shield to Taric and a nearby damaged ally for a duration.",
+   "description_dedeved": "Grant a shield to Taric and a nearby damaged ally for a duration.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Taric.jpg"
+ },
+ {
+  "apiName": "DA_19_Teemo",
+  "name": "Teemo",
+  "cost": 5,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Hyperpop",
+    "apiName": "DA_19_Hyperpop"
+   },
+   {
+    "name": "Hype Man",
+    "apiName": "DA_19_HypeMan"
+   }
+  ],
+  "role": "Magic Caster",
+  "code": null,
+  "unlockable": true,
+  "unlockLevel": 0,
+  "unlockCondition": "Collect (Glitterbomb) Hyperpop Hype.",
+  "unlockConditionRaw": "Collect <TFTCurveTable row=\"NumHype\"|> <img id=\"Icon.Glitterbomb\"|> Hyperpop Hype.",
+  "uuid": "fda370d7-f61c-4c03-b46a-3ccc02975961",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 100,
+   "initialMana": 0,
+   "range": 1
+  },
+  "ability": {
+   "name": "Going Viral",
+   "description": "Passive: Attacks apply Viral, dealing magic damage over time. Infected enemies become zombies on death, seeking unaffected enemies and exploding to damage adjacent enemies and apply Viral. Active: Launch a mushroom that applies Viral to enemies within 3 hexes and deals magic damage, reduced for each hex from the center.",
+   "description_raw": "Passive: Attacks apply Viral, dealing magic damage over time. Infected enemies become zombies on death, seeking unaffected enemies and exploding to damage adjacent enemies and apply Viral. Active: Launch a mushroom that applies Viral to enemies within 3 hexes and deals magic damage, reduced for each hex from the center.",
+   "description_dedeved": "Passive: Attacks apply Viral, dealing magic damage over time. Infected enemies become zombies on death, seeking unaffected enemies and exploding to damage adjacent enemies and apply Viral. Active: Launch a mushroom that applies Viral to enemies within 3 hexes and deals magic damage, reduced for each hex from the center.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Teemo.jpg"
+ },
+ {
+  "apiName": "DA_19_Thresh",
+  "name": "Thresh",
+  "cost": 4,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Classical",
+    "apiName": "DA_19_Classical"
+   },
+   {
+    "name": "Frontman",
+    "apiName": "DA_19_Frontman"
+   }
+  ],
+  "role": "Magic Tank",
+  "code": null,
+  "unlockable": true,
+  "unlockLevel": 0,
+  "unlockCondition": "Have enemies spend seconds Captivated by (Virtuoso) Classical.",
+  "unlockConditionRaw": "Have enemies spend <TFTCurveTable row=\"CaptivatedSeconds\"|> seconds Captivated by <img id=\"Icon.Virtuoso\"|> Classical.",
+  "uuid": "a53357b6-6ebe-49fc-898d-c7625de0ad2f",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 100,
+   "initialMana": 40,
+   "range": 1
+  },
+  "ability": {
+   "name": "Dark Passage (Reprise)",
+   "description": "Passive: Periodically Captivate the farthest enemy who isn’t already Captivated. Active: Heal, then drain max Health from nearby enemies over time. While draining, gain Durability. Captivated enemies grant bonuses to Classical champions.",
+   "description_raw": "Passive: Periodically Captivate the farthest enemy who isn’t already Captivated. Active: Heal, then drain max Health from nearby enemies over time. While draining, gain Durability. Captivated enemies grant bonuses to Classical champions.",
+   "description_dedeved": "Passive: Periodically Captivate the farthest enemy who isn’t already Captivated. Active: Heal, then drain max Health from nearby enemies over time. While draining, gain Durability. Captivated enemies grant bonuses to Classical champions.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Thresh.jpg"
+ },
+ {
+  "apiName": "DA_19_Tibbers",
+  "name": "Tibbers",
+  "cost": 3,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Ionic Spark",
+    "apiName": "DA_19_IonicSpark"
+   },
+   {
+    "name": "Bodyguard",
+    "apiName": "DA_19_Bodyguard"
+   }
+  ],
+  "role": "Attack Tank",
+  "code": null,
+  "unlockable": true,
+  "unlockLevel": 0,
+  "unlockCondition": "-star Annie with item",
+  "unlockConditionRaw": "<TFTCurveTable row=\"StarLevel\"|>-star Annie with <TFTCurveTable row=\"NumItems\"|> item",
+  "uuid": "b5d2fecf-b3a9-41c0-af33-268d37a93951",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 100,
+   "initialMana": 40,
+   "range": 1
+  },
+  "ability": {
+   "name": "Girl's Best Friend",
+   "description": "Passive: At low health or when your strongest Annie dies, become enraged, gaining max Health, Attack Damage, and Attack Speed that decays over time. Active: Gain a shield for a fixed duration. If enraged, refresh the decaying Attack Speed.",
+   "description_raw": "Passive: At low health or when your strongest Annie dies, become enraged, gaining max Health, Attack Damage, and Attack Speed that decays over time. Active: Gain a shield for a fixed duration. If enraged, refresh the decaying Attack Speed.",
+   "description_dedeved": "Passive: At low health or when your strongest Annie dies, become enraged, gaining max Health, Attack Damage, and Attack Speed that decays over time. Active: Gain a shield for a fixed duration. If enraged, refresh the decaying Attack Speed.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Tibbers.jpg"
+ },
+ {
+  "apiName": "DA_19_Tristana",
+  "name": "Tristana",
+  "cost": 2,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Hyperpop",
+    "apiName": "DA_19_Hyperpop"
+   },
+   {
+    "name": "Hitmaker",
+    "apiName": "DA_19_Hitmaker"
+   }
+  ],
+  "role": "Attack Caster",
+  "code": null,
+  "unlockable": true,
+  "unlockLevel": 0,
+  "unlockCondition": "Get kills with (Glitterbomb) Hyperpop Active",
+  "unlockConditionRaw": "Get <TFTCurveTable row=\"Kills\"|> kills with <img id=\"Icon.Glitterbomb\"|> Hyperpop Active",
+  "uuid": "e96b33b9-3840-4170-b0c4-a08298c06896",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 55,
+   "initialMana": 0,
+   "range": 1
+  },
+  "ability": {
+   "name": "Head Banger",
+   "description": "Throw bombs at nearby enemies and detonate them, dealing physical damage. The final blast deals different physical damage.",
+   "description_raw": "Throw bombs at nearby enemies and detonate them, dealing physical damage. The final blast deals different physical damage.",
+   "description_dedeved": "Throw bombs at nearby enemies and detonate them, dealing physical damage. The final blast deals different physical damage.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Tristana.jpg"
+ },
+ {
+  "apiName": "DA_19_TwistedFate",
+  "name": "Twisted Fate",
+  "cost": 5,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Tango",
+    "apiName": "DA_19_Tango"
+   },
+   {
+    "name": "Trickshot",
+    "apiName": "DA_19_Trickshot"
+   }
+  ],
+  "role": "Magic Marksman",
+  "code": null,
+  "unlockable": false,
+  "unlockLevel": 0,
+  "unlockCondition": "",
+  "unlockConditionRaw": "",
+  "uuid": "55ff76c8-60ac-4353-a40f-91ae16c0897a",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 50,
+   "initialMana": 0,
+   "range": 1
+  },
+  "ability": {
+   "name": "Wildcard Cortado",
+   "description": "Passive: At combat start, draw a card for each champion in the shop. If the shop has refreshed this round, gain loot based on the cards drawn: 1 or 2 of a kind grants gold, 3 of a kind grants a random champion, 4 of a kind grants an item component, and 5 of a kind grants a mystery box. Active: The next 5 attacks gain Attack Speed and are replaced with cards that deal magic damage to the target and 2 nearby enemies.",
+   "description_raw": "Passive: At combat start, draw a card for each champion in the shop. If the shop has refreshed this round, gain loot based on the cards drawn: 1 or 2 of a kind grants gold, 3 of a kind grants a random champion, 4 of a kind grants an item component, and 5 of a kind grants a mystery box. Active: The next 5 attacks gain Attack Speed and are replaced with cards that deal magic damage to the target and 2 nearby enemies.",
+   "description_dedeved": "Passive: At combat start, draw a card for each champion in the shop. If the shop has refreshed this round, gain loot based on the cards drawn: 1 or 2 of a kind grants gold, 3 of a kind grants a random champion, 4 of a kind grants an item component, and 5 of a kind grants a mystery box. Active: The next 5 attacks gain Attack Speed and are replaced with cards that deal magic damage to the target and 2 nearby enemies.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_TwistedFate.jpg"
+ },
+ {
+  "apiName": "DA_19_Varus",
+  "name": "Varus",
+  "cost": 1,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Rock",
+    "apiName": "DA_19_Rock"
+   },
+   {
+    "name": "Encore",
+    "apiName": "DA_19_Encore"
+   }
+  ],
+  "role": "Attack Caster",
+  "code": null,
+  "unlockable": false,
+  "unlockLevel": 0,
+  "unlockCondition": "",
+  "unlockConditionRaw": "",
+  "uuid": "adf4c451-4a3f-401b-a4f4-d56b25e357b4",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 70,
+   "initialMana": 30,
+   "range": 1
+  },
+  "ability": {
+   "name": "One Thousand Arrows",
+   "description": "Fire a hail of arrows, dealing physical damage to the target and damage to adjacent enemies. Slow them, reducing their Attack Speed.",
+   "description_raw": "Fire a hail of arrows, dealing physical damage to the target and damage to adjacent enemies. Slow them, reducing their Attack Speed.",
+   "description_dedeved": "Fire a hail of arrows, dealing physical damage to the target and damage to adjacent enemies. Slow them, reducing their Attack Speed.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Varus.jpg"
+ },
+ {
+  "apiName": "DA_19_Vayne",
+  "name": "Vayne",
+  "cost": 4,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Rock",
+    "apiName": "DA_19_Rock"
+   },
+   {
+    "name": "Trickshot",
+    "apiName": "DA_19_Trickshot"
+   }
+  ],
+  "role": "Attack Marksman",
+  "code": null,
+  "unlockable": true,
+  "unlockLevel": 7,
+  "unlockCondition": "Field (Demonvision) Rock for combats.",
+  "unlockConditionRaw": "Field <img id=\"Icon.Demonvision\"|> Rock for <TFTCurveTable row=\"NumRounds\"|> combats.",
+  "uuid": "a883dd27-a469-46a0-8eee-f1a33c98e894",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 50,
+   "initialMana": 0,
+   "range": 1
+  },
+  "ability": {
+   "name": "Darkest Hour",
+   "description": "Passive: On cast or when hit, tumble and gain Durability for a duration (cooldown applies). Active: Gain demonic power, enhancing the next attacks to deal physical damage based on Attack Damage and the target’s max Health.",
+   "description_raw": "Passive: On cast or when hit, tumble and gain Durability for a duration (cooldown applies). Active: Gain demonic power, enhancing the next attacks to deal physical damage based on Attack Damage and the target’s max Health.",
+   "description_dedeved": "Passive: On cast or when hit, tumble and gain Durability for a duration (cooldown applies). Active: Gain demonic power, enhancing the next attacks to deal physical damage based on Attack Damage and the target’s max Health.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Vayne.jpg"
+ },
+ {
+  "apiName": "DA_19_Vi",
+  "name": "Vi",
+  "cost": 5,
+  "icon": "",
+  "traits": [
+   {
+    "name": "EDM",
+    "apiName": "DA_19_EDM"
+   },
+   {
+    "name": "Juggernaut",
+    "apiName": "DA_19_Juggernaut"
+   }
+  ],
+  "role": "Attack Fighter",
+  "code": null,
+  "unlockable": false,
+  "unlockLevel": 0,
+  "unlockCondition": "",
+  "unlockConditionRaw": "",
+  "uuid": "ca431586-b903-453a-9e99-d35c463021b4",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 50,
+   "initialMana": 0,
+   "range": 1
+  },
+  "ability": {
+   "name": "Drop the Beatdown",
+   "description": "Summon giant hologram fists, gain a shield for a duration, and shield nearby allies. Slam the target repeatedly, dealing physical damage to them and damage to other enemies within 2 hexes. EDM Upgrade: Slam one additional time and heal for a portion of the damage dealt by this ability.",
+   "description_raw": "Summon giant hologram fists, gain a shield for a duration, and shield nearby allies. Slam the target repeatedly, dealing physical damage to them and damage to other enemies within 2 hexes. EDM Upgrade: Slam one additional time and heal for a portion of the damage dealt by this ability.",
+   "description_dedeved": "Summon giant hologram fists, gain a shield for a duration, and shield nearby allies. Slam the target repeatedly, dealing physical damage to them and damage to other enemies within 2 hexes. EDM Upgrade: Slam one additional time and heal for a portion of the damage dealt by this ability.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Vi.jpg"
+ },
+ {
+  "apiName": "DA_19_Viego",
+  "name": "Viego",
+  "cost": 3,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Pentakill",
+    "apiName": "DA_19_Pentakill"
+   },
+   {
+    "name": "Choreographer",
+    "apiName": "DA_19_Choreographer"
+   },
+   {
+    "name": "Slayer",
+    "apiName": "DA_19_Slayer"
+   }
+  ],
+  "role": "Attack Fighter",
+  "code": null,
+  "unlockable": false,
+  "unlockLevel": 0,
+  "unlockCondition": "",
+  "unlockConditionRaw": "",
+  "uuid": "50a78558-5b35-4f79-8f74-50f5ac089f7e",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 40,
+   "initialMana": 0,
+   "range": 1
+  },
+  "ability": {
+   "name": "Singled Out",
+   "description": "Summon swords around the target, then impale them after a brief delay, dealing physical damage per sword. Gain a permanent sword every set number of takedowns.",
+   "description_raw": "Summon swords around the target, then impale them after a brief delay, dealing physical damage per sword. Gain a permanent sword every set number of takedowns.",
+   "description_dedeved": "Summon swords around the target, then impale them after a brief delay, dealing physical damage per sword. Gain a permanent sword every set number of takedowns.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Viego.jpg"
+ },
+ {
+  "apiName": "DA_19_Vladimir",
+  "name": "Vladimir",
+  "cost": 5,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Classical",
+    "apiName": "DA_19_Classical"
+   },
+   {
+    "name": "Arcanist",
+    "apiName": "DA_19_Arcanist"
+   }
+  ],
+  "role": "Magic Fighter",
+  "code": null,
+  "unlockable": true,
+  "unlockLevel": 8,
+  "unlockCondition": "Only Champion in the two front rows of the battlefield.",
+  "unlockConditionRaw": "Only <TFTCurveTable row=\"FrontRowChampions\"|> Champion in the two front rows of the battlefield.",
+  "uuid": "d534f19a-b66e-486a-b5e4-b7ea7676e5bc",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 40,
+   "initialMana": 0,
+   "range": 1
+  },
+  "ability": {
+   "name": "The Opera Phantom",
+   "description": "Passive: Gain Omnivamp. Debuffed enemies are Captivated. Active: Deal magic damage to the nearest enemies and Captivate them for a duration. Every few casts, drop a chandelier that deals magic damage to all enemies, reduced for each hex they are from the epicenter. Debuffs include Burn, Wound, Shred, Sunder, Mana Reave, Weaken, Slow, and Vulnerable.",
+   "description_raw": "Passive: Gain Omnivamp. Debuffed enemies are Captivated. Active: Deal magic damage to the nearest enemies and Captivate them for a duration. Every few casts, drop a chandelier that deals magic damage to all enemies, reduced for each hex they are from the epicenter. Debuffs include Burn, Wound, Shred, Sunder, Mana Reave, Weaken, Slow, and Vulnerable.",
+   "description_dedeved": "Passive: Gain Omnivamp. Debuffed enemies are Captivated. Active: Deal magic damage to the nearest enemies and Captivate them for a duration. Every few casts, drop a chandelier that deals magic damage to all enemies, reduced for each hex they are from the epicenter. Debuffs include Burn, Wound, Shred, Sunder, Mana Reave, Weaken, Slow, and Vulnerable.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Vladimir.jpg"
+ },
+ {
+  "apiName": "DA_19_Wukong",
+  "name": "Wukong",
+  "cost": 4,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Gu Feng",
+    "apiName": "DA_19_GuFeng"
+   }
+  ],
+  "role": "Attack Tank",
+  "code": null,
+  "unlockable": true,
+  "unlockLevel": 0,
+  "unlockCondition": "Allies deal damage while fielding Xayah.",
+  "unlockConditionRaw": "Allies deal <TFTCurveTable row=\"DamageDealt\"|> damage while fielding Xayah.",
+  "uuid": "b2ca5aa9-761e-4f87-9a57-ce69f28100db",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 100,
+   "initialMana": 40,
+   "range": 1
+  },
+  "ability": {
+   "name": "The Tricks of the Many Mythical Tricksters",
+   "description": "Heals Wukong and sends out clones in a 2-Hex circle that quickly return. Clones steal Armor and Magic Resist from enemies they pass through and deal physical damage. When they return, Wukong gains the stolen defenses.",
+   "description_raw": "Heals Wukong and sends out clones in a 2-Hex circle that quickly return. Clones steal Armor and Magic Resist from enemies they pass through and deal physical damage. When they return, Wukong gains the stolen defenses.",
+   "description_dedeved": "Heals Wukong and sends out clones in a 2-Hex circle that quickly return. Clones steal Armor and Magic Resist from enemies they pass through and deal physical damage. When they return, Wukong gains the stolen defenses.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Wukong.jpg"
+ },
+ {
+  "apiName": "DA_19_Xayah",
+  "name": "Xayah",
+  "cost": 4,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Gu Feng",
+    "apiName": "DA_19_GuFeng"
+   },
+   {
+    "name": "Hitmaker",
+    "apiName": "DA_19_Hitmaker"
+   }
+  ],
+  "role": "Attack Caster",
+  "code": null,
+  "unlockable": false,
+  "unlockLevel": 0,
+  "unlockCondition": "",
+  "unlockConditionRaw": "",
+  "uuid": "aaacd228-861e-4ae7-a462-57c6493a54a6",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 60,
+   "initialMana": 0,
+   "range": 1
+  },
+  "ability": {
+   "name": "Feathers Flying Like Leaves on the Wind",
+   "description": "Summon feathers that strike the target, each dealing physical damage and reducing its Armor.",
+   "description_raw": "Summon feathers that strike the target, each dealing physical damage and reducing its Armor.",
+   "description_dedeved": "Summon feathers that strike the target, each dealing physical damage and reducing its Armor.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Xayah.jpg"
+ },
+ {
+  "apiName": "DA_19_Yasuo",
+  "name": "Yasuo",
+  "cost": 4,
+  "icon": "",
+  "traits": [
+   {
+    "name": "True Damage",
+    "apiName": "DA_19_TrueDamage"
+   },
+   {
+    "name": "Slayer",
+    "apiName": "DA_19_Slayer"
+   }
+  ],
+  "role": "Attack Fighter",
+  "code": null,
+  "unlockable": true,
+  "unlockLevel": 7,
+  "unlockCondition": "star levels of (TrueDamage) True Damage and (Slayer) Slayer Champions.",
+  "unlockConditionRaw": "<TFTCurveTable row=\"NumStars\"|> star levels of <img id=\"Icon.TrueDamage\"|> True Damage and <img id=\"Icon.Slayer\"|> Slayer Champions.",
+  "uuid": "b6d4ba8f-49cb-4f60-9190-d9e4a2d22045",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 30,
+   "initialMana": 0,
+   "range": 1
+  },
+  "ability": {
+   "name": "Last Breath",
+   "description": "Dash and thrust forward, dealing physical damage to enemies in a line. Every third cast, knock up the target and deal physical damage, then slam them down, dealing physical damage to nearby enemies.",
+   "description_raw": "Dash and thrust forward, dealing physical damage to enemies in a line. Every third cast, knock up the target and deal physical damage, then slam them down, dealing physical damage to nearby enemies.",
+   "description_dedeved": "Dash and thrust forward, dealing physical damage to enemies in a line. Every third cast, knock up the target and deal physical damage, then slam them down, dealing physical damage to nearby enemies.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Yasuo.jpg"
+ },
+ {
+  "apiName": "DA_19_Yone",
+  "name": "Yone",
+  "cost": 4,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Heartsteel",
+    "apiName": "DA_19_Heartsteel"
+   },
+   {
+    "name": "Slayer",
+    "apiName": "DA_19_Slayer"
+   }
+  ],
+  "role": "Attack Fighter",
+  "code": null,
+  "unlockable": false,
+  "unlockLevel": 0,
+  "unlockCondition": "",
+  "unlockConditionRaw": "",
+  "uuid": "cfc58ce5-0338-4b0b-8d9d-80b74f0d2183",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 50,
+   "initialMana": 0,
+   "range": 1
+  },
+  "ability": {
+   "name": "Two Sides",
+   "description": "Passive: This ability scales with whichever is higher, Attack Damage or Ability Power. Attacks deal physical damage. Active: Rapidly strike the target and nearby enemies multiple times, dealing physical damage with each strike, then unleash a massive slash that deals physical damage to the target. Heartsteel Upgrade: Strike additional times and ignore some of the target’s Armor.",
+   "description_raw": "Passive: This ability scales with whichever is higher, Attack Damage or Ability Power. Attacks deal physical damage. Active: Rapidly strike the target and nearby enemies multiple times, dealing physical damage with each strike, then unleash a massive slash that deals physical damage to the target. Heartsteel Upgrade: Strike additional times and ignore some of the target’s Armor.",
+   "description_dedeved": "Passive: This ability scales with whichever is higher, Attack Damage or Ability Power. Attacks deal physical damage. Active: Rapidly strike the target and nearby enemies multiple times, dealing physical damage with each strike, then unleash a massive slash that deals physical damage to the target. Heartsteel Upgrade: Strike additional times and ignore some of the target’s Armor.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Yone.jpg"
+ },
+ {
+  "apiName": "DA_19_Yorick",
+  "name": "Yorick",
+  "cost": 4,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Pentakill",
+    "apiName": "DA_19_Pentakill"
+   },
+   {
+    "name": "Juggernaut",
+    "apiName": "DA_19_Juggernaut"
+   }
+  ],
+  "role": "Magic Tank",
+  "code": null,
+  "unlockable": false,
+  "unlockLevel": 0,
+  "unlockCondition": "",
+  "unlockConditionRaw": "",
+  "uuid": "a7bbabea-6cfc-404c-b501-f146ab7c8033",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 100,
+   "initialMana": 50,
+   "range": 1
+  },
+  "ability": {
+   "name": "Danse Macabre",
+   "description": "Play an epic solo to restore Health and create a Hex zone that deals magic damage each second to enemies within. The final note deals magic damage to enemies in the zone and Slows them for a duration, reducing their Attack Speed.",
+   "description_raw": "Play an epic solo to restore Health and create a Hex zone that deals magic damage each second to enemies within. The final note deals magic damage to enemies in the zone and Slows them for a duration, reducing their Attack Speed.",
+   "description_dedeved": "Play an epic solo to restore Health and create a Hex zone that deals magic damage each second to enemies within. The final note deals magic damage to enemies in the zone and Slows them for a duration, reducing their Attack Speed.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Yorick.jpg"
+ },
+ {
+  "apiName": "DA_19_Yunara",
+  "name": "Yunara",
+  "cost": 1,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Ionic Spark",
+    "apiName": "DA_19_IonicSpark"
+   },
+   {
+    "name": "Swiftstriker",
+    "apiName": "DA_19_Swiftstriker"
+   }
+  ],
+  "role": "Attack Marksman",
+  "code": null,
+  "unlockable": false,
+  "unlockLevel": 0,
+  "unlockCondition": "",
+  "unlockConditionRaw": "",
+  "uuid": "870eafb1-ef5c-4f14-bd06-8e17d196e21f",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 80,
+   "initialMana": 40,
+   "range": 1
+  },
+  "ability": {
+   "name": "Cultivation of Teen Spirit",
+   "description": "For the rest of combat, attacks fire an additional orb that deals physical damage.",
+   "description_raw": "For the rest of combat, attacks fire an additional orb that deals physical damage.",
+   "description_dedeved": "For the rest of combat, attacks fire an additional orb that deals physical damage.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Yunara.jpg"
+ },
+ {
+  "apiName": "DA_19_Yuumi",
+  "name": "Yuumi",
+  "cost": 4,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Illbeats",
+    "apiName": "DA_19_Illbeats"
+   },
+   {
+    "name": "Encore",
+    "apiName": "DA_19_Encore"
+   },
+   {
+    "name": "Collab",
+    "apiName": "DA_19_Collab"
+   }
+  ],
+  "role": "Magic Caster",
+  "code": null,
+  "unlockable": false,
+  "unlockLevel": 0,
+  "unlockCondition": "",
+  "unlockConditionRaw": "",
+  "uuid": "2777b773-c65e-4c34-92c3-28d2cbb7e2e9",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 20,
+   "initialMana": 0,
+   "range": 1
+  },
+  "ability": {
+   "name": "Girl, Put Your Records On (Your Head)",
+   "description": "Throws a spinning disc that deals magic damage and stacks on the target, reducing their Magic Resist every second. When the stack reaches its required number of discs, it topples, dealing a portion of the stacked discs’ total damage to the target and splitting additional damage among nearby enemies. If an enemy dies with a disc, it passes to another enemy.",
+   "description_raw": "Throws a spinning disc that deals magic damage and stacks on the target, reducing their Magic Resist every second. When the stack reaches its required number of discs, it topples, dealing a portion of the stacked discs’ total damage to the target and splitting additional damage among nearby enemies. If an enemy dies with a disc, it passes to another enemy.",
+   "description_dedeved": "Throws a spinning disc that deals magic damage and stacks on the target, reducing their Magic Resist every second. When the stack reaches its required number of discs, it topples, dealing a portion of the stacked discs’ total damage to the target and splitting additional damage among nearby enemies. If an enemy dies with a disc, it passes to another enemy.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Yuumi.jpg"
+ },
+ {
+  "apiName": "DA_19_Zac",
+  "name": "Zac",
+  "cost": 4,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Beach Pop",
+    "apiName": "DA_19_BeachPop"
+   },
+   {
+    "name": "Juggernaut",
+    "apiName": "DA_19_Juggernaut"
+   }
+  ],
+  "role": "Magic Tank",
+  "code": null,
+  "unlockable": true,
+  "unlockLevel": 7,
+  "unlockCondition": "unique (OceanSong) Beach Pop or (Juggernaut) Juggernaut Champions.",
+  "unlockConditionRaw": "<TFTCurveTable row=\"NumChampions\"|> unique <img id=\"Icon.OceanSong\"|> Beach Pop or <img id=\"Icon.Juggernaut\"|> Juggernaut Champions.",
+  "uuid": "647656fd-719f-4e63-9686-f3327e3f3894",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 120,
+   "initialMana": 60,
+   "range": 1
+  },
+  "ability": {
+   "name": "Cannonball!",
+   "description": "Charge up, gaining Durability and healing. Then leap and crash onto the target, dealing magic damage to adjacent enemies and briefly knocking them up.",
+   "description_raw": "Charge up, gaining Durability and healing. Then leap and crash onto the target, dealing magic damage to adjacent enemies and briefly knocking them up.",
+   "description_dedeved": "Charge up, gaining Durability and healing. Then leap and crash onto the target, dealing magic damage to adjacent enemies and briefly knocking them up.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Zac.jpg"
+ },
+ {
+  "apiName": "DA_19_Zeri",
+  "name": "Zeri",
+  "cost": 5,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Goth",
+    "apiName": "DA_19_Goth"
+   },
+   {
+    "name": "Swiftstriker",
+    "apiName": "DA_19_Swiftstriker"
+   }
+  ],
+  "role": "Attack Caster",
+  "code": null,
+  "unlockable": false,
+  "unlockLevel": 0,
+  "unlockCondition": "",
+  "unlockConditionRaw": "",
+  "uuid": "c90135d3-b5dc-4924-b208-7fc25e9a60db",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 150,
+   "initialMana": 0,
+   "range": 1
+  },
+  "ability": {
+   "name": "Lasers After Midnight",
+   "description": "Quickly dashes around the arena, firing lasers in rapid succession at the current target. Each laser deals physical damage to enemies hit and ignores a portion of their Armor.",
+   "description_raw": "Quickly dashes around the arena, firing lasers in rapid succession at the current target. Each laser deals physical damage to enemies hit and ignores a portion of their Armor.",
+   "description_dedeved": "Quickly dashes around the arena, firing lasers in rapid succession at the current target. Each laser deals physical damage to enemies hit and ignores a portion of their Armor.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Zeri.jpg"
+ },
+ {
+  "apiName": "DA_19_Ziggs",
+  "name": "Ziggs",
+  "cost": 1,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Hyperpop",
+    "apiName": "DA_19_Hyperpop"
+   },
+   {
+    "name": "Arcanist",
+    "apiName": "DA_19_Arcanist"
+   },
+   {
+    "name": "Swiftstriker",
+    "apiName": "DA_19_Swiftstriker"
+   }
+  ],
+  "role": "Magic Marksman",
+  "code": null,
+  "unlockable": false,
+  "unlockLevel": 0,
+  "unlockCondition": "",
+  "unlockConditionRaw": "",
+  "uuid": "3e668707-33af-4d63-9888-3bb307cbc3f3",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 50,
+   "initialMana": 0,
+   "range": 1
+  },
+  "ability": {
+   "name": "GlitterBOM3S",
+   "description": "Passive: Attacks deal bonus magic damage. Active: Throw a bomb at the target, dealing magic damage to them and adjacent enemies.",
+   "description_raw": "Passive: Attacks deal bonus magic damage. Active: Throw a bomb at the target, dealing magic damage to them and adjacent enemies.",
+   "description_dedeved": "Passive: Attacks deal bonus magic damage. Active: Throw a bomb at the target, dealing magic damage to them and adjacent enemies.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Ziggs.jpg"
+ },
+ {
+  "apiName": "DA_19_Zoe",
+  "name": "Zoe",
+  "cost": 1,
+  "icon": "",
+  "traits": [
+   {
+    "name": "Beach Pop",
+    "apiName": "DA_19_BeachPop"
+   },
+   {
+    "name": "Arcanist",
+    "apiName": "DA_19_Arcanist"
+   }
+  ],
+  "role": "Magic Caster",
+  "code": null,
+  "unlockable": false,
+  "unlockLevel": 0,
+  "unlockCondition": "",
+  "unlockConditionRaw": "",
+  "uuid": "58e812d7-383a-49c9-9875-d1d4c7cb50f3",
+  "stats": {
+   "armor": 0,
+   "attackDamage": 0,
+   "attackSpeed": 0.65,
+   "critChance": 0.25,
+   "critMultiplier": 1.5,
+   "health": 0,
+   "magicResist": 0,
+   "mana": 90,
+   "initialMana": 15,
+   "range": 1
+  },
+  "ability": {
+   "name": "Paddle Ball",
+   "description": "Fires a paddle ball backwards, then redirects it toward the farthest enemy, dealing magic damage to the first enemy hit. If that enemy dies, the ball ricochets to the next enemy hit and deals excess damage.",
+   "description_raw": "Fires a paddle ball backwards, then redirects it toward the farthest enemy, dealing magic damage to the first enemy hit. If that enemy dies, the ball ricochets to the next enemy hit and deals excess damage.",
+   "description_dedeved": "Fires a paddle ball backwards, then redirects it toward the farthest enemy, dealing magic damage to the first enemy hit. If that enemy dies, the ball ricochets to the next enemy hit and deals excess damage.",
+   "icon": "",
+   "variables": []
+  },
+  "face": "https://ap.tft.tools/img/s99/face/DA_19_Zoe.jpg"
+ }
+]

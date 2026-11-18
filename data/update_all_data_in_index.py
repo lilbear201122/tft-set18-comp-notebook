@@ -8,6 +8,7 @@ files = {
     "const CHAMPIONS = ": "champions.final.json",
     "const ITEMS = ": "items.final.json",
     "const AUGMENTS = ": "augments.final.json",
+    "const TRAITS = ": "traits.final.json",
 }
 
 with open(INDEX_PATH, "r", encoding="utf-8") as f:

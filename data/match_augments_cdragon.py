@@ -2,7 +2,10 @@ import json
 import os
 import re
 
+from season import current_set
+
 BASE = os.path.dirname(os.path.abspath(__file__))
+SET = current_set()
 
 
 def norm(s):
@@ -38,12 +41,12 @@ for a in my_augments:
         candidates = by_name.get(key2, [])
     if candidates:
         # prefer a candidate whose own icon isn't a "missing texture" stub,
-        # and among those prefer one whose apiName mentions 18
+        # and among those prefer one whose apiName mentions this set number
         def is_missing(c):
             return "missing" in (c.get("icon") or "").lower()
         good = [c for c in candidates if not is_missing(c)]
         pool = good if good else candidates
-        cand = next((c for c in pool if "18" in (c.get("apiName") or "")), pool[0])
+        cand = next((c for c in pool if SET in (c.get("apiName") or "")), pool[0])
         icon = cand.get("icon") or ""
         url = "https://raw.communitydragon.org/latest/game/" + icon.lower().replace(".tex", ".png").replace(".dds", ".png")
         matched.append({"name": a["name"], "rarity": a["rarity"], "url": url, "apiName": cand.get("apiName"), "stub": is_missing(cand)})

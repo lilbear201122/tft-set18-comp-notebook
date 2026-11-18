@@ -3,7 +3,7 @@
    筆記本版本跟資料庫規則版本一對一（version.rulesVersion，例如 "18.4"）：規則那邊新增一版，載入時這裡會自動跟著新增
    （versionsSync）；這裡按「＋ 新版本」也會同時在規則那邊新增。名稱 = 規則版本號 + 自己補的描述（version.note）。
    沒連上伺服器時不連動，版本照舊獨立運作。 */
-const RULES_SET=18;
+const RULES_SET=19;
 const natKey=v=>(v||'').split(/(\d+)/).map(x=>/^\d+$/.test(x)?+x:x);
 function natCmp(a,b){
   const x=natKey(a), y=natKey(b);

@@ -33,6 +33,9 @@ traits = json.load(open(os.path.join(BASE, "traits.final.json"), encoding="utf-8
 
 for t in traits:
     src = os.path.join(ROOT, t["file"])
+    if not os.path.exists(src):   # 沒有圖示的羈絆（例如網站還沒放圖）跳過，頁面會用文字色塊
+        print("沒有圖示，跳過：", t["file"])
+        continue
     base_no_ext = os.path.splitext(t["file"])[0]  # e.g. assets/traits/ravager
     variants = {}
     for color_key, color_hex in COLORS.items():
