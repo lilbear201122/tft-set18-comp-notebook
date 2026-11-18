@@ -1,0 +1,660 @@
+[
+ {
+  "key": "19_elise",
+  "name": "Elise",
+  "ability": "Cocoon",
+  "desc": "",
+  "unlock": ""
+ },
+ {
+  "key": "19_gnar",
+  "name": "Gnar",
+  "ability": "Hard Rock",
+  "desc": "Passive: Every 3rd attack is replaced with a rock that deals 120/180/270 AD physical damage and grants Gnar 9% AP Attack Speed.",
+  "unlock": ""
+ },
+ {
+  "key": "19_katarina",
+  "name": "Katarina",
+  "ability": "Blade Sonata",
+  "desc": "Twirl, slashing adjacent enemies for 120/180/285 AP magic damage. Then, eviscerate the current target, dealing 240/360/575 AP magic damage to them. Enemies hit are Captivated for 5 seconds.\nCaptivated enemies grant bonuses to Classical champions.",
+  "unlock": ""
+ },
+ {
+  "key": "19_kayn",
+  "name": "Kayn",
+  "ability": "Shadow of the Night",
+  "desc": "Dash and swipe, dealing 130/200/315 AD/AP physical damage to enemies in a 2 hex line.\nHeartsteel Upgrade: At 70% Health, turn into the Shadow Assassin, briefly becoming untargetable and dealing 35% bonus magic damage for the rest of combat.",
+  "unlock": ""
+ },
+ {
+  "key": "19_kennen",
+  "name": "Kennen",
+  "ability": "Electric Shock",
+  "desc": "Passive: Reduce all incoming damage by 12/15/19 AP. Every second, zap adjacent enemies, dealing 12/18/30 AP magic damage.",
+  "unlock": ""
+ },
+ {
+  "key": "19_lillia",
+  "name": "Lillia",
+  "ability": "We Love You K/DA",
+  "desc": "Heal 280/350/550 AP Health and strike the target, dealing 120/180/270 AP magic damage to enemies in a 1 Hex circle and 10% Weakening them for 5 seconds.\nWeaken: Reduce Damage Dealt",
+  "unlock": ""
+ },
+ {
+  "key": "19_neeko",
+  "name": "Neeko",
+  "ability": "K/DA Fan Club",
+  "desc": "Convene the K/DA fan club, throwing 3 confetti streams at target that each deal 75/115/175 AP magic damage. If they kill, permanently gain 1% Ability Power.\nCurrent Bonus: Ability Power",
+  "unlock": ""
+ },
+ {
+  "key": "19_olaf",
+  "name": "Olaf",
+  "ability": "Ragnarok 'n' Roll",
+  "desc": "Passive: On attack, heal 18/28/46 HP/AP.\nOn death, instead heal to full and gain 100% Attack Speed, but continuously lose 22% max Health each second.",
+  "unlock": ""
+ },
+ {
+  "key": "19_sett",
+  "name": "Sett",
+  "ability": "Live My Life",
+  "desc": "Passive: Gain 30% more max Health from all sources.\nActive: Heal 228/260/311 AP/HP. Strike the target twice, dealing 49/88/159 HP physical damage on each hit.\nHeartsteel Upgrade: Every 4 seconds, heal 4% max Health, increased by up to 100% based on missing Health.",
+  "unlock": ""
+ },
+ {
+  "key": "19_taric",
+  "name": "Taric",
+  "ability": "Good Reverberations",
+  "desc": "Grant 275/350/500 AP Shield to Taric and a nearby damaged ally for 4 seconds.",
+  "unlock": ""
+ },
+ {
+  "key": "19_varus",
+  "name": "Varus",
+  "ability": "One Thousand Arrows",
+  "desc": "Fire a hail of arrows, dealing 260/390/590 AD/AP physical damage to the target and 130/195/295 AD/AP damage to adjacent enemies. 20% Slow them for 4 seconds.\nSlow: Reduce Attack Speed",
+  "unlock": ""
+ },
+ {
+  "key": "19_yunara",
+  "name": "Yunara",
+  "ability": "Cultivation of Teen Spirit",
+  "desc": "For the rest of combat, attacks fire an additional orb that deals 16/25/37 AD/AP physical damage.",
+  "unlock": ""
+ },
+ {
+  "key": "19_ziggs",
+  "name": "Ziggs",
+  "ability": "GlitterBOM3S",
+  "desc": "Passive: Attacks deal 40/60/90 AP bonus magic damage.\nActive: Throw a bomb at the target that deals 180/270/405 AP magic damage to them and 80/120/180 AP magic damage to adjacent enemies.",
+  "unlock": ""
+ },
+ {
+  "key": "19_zoe",
+  "name": "Zoe",
+  "ability": "Paddle Ball",
+  "desc": "Fire a paddle ball backwards and redirect it towards the farthest enemy, dealing 450/675/1000 AP magic damage to the first enemy hit. If they die, the ball ricochets, dealing excess damage to the next enemy hit.",
+  "unlock": ""
+ },
+ {
+  "key": "19_kobuko",
+  "name": "Kobuko",
+  "ability": "Pump It Up!",
+  "desc": "Passive: Your strongest Kobuko gains bonus Health equal to 100% of your Hyperpop Hype.\nActive: Amp Up for 8 seconds, healing 57/73/108 HP/AP each second.",
+  "unlock": "Place on board: 2-star Ziggs with 1 item"
+ },
+ {
+  "key": "19_annie",
+  "name": "Annie",
+  "ability": "We DID Start the Fire",
+  "desc": "Gain 350/425/600 AP Shield for 4 seconds. Unleash a cone of fire, dealing 80/120/180 AP magic damage to enemies. 1% Burn and Wound them for 4 seconds.",
+  "unlock": ""
+ },
+ {
+  "key": "19_camille",
+  "name": "Camille",
+  "ability": "Hookshot Through the Heart",
+  "desc": "Passive: When the target dies, hookshot to the next one and deal 90/135/210 AD physical damage to them.\nActive: Do a sweeping kick, dealing 260/390/600 AD/AP physical damage in a cone.",
+  "unlock": ""
+ },
+ {
+  "key": "19_ezreal",
+  "name": "Ezreal",
+  "ability": "Bite the Bullet",
+  "desc": "Fire a missile that marks the target, then fire a second blast that detonates it. The explosion deals 220/330/500 AD/AP physical damage to the target and 73/109/165 AD/AP physical damage to enemies within 1 hex.\nHeartsteel Upgrade: Detonation deals 25% more damage. Every 3rd cast hits enemies in a 2 hex radius instead.",
+  "unlock": ""
+ },
+ {
+  "key": "19_gragas",
+  "name": "Gragas",
+  "ability": "Fan Clubbing",
+  "desc": "Become boisterous for 5 seconds, restoring 75/95/130 HP/AP Health per second and dealing 117/183/285 HP/AP bonus magic damage on attack.\nFor every 3-star K/DA ally, increase both effects by 15%.",
+  "unlock": ""
+ },
+ {
+  "key": "19_illaoi",
+  "name": "Illaoi",
+  "ability": "Smash-Hit Royalties",
+  "desc": "Active: Heal 275/325/475 AP and deal 120/180/270 AP magic damage in a 2 hex line.\nQuest: On cast during player combat, Illaoi gains 2 Fame + 1 more for every 10g you have, up to 70g. At 200 Fame, Illaoi goes Platinum, gaining 15% Durability and dropping 1 gold on cast instead.\nIllaoi has gone Platinum!",
+  "unlock": ""
+ },
+ {
+  "key": "19_jax",
+  "name": "Jax",
+  "ability": "Instant Crush",
+  "desc": "Bash the current target, dealing 200/300/480 AP magic damage and healing for 20% of damage dealt. Gain 15% Attack Speed for the rest of combat.\nEDM Upgrade: Fire beams at the 2 nearest enemies that deal 50/75/115 AP50/75/115 AP magic damage, reduced by 40% for each enemy they pass through.",
+  "unlock": ""
+ },
+ {
+  "key": "19_karthus",
+  "name": "Karthus",
+  "ability": "Requiem",
+  "desc": "After a brief delay, deal 440/660/930 AP magic damage to the current target. If they die, recast this ability at 70% effectiveness.",
+  "unlock": ""
+ },
+ {
+  "key": "19_lucian",
+  "name": "Lucian",
+  "ability": "Relentless Pursuit",
+  "desc": "Dash to a nearby hex, then fire 2 shots at target that each deal 88/132/198 AD/AP physical damage.",
+  "unlock": ""
+ },
+ {
+  "key": "19_lux",
+  "name": "Lux",
+  "ability": "Lux Lux Beam!",
+  "desc": "Toss a prism into the air, then blast it with a beam of light. The beam splits, dealing 330/500/800 AP magic damage to the target, and 170/255/425 AP to another nearby enemy. For each one that dies, gain 8 Mana.",
+  "unlock": ""
+ },
+ {
+  "key": "19_nasus",
+  "name": "Nasus",
+  "ability": "Patron of the Arts",
+  "desc": "Create a magnificent 2 hex field that lasts 5 seconds. While active, heal 100/150/250 AP each second and allies within the field heal 25/35/60 AP. Enemies take 30/45/70 AP magic damage and are Captivated if they have less max Health than Nasus.\nCaptivated enemies grant bonuses to Classical champions.",
+  "unlock": ""
+ },
+ {
+  "key": "19_qiyana",
+  "name": "Qiyana",
+  "ability": "Shuffled Playlist",
+  "desc": "Passive: Qiyana's ring changes color periodically, giving her Ability bonus effects.\nActive: Dash to strike enemies in a line, dealing 225/335/510 AD/AP physical damage to the target and 112/168/255 AD/AP to other enemies hit.\nRed: Deal 20% bonus damage.\nGreen: Heal for 20% of damage dealt.\nBlue: Refund 10 Mana.\nGold: Gain 1 gold and randomly use another effect.",
+  "unlock": ""
+ },
+ {
+  "key": "19_renataglasc",
+  "name": "Renata Glasc",
+  "ability": "Hostile Measures",
+  "desc": "Fire a musical bar at the target, applying 2 stacks of Toxin. Toxin stacks deal 160/240/580 AP magic damage over 15 seconds. Additionally, apply 1 stack of Toxin to 2 nearby enemies, prioritizing unpoisoned enemies.\nEnemies are Captivated for 3 seconds upon Toxin application, increased to 6 seconds if their star level is less than or equal to Renata's.\nCaptivated enemies grant bonuses to Classical champions.",
+  "unlock": ""
+ },
+ {
+  "key": "19_renekton",
+  "name": "Renekton",
+  "ability": "Crocodile Rock",
+  "desc": "Grow larger, gaining 180/230/325 AP max Health for the rest of combat. Then spin, dealing 176/282/486 HP/AD physical damage to adjacent enemies.",
+  "unlock": ""
+ },
+ {
+  "key": "19_ashe",
+  "name": "Ashe",
+  "ability": "Feelin' Shot Shot Shot",
+  "desc": "The next 6 attacks have 50% AP Attack Speed and are replaced with flurries of 3 arrows. Each arrow deals 33/50/75 AD physical damage.",
+  "unlock": "Place on board: A Beach Pop Champion with 2 items."
+ },
+ {
+  "key": "19_lulu",
+  "name": "Lulu",
+  "ability": "Hype Girl",
+  "desc": "Whimsy!: Grant an ally 80%/90%/100% AP decaying Attack Speed and 20/30/45 AP magic damage on hit for 5 seconds.\nWild Growth: Increase an ally's Health by 175/260/395 AP for 5 seconds. While active, adjacent enemies take 20/30/45 AP magic damage each second.",
+  "unlock": "Place on board: Have your Hyperpop Champions cast 10 times with the trait active."
+ },
+ {
+  "key": "19_samira",
+  "name": "Samira",
+  "ability": "Bullets N' Roses",
+  "desc": "Passive: When Samira critically strikes an enemy, they become Captivated for 3 seconds.\nActive: Fire 10 bullets at the current target, each dealing 39/59/89 AD/AP damage.\nCaptivated enemies grant bonuses to Classical champions.",
+  "unlock": "Place on board: 2 items on a Classical, Renegade, or Trickshot Champion."
+ },
+ {
+  "key": "19_seraphine",
+  "name": "Seraphine",
+  "ability": "Livestream of Note",
+  "desc": "Indie: Release a stream of notes at the target while posing for the fans, dealing 600/900/1350 AP magic damage over 2.5 seconds.\nRising Star: Release bonus notes at nearby enemies.\nSuperstar: Toss high notes at every enemy.",
+  "unlock": "Reroll 4 times before Stage 2 Carousel."
+ },
+ {
+  "key": "19_tristana",
+  "name": "Tristana",
+  "ability": "Head Banger",
+  "desc": "Throw bombs at 3 nearby enemies and detonate them, each dealing 140/210/315 AD/AP physical damage. The final blast deals 280/420/630 AD/AP damage instead.",
+  "unlock": "Place on board: Get 5 kills with Hyperpop Active"
+ },
+ {
+  "key": "19_amumu",
+  "name": "Amumu",
+  "ability": "So Sad and Lorn",
+  "desc": "Heal 475/625/750 AP. Toss bandages at the 4 nearest enemies, dealing 100/150/240 AP magic damage and Stunning them for 1.25/1.5/1.75 seconds.",
+  "unlock": ""
+ },
+ {
+  "key": "19_bard",
+  "name": "Bard",
+  "ability": "Come Chime with Me",
+  "desc": "Passive: Gain the Horn of the Traveler. While equipped, casts generate XP and attacks grant bonus Mana.\nActive: Summon a wave of meeps that deal 210/315/505 AP magic damage to enemies hit, reduced by 30% for each one it passes through.",
+  "unlock": ""
+ },
+ {
+  "key": "19_braum",
+  "name": "Braum",
+  "ability": "Percussive Slam",
+  "desc": "Gain 385/523/731 AP/HP Shield for 4 seconds. Then slam the ground, dealing 120/180/300 AP magic damage to adjacent enemies and Stunning them for 1.5 seconds.",
+  "unlock": ""
+ },
+ {
+  "key": "19_briar",
+  "name": "Briar",
+  "ability": "Snack Attack",
+  "desc": "Heal 100/150/200 AP and kick a snack at the furthest enemy within 3 hexes. Dash toward it, dealing 100/150/240 AD physical damage in a 1 hex area.\nThen chow down, gaining 200% Attack Speed for the next 3 attacks and replacing them with slashes that deal 100/150/240 AD physical damage.",
+  "unlock": ""
+ },
+ {
+  "key": "19_draven",
+  "name": "Draven",
+  "ability": "You Spin Me Round (Like An Axe)",
+  "desc": "Throw a massive spinning record at the target, dealing 140/210/340 AD physical damage. The record leaves behind a vortex that lasts 3 seconds and deals 115/175/285 AD/AP physical damage per second split amongst enemies within 1 hex.",
+  "unlock": ""
+ },
+ {
+  "key": "19_ekko",
+  "name": "Ekko",
+  "ability": "Turn Back Time",
+  "desc": "Passive: Rewind 30% of damage taken over 4 seconds.\nActive: Instantly heal all damage being rewinded + 150/180/250 AP Health. Then whack the current target for 230/345/675 AP magic damage.",
+  "unlock": ""
+ },
+ {
+  "key": "19_galio",
+  "name": "Galio",
+  "ability": "Blow Up a Storm",
+  "desc": "Gain 435/598/856 HP/AP Shield for 4 seconds. Stun for 1 second and deal 120/180/300 AP magic damage to the enemy that's dealt the most damage this combat.",
+  "unlock": ""
+ },
+ {
+  "key": "19_ksante",
+  "name": "K'Sante",
+  "ability": "In Your House!",
+  "desc": "Gain 550/650/800 AP Shield for 4 seconds. Charge and push the target, Stunning them and other enemies hit for 1.25 seconds. Then slam them, dealing 150/225/360 AD physical damage. After charging, Taunt nearby enemies.\nHeartsteel Upgrade: Gain 2525 Armor and Magic Resist and deal 50/75/120 Armor/MR50/75/120 Armor/MR bonus physical damage on attack.",
+  "unlock": ""
+ },
+ {
+  "key": "19_kaisa",
+  "name": "Kai'Sa",
+  "ability": "Make it Rain",
+  "desc": "Passive: Every 3 attacks, fire 3 missiles that deal 42/63/100 AD/AP physical damage.\nActive: Gain 15% Attack Speed for the rest of combat.",
+  "unlock": ""
+ },
+ {
+  "key": "19_malzahar",
+  "name": "Malzahar",
+  "ability": "Forbidden Cacophony",
+  "desc": "Fire a beam at the target for 2 seconds, dealing 380/570/960 AP magic damage. The energy rhythmically explodes 4 times, 30% Shredding enemies in a 1 hex area for 4 seconds, and dealing 40/60/110 AP magic damage each time.\nShred: Reduce Magic Resist",
+  "unlock": ""
+ },
+ {
+  "key": "19_senna",
+  "name": "Senna",
+  "ability": "Reverberation Devastation",
+  "desc": "Blast the target, dealing 165/245/400 AD/AP physical damage and marking them. If they are marked, detonate it instead, dealing 248/368/600 AD/AP damage.\nOn detonation or killing a marked enemy, gain 8% Damage Amp until the end of combat.",
+  "unlock": ""
+ },
+ {
+  "key": "19_swain",
+  "name": "Swain",
+  "ability": "A Cruel Devil's Thesis",
+  "desc": "Enter Demon Form, gaining 220/275/400 AP max Health and dealing 20/30/48 AP magic damage to adjacent enemies every second. Subsequent casts heal 275/350/475 AP and increase damage by 5/8/12 AP.",
+  "unlock": ""
+ },
+ {
+  "key": "19_syndra",
+  "name": "Syndra",
+  "ability": "Serve's Up",
+  "desc": "Spike a volleyball at target, dealing 300/450/720 AP magic damage. It bounces to an enemy behind them with the least items, dealing 110/165/265 AP magic damage.",
+  "unlock": ""
+ },
+ {
+  "key": "19_viego",
+  "name": "Viego",
+  "ability": "Singled Out",
+  "desc": "Summon 10 swords around the target. After a brief delay, impale them, dealing 39/59/93 AD/AP physical damage per sword.\nEvery 8 takedowns, gain a permanent sword.",
+  "unlock": ""
+ },
+ {
+  "key": "19_evelynn",
+  "name": "Evelynn",
+  "ability": "Villainous",
+  "desc": "Passive: At combat start, teleport behind the current target, then become enshrouded for 15 seconds. While enshrouded, become untargetable to attacks and gain 50% Durability if at least 3 other allies are alive.\nActive: Deal 280/420/700 AP magic damage to the current target and 120/180/300 AP magic damage to other enemies in a semi-circle. Ignore 40% of enemy Magic Resist.",
+  "unlock": "Place on board: 3 unique K/DA or Renegade Champions."
+ },
+ {
+  "key": "19_tibbers",
+  "name": "Tibbers",
+  "ability": "Girl's Best Friend",
+  "desc": "Passive: At 30% Health or when your strongest Annie dies, become enraged, gaining 300/500/800 max Health, 100% Attack Damage, and 200% Attack Speed that decays over 6 seconds.\nActive: Gain 500/600/750 AP Shield for 4 seconds. If enraged, refresh the decaying Attack Speed.",
+  "unlock": "Place on board: 2-star Annie with 1 item"
+ },
+ {
+  "key": "19_ahri",
+  "name": "Ahri",
+  "ability": "Burn it Down",
+  "desc": "Passive: Start combat with 6 fox-fires and gain 2/2/4 after casting, up to 14. Then enter a flow state, moving faster and empowering subsequent casts.\nActive: Launch all fox-fires at the target, each dealing 28/42/400 AP magic damage. If in the flow, instead launch a heart at the target that deals 235/350/2000 AP magic damage and split the fox-fires among all enemies within 2 hexes of them.",
+  "unlock": ""
+ },
+ {
+  "key": "19_aurora",
+  "name": "Aurora",
+  "ability": "Between Worlds Apart",
+  "desc": "Blink away and fire a blast through the best line. The blast deals 275/415/2000 AP magic damage to the 2 highest Health enemies, and 90/135/1500 AP magic damage to the rest. Then, blink back.",
+  "unlock": ""
+ },
+ {
+  "key": "19_garen",
+  "name": "Garen",
+  "ability": "Sword of Truth",
+  "desc": "Heal 456/631/3025 HP/AP, then fire a wave towards the current target, dealing 70/105/3000 AD physical damage to enemies hit and 10/10/15% Weakening them for 4/4/6 seconds.\nWeaken: Reduce Damage Dealt",
+  "unlock": ""
+ },
+ {
+  "key": "19_graves",
+  "name": "Graves",
+  "ability": "Left Hand Free",
+  "desc": "For the next 2 attacks, gain 125% Attack Speed, dash to targets, and replace attacks with a cone of 5 bullets that deal 45/67/360 AD/AP physical damage each. On kill, empower an additional attack.",
+  "unlock": ""
+ },
+ {
+  "key": "19_jhin",
+  "name": "Jhin",
+  "ability": "String Quartet",
+  "desc": "Passive: Convert 1% bonus Attack Speed into 0.8% Attack Damage.\nAttacks summon violins that attack in unison, dealing 25/38/124 AD physical damage and Captivating the target for 4 seconds. Every 4th attack is empowered, dealing 94/141/848 AD/AP physical damage and resetting the violins.\nOn the 4th sequence onwards, all violins remain out, Jhin gains infinite range, and attacks pierce, dealing 60% reduced damage for each target hit.",
+  "unlock": ""
+ },
+ {
+  "key": "19_leona",
+  "name": "Leona",
+  "ability": "Coordinated Light Show",
+  "desc": "Gain 600/750/2000 AP Shield for 4 seconds. Call down 7/7/25 beams of light on nearby enemies, each dealing 50/75/2000 AP magic damage and reducing their target's Magic Resist by 4.",
+  "unlock": ""
+ },
+ {
+  "key": "19_locke",
+  "name": "Locke",
+  "ability": "Pursue Sin (The Soul Nail Song)",
+  "desc": "Passive: Attacks deal 45/68/500 AP bonus magic damage. All damage Locke deals to enemies is increased by 10% for each mark he has applied to them.\nActive: Hurl 3 Soul Nails at the furthest enemy within 4 hexes, each dealing 15/22/400 AP magic damage and marking all enemies hit. Then, teleport to the enemy and deal 150/225/2000 AP magic damage.",
+  "unlock": ""
+ },
+ {
+  "key": "19_mel",
+  "name": "Mel",
+  "ability": "Chain of Blues",
+  "desc": "Fire 30/30/60 missiles split between the 3 closest enemies that each deal 18/28/200 AP magic damage and apply a stack of Blues. For every 3 stacks of Blues, enemies take 5% more damage from this Ability.",
+  "unlock": ""
+ },
+ {
+  "key": "19_shyvana",
+  "name": "Shyvana",
+  "ability": "Dragon Force",
+  "desc": "Passive: At 70%/70%/95% Health, transform into Dragon Form. While transformed, gain 300/500/3000 max Health, 150%/150%/250% Attack Speed, and every 3rd attacks deals 150/225/3000 AP bonus magic damage in a 1 hex area.\nActive: Gain 450/580/1424 HP/AP Shield for 4 seconds.",
+  "unlock": ""
+ },
+ {
+  "key": "19_xayah",
+  "name": "Xayah",
+  "ability": "Feathers Flying Like Leaves on the Wind",
+  "desc": "Summon 30/30/60 feathers that strike the target, each dealing 23/35/166 AD/AP physical damage and reducing Armor by 1.",
+  "unlock": ""
+ },
+ {
+  "key": "19_yone",
+  "name": "Yone",
+  "ability": "Two Sides",
+  "desc": "Passive: This ability scales Attack Damage or Ability Power, whichever is higher. Attacks deal 55/82/123 AD physical damage.\nActive: Rapidly strike the target and up to 2 nearby enemies 10/10/30 times, each dealing 35/55/400 AD physical damage. After the assault, unleash a massive slash that deals 175/265/1500 AD physical damage to target.\nHeartsteel Upgrade: Casts strike 2 more times and ignore 25%25% of Armor.",
+  "unlock": ""
+ },
+ {
+  "key": "19_yorick",
+  "name": "Yorick",
+  "ability": "Danse Macabre",
+  "desc": "Play an epic solo, restoring 544/712/2417 HP/AP Health and creating a 2 Hex zone that deals 25/40/1250 AP magic damage each second to enemies. The final note deals 100/150/2400 AP damage to enemies within and 20% Slows them for 4 seconds.\nSlow: Reduce Attack Speed",
+  "unlock": ""
+ },
+ {
+  "key": "19_yuumi",
+  "name": "Yuumi",
+  "ability": "Girl, Put Your Records On (Your Head)",
+  "desc": "Throw a spinning disc that deals 175/265/1400 AP magic damage and stacks on the target's head, reducing their Magic Resist by 1 every second.\nWhen they have 5 discs, the stack topples over, dealing 40% of the stacked discs' total damage to the target and another 40% split among 4 nearby enemies.\nIf an enemy dies with a disc, it passes to another enemy.",
+  "unlock": ""
+ },
+ {
+  "key": "19_alistar",
+  "name": "Alistar",
+  "ability": "Blue Cow Crying in the Rain",
+  "desc": "Heal 265/300/2000 AP, increased by up to 100% based on missing Health. Then slam the target, knocking up enemies within 3 hexes of them for 1.5/1.75/8 seconds and dealing 100/150/2500 AP magic damage to all enemies hit.",
+  "unlock": "Lv7+ + Place on board: A Chain Vest equipped to a Caster or Marksman."
+ },
+ {
+  "key": "19_alune",
+  "name": "Alune",
+  "ability": "Spotlight",
+  "desc": "Call down a spotlight on the target, dealing 315/475/2250 AP magic damage. All enemies within 2 hexes of them split 340/510/2500 AP magic damage. If the target dies, split excess damage between the 2 nearest enemies.\nHeartsteel Upgrade: Fire 5 blasts at target that deal 30/45/72 AP30/45/72 AP magic damage.",
+  "unlock": "Lv7+ + Place on board: 4 unique Heartsteel or Prodigy Champions."
+ },
+ {
+  "key": "19_jinx",
+  "name": "Jinx",
+  "ability": "Boom Boom POW POW",
+  "desc": "Rapidly fire AS missiles at nearby enemies, each dealing 49/74/330 AD/AP physical damage.",
+  "unlock": "Lv7+ + Place on board: 3 items on an Ionic Spark or Hitmaker Champion."
+ },
+ {
+  "key": "19_kayle",
+  "name": "Kayle",
+  "ability": "Stairway to Hell",
+  "desc": "Passive: Attacks deal 40/60/500 AP bonus magic damage.\nActive: For 4 seconds, gain 80% Attack Speed, infinite range, and summon a sword with each attack. Afterwards, rain swords on the target, dealing 180/270/2000 AP to all enemies within 2 hexes, plus 37/55/400 AP magic damage to the target for each sword.",
+  "unlock": "Lv7+ + Place on board: 4 unique Pentakill or Swiftstriker Champions."
+ },
+ {
+  "key": "19_thresh",
+  "name": "Thresh",
+  "ability": "Dark Passage (Reprise)",
+  "desc": "Passive: Every 6 seconds, Captivate the farthest enemy who is not already Captivated for 12 seconds.\nActive: Heal 350/450/2000 AP. Then drain 80/100/1200 AP max Health from up to 3 nearby enemies over 3 seconds. While draining, gain 15% Durability.\nCaptivated enemies grant bonuses to Classical champions.",
+  "unlock": "Place on board: Have enemies spend 300 seconds Captivated by Classical."
+ },
+ {
+  "key": "19_vayne",
+  "name": "Vayne",
+  "ability": "Darkest Hour",
+  "desc": "Passive: On cast or when hit, tumble and gain 50% AP Durability for 2 seconds. (4 second cooldown)\nActive: Gain demonic power, enhancing the next 3 attacks to deal 175/265/2000 AD + 2%/3%/20% of the target's max Health as physical damage.",
+  "unlock": "Lv7+ + Place on board: Field Rock for 3 combats."
+ },
+ {
+  "key": "19_wukong",
+  "name": "Wukong",
+  "ability": "The Tricks of the Many Mythical Tricksters",
+  "desc": "Heal 508/694/2430 HP/AP and send out 6 clones in a 2 Hex circle that quickly return. Clones steal 5 Armor and Magic Resist from enemies they pass through and deal 30/45/3000 AD physical damage. When they return, Wukong gains the stolen defenses.",
+  "unlock": "Place on board: Allies deal 25000 damage while fielding Xayah."
+ },
+ {
+  "key": "19_yasuo",
+  "name": "Yasuo",
+  "ability": "Last Breath",
+  "desc": "Dash and thrust forward, dealing 165/250/1400 AD physical damage to enemies in a line.\nEvery 3rd cast, knock up the target and deal 400/600/2500 AD physical damage. Then slam them down, dealing 210/315/1700 AD/AP physical damage to enemies within 1/1/2 Hex.",
+  "unlock": "Lv7+ + Place on board: 7 unique star levels of True Damage or Slayer Champions."
+ },
+ {
+  "key": "19_zac",
+  "name": "Zac",
+  "ability": "Cannonball!",
+  "desc": "Charge up for 2/2/1 seconds, gaining 15%/15%/50% Durability and healing for 631/806/3125 AP/HP. Then leap and crash on the target, dealing 250/375/3500 AP magic damage to adjacent enemies and briefly knocking them up.",
+  "unlock": "Lv7+ + Place on board: 5 unique Beach Pop or Juggernaut Champions."
+ },
+ {
+  "key": "19_drmundo",
+  "name": "Dr. Mundo",
+  "ability": "Big Business",
+  "desc": "Passive: While Dr. Mundo has 3000 max Health or more, he becomes Pumped Up, gaining 20%/20%/300% max Health and causing attacks to deal an additional 89/145/10212 HP magic damage.\nActive: Restore 480/634/12212 HP Health over 5/5/3.5 seconds and deal 25/39/418 HP/AP magic damage each second to all enemies within 2/2/5 hexes.",
+  "unlock": ""
+ },
+ {
+  "key": "19_missfortune",
+  "name": "Miss Fortune",
+  "ability": "Pinball Wizard",
+  "desc": "Fire a pinball towards the target, dealing 145/225/2245 AD/AP physical damage. After hitting an enemy, it continues bouncing until damaging enemies 12 times, reducing its damage by 30% each hit. (Minimum damage: 20%)",
+  "unlock": ""
+ },
+ {
+  "key": "19_nidalee",
+  "name": "Nidalee",
+  "ability": "Pounce Party/Dance of Life",
+  "desc": "",
+  "unlock": ""
+ },
+ {
+  "key": "19_nunu",
+  "name": "Nunu & Willump",
+  "ability": "It's the Time to Disco!",
+  "desc": "Passive: Gain 10/10/40 Mana Regen. Slowly roll around a Disco Ball, dealing 120/180/1500 AP magic damage to all enemies it passes through.\nActive: For the rest of combat, move faster and increase the size and damage of the Disco Ball by 30%/30%/200%.",
+  "unlock": ""
+ },
+ {
+  "key": "19_rell",
+  "name": "Rell",
+  "ability": "Rhythm Blaster / Metal Pony Club",
+  "desc": "Rhythm Blaster: For 4 seconds, gain 600/725/2000 AP Shield and summon 3 speakers. Each second, they blast a wave of sound, dealing 104/156/1950 Armor/MR magic damage to enemies hit.\nMetal Pony Club: Slam into a crowd of enemies, dealing 125/187/39000 Armor/MR magic damage to the center enemy and 156/234/39000 Armor/MR damage split among enemies within 2 hexes.\nCasts Rhythm Blaster while unmounted and Metal Pony Club while mounted.",
+  "unlock": ""
+ },
+ {
+  "key": "19_twistedfate",
+  "name": "Twisted Fate",
+  "ability": "Wildcard Cortado",
+  "desc": "Passive: At Combat Start, draw a card for each champion in the shop. If your shop has refreshed this round, gain loot based on the cards drawn!\n1 or 2 of a Kind: 1/1/100 Gold\n3 of a Kind: Random champion\n4 of a Kind: Item Component\n5 of a Kind: Mystery Box!\nActive: The next 5 attacks gain 100% Attack Speed and are replaced with cards that deal 100/150/2000 AP magic damage to the target and 30/45/1000 AP magic damage to 2 nearby enemies.",
+  "unlock": ""
+ },
+ {
+  "key": "19_vi",
+  "name": "Vi",
+  "ability": "Drop the Beatdown",
+  "desc": "Summon 2 giant hologram fists. Gain 300/400/500 AP Shield for 2 seconds and grant 125/165/215 AP Shield to 2/2/10 nearby allies. Slam the target 5/5/40 times, each dealing 130/200/1000 AD physical damage to them and 35/55/400 AD damage to all other enemies within 2 hexes.\nEDM Upgrade: Slam one more time and heal 15% of damage dealt by this ability.",
+  "unlock": ""
+ },
+ {
+  "key": "19_zeri",
+  "name": "Zeri",
+  "ability": "Lasers After Midnight",
+  "desc": "Quickly dash around the arena, aiming 6 lasers at the current target. Lasers fire in rapid succession, each dealing 165/250/1500 AD/AP physical damage to enemies hit and ignoring 40% of their Armor.",
+  "unlock": ""
+ },
+ {
+  "key": "19_akalikda",
+  "name": "Akali (K/DA)",
+  "ability": "Sk8er Gurl",
+  "desc": "Skateboard through the longest line of unpainted enemies, dealing 80/120/5999 AD/AP physical damage to enemies hit and spray-painting them and any hexes along the path. Enemies covered in paint or standing in painted hexes are 10% Vulnerable.\nAfter every 3rd cast, ignite the paint, dealing 260/390/19497 AD/AP physical damage to all enemies who are painted or are standing in a painted hex.\nVulnerable: Increase Damage Taken",
+  "unlock": "Place on board: 12 unique star levels of K/DA without True Damage Akali unlocked."
+ },
+ {
+  "key": "19_akali_truedamage",
+  "name": "Akali (True Damage)",
+  "ability": "Killin' like Domino",
+  "desc": "B-Side Passive: After every 4 takedowns, gain 1/1/10 Player Health. (/4)\nActive: Rapidly slash through the current target, dealing 550/825/9999 AP magic damage, increased by 50% against Tanks. While casting, gain 25% Durability and become untargetable by attacks.\nAfterwards, blink over the target and throw a bomb that deals 620/930/9999 AP magic damage split amongst all enemies within 2/2/8 hexes.",
+  "unlock": "Earn 375 True Damage Bling without K/DA Akali unlocked."
+ },
+ {
+  "key": "19_aphelios",
+  "name": "Aphelios",
+  "ability": "BANG BANG BANGERS",
+  "desc": "Passive: Gain a Chakram every 4 attacks, up to 15. Attacks deal 7/10/200 AD bonus physical damage for every Chakram equipped. After collecting 15, gain 30%/30%/500% Attack Damage and infinite range.\nActive: Fire bolts at the 3 nearest enemies that deal 340/510/3300 AD/AP physical damage, then split into 16 bolts that deal 51/76/3300 AD/AP physical damage to enemies they pass through. Gain 75% Attack Speed for 4 seconds.\nHeartsteel Upgrade: Start combat with 5 Chakrams equipped.",
+  "unlock": "Place on board: 2-star Alune or Yone."
+ },
+ {
+  "key": "19_gwen",
+  "name": "Gwen",
+  "ability": "Glimmer in the Night",
+  "desc": "Passive: Attacks deal 60/90/1000 AP bonus magic damage to the target and 22/35/500 AP to other enemies in a cone. Dash to new targets.\nActive: Summon a massive pair of scissors over the battlefield. After a short delay, snip a horizontal line on the target, dealing 90/135/4000 AP magic damage to all enemies hit + 830/1300/8000 AP split between them. If 1 or fewer enemies are hit, refund 50/50/200 Mana.",
+  "unlock": "Place on board: Ionic Spark fans cheer 250 times."
+ },
+ {
+  "key": "19_janna",
+  "name": "Janna",
+  "ability": "Hymn of the Heaven's Gale",
+  "desc": "Fire celestial dragons at up to 3 nearby enemies, each dealing 155/250/9999 AP magic damage.\nAfter 4/4/1 casts, the arena is enveloped by the Heaven's Gale, dealing 1800/2700/9000 AP magic damage to every enemy over 45 seconds.",
+  "unlock": "Earn 20 interest while fielding Xayah."
+ },
+ {
+  "key": "19_leesin",
+  "name": "Lee Sin",
+  "ability": "Celestial Combo To Impress The Heavens",
+  "desc": "Unleash a devastating 2/2/99-part combo attack, starting from Dragon Slam and performing moves in sequence. Subsequent casts increase the length of the combo.\nDragon Slam: Deal 190/300/10560 AD/AP physical damage to the target. Other enemies within 2 hexes take 40% of the damage.\nTempest Spin: Deal 256/405/14256 AD/AP physical damage to the target, knocking them up for 1/1/10 second. Other enemies within 1 hex take 50% of the damage.\nCelestial Punch: Deal 475/750/26400 AD/AP physical damage to the target and mark them. If they are already marked, the punch strikes their core, dealing 400% bonus true damage.",
+  "unlock": "Deal 40 player damage while fielding Xayah."
+ },
+ {
+  "key": "19_mordekaiser",
+  "name": "Mordekaiser",
+  "ability": "Hand of Doom",
+  "desc": "Briefly gain 40% Durability. Summon a claw that deals 100/150/800 AP magic damage in a massive line. The 4 closest enemies take 25% more damage and are pulled towards Mordekaiser.\nFor the rest of combat, gain 20% Omnivamp, +1 Attack Range, and replace attacks with a slam that deals 300/480/3000 AP magic damage to the target and 70/105/1500 AP damage to other enemies within 2 hexes.",
+  "unlock": "Place on board: 10 unique star levels of Pentakill"
+ },
+ {
+  "key": "19_pyke",
+  "name": "Pyke",
+  "ability": "Execute Gon' Give it to Ya",
+  "desc": "Passive: Whenever an enemy drops below 10%/10%/93% AP max Health, instantly cast on them, then dash back to the current target.\nActive: Deal 300/470/4000 AD physical damage to the target and 130/215/800 AD to all other enemies in an X shape. Execute any enemies below 10%/10%/93% AP Health.",
+  "unlock": "Lv7+ + Place on board: Have 85 or more Gold at the end of combat."
+ },
+ {
+  "key": "19_taliyah",
+  "name": "Taliyah",
+  "ability": "Crowd Surfing",
+  "desc": "Throw 3 rocks at the target, each dealing 185/280/2000 AP magic damage.\nEvery 3/3/1rd cast, quickly reposition and surf in a line instead. Enemies hit take 160/240/2000 AP + 2%/3%/50% AP max Health magic damage and are briefly knocked up.",
+  "unlock": "Place on board: A Champion of each cost starts in a Beach Pop hex."
+ },
+ {
+  "key": "19_teemo",
+  "name": "Teemo",
+  "ability": "Going Viral",
+  "desc": "Passive: Attacks apply Viral, dealing 110/165/1337 AP magic damage over 15 seconds. Infected enemies become zombies on death, seeking out unaffected enemies and exploding, dealing 70/105/800 AP damage to adjacent enemies and applying Viral.\nActive: Launch a mushroom that applies Viral to enemies in a 3 hex radius and deals 530/800/13337 AP magic damage, reduced by 20% per hex away from the center.",
+  "unlock": "Collect 900 Hyperpop Hype."
+ },
+ {
+  "key": "19_vladimir",
+  "name": "Vladimir",
+  "ability": "The Opera Phantom",
+  "desc": "Passive: Gain 30%/30%/100% Omnivamp. Debuffed enemies are Captivated.\nActive: Deal 100/150/999 AP magic damage to the 3 nearest enemies and Captivate them for 3 seconds.\nEvery 5/5/1th cast, drop a chandelier on the board. It deals 380/600/9999 AP magic damage to all enemies, reduced by 10% per hex they are away from the epicenter.\nDebuffs: Burn, Wound, Shred, Sunder, Mana Reave, Weaken, Slow, Vunerable",
+  "unlock": "Lv8+ + Place on board: Only 1 Champion in the two front rows of the battlefield."
+ },
+ {
+  "key": "19_baronnashor",
+  "name": "Baron Nashor",
+  "ability": "Assemble the Ensemble",
+  "desc": "Summon an 8-man orchestra and a Riff Herald, knocking up all enemies for 1 seconds. Deal 550/825/2475 AD physical damage and 650/1000/3000 AP magic damage split among all enemies.\nEach minion attacks 4 times, with each attack dealing 33/50/250 AD physical damage.",
+  "unlock": "Collect all 5 members of Baron's ensemble. Deal 60000 damage with your strongest Malzahar."
+ },
+ {
+  "key": "19_rakan",
+  "name": "Rakan",
+  "ability": "Fly like a Peacock",
+  "desc": "Dash to a nearby group of enemies, then fling 8/8/32 feathers split amongst enemies within 1 hex, each dealing 100/180/2400 AP magic damage.\nThe main Rakan hits enemies within 2 hexes and briefly knocks up them up.",
+  "unlock": "Win 4 combats in a row at Level 8+ Lose 3 combats in a row at Level 8+"
+ },
+ {
+  "key": "19_smeech",
+  "name": "Smeech",
+  "ability": "Upswing",
+  "desc": "Passive: Gain between 1/1/4 and 4/4/10 Beats per attack. Every 4 seconds, cast.\nActive: Gain 250/375/40000 AP Shield for 3/3/10 seconds and deal 100/150/4000 AD physical damage to all enemies within 2 hexes. Then strike the current target 4 times, each dealing 240/360/2600 AD physical damage + 12/18/350 AD per Beat.\nAfter unleashing 15 Beats, gain an emblem of a trait you don't have active and increase the number of Beats required.",
+  "unlock": "Lv9+ + Place on board: Have 8 or more non-unique traits active"
+ },
+ {
+  "key": "19_sona",
+  "name": "Sona",
+  "ability": "feat. Sona",
+  "desc": "Passive: Cannot attack, instead every 3 seconds, gain 30/30/100 Mana, deal 120/180/1000 AP magic damage to the 3/3/10 nearest enemies, and 2/2/5 allies gain 40/65/9999 AP Shield for 3/3/10 seconds. Sona is Unstoppable.\nActive: Unleash a sonic wave across the battlefield, dealing 1400/2200/9999999 AP magic damage split between all enemies and Stunning them for 2/2/30 seconds. Allies gain 250/450/99999 AP Shield split amongst allies for 5/5/10 seconds.",
+  "unlock": "Lv10+ + Collab Champions are inspired 15 times."
+ }
+]

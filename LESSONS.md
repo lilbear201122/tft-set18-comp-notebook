@@ -188,4 +188,12 @@
 - 日期：2026-11-18
 - 發生什麼：羈絆頁只有一句沒數字的總說明，各門檻效果是空的。
 - 原因：MetaTFT／tactics.tools 的說明數字是遊戲裡另一張表的代號（TFTCurveTable），沒填值；Community Dragon 新季還沒有。
-- 現在的規則：門檻數字從 tftips.app 的 SET<N> Traits 頁抓（`data/scrape_tftips_traits.py`，PBE 初步數值），用羈絆名稱對到 MetaTFT。
+- 現在的規則：門檻數字從 tftips.app 的 SET<N> Traits 頁抓（`data/scrape_tftips.py`，PBE 初步數值），用羈絆名稱對到 MetaTFT。
+
+### 英雄筆記的中文先用機器暫譯
+
+- 日期：2026-11-18
+- 發生什麼：Set 19 剛開，所有資料來源只有英文，使用者要先看中文。
+- 原因：官方繁中要等 Community Dragon 更新；翻譯是機械工作，交給免費 GPT（`~/tools/shared_gpt.py`）不花 Claude 額度。子程序在 Windows 預設用 Big5 輸出，要設 `PYTHONIOENCODING=utf-8` 才讀得回來。
+- 現在的規則：譯文對照檔用英文原文當 key（`data/zh_draft_set19.json`），原文一改就自動退回英文、列進待翻清單，不會顯示過期譯文；名稱保留英文。有官方繁中後整套換掉。
+- 補充（同日）：一批送 35 條時 GPT 常常只翻一半或截斷。現在一批 12 條，並自動檢查每條譯文（數字要對得上、沒翻的小寫英文不能比中文多），不合格的丟掉重翻。

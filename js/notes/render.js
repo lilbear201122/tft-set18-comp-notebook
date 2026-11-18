@@ -39,6 +39,10 @@ function effectHtml(t, compact) {
   return `${t.desc ? `<p class="tdesc">${esc(t.desc)}</p>` : ''}${rows ? `<div class="lvs ${compact ? 'compact' : ''}">${rows}</div>` : ''}`;
 }
 
+/* 技能說明：一行一段（被動／主動分開），數字加粗好掃讀 */
+const skillHtml = d => d.split('\n').filter(x => x.trim()).map(line =>
+  `<p>${esc(line).replace(/^(被動|主動|Passive|Active)[：:]/, '<span class="tag">$1</span>').replace(/\d[\d.,]*%?(?:\/\d[\d.,]*%?)*/g, '<b>$&</b>')}</p>`).join('');
+
 /* ---------- 基礎數值 ---------- */
 // 使用者 2026-11-18：生命、雙防（護甲／魔抗合一格）、攻速、攻擊距離、魔力；爆擊每隻一樣、攻擊力先不放
 const STATS = [['hp', '生命', v => Math.round(v)], ['def', '雙防', null],
@@ -91,13 +95,14 @@ function render() {
     const u = U[cur.id], count = {};
     u.traits.forEach(t => (MEMBERS[t] || []).forEach(m => count[m] = (count[m] || 0) + 1));
     main.innerHTML = `<section class="hero card glass" style="--hero-cost:${COST_VAR(u.cost)}">
-        <div class="portrait"><img src="${u.splash}" onerror="this.onerror=null;this.src='${u.img}'"><span class="costchip" style="background:${COST_VAR(u.cost)}">${u.cost} 費</span></div>
-        <h1>${esc(u.name)}</h1><div class="sub">${esc(u.role)}</div>
+        <div class="portrait"><img src="${u.splash}" onerror="this.onerror=null;this.src='${u.img}'"><span class="costchip" style="background:${COST_VAR(u.cost)}">${u.cost} 費</span>
+          <div class="ptxt"><h1>${esc(u.name)}</h1><div class="sub">${esc(u.role)}</div></div></div>
         <div class="tchips">${u.traits.map(t => `<span class="tchip" data-trait="${t}">${T[t].icon ? `<img src="${T[t].icon}">` : ''}${esc(T[t].name)}</span>`).join('')}</div>
         ${area('unit', u.id, '出裝、站位、追三時機、搭檔…', 'data-main')}
         ${statsHtml(u)}
-        ${u.unlock ? `<div class="unlock"><b>解鎖</b>　${esc(u.unlock)}</div>` : ''}
-        <details><summary>技能　<b>${esc(u.ability)}</b></summary>${esc(u.abilityDesc)}</details></section>
+        <div class="sec skill"><div class="sh"><img src="${u.abilityIcon}" onerror="this.remove()"><div><small>技能</small><b>${esc(u.ability)}</b></div></div>
+          ${skillHtml(u.abilityDesc)}</div>
+        ${u.unlock ? `<div class="sec unlock"><small>${LOCK}解鎖條件</small><p>${esc(u.unlock)}</p></div>` : ''}</section>
       <div class="lanes">${u.traits.map((tid, i) => { const t = T[tid], ms = MEMBERS[tid] || [];
         return `<section class="lane card glass" style="animation-delay:${i * 50}ms"><div class="lh">${t.icon ? `<img class="ti" src="${t.icon}">` : ''}<span class="tn" data-trait="${tid}">${esc(t.name)}</span>${pips(t)}<span class="meta">${TYPE_LABEL[t.type] || t.type} · ${ms.length} 隻</span></div>
           ${area('trait', tid, '幾人口開、強在哪個階段、跟什麼搭…')}
