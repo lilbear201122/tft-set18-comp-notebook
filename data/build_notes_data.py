@@ -1,6 +1,8 @@
 """產生「英雄筆記」頁（notes.html）的資料 js/notes/data.js，並把原畫、技能圖示下載到 assets/notes/。
 
-來源：scrape_metatft.py 的輸出 data/metatft_set<N>/（英雄、羈絆、技能、基礎數值、解鎖條件）。
+來源：scrape_metatft.py 的輸出 data/metatft_set<N>/（英雄、羈絆、技能、基礎數值、解鎖條件）；
+羈絆各門檻的數字另外從 scrape_tftips_traits.py 的 data/tftips_set<N>/traits.json 來（MetaTFT 的說明數字是空的），
+用羈絆名稱對上；對不到的羈絆就只有 MetaTFT 的沒數字說明。改版數值變了：兩支爬蟲重跑，再跑這支。
 英雄方形頭像、羈絆圖示沿用筆記本已有的 assets/champions、assets/traits（build_from_metatft.py 下載的）。
 
 用法（在 tft-comp-notebook 執行）：python data/build_notes_data.py --set 19
@@ -27,6 +29,11 @@ STAT_KEYS = {"hp": "health", "ad": "attackDamage", "armor": "armor", "mr": "magi
 
 def slug(name):
     return re.sub(r"_+", "_", re.sub(r"[^a-z0-9]+", "_", name.lower())).strip("_")
+
+
+def tnorm(name):
+    """羈絆名稱比對用：K|DA 和 K/DA、R&B 和 RB 當成同一個。"""
+    return re.sub(r"[^a-z0-9]", "", name.lower())
 
 
 def load(p):
@@ -59,16 +66,23 @@ def main():
         os.makedirs(os.path.join(ROOT, "assets", "notes", sub), exist_ok=True)
     jobs = []
 
+    tips_path = os.path.join(BASE, f"tftips_set{set_no}", "traits.json")
+    tips = {tnorm(x["name"]): x for x in load(tips_path)} if os.path.exists(tips_path) else {}
+    if not tips:
+        print(f"⚠ 沒有 {tips_path}，羈絆門檻沒有數字（先跑 scrape_tftips_traits.py）")
+
     out_traits = []
     for t in traits:
         tid = slug(t["name"])
         icon = f"assets/traits/{tid}.png"
         eff = [e for e in t["effects"] if e.get("minUnits")]
+        tip = tips.get(tnorm(t["name"]))
         out_traits.append({
             "id": t["apiName"], "name": t["name"], "type": t["type"],
             "bps": [e["minUnits"] for e in eff],
             "styles": ["unique" if t["type"] == "Unique" else (e.get("style") or "bronze").lower() for e in eff],
-            "desc": (t.get("description_dedeved") or "").replace("�", " "),
+            "desc": (tip["desc"] if tip else (t.get("description_dedeved") or "")).replace("�", " "),
+            "levels": tip["levels"] if tip else [],   # [{n, star, text}]：每個門檻的效果（有數字）
             "icon": icon if os.path.exists(os.path.join(ROOT, icon)) else "",
         })
     known = {t["id"] for t in out_traits}
@@ -102,7 +116,8 @@ def main():
         f.write("const NOTES_SET = " + json.dumps(int(set_no)) + ";\n")
         f.write("const UNITS = " + json.dumps(out_units, ensure_ascii=False) + ";\n")
         f.write("const TRAITS = " + json.dumps(out_traits, ensure_ascii=False) + ";\n")
-    print(f"Set {set_no}：英雄 {len(out_units)}、羈絆 {len(out_traits)}；圖片失敗 {len(fails)} 張 → {out}")
+    print(f"Set {set_no}：英雄 {len(out_units)}、羈絆 {len(out_traits)}（有門檻數字 {sum(1 for t in out_traits if t['levels'])}、"
+          f"對不到 tftips 的：{[t['name'] for t in out_traits if t['name'] and tnorm(t['name']) not in tips] or '無'}）；圖片失敗 {len(fails)} 張 → {out}")
     for f in fails[:10]:
         print("  下載失敗：", f)
     check_orphans({u["id"] for u in out_units}, known)

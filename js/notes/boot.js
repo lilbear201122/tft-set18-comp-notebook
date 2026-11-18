@@ -4,7 +4,6 @@ main.addEventListener('input', e => {
   const ta = e.target.closest('textarea'); if (!ta) return;
   const { kind, id } = ta.dataset, had = !!note(kind, id);
   setNote(kind, id, ta.value); grow(ta);
-  const rf = ta.parentElement.querySelector('.refs'); if (rf) rf.innerHTML = refs(ta.value, kind, id);
   mentionCheck(ta);
   const s = ta.parentElement.querySelector('.saved'); if (s) { s.classList.add('on'); clearTimeout(s._t); s._t = setTimeout(() => s.classList.remove('on'), 1000); }
   if (had !== !!note(kind, id)) { progress(); if (kind === 'unit') document.querySelectorAll(`[data-dot="${id}"]`).forEach(d => d.classList.toggle('dot', !had)); }
@@ -13,7 +12,6 @@ main.addEventListener('focusout', e => {
   if (!e.target.matches('textarea')) return;
   setTimeout(() => {   // 等焦點落定，避免剛點進另一個框就被重畫掉
     if (main.contains(document.activeElement) && document.activeElement.matches('.peek textarea')) return;
-    const b = $('#backs'); if (b) b.innerHTML = backHtml();
     main.querySelectorAll('[data-peek]').forEach(p => p.innerHTML = peek(MEMBERS[p.dataset.peek] || []));
   }, 0);
 });

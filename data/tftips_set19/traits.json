@@ -1,0 +1,752 @@
+[
+ {
+  "key": "19_oceansong",
+  "name": "Beach Pop",
+  "desc": "Gain placeable instruments that empower adjacent allies. Empowered allies regenerate 2% Health every 3 seconds.\nEmpowered Beach Pop champions gain Attack Speed and also regenerate Mana every 3 seconds.",
+  "levels": [
+   {
+    "n": 3,
+    "star": false,
+    "text": "1 Instrument; 20% AS, 5 Mana"
+   },
+   {
+    "n": 5,
+    "star": false,
+    "text": "2 Instruments; 35% AS, 8 Mana"
+   },
+   {
+    "n": 7,
+    "star": false,
+    "text": "AND every 10 seconds, an ocean breeze heals Beach Pop champions for 20% HP and grants them 40 Mana"
+   }
+  ]
+ },
+ {
+  "key": "19_virtuosos",
+  "name": "Classical",
+  "desc": "Classical champions Captivate enemies in unique ways. They gain Damage Amp, increased by 1% every 6 seconds an enemy is Captivated.",
+  "levels": [
+   {
+    "n": 2,
+    "star": false,
+    "text": "8% Dmg Amp; the Captivated deal 10% reduced damage."
+   },
+   {
+    "n": 4,
+    "star": false,
+    "text": "18% Dmg Amp; the Captivated throw roses on death, healing a Classical champion for 10% HP"
+   },
+   {
+    "n": 6,
+    "star": false,
+    "text": "33% Dmg Amp; the Captivated have a 15% chance to join your bench on death."
+   }
+  ]
+ },
+ {
+  "key": "19_edm",
+  "name": "EDM",
+  "desc": "",
+  "levels": [
+   {
+    "n": 2,
+    "star": false,
+    "text": "EDM Abilities become harder, better, faster, and stronger."
+   }
+  ]
+ },
+ {
+  "key": "19_heavenscale",
+  "name": "Gu Feng",
+  "desc": "Gu Feng champions gain stats, scaling with your player level.",
+  "levels": [
+   {
+    "n": 2,
+    "star": false,
+    "text": "2% AD/AP and 2 Armor/MR per level."
+   },
+   {
+    "n": 3,
+    "star": false,
+    "text": "and 2% HP per level."
+   },
+   {
+    "n": 4,
+    "star": false,
+    "text": "Choose between two Scrolls that can be equipped by Gu Feng champions. One of the Scrolls opens a dangerous path to Level 11."
+   }
+  ]
+ },
+ {
+  "key": "19_heartsteel",
+  "name": "Heartsteel",
+  "desc": "Sett: 75 HP\nKayn: 7% AD\nEzreal: 10% Crit\nK'Sante: 8 Armor/MR\nAlune: 7% AP\nYone: 5% Omnivamp\nAphelios: 6% AS\nEmblem: 3% Durability\nSona: 5% increased Healing/Shielding",
+  "levels": [
+   {
+    "n": 1,
+    "star": false,
+    "text": "Heartsteel members grant your team bonuses."
+   },
+   {
+    "n": 3,
+    "star": false,
+    "text": "Choose a Bias, empowering their Ability."
+   },
+   {
+    "n": 5,
+    "star": false,
+    "text": "Choose a 2nd Bias."
+   },
+   {
+    "n": 7,
+    "star": false,
+    "text": "Heartsteel champions gain an additional 150% of active Heartsteel bonuses.\nPrismatic: Buckle up—HEARTSTEEL IS BACK!"
+   }
+  ]
+ },
+ {
+  "key": "19_glitterbomb",
+  "name": "Hyperpop",
+  "desc": "Hyperpop champions gain Health and Attack Speed. After player combat, they generate 3/6/12/40 Hype based on their star level + 1 Hype per takedown.\nEach time you hit a new Hype Level, gain special rewards! At higher trait tiers, gain more Hype!",
+  "levels": [
+   {
+    "n": 2,
+    "star": false,
+    "text": "100 HP, 10% AS"
+   },
+   {
+    "n": 3,
+    "star": false,
+    "text": "200 HP, 15% AS, 1.5x Hype"
+   },
+   {
+    "n": 4,
+    "star": false,
+    "text": "300 HP, 25% AS, 3x Hype"
+   },
+   {
+    "n": 5,
+    "star": false,
+    "text": "500 HP, 40% AS, 3.5x Hype"
+   }
+  ]
+ },
+ {
+  "key": "19_illbeats",
+  "name": "Illbeats",
+  "desc": "Open the Illbeats Mixer to allocate Decibels. Illbeats champions receive different stats based on your mix. Your team gains 50% of the mix.\nHealth: HP\nAttack Damage: AD\nAbility Power: AP",
+  "levels": [
+   {
+    "n": 2,
+    "star": false,
+    "text": "10 Decibels"
+   },
+   {
+    "n": 3,
+    "star": false,
+    "text": "14 Decibels"
+   },
+   {
+    "n": 4,
+    "star": false,
+    "text": "18 Decibels. The mix is 50% stronger."
+   }
+  ]
+ },
+ {
+  "key": "19_ionicspark",
+  "name": "Ionic Spark",
+  "desc": "Fans cheer on Ionic Spark members with gifts every 4 seconds. Ionic Spark members gain Health.\nNext Delivery: player combats",
+  "levels": [
+   {
+    "n": 3,
+    "star": false,
+    "text": "100 HP; Letters that restore 2% Health and grant 7% AS"
+   },
+   {
+    "n": 5,
+    "star": false,
+    "text": "250 HP; Personalized gifts that grant 25% AD or 25% AP"
+   },
+   {
+    "n": 7,
+    "star": false,
+    "text": "550 HP; Every 2 player combats, gain gold and a consumable!"
+   },
+   {
+    "n": 10,
+    "star": false,
+    "text": "Fans rush the stage!"
+   }
+  ]
+ },
+ {
+  "key": "19_jazz",
+  "name": "Jazz",
+  "desc": "For each active trait (except uniques), your team gains bonus Health and Damage Amp.",
+  "levels": [
+   {
+    "n": 2,
+    "star": false,
+    "text": "1.5% HP, 1% Dmg Amp"
+   },
+   {
+    "n": 3,
+    "star": false,
+    "text": "2.5% HP, 1.5% Dmg Amp"
+   },
+   {
+    "n": 4,
+    "star": false,
+    "text": "3.5% HP, 2% Dmg Amp"
+   }
+  ]
+ },
+ {
+  "key": "19_kda",
+  "name": "K/DA",
+  "desc": "K/DA champions release new songs based on their total star level. At Combat Start and after 8 seconds, they gain power for each of their songs.",
+  "levels": [
+   {
+    "n": 3,
+    "star": true,
+    "text": "POP/STARS: 10% reduced max Mana."
+   },
+   {
+    "n": 5,
+    "star": true,
+    "text": "DRUM GO DUM: 12% HP Shield for 8 seconds."
+   },
+   {
+    "n": 7,
+    "star": true,
+    "text": "VILLAIN: 60% AS that decays over 8 seconds."
+   },
+   {
+    "n": 10,
+    "star": true,
+    "text": "I'LL SHOW YOU: Boost all previous effects by 1.25."
+   },
+   {
+    "n": 13,
+    "star": true,
+    "text": "WATCH ME: Stun all enemies for 1.25 seconds."
+   },
+   {
+    "n": 15,
+    "star": true,
+    "text": "FIRESTARTER: Enemies take 16% max Health magic damage over 8 seconds."
+   },
+   {
+    "n": 21,
+    "star": true,
+    "text": "GIRLS: K/DA members ascend to 4-star."
+   }
+  ]
+ },
+ {
+  "key": "19_pentakill",
+  "name": "Pentakill",
+  "desc": "Pentakill members gain Attack Damage and Ability Power.\nThe first few enemies to drop below 10% Health are executed and summon an allied ghoul in their place.",
+  "levels": [
+   {
+    "n": 3,
+    "star": false,
+    "text": "15% AD/AP, 2 enemies"
+   },
+   {
+    "n": 5,
+    "star": false,
+    "text": "30% AD/AP, 3 enemies"
+   },
+   {
+    "n": 7,
+    "star": false,
+    "text": "35% AD/AP, 4 enemies. The first enemy to die summons the Iron Maiden instead."
+   }
+  ]
+ },
+ {
+  "key": "19_rnb",
+  "name": "R&B",
+  "desc": "",
+  "levels": [
+   {
+    "n": 1,
+    "star": false,
+    "text": "Your team takes 6% less damage from abilities."
+   },
+   {
+    "n": 2,
+    "star": false,
+    "text": "Your strongest Mel and Rell are soul-linked. 70% of damage Mel takes is redirected to Rell. Rell heals for 20% of damage dealt by Mel."
+   }
+  ]
+ },
+ {
+  "key": "19_demonvision",
+  "name": "Rock",
+  "desc": "The Infernal Idol grows stronger based on the star level of your Rock champions.",
+  "levels": [
+   {
+    "n": 3,
+    "star": false,
+    "text": "Summon the Infernal Idol."
+   },
+   {
+    "n": 4,
+    "star": false,
+    "text": "He heals for 10% of damage dealt by Rock champions."
+   },
+   {
+    "n": 5,
+    "star": false,
+    "text": "On cast, he fires a massive blast through the most enemies!"
+   },
+   {
+    "n": 7,
+    "star": false,
+    "text": "Every 3 seconds he lives, 2 bolts blast nearby enemies, repeating 15% of damage dealt by Rock champions as magic damage."
+   }
+  ]
+ },
+ {
+  "key": "19_truedamage",
+  "name": "True Damage",
+  "desc": "While on the A-Side, earn Bling for winning player combat. On the B-Side, earn Bling for losing.\nEvery 4 rounds, choose to convert Bling into rewards or Keep Rising.",
+  "levels": []
+ },
+ {
+  "key": "19_arcanist",
+  "name": "Arcanist",
+  "desc": "Your team gains Ability Power, Arcanists gain more.",
+  "levels": [
+   {
+    "n": 2,
+    "star": false,
+    "text": "12% AP, 25% AP for Arcanists"
+   },
+   {
+    "n": 4,
+    "star": false,
+    "text": "18% AP, 50% AP for Arcanists"
+   },
+   {
+    "n": 6,
+    "star": false,
+    "text": "30% AP, 70% AP for Arcanists"
+   }
+  ]
+ },
+ {
+  "key": "19_bodyguard",
+  "name": "Bodyguard",
+  "desc": "While at least one Bodyguard is alive, your team gains 15 Armor and Magic Resist. Bodyguards gain more.",
+  "levels": [
+   {
+    "n": 2,
+    "star": false,
+    "text": "22 Armor/MR"
+   },
+   {
+    "n": 4,
+    "star": false,
+    "text": "55 Armor/MR"
+   },
+   {
+    "n": 6,
+    "star": false,
+    "text": "115 Armor/MR"
+   }
+  ]
+ },
+ {
+  "key": "19_choreographer",
+  "name": "Choreographer",
+  "desc": "Allies who start in the front 2 rows gain Shield. All other allies gain Damage Amp. Choreographers gain double.",
+  "levels": [
+   {
+    "n": 2,
+    "star": false,
+    "text": "150 Shield; 6% Dmg Amp"
+   },
+   {
+    "n": 3,
+    "star": false,
+    "text": "225 Shield; 10% Dmg Amp"
+   },
+   {
+    "n": 4,
+    "star": false,
+    "text": "375 Shield; 15% Dmg Amp"
+   },
+   {
+    "n": 5,
+    "star": false,
+    "text": "550 Shield; 20% Dmg Amp"
+   }
+  ]
+ },
+ {
+  "key": "19_encore",
+  "name": "Encore",
+  "desc": "When Encore champions fire projectiles with their abilities, they fire an extra one with reduced effectiveness.",
+  "levels": [
+   {
+    "n": 2,
+    "star": false,
+    "text": "25% effectiveness"
+   },
+   {
+    "n": 4,
+    "star": false,
+    "text": "50% effectiveness"
+   }
+  ]
+ },
+ {
+  "key": "19_frontman",
+  "name": "Frontman",
+  "desc": "Your team gains 100 Health. Frontmen gain more, which increases after the first time they cast.",
+  "levels": [
+   {
+    "n": 2,
+    "star": false,
+    "text": "15% HP, increased to 25% HP"
+   },
+   {
+    "n": 4,
+    "star": false,
+    "text": "22% HP, increased to 40% HP"
+   },
+   {
+    "n": 6,
+    "star": false,
+    "text": "35% HP, increased to 60% HP"
+   }
+  ]
+ },
+ {
+  "key": "19_hitmaker",
+  "name": "Hitmaker",
+  "desc": "Hitmakers gain 12% Attack Damage. The Hitmakers with the most items become Big Shots, gaining even more Attack Damage.",
+  "levels": [
+   {
+    "n": 2,
+    "star": false,
+    "text": "1 Big Shot, 20% AD"
+   },
+   {
+    "n": 4,
+    "star": false,
+    "text": "2 Big Shots, 35% AD"
+   }
+  ]
+ },
+ {
+  "key": "19_juggernaut",
+  "name": "Juggernaut",
+  "desc": "Juggernauts gain Durability, increasing based on their missing Health.",
+  "levels": [
+   {
+    "n": 2,
+    "star": false,
+    "text": "15% Durability to 25% Durability"
+   },
+   {
+    "n": 4,
+    "star": false,
+    "text": "25% Durability to 35% Durability"
+   },
+   {
+    "n": 6,
+    "star": false,
+    "text": "35% Durability to 45% Durability"
+   }
+  ]
+ },
+ {
+  "key": "19_manager",
+  "name": "Manager",
+  "desc": "Gain a Spotlight Hex. The ally who starts combat in it gains bonuses at Combat Start and every 5 seconds.",
+  "levels": [
+   {
+    "n": 2,
+    "star": false,
+    "text": "6% AD/AP"
+   },
+   {
+    "n": 3,
+    "star": false,
+    "text": "AND 8 Mana"
+   },
+   {
+    "n": 4,
+    "star": false,
+    "text": "AND they drop 1 Gold!"
+   }
+  ]
+ },
+ {
+  "key": "19_prodigy",
+  "name": "Prodigy",
+  "desc": "Your team gains 1 Mana Regen. Prodigies gain more.",
+  "levels": [
+   {
+    "n": 2,
+    "star": false,
+    "text": "2 Mana Regen"
+   },
+   {
+    "n": 3,
+    "star": false,
+    "text": "3 Mana Regen"
+   },
+   {
+    "n": 4,
+    "star": false,
+    "text": "6 Mana Regen"
+   },
+   {
+    "n": 5,
+    "star": false,
+    "text": "7 Mana Regen; The lowest Health ally heals for 12% of damage dealt by Prodigies' abilties."
+   }
+  ]
+ },
+ {
+  "key": "19_renegade",
+  "name": "Renegade",
+  "desc": "Renegades gain Precision, Critical Strike Chance, and Critical Strike Damage.",
+  "levels": [
+   {
+    "n": 2,
+    "star": false,
+    "text": "15% Crit, 12% Crit Dmg"
+   },
+   {
+    "n": 3,
+    "star": false,
+    "text": "20% Crit, 18% Crit Dmg"
+   },
+   {
+    "n": 4,
+    "star": false,
+    "text": "25% Crit, 22% Crit Dmg"
+   },
+   {
+    "n": 5,
+    "star": false,
+    "text": "35% Crit, 25% Crit Dmg Additionally, Renegades gain 10% Durability."
+   }
+  ]
+ },
+ {
+  "key": "19_mosher",
+  "name": "Slayer",
+  "desc": "Slayers gain Attack Speed and Omnivamp, which increases up to 100%, based on their missing Health.",
+  "levels": [
+   {
+    "n": 2,
+    "star": false,
+    "text": "20% AS, 8% Omnivamp"
+   },
+   {
+    "n": 4,
+    "star": false,
+    "text": "40% AS, 10% Omnivamp"
+   },
+   {
+    "n": 6,
+    "star": false,
+    "text": "65% AS, 12% Omnivamp"
+   }
+  ]
+ },
+ {
+  "key": "19_swiftstriker",
+  "name": "Swiftstriker",
+  "desc": "Your team gains 10% Attack Speed.\nSwiftstrikers gain more every 2 seconds, up to 5 times.",
+  "levels": [
+   {
+    "n": 2,
+    "star": false,
+    "text": "5% AS per stack"
+   },
+   {
+    "n": 3,
+    "star": false,
+    "text": "7% AS per stack"
+   },
+   {
+    "n": 4,
+    "star": false,
+    "text": "13% AS per stack"
+   },
+   {
+    "n": 5,
+    "star": false,
+    "text": "20% AS per stack"
+   }
+  ]
+ },
+ {
+  "key": "19_trickshot",
+  "name": "Trickshot",
+  "desc": "Trickshots' Attacks and Abilities ricochet. Each ricochet deals a percentage of the previous bounce's damage.",
+  "levels": [
+   {
+    "n": 2,
+    "star": false,
+    "text": "1 richochet; 22% of previous damage"
+   },
+   {
+    "n": 3,
+    "star": false,
+    "text": "1 richochet; 33% of previous damage"
+   },
+   {
+    "n": 4,
+    "star": false,
+    "text": "2 richochets; 33% of previous damage"
+   }
+  ]
+ },
+ {
+  "key": "19_missfortune_uniquetrait",
+  "name": "8-Bit",
+  "desc": "Keep score of your team's damage dealt, with Miss Fortune’s damage contributing triple. When you beat a high score, get a prize.\n50000\n80000\n125000\n175000\n275000\n500000\n700000\n1000000",
+  "levels": []
+ },
+ {
+  "key": "19_rell_uniquetrait",
+  "name": "Beat Master",
+  "desc": "At 50% max Health, Rell mounts up and fully heals over 2 seconds.\nWhile mounted, her max Mana is reduced by 40 and every 3rd attack deals //500% of her total Armor and Magic Resist as magic damage in a line.",
+  "levels": []
+ },
+ {
+  "key": "19_rakan_uniquetrait",
+  "name": "Boy Band",
+  "desc": "Rakan is accompanied by 2 / 2 / 9 placeable clones that have 50% of his max Health, deal 30% damage, and copy his Completed and Radiant items.",
+  "levels": []
+ },
+ {
+  "key": "19_collab",
+  "name": "Collab",
+  "desc": "Collab champions become inspired after taking or dealing damage 8 times, gaining Attack Damage and Ability Power.\nEvery 7 inspirations during player combat, gain copies of Collab champions. (/7)\nEach game a different set of champions gain the Collab trait!",
+  "levels": [
+   {
+    "n": 3,
+    "star": false,
+    "text": "8% / 20% / 20% AD/AP"
+   },
+   {
+    "n": 5,
+    "star": false,
+    "text": "20% AD/AP"
+   }
+  ]
+ },
+ {
+  "key": "19_malzahar_uniquetrait",
+  "name": "Composer",
+  "desc": "Mystical Instruments can appear in your shop. There is one of each rarity.\nFor each one you have, your team gains 3% Ability Power. Malzahar gains double.\nIf he has dealt 60000 damage and you have all 5 instruments, Malzahar writes his masterpiece, unlocking Baron Nashor.\n/ 5 Instruments Collected",
+  "levels": []
+ },
+ {
+  "key": "19_alistar_uniquetrait",
+  "name": "Country",
+  "desc": "Combat Start: If your strongest Alistar has over 500 bonus Health, he gains 15% Durability.\nCurrent: Bonus HP",
+  "levels": []
+ },
+ {
+  "key": "19_nunu_uniquetrait",
+  "name": "Disco",
+  "desc": "Your team heals for 1% max Health per second.\nEnter Disco Fever after casting 6 times, granting your team 125% Attack Speed.",
+  "levels": []
+ },
+ {
+  "key": "19_amumu_uniquetrait",
+  "name": "Emo",
+  "desc": "Amumu gains 25/40/55 Armor and Magic Resist if he starts combat with no adjacent allies.",
+  "levels": []
+ },
+ {
+  "key": "19_akali_truedamage_uniquetrait",
+  "name": "Freestyle",
+  "desc": "Akali gains a different passive on each side of the True Damage record. A-Side prints gold. B-Side restores Player Health.",
+  "levels": []
+ },
+ {
+  "key": "19_zeri_uniquetrait",
+  "name": "Goth",
+  "desc": "The first time your strongest Zeri damages an enemy each combat, vampiric bats steal 8% Attack Damage from them, bringing it back to her.",
+  "levels": []
+ },
+ {
+  "key": "19_teemo_uniquetrait",
+  "name": "Hype Man",
+  "desc": "After combat, Seraphine attracts new followers, granting you a random champion.\nWhen you 3-star a champion, she becomes a Rising Star, upgrading her Ability and granting you a special subscriber reward.\nAfter 3-starring 4 champions, she becomes a Superstar!",
+  "levels": []
+ },
+ {
+  "key": "19_nidalee_uniquetrait",
+  "name": "Mariachi",
+  "desc": "When Nidalee casts her Ability while above 75% Health, she transforms into Cougar Form and casts Pounce Party. Otherwise, she casts Dance of Life.\nWhenever she drops below 50% Health, she leaps away and transforms back to Human form.",
+  "levels": []
+ },
+ {
+  "key": "19_gwen_uniquetrait",
+  "name": "Melodic Heart",
+  "desc": "For the first 12 seconds of combat, your strongest Gwen is surrounded by Mist and cannot be targeted by attacks. Allies gain 10% Durability while within the Mist.",
+  "levels": []
+ },
+ {
+  "key": "19_baronnashor_uniquetrait",
+  "name": "One Monster Band",
+  "desc": "Baron Nashor takes up 2 team slots and is unstoppable.\nAfter the first time Baron Nashor casts, he envelops the board in song, stealing 5% / 5% / 30% Attack Damage, Ability Power, Attack Speed, and Critical Strike Chance from all enemies.",
+  "levels": []
+ },
+ {
+  "key": "19_sona_uniquetrait",
+  "name": "Producer",
+  "desc": "When Sona is fielded, choose a band to feature, gaining their trait.\nSona converts all bonus Attack Damage and Attack Speed into Ability Power.",
+  "levels": []
+ },
+ {
+  "key": "19_drmundo_uniquetrait",
+  "name": "Record Mogul",
+  "desc": "Gain a Record Contract now and every 4 rounds. Contracted champions gain 5% Damage Amp and their kills grant Dr. Mundo 25 permanent Health.\nThe Record Contract is returned when the Recording Artist is sold or benched.",
+  "levels": []
+ },
+ {
+  "key": "19_garen_uniquetrait",
+  "name": "Synthwave",
+  "desc": "At 35% Health, gain Shield for 6 seconds equal to 50% of Healing and Shielding received this combat.",
+  "levels": []
+ },
+ {
+  "key": "19_twistedfate_uniquetrait",
+  "name": "Tango",
+  "desc": "Twisted Fate marks the nearest ally as his Tango Partner. They ignite with passion, gaining 15% Attack Speed. Their damage 1% Burns and 33% Wounds enemies for 3 seconds.\nBurn: Deals a percent of the target’s max Health as true damage every second.\nWound: Reduces healing received.",
+  "levels": []
+ },
+ {
+  "key": "19_janna_uniquetrait",
+  "name": "Windblessed",
+  "desc": "Combat Start: Your strongest Janna releases a tornado that travels forward, knocking up enemies in its path for 1.25/1.75/99 seconds.",
+  "levels": []
+ },
+ {
+  "key": "19_seraphine_risingstartrait",
+  "name": "Rising Star",
+  "desc": "After combat, Seraphine attracts new followers, granting you a random champion.\nWhen you 3-star a champion, she becomes a Rising Star, upgrading her Ability and granting you a special subscriber reward.\nAfter 3-starring 4 champions, she becomes a Superstar!",
+  "levels": []
+ },
+ {
+  "key": "19_seraphine_superstartrait",
+  "name": "Superstar",
+  "desc": "After combat, Seraphine attracts new followers, granting you a random champion.\nWhen you 3-star a champion, she becomes a Rising Star, upgrading her Ability and granting you a special subscriber reward.\nAfter 3-starring 4 champions, she becomes a Superstar!",
+  "levels": []
+ }
+]

@@ -1,5 +1,10 @@
 {
   "set": 19,
   "unit": {},
-  "trait": {}
+  "trait": {
+    "DA_19_KDA": {
+      "text": "以星級為threshold，經典一坦一輸出的 3 組合可能是Leona  + Ahri 、Gragas  + Ahri （其一兩星）、5 組合可能是 Ahri  + Leona  + Akali \n\n無轉想開高的話可能還是賭陣好一點，阿卡莉有點難解",
+      "at": 1794989107017
+    }
+  }
 }

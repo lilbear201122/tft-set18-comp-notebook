@@ -8,6 +8,7 @@
    - `python data/scrape_metatft.py --set 19`（主要）：MetaTFT「New Set」頁，英雄（含解鎖條件、技能）、羈絆、增幅
      全都有，存到 `data/metatft_set19/`，不動流程用的檔案。
    - `python data/build_from_metatft.py --set 19` → `tint_trait_icons.py` → `update_all_data_in_index.py`：直接用 MetaTFT 資料讓筆記本換成新季（名稱先英文，紋章圖先用羈絆圖示）。Set 19 目前就是這樣產生的，Community Dragon 有中文後改走下面的正規流程重產。
+   - `python data/scrape_tftips_traits.py --set 19`：羈絆各門檻的實際數字（tftips.app，MetaTFT 的說明數字是空的）→ `data/tftips_set19/`。改版數值變了先跑這支。
    - `python data/build_notes_data.py --set 19`：英雄筆記頁（notes.html）的資料和圖片（原畫、技能圖示 → `assets/notes/`）。順便檢查筆記裡有沒有對不到新資料的 key（只警告不刪）。
    - `python data/scrape_tactics_tools.py --set 19`（補充）：英雄方形頭像只有這裡有；直接寫成 `champions_raw.json`。
      兩邊的差別：Akali 有兩個版本，tactics.tools 分成兩筆、MetaTFT 只有一筆；哪幾隻要解鎖，兩邊有 4 隻認定不同。

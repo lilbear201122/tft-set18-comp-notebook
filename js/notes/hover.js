@@ -9,7 +9,7 @@ function cardHtml(kind, id) {
       <p>${esc(u.abilityDesc)}</p>${u.unlock ? `<p style="color:var(--warn-ink);-webkit-line-clamp:3">解鎖：${esc(u.unlock)}</p>` : ''}${n ? `<div class="my">${esc(n)}</div>` : ''}</div>`; }
   const t = T[id], n = note('trait', id), ms = MEMBERS[id] || [];
   return `<div class="th">${t.icon ? `<img src="${t.icon}">` : ''}<h3>${esc(t.name)}</h3><small>${TYPE_LABEL[t.type] || t.type}</small></div><div class="pipsrow">${pips(t)}</div>
-    <div class="body" style="padding-top:4px"><p>${esc(t.desc)}</p><div class="mem">${ms.map(m => `<img src="${U[m].img}" style="border-color:${COST_VAR(U[m].cost)}">`).join('')}</div>${n ? `<div class="my">${esc(n)}</div>` : ''}</div>`;
+    <div class="body" style="padding-top:4px">${effectHtml(t, true)}<div class="mem">${ms.map(m => `<img src="${U[m].img}" style="border-color:${COST_VAR(U[m].cost)}">`).join('')}</div>${n ? `<div class="my">${esc(n)}</div>` : ''}</div>`;
 }
 function showCard(el) {
   const kind = el.dataset.unit ? 'unit' : 'trait', id = el.dataset.unit || el.dataset.trait;
@@ -24,7 +24,7 @@ function showCard(el) {
 }
 function hideCard() { clearTimeout(hcT); hc.classList.remove('on'); hcFor = null; }
 document.addEventListener('mouseover', e => {
-  const el = e.target.closest('.f, .m, .tchip, .lh .tn, .pill, .who b, .peek b, .back .row, .ref');
+  const el = e.target.closest('.f, .m, .tchip, .lh .tn, .pill, .who b, .peek b');
   if (!el || film.classList.contains('dragging') || (el.dataset.unit === cur.id && el.closest('.film'))) { if (!el) hideCard(); return; }
   const tgt = el.dataset.unit || el.dataset.trait ? el : el.closest('[data-unit],[data-trait]'); if (!tgt) return;
   clearTimeout(hcT); hcT = setTimeout(() => showCard(tgt), hc.classList.contains('on') ? 60 : 280);

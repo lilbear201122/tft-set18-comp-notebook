@@ -25,23 +25,18 @@ let cur = fromHash() || { kind: 'unit', id: UNITS[0].id };
 
 /* ---------- 小元件 ---------- */
 const pips = t => `<span class="pips">${t.bps.map((b, i) => `<span class="pip" style="--tc:${TIER[t.styles[i]] || TIER.bronze}">${b}</span>`).join('')}</span>`;
-const area = (kind, id, ph, extra = '') => `<div class="field"><span class="saved" data-saved="${kind}:${id}">已存 ✓</span><textarea data-kind="${kind}" data-id="${id}" placeholder="${esc(ph)}" ${extra}>${esc(note(kind, id))}</textarea><div class="refs">${refs(note(kind, id), kind, id)}</div></div>`;
+const area = (kind, id, ph, extra = '') => `<div class="field"><span class="saved" data-saved="${kind}:${id}">已存 ✓</span><textarea data-kind="${kind}" data-id="${id}" placeholder="${esc(ph)}" ${extra}>${esc(note(kind, id))}</textarea></div>`;
 function mate(uid, extra = '') {
   const u = U[uid];
   return `<div class="m ${uid === cur.id ? 'me' : ''} ${extra}" data-unit="${uid}"><div class="pic ${note('unit', uid) ? 'dot' : ''}" data-dot="${uid}"><img src="${u.img}" loading="lazy" style="border-color:${COST_VAR(u.cost)}">${u.unlock ? `<span class="lockb">${LOCK}</span>` : ''}</div><div class="nm">${esc(u.name)}</div></div>`;
 }
 const firstLine = s => s.split('\n').find(x => x.trim()) || '';
 const peek = ids => ids.filter(id => id !== cur.id && note('unit', id)).map(id => `<div class="row" data-peek-edit="${id}"><b data-unit="${id}">${esc(U[id].name)}</b><span>${esc(firstLine(note('unit', id)))}</span></div>`).join('');
-function backHtml() {
-  const name = cur.kind === 'unit' ? U[cur.id].name : T[cur.id].name;
-  const re = new RegExp(name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'), rows = [];
-  for (const kind of ['unit', 'trait']) for (const id in NOTES[kind]) {
-    if (kind === cur.kind && id === cur.id) continue;
-    const text = NOTES[kind][id].text, m = text.match(re); if (!m) continue;
-    const i = m.index, s = Math.max(0, i - 30);
-    rows.push(`<div class="row" data-${kind}="${id}"><b>${esc(kind === 'unit' ? U[id].name : T[id].name)}</b>：${s ? '…' : ''}${esc(text.slice(s, i))}<mark>${esc(m[0])}</mark>${esc(text.slice(i + m[0].length, i + m[0].length + 40))}…</div>`);
-  }
-  return rows.length ? `<section class="back card glass"><h4>其他筆記提到「${esc(name)}」（${rows.length}）</h4>${rows.join('')}</section>` : '';
+/* 各門檻效果：資料來自 tftips（build_notes_data.py 併進 data.js），沒有就退回沒數字的總說明 */
+function effectHtml(t, compact) {
+  const lv = t.levels || [], styleOf = n => TIER[t.styles[t.bps.indexOf(n)]] || TIER[t.type === 'Unique' ? 'unique' : 'bronze'];
+  const rows = lv.map(l => `<div class="lv" style="--tc:${styleOf(l.n)}"><span class="pip">${l.n}${l.star ? '★' : ''}</span><span>${esc(l.text)}</span></div>`).join('');
+  return `${t.desc ? `<p class="tdesc">${esc(t.desc)}</p>` : ''}${rows ? `<div class="lvs ${compact ? 'compact' : ''}">${rows}</div>` : ''}`;
 }
 
 /* ---------- 基礎數值 ---------- */
@@ -106,20 +101,19 @@ function render() {
       <div class="lanes">${u.traits.map((tid, i) => { const t = T[tid], ms = MEMBERS[tid] || [];
         return `<section class="lane card glass" style="animation-delay:${i * 50}ms"><div class="lh">${t.icon ? `<img class="ti" src="${t.icon}">` : ''}<span class="tn" data-trait="${tid}">${esc(t.name)}</span>${pips(t)}<span class="meta">${TYPE_LABEL[t.type] || t.type} · ${ms.length} 隻</span></div>
           ${area('trait', tid, '幾人口開、強在哪個階段、跟什麼搭…')}
+          <details class="leff"><summary>效果</summary>${effectHtml(t, true)}</details>
           <div class="mates">${ms.map(m => mate(m, m !== u.id && count[m] > 1 ? 'twice' : '')).join('')}</div>
-          <div class="peek" data-peek="${tid}">${peek(ms)}</div></section>`; }).join('')}
-        <div id="backs">${backHtml()}</div></div>`;
+          <div class="peek" data-peek="${tid}">${peek(ms)}</div></section>`; }).join('')}</div>`;
   } else {
     const t = T[cur.id];
     main.innerHTML = `<section class="hero card glass"><div class="thead"><div class="ticon">${t.icon ? `<img src="${t.icon}">` : ''}</div>
         <div><h1>${esc(t.name)}</h1><div class="sub">${TYPE_LABEL[t.type] || t.type} · ${mem.length} 隻 ${pips(t)}</div></div></div>
         ${area('trait', t.id, '幾人口開、搭什麼、強在哪個階段…', 'data-main')}
-        <details open><summary>羈絆效果</summary>${esc(t.desc)}</details></section>
+        <div class="effect"><h4>羈絆效果</h4>${effectHtml(t)}</div></section>
       <div class="lanes"><section class="lane card glass">${mem.map(uid => { const u = U[uid];
         return `<div class="member">${mate(uid)}<div><div class="who"><b data-unit="${uid}">${esc(u.name)}</b>${u.cost} 費 · ${esc(u.role)}${u.unlock ? ' · 需解鎖' : ''}
           ${u.traits.filter(x => x !== t.id).map(x => `<span class="pill" data-trait="${x}">${esc(T[x].name)}</span>`).join('')}</div>
-          ${area('unit', uid, `寫 ${u.name} 的筆記…`)}</div></div>`; }).join('')}</section>
-        <div id="backs">${backHtml()}</div></div>`;
+          ${area('unit', uid, `寫 ${u.name} 的筆記…`)}</div></div>`; }).join('')}</section></div>`;
   }
   main.querySelectorAll('textarea').forEach(grow);
 }
@@ -135,17 +129,5 @@ function go(kind, id, opts = {}) {
 function focusMain() { const ta = main.querySelector('textarea[data-main]'); if (ta) { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); } }
 addEventListener('popstate', () => { const h = fromHash(); if (h) { cur = h; render(); } });
 
-/* ---------- 筆記裡提到的英雄／羈絆：找出來變成可點的標籤 ---------- */
+/* ---------- @ 補全用的名單（英雄＋羈絆） ---------- */
 const ENTITIES = [...UNITS.map(u => ({ kind: 'unit', id: u.id, name: u.name, img: u.img })), ...TRAITS.map(t => ({ kind: 'trait', id: t.id, name: t.name, img: t.icon }))];
-const BY_NAME = new Map(ENTITIES.map(e => [e.name.toLowerCase(), e]));
-const NAME_RE = new RegExp('(?<![A-Za-z])(' + ENTITIES.map(e => e.name).sort((a, b) => b.length - a.length)
-  .map(n => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?![A-Za-z])', 'gi');
-function refs(text, selfKind, selfId) {
-  const seen = new Set(), out = [];
-  for (const m of (text || '').matchAll(NAME_RE)) {
-    const e = BY_NAME.get(m[1].toLowerCase()); if (!e || (e.kind === selfKind && e.id === selfId)) continue;
-    const key = e.kind + e.id; if (seen.has(key)) continue; seen.add(key);
-    out.push(`<span class="ref" data-${e.kind}="${e.id}">${e.img ? `<img src="${e.img}">` : ''}${esc(e.name)}</span>`);
-  }
-  return out.join('');
-}

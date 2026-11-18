@@ -29,6 +29,8 @@
   設計定案過程在 `../design-prototypes/set19-notes/`（prototype、Gemini／GPT 審查紀錄）。拆成 `notes.html`（結構）、`notes.css`、
   `js/notes/*.js`（data → store → film → stats → render → hover → mention → search → keys → boot）。
   - 資料：`js/notes/data.js` 由 `data/build_notes_data.py` 產生（英雄、羈絆、技能、基礎數值、原畫、技能圖示；圖片下載到 `assets/notes/`），不要手改。
+    羈絆各門檻效果（有數字）來自 `data/scrape_tftips_traits.py`；改版要更新：先跑它、再跑 build_notes_data.py。
+  - 筆記框只是純文字：打英雄名字不會變標籤、也沒有「其他筆記提到」（使用者 2026-11-18 拿掉，見 LESSONS）；`@` 補全還在，只插入名字。
   - 筆記存檔案 `data/unit-notes.json`（伺服器 `/api/store/unitnotes`，跟陣容存檔同一套：版本號防覆蓋、自動留歷史快照）。
     key 用遊戲內部名稱（`DA_19_Ahri`、`DA_19_KDA`），換中文名也不會掉。沒開伺服器時退回存在瀏覽器。
   - 外觀是例外：這頁用「立體＋圓體」（使用者 2026-11-18 選定），其他頁還是設計標準 v1 的平面＋系統字；登記在 `theme/DESIGN.md`「已知的例外」。
