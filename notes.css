@@ -124,26 +124,48 @@ kbd { font: 11px var(--font-mono); color: var(--muted); padding: 0 4px; border: 
 .fakesearch:hover { border-color: var(--accent); }
 .fakesearch span { flex: 1; }
 
-/* 角色列 */
-.film { display: flex; gap: 6px; overflow-x: auto; padding: 10px var(--wrap); border-width: 0 0 var(--bw); scrollbar-width: none; cursor: grab; user-select: none; }
+/* 角色列：左邊篩選（roster.js），右邊可拖曳的頭像＋名字 */
+.roster { display: flex; align-items: stretch; border-width: 0 0 var(--bw); padding-left: var(--wrap); }
+.fbar { flex: none; width: 196px; display: flex; flex-direction: column; justify-content: center; gap: 7px; padding: 10px 14px 10px 0; border-right: var(--bw) solid var(--frame); }
+.fbar input[type=text] { box-sizing: border-box; width: 100%; padding: 6px 10px 6px 28px; border-radius: var(--r-pill); border: var(--bw) solid var(--border); color: var(--ink); font: 13px var(--font-ui); outline: none;
+  background: var(--well) no-repeat 9px 50% / 13px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%238a8fa3' stroke-width='2'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='M11 11l4 4'/%3E%3C/svg%3E"); transition: border-color .15s, box-shadow .15s; }
+.fbar input[type=text]:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
+.fbar input::placeholder { color: var(--muted); }
+.rrow { display: flex; align-items: center; gap: 6px; }
+.rcost { display: flex; gap: 3px; }
+.rcost button { width: 20px; height: 20px; padding: 0; border-radius: 50%; border: 1.5px solid var(--cc); background: transparent; color: var(--cc); font: 800 11px var(--font-ui); cursor: pointer; transition: background .15s, color .15s; }
+.rcost button:hover { background: color-mix(in srgb, var(--cc) 18%, transparent); }
+.rcost button.on { background: var(--cc); color: var(--on-color); }
+.rtodo { display: flex; align-items: center; gap: 3px; font-size: 11px; color: var(--muted); cursor: pointer; white-space: nowrap; }
+.rtodo input { margin: 0; accent-color: var(--accent); }
+.rclear { margin-left: auto; width: 20px; height: 20px; padding: 0; border: 0; border-radius: 50%; background: var(--press); color: var(--ink2); font-size: 10px; cursor: pointer; }
+.rclear:hover { background: var(--accent); color: var(--on-color); }
+.film { flex: 1; min-width: 0; display: flex; gap: 6px; overflow-x: auto; padding: 10px var(--wrap) 8px 12px; scrollbar-width: none; cursor: grab; user-select: none; }
 .film::-webkit-scrollbar { display: none; }
 .film.dragging { cursor: grabbing; } .film.dragging .f { pointer-events: none; }
-.film .grp { display: flex; gap: 5px; align-items: center; padding-right: 10px; margin-right: 4px; border-right: var(--bw) solid var(--frame); }
-.film .grp:last-child { border-right: 0; }
+.film .grp { display: flex; gap: 2px; align-items: flex-start; padding-right: 10px; margin-right: 4px; border-right: var(--bw) solid var(--frame); }
+.film .grp:last-of-type { border-right: 0; }
 .film .cl { flex: none; align-self: stretch; display: flex; align-items: center; padding: 0 8px; border-radius: var(--r-sm); font-size: 12px; font-weight: 800; cursor: pointer; }
 .film .cl:hover { background: var(--press); }
-.film .f { position: relative; flex: none; width: 44px; height: 44px; border-radius: var(--r-sm); border: 2px solid; cursor: pointer; transition: transform .15s, opacity .2s; box-shadow: 0 4px 10px rgba(0,0,0,.35); }
-.film .f img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 4px; }
-.film:not(:hover) .f:not(.cur):not(.mate) { opacity: .35; }
+.film .f { flex: none; width: 58px; display: flex; flex-direction: column; align-items: center; gap: 4px; padding-top: 3px; cursor: pointer; transition: transform .15s, opacity .2s; }
+.film .av { position: relative; width: 44px; height: 44px; border-radius: var(--r-sm); border: 2px solid; box-shadow: 0 4px 10px rgba(0,0,0,.35); box-sizing: border-box; }
+.film .av img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 4px; }
+.film .fn { max-width: 100%; font-size: 11px; font-weight: 700; line-height: 1.2; color: var(--ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.film:not(.filtered) .f:not(.cur):not(.mate):not(:hover) { opacity: .4; }   /* 同羈絆亮、其他暗（滑鼠移上去也維持）；有在篩選時全部照常亮，篩出來的就是要看的 */
+.film [hidden] { display: none; }
 .film .f:hover { transform: translateY(-2px); }
-.film .f.mate { outline: 2px solid var(--accent-ink); outline-offset: 1px; }
-.film .f.cur { outline: 3px solid var(--accent); outline-offset: 2px; transform: translateY(-2px); }
+.film .f:hover .fn { color: var(--ink); }
+.film .f.mate .av { outline: 2px solid var(--accent-ink); outline-offset: 1px; }
+.film .f.cur .av { outline: 3px solid var(--accent); outline-offset: 2px; }
+.film .f.cur { transform: translateY(-2px); }
+.film .f.cur .fn { color: var(--accent-ink); }
+.film .none { align-self: center; padding: 0 12px; font-size: 13px; color: var(--muted); }
 .dot::after { content: ''; position: absolute; z-index: 2; right: -3px; top: -3px; width: 9px; height: 9px; border-radius: 50%; background: var(--good); border: 2px solid var(--bg); }
 .lockb { position: absolute; z-index: 2; left: -3px; bottom: -3px; width: 15px; height: 15px; border-radius: 50%; background: var(--bg); display: grid; place-items: center; }
 .lockb svg { width: 9px; height: 9px; fill: var(--warn); }
 
 /* 主畫面 */
-main { display: grid; grid-template-columns: 320px 1fr; gap: 16px; padding: 16px var(--wrap) 48px; align-items: start; }
+main { display: grid; grid-template-columns: 335px 1fr; gap: 16px; padding: 16px var(--wrap) 48px; align-items: start; }
 .hero { position: sticky; top: 132px; padding: 14px; max-height: calc(100vh - 146px); overflow-y: auto; scrollbar-width: thin; box-sizing: border-box; }   /* 技能、解鎖攤開後可能比畫面高 */
 .portrait { position: relative; }
 /* 原畫壓成橫幅：object-fit: cover 只裁切不拉伸，所以不會變形；往上對齊保住臉 */
@@ -167,7 +189,7 @@ textarea { width: 100%; box-sizing: border-box; resize: none; overflow: hidden; 
 textarea::placeholder { color: var(--muted); }
 textarea:hover { border-color: var(--axis); }
 textarea:focus { background: var(--sunk); outline: 2px solid var(--accent); border-color: transparent; box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent); }
-.hero textarea { min-height: 76px; }   /* 寫多少長多高（grow），空的時候不佔太多 */
+.hero textarea { min-height: 120px; }   /* 寫多少長多高（grow），空的時候不佔太多 */
 /* 英雄卡下半：數值 → 技能 → 解鎖，用細線分段，不擠在一起 */
 .sec { margin-top: 16px; padding-top: 14px; border-top: var(--bw) solid var(--grid); }
 .sec small { display: flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: .04em; }

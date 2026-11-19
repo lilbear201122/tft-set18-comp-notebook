@@ -75,7 +75,8 @@ function renderFilm() {
   const mates = new Set(cur.kind === 'unit' ? U[cur.id].traits.flatMap(t => MEMBERS[t] || []) : (MEMBERS[cur.id] || []));
   const keep = film.scrollLeft;
   film.innerHTML = [...new Set(UNITS.map(u => u.cost))].map(c => `<div class="grp" data-cost="${c}"><span class="cl" data-jump="${c}" style="color:${COST_VAR(c)}">${c} 費</span>${UNITS.filter(u => u.cost === c).map(u =>
-    `<div class="f ${u.id === cur.id ? 'cur' : ''} ${mates.has(u.id) && u.id !== cur.id ? 'mate' : ''} ${note('unit', u.id) ? 'dot' : ''}" data-unit="${u.id}" data-dot="${u.id}" style="border-color:${COST_VAR(u.cost)}"><img src="${u.img}" draggable="false">${u.unlock ? `<span class="lockb">${LOCK}</span>` : ''}</div>`).join('')}</div>`).join('');
+    `<div class="f ${u.id === cur.id ? 'cur' : ''} ${mates.has(u.id) && u.id !== cur.id ? 'mate' : ''}" data-unit="${u.id}"><div class="av ${note('unit', u.id) ? 'dot' : ''}" data-dot="${u.id}" style="border-color:${COST_VAR(u.cost)}"><img src="${u.img}" draggable="false">${u.unlock ? `<span class="lockb">${LOCK}</span>` : ''}</div><span class="fn">${esc(u.name)}</span></div>`).join('')}</div>`).join('');
+  applyRoster();   // 篩選（roster.js）
   film.scrollLeft = keep;
   const c = film.querySelector('.cur') || film.querySelector('.mate');
   if (c && (c.offsetLeft < film.scrollLeft || c.offsetLeft + c.offsetWidth > film.scrollLeft + film.clientWidth)) film.scrollTo({ left: c.offsetLeft - film.clientWidth / 2, behavior: 'smooth' });
