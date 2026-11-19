@@ -123,7 +123,6 @@ function render() {
           ${area('unit', uid, `寫 ${u.name} 的筆記…`)}</div></div>`; }).join('')}</section>`}</div>`;
   }
   main.querySelectorAll('textarea').forEach(grow);
-  if (cur.kind === 'trait' && cur.id === COLLAB_ID) requestAnimationFrame(fitCollabAreas);   // 合作清單排好版才量高度
 }
 function grow(ta) { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 2 + 'px'; }
 function go(kind, id, opts = {}) {
