@@ -57,6 +57,7 @@ function renderAll(){
   renderBoard();
   renderBench();
   renderTraits();
+  renderCollabBtn();
   renderAugmentTierBoard();
   renderPalette();
   renderNotes();

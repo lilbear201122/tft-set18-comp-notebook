@@ -1,5 +1,5 @@
 "use strict";
-/* ---------------- TFT Set 18 data (scraped from MetaTFT, images stored locally under assets/) ---------------- */
+/* ---------------- TFT 資料（圖片存在 assets/）：CHAMPIONS／TRAITS／AUGMENTS 由 data/*.py 產生、ITEMS 由 data/build_items.py 從 ../遊戲資料/ 產生、TEAM_CODE_* 由 ../陣容代碼工具/team_code.py 同步；這幾行不要手改 ---------------- */
 const COST_COLORS = {1:'var(--cost1)',2:'var(--cost2)',3:'var(--cost3)',4:'var(--cost4)',5:'var(--cost5)',6:'var(--cost6)',7:'var(--cost7)'};
 function matchesSearch(entity, q){
   if(!q) return true;
@@ -20,8 +20,8 @@ const TRAITS = [{"id":"8_bit","name":"8-Bit","name_en":"8-Bit","file":"assets/tr
    格式是社群反查出來的：02 + 10組英雄代碼（每組3碼16進位，不足補000）+ 賽季ID）。
    每隻英雄的3碼16進位代碼來自 Community Dragon 的 team_planner_code 欄位，
    照 name_en 對應；改版換代之後要重抓，見上層資料夾的 team_code.py refresh。 */
-const TEAM_CODE_SET_ID='TFTSet18';
-const TEAM_CODE_HEX={"Gromp":"402","Murkwolf":"419","Pebbles":"429","Cinderling":"3F7","Scuttlecrab":"426","Krug":"40F","Sentinel":"428","Brambleback":"3F3","Xayah":"439","Ornn":"41F","Nidalee":"41B","Hecarim":"403","Ezreal":"3FF","Azir":"3F1","Rek'Sai":"423","Veigar":"436","Maokai":"415","Malphite":"414","Yorick":"43A","Yunara":"43B","Sett":"42A","Ahri":"3E9","Ashe":"3F0","Elise":"3FD","Caitlyn":"3F4","Cassiopeia":"3F6","Morgana":"418","Rakan":"420","Lillia":"412","Kobuko":"43D","Teemo":"431","Rammus":"421","Gnar":"401","Tristana":"433","Sivir":"42C","Vi":"437","Akali":"3EA","Varus":"435","Amumu":"3ED","Kennen":"40B","Aphelios":"3EF","Diana":"3FA","Alune":"3EC","Leona":"411","Kayle":"40A","Sejuani":"427","Kha'Zix":"40C","Rengar":"424","Kog'Maw":"40E","Zyra":"43C","Fiddlesticks":"400","Soraka":"42E","Taric":"430","Ivern":"404","Lux":"405","Alistar":"3EB","Draven":"3FB","Elder Dragon":"3FC","Karma":"407","LeBlanc":"410","Master Yi":"416","Shen":"42B","Warwick":"438","Camille":"3F5","Mama Beak":"422"};
+const TEAM_CODE_SET_ID='TFTSet19';
+const TEAM_CODE_HEX={"Ahri":"3E9","Akali":"3EC","Alistar":"3ED","Alune":"3EE","Amumu":"3EF","Annie":"3F0","Aphelios":"3F1","Ashe":"3F2","Aurora":"3F3","Bard":"3F4","Baron Nashor":"3F5","Braum":"3F6","Briar":"3F7","Camille":"3F8","Dr. Mundo":"3FB","Draven":"3FA","Ekko":"3FC","Elise":"3FD","Evelynn":"3FE","Ezreal":"3FF","Galio":"400","Garen":"401","Gnar":"402","Gragas":"403","Graves":"449","Gwen":"404","Illaoi":"405","Janna":"406","Jax":"407","Jhin":"408","Jinx":"409","K'Sante":"411","Kai'Sa":"40A","Karthus":"40B","Katarina":"40C","Kayle":"40D","Kayn":"40E","Kennen":"40F","Kobuko":"410","Lee Sin":"44F","Leona":"412","Lillia":"413","Locke":"414","Lucian":"415","Lulu":"416","Lux":"417","Malzahar":"418","Mel":"419","Miss Fortune":"41A","Mordekaiser":"449","Nasus":"449","Neeko":"41C","Nidalee":"41D","Nunu & Willump":"41E","Olaf":"447","Pyke":"420","Qiyana":"421","Rakan":"448","Rell":"422","Renata Glasc":"423","Renekton":"424","Samira":"425","Senna":"426","Seraphine":"427","Sett":"428","Shyvana":"429","Smeech":"42A","Sona":"42C","Swain":"42D","Syndra":"42E","Taliyah":"42F","Taric":"430","Teemo":"431","Thresh":"432","Tibbers":"433","Tristana":"434","Twisted Fate":"435","Varus":"436","Vayne":"437","Vi":"438","Viego":"439","Vladimir":"43A","Wukong":"43B","Xayah":"43C","Yasuo":"43D","Yone":"43E","Yorick":"43F","Yunara":"440","Yuumi":"441","Zac":"442","Zeri":"443","Ziggs":"444","Zoe":"445"};
 
 const BOARD_COLS=7, BOARD_ROWS=4, BENCH_SIZE=9;
 const HEX_W=80, HEX_H=92;

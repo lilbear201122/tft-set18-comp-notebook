@@ -80,8 +80,8 @@ function traitCountFor(champId, traitNameEn){
   const o=TRAIT_COUNT_OVERRIDE[champId];
   return (o && o[traitNameEn]) || 1;
 }
-function effectiveTraitsFor(champ, cellData){
-  const traits=new Set(champ.traits_en||champ.traits);
+function effectiveTraitsFor(champ, cellData, v){
+  const traits=new Set(championTraits(champ, v));   // 合作看站位版本設定（js/collab.js）
   (cellData.items||[]).forEach(itemId=>{
     const grantedTrait=EMBLEM_TRAIT_MAP[itemId];
     if(grantedTrait) traits.add(grantedTrait);
@@ -316,7 +316,7 @@ function renderTraits(){
   const counts={};
   Object.values(v.cells||{}).forEach(cd=>{
     const champ=CHAMPIONS.find(c=>c.id===cd.champ);
-    if(champ) effectiveTraitsFor(champ,cd).forEach(t=>counts[t]=(counts[t]||0)+traitCountFor(cd.champ,t));
+    if(champ) effectiveTraitsFor(champ,cd,v).forEach(t=>counts[t]=(counts[t]||0)+traitCountFor(cd.champ,t));
   });
   const list=document.getElementById('traitsList');
   const entries=Object.keys(counts)

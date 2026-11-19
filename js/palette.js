@@ -25,7 +25,7 @@ function renderPalette(){
       const el=document.createElement('div');
       el.className='unit-swatch';
       el.style.borderColor=COST_COLORS[cost];
-      const hlTrait=(c.traits_en||c.traits).find(t=>highlightedTraits.has(t));
+      const hlTrait=championTraits(c, activeVariation()).find(t=>highlightedTraits.has(t));
       if(hlTrait){ el.classList.add('trait-lit'); el.style.setProperty('--hl-color', highlightedTraits.get(hlTrait)); }
       else if(highlightedTraits.size>0){ el.classList.add('trait-dimmed'); }
       const img=document.createElement('img'); img.src=c.file; img.alt=c.name; img.draggable=false;

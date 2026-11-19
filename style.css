@@ -384,6 +384,47 @@ input,textarea,select{font:inherit;}
   font-size:14px;margin:0 0 12px;color:var(--text-dim);
   font-weight:600;letter-spacing:.02em;
 }
+/* 合作羈絆：標題旁的按鈕＋選組合的彈出清單（js/collab.js） */
+.traits-panel{position:relative;}
+.traits-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;}
+.traits-head h3{margin:0;}
+.collab-btn{
+  font-size:12px;padding:4px 12px;border-radius:var(--r-pill);
+  border:1px solid var(--border);background:transparent;color:var(--text-dim);cursor:pointer;
+}
+.collab-btn:hover{border-color:var(--text-faint);color:var(--text);}
+.collab-btn.on{background:var(--tint);border-color:var(--accent);color:var(--accent-ink);}
+.collab-pop{
+  position:absolute;top:48px;left:0;z-index:50;
+  width:340px;max-width:calc(100vw - 32px);
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--r-ctl);
+  box-shadow:0 8px 24px rgba(0,0,0,.45);padding:8px;
+  display:flex;flex-direction:column;gap:8px;
+}
+.collab-pop[hidden]{display:none;}
+.collab-bar{display:flex;gap:8px;align-items:center;}
+.collab-bar input{
+  flex:1;min-width:0;background:var(--surface-2);border:1px solid var(--border);color:var(--text);
+  border-radius:var(--r-ctl);padding:4px 12px;font-size:13px;
+}
+.collab-bar input::placeholder{color:var(--text-faint);}
+.collab-bar .chip{
+  font-size:12px;padding:4px 12px;border-radius:var(--r-pill);white-space:nowrap;cursor:pointer;
+  border:1px solid var(--border);background:transparent;color:var(--text-dim);
+}
+.collab-bar .chip.on{background:var(--tint);border-color:var(--accent);color:var(--accent-ink);}
+.collab-list{display:flex;flex-direction:column;gap:4px;max-height:360px;overflow-y:auto;}
+.collab-row{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:4px 8px;border-radius:var(--r-sm);border:1px solid transparent;
+  background:transparent;color:var(--text);cursor:pointer;text-align:left;font-size:13px;min-height:40px;
+}
+.collab-row:hover{background:var(--surface-2);}
+.collab-row.selected{background:var(--tint);border-color:var(--accent);}
+.collab-faces{display:flex;gap:4px;}
+.collab-faces img{width:28px;height:28px;border-radius:var(--r-sm);border:2px solid;object-fit:cover;}
+.collab-faces img.off{opacity:.35;}
+.collab-n{color:var(--text-dim);font-variant-numeric:tabular-nums;font-size:13px;white-space:nowrap;}
 .board-panel{
   background:var(--surface);
   border:1px solid var(--border-soft);

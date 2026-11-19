@@ -5,7 +5,7 @@
 """
 import sys
 
-DEFAULT_SET = "18"
+DEFAULT_SET = "19"
 
 
 def current_set() -> str:

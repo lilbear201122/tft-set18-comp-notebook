@@ -26,10 +26,11 @@
   最後有幾件裝備這類問題，先讀 [機制/裝備數量.md](機制/裝備數量.md)，要重算跑
   `機制/loot_model.py`。
 - **裝備（Set 19 起）來自根目錄的小資料庫 `../遊戲資料/`**：`python data/build_items.py --set 19` 產生 `items.final.json`（官方繁中名、分類含輔助裝、屬性、說明數字、合成），再灌回 `js/data.js`。不要再用 Community Dragon 或 build_from_metatft.py 產生裝備。
-- 筆記本頁（index.html）滑鼠停在英雄、羈絆、增幅、裝備圖示上會跳資訊卡（`js/hovercard.js`，樣子比照英雄筆記）。英雄／羈絆資料直接載入英雄筆記的 `js/notes/data.js`（包成 `NOTES_DATA`，避免跟筆記本自己的 `TRAITS` 撞名），增幅說明是 `data.js` AUGMENTS 的 `desc`（MetaTFT 英文、沒數字）。「我的筆記」唯讀，讀 `/api/store/unitnotes`。要顯示卡片的元素加 `data-unit`（apiName）／`data-trait-name`（英文名）／`data-aug`（增幅 id）／`data-item`（裝備 id）。
+- 筆記本頁（index.html）滑鼠停在英雄、羈絆、增幅、裝備圖示上會跳資訊卡（`js/hovercard.js`，樣子比照英雄筆記）。英雄／羈絆資料直接載入英雄筆記的 `js/notes/data.js`（包成 `NOTES_DATA`，避免跟筆記本自己的 `TRAITS` 撞名），增幅說明是 `data.js` AUGMENTS 的 `desc`（MetaTFT 英文、沒數字）。「我的筆記」唯讀，讀 `/api/store/unitnotes`。元素要加什麼標記才會跳卡片，寫在 `js/hovercard.js` 開頭。
 - `notes.html` 是「英雄筆記」頁（頂端列分頁「英雄筆記」）：每隻英雄、每個羈絆各一段筆記，選英雄時一起列出它的羈絆筆記。
   設計定案過程在 `../design-prototypes/set19-notes/`（prototype、Gemini／GPT 審查紀錄）。拆成 `notes.html`（結構）、`notes.css`、
-  `js/notes/*.js`（data → store → film → stats → render → hover → mention → search → keys → boot）。
+  `js/notes/*.js`（data → store → render → roster → hover → mention → search → boot，順序以 notes.html 最下面為準）。
+    頂端角色列：頭像下有名字，左邊篩選框（`roster.js`：打英雄或羈絆名、點費用、只看沒寫）只藏不符合的頭像；跟「/」搜尋（直接跳過去）分工。
   - 資料：`js/notes/data.js` 由 `data/build_notes_data.py` 產生（英雄、羈絆、技能、基礎數值、原畫、技能圖示；圖片下載到 `assets/notes/`），不要手改。
     羈絆各門檻效果、技能說明（1/2/3 星數字）、解鎖條件來自 `data/scrape_tftips.py`（MetaTFT 的說明沒數字）；改版要更新：先跑它、再跑 build_notes_data.py。
     中文是暫譯：說明文字查 `data/zh_draft_set19.json`（英文原文 → 譯文，`data/translate_draft.py` 用免費 GPT 翻），
@@ -39,5 +40,17 @@
     key 用遊戲內部名稱（`DA_19_Ahri`、`DA_19_KDA`），換中文名也不會掉。沒開伺服器時退回存在瀏覽器。
   - 外觀是例外：這頁用「立體＋圓體」（使用者 2026-11-18 選定），其他頁還是設計標準 v1 的平面＋系統字；登記在 `theme/DESIGN.md`「已知的例外」。
   - 換季：`unit-notes.json` 跟其他存檔一樣另存 `*.set<N>.json` 再清空（換季清單）。
+- **合作羈絆（Collab）**：每局從 40 組英雄裡隨機選一組獲得合作，索娜本身就有。英雄資料（MetaTFT）把合作寫死在某幾隻身上，
+  是錯的，筆記本計算時一律忽略英雄資料裡的 Collab，只認「索娜＋這個站位版本設定的組合」。
+  - 組合清單：`js/collab-data.js`（`COLLAB_COMBOS_BY_VERSION`，照規則版本號分開存，例如 `19.1`），由
+    `python data/scrape_collab.py --set 19 --version 19.1` 從 tftips 產生，不要手改；改版用新版本號重跑，舊版本留著。
+    筆記本版本用它自己的規則版本號找清單，沒有那一版就用不超過它的最新一版。
+  - 存法：站位版本上的 `v.collab`＝那組英雄 id 陣列（存成員不存編號，改版重排也不會指錯組）；沒有這個欄位＝只算索娜。
+    存的組合不在目前版本的清單裡時照存的成員照算，選單上標「舊組合」。不用新的 migrate。
+  - 介面與判斷在 `js/collab.js`（載入順序：board.js 之後是 collab-data.js → collab.js）：羈絆欄標題旁一顆「合作」按鈕 →
+    從清單裡選一組，可打英雄名篩選、可只看跟盤面有重疊的，依重疊隻數排序。
+    「這隻英雄在這個站位版本有沒有合作」全專案只問 `championTraits(champ, v)`（一定要傳 v，不偷讀目前畫面）；
+    羈絆計數（board.js effectiveTraitsFor）和單位面板高亮（palette.js）都走它。清單是空的或 TRAITS 沒有 Collab（新季）時按鈕自己藏起來。
+  - 已知落差：資料庫的 `tft-comp-db/tft/links.py`（盤面羈絆比對）和資訊卡（hovercard.js、英雄筆記頁）不認 `v.collab`，仍照英雄資料顯示合作。
 - 踩到坑、做了決定，在 [LESSONS.md](LESSONS.md) 補一條（四行：日期、發生什麼、原因、現在的規則），只記「為什麼」。
   改了什麼交給 git。
