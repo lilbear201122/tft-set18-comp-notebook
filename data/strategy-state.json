@@ -1,11 +1,11 @@
 {
- "versions": [
-  {
-   "id": "sv19_1",
-   "name": "19.1",
-   "cards": []
-  }
- ],
- "current": "sv19_1",
- "removedSeed": []
+  "versions": [
+    {
+      "id": "ver19_1",
+      "name": "19.1",
+      "cards": []
+    }
+  ],
+  "current": "ver19_1",
+  "removedSeed": []
 }
