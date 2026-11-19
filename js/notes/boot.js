@@ -80,7 +80,7 @@ function saveNotes() {
   try { local = JSON.parse(localStorage.getItem(LOCAL_KEY) || localStorage.getItem('set19-notes-proto') || 'null'); } catch (e) {}
   if (st && st.data) NOTES = st.data;
   else if (local) { NOTES = local; if (st && st.missing) notesStore.push(); }
-  NOTES.set = NOTES.set || NOTES_SET; NOTES.unit = NOTES.unit || {}; NOTES.trait = NOTES.trait || {};
+  NOTES.set = NOTES.set || NOTES_SET; NOTES.unit = NOTES.unit || {}; NOTES.trait = NOTES.trait || {}; NOTES.collab = NOTES.collab || {};
   history.replaceState(cur, '', `#${cur.kind}=${encodeURIComponent(cur.id)}`);
   render();
 })();

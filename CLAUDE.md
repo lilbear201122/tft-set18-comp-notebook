@@ -42,15 +42,20 @@
   - 換季：`unit-notes.json` 跟其他存檔一樣另存 `*.set<N>.json` 再清空（換季清單）。
 - **合作羈絆（Collab）**：每局從 40 組英雄裡隨機選一組獲得合作，索娜本身就有。英雄資料（MetaTFT）把合作寫死在某幾隻身上，
   是錯的，筆記本計算時一律忽略英雄資料裡的 Collab，只認「索娜＋這個站位版本設定的組合」。
-  - 組合清單：`js/collab-data.js`（`COLLAB_COMBOS_BY_VERSION`，照規則版本號分開存，例如 `19.1`），由
+  - 組合清單：`js/collab-data.js`（`COLLAB_COMBOS_BY_VERSION`，照規則版本號分開存，例如 `19.1`；每組是遊戲內部名稱陣列 `DA_19_Sett`；
+    本身就有合作的英雄寫在同檔 `COLLAB_INNATE`），筆記本頁和英雄筆記頁共用這一份，由
     `python data/scrape_collab.py --set 19 --version 19.1` 從 tftips 產生，不要手改；改版用新版本號重跑，舊版本留著。
     筆記本版本用它自己的規則版本號找清單，沒有那一版就用不超過它的最新一版。
-  - 存法：站位版本上的 `v.collab`＝那組英雄 id 陣列（存成員不存編號，改版重排也不會指錯組）；沒有這個欄位＝只算索娜。
+  - 存法：站位版本上的 `v.collab`＝那組英雄 id 陣列（筆記本自己的 id，跟盤面一樣；從清單的內部名稱對 CHAMPIONS 的 apiName 換過來）（存成員不存編號，改版重排也不會指錯組）；沒有這個欄位＝只算索娜。
     存的組合不在目前版本的清單裡時照存的成員照算，選單上標「舊組合」。不用新的 migrate。
   - 介面與判斷在 `js/collab.js`（載入順序：board.js 之後是 collab-data.js → collab.js）：羈絆欄標題旁一顆「合作」按鈕 →
     從清單裡選一組，可打英雄名篩選、可只看跟盤面有重疊的，依重疊隻數排序。
     「這隻英雄在這個站位版本有沒有合作」全專案只問 `championTraits(champ, v)`（一定要傳 v，不偷讀目前畫面）；
     羈絆計數（board.js effectiveTraitsFor）和單位面板高亮（palette.js）都走它。清單是空的或 TRAITS 沒有 Collab（新季）時按鈕自己藏起來。
-  - 已知落差：資料庫的 `tft-comp-db/tft/links.py`（盤面羈絆比對）和資訊卡（hovercard.js、英雄筆記頁）不認 `v.collab`，仍照英雄資料顯示合作。
+  - 英雄筆記頁（`js/notes/collab.js`，render.js 之後載入）：載入時把英雄資料裡寫死的 Collab 拿掉（只留 COLLAB_INNATE），
+    所以合作只列索娜；合作羈絆頁的右邊改成「每一組一則筆記」：清單用最新版本，加上有寫筆記但新清單沒有的舊組合；
+    依組合費用加總排（低的在前），上方一個搜尋框（英雄名或筆記內容）和「有筆記」篩選按鈕（使用者 2026-11-20 指定，不把寫過的排上面）。筆記存在 `unit-notes.json` 的 `collab`：
+    `{組合 key: {text, at}}`，key＝成員內部名稱排序後用 `+` 串起來（存成員不存編號，改版重排不會掉）。
+  - 已知落差：資料庫的 `tft-comp-db/tft/links.py`（盤面羈絆比對）和筆記本頁的資訊卡（hovercard.js）不認 `v.collab`，仍照英雄資料顯示合作。
 - 踩到坑、做了決定，在 [LESSONS.md](LESSONS.md) 補一條（四行：日期、發生什麼、原因、現在的規則），只記「為什麼」。
   改了什麼交給 git。

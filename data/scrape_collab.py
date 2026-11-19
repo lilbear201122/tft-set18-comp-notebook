@@ -20,7 +20,9 @@ from season import current_set
 BASE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(BASE)
 # tftips 圖片名稱跟遊戲內部名稱對不上的，手寫在這裡（對不到時腳本會報錯，照錯誤訊息補一行）
-ALIAS = {"19_nunu": "nunu_willump"}
+ALIAS = {"19_nunu": "DA_19_NunuWillump"}
+# 本身就有合作、不在組合清單裡的英雄（兩頁都讀 collab-data.js 的 COLLAB_INNATE）
+INNATE = {19: ["DA_19_Sona"]}
 
 
 def get(url):
@@ -30,12 +32,12 @@ def get(url):
 
 
 def notebook_champions():
-    """js/data.js 的 CHAMPIONS → {圖片代號（例如 19_renataglasc）: 筆記本 id}"""
+    """js/data.js 的 CHAMPIONS → {圖片代號（例如 19_renataglasc）: 遊戲內部名稱（DA_19_RenataGlasc）}"""
     src = open(os.path.join(ROOT, "js", "data.js"), encoding="utf-8").read()
     line = next(l for l in src.splitlines() if l.startswith("const CHAMPIONS = "))
     champs = json.loads(line[len("const CHAMPIONS = "):].rstrip().rstrip(";"))
-    m = {c["apiName"].replace("DA_", "").lower(): c["id"] for c in champs}
-    ids = {c["id"] for c in champs}
+    m = {c["apiName"].replace("DA_", "").lower(): c["apiName"] for c in champs}
+    ids = {c["apiName"] for c in champs}
     for k, v in ALIAS.items():
         if v not in ids:
             sys.exit(f"別名表的 {k} → {v} 在 js/data.js 找不到")
@@ -81,6 +83,7 @@ def main():
         f.write('"use strict";\n')
         f.write(f"/* 由 data/scrape_collab.py 產生，不要手改。Set {set_no} 合作羈絆的英雄組合，照遊戲版本分開存\n"
                 f"   （版本號＝筆記本版本的規則版本號；每局隨機一組，索娜不在內）。 */\n")
+        f.write("const COLLAB_INNATE = " + json.dumps(INNATE.get(set_no, [])) + ";\n")
         f.write("const COLLAB_COMBOS_BY_VERSION = " + json.dumps(data, ensure_ascii=False) + ";\n")
     print(f"{version}：寫出 {len(combos)} 組 → {out}（共 {len(data)} 個版本）")
 

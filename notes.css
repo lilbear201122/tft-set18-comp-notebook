@@ -322,3 +322,21 @@ summary b { color: var(--ink); }
 .pal li small { margin-left: auto; color: var(--muted); font-size: 12px; }
 .pal li .ok { color: var(--good); }
 .pal .hint { padding: 8px 14px; border-top: var(--bw) solid var(--frame); font-size: 11px; color: var(--muted); }
+
+/* 合作羈絆頁：每一組一則筆記（js/notes/collab.js） */
+.cbar { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.cbar input[type=text] { flex: 1; min-width: 0; box-sizing: border-box; padding: 6px 10px 6px 28px; border-radius: var(--r-pill); border: var(--bw) solid var(--border); color: var(--ink); font: 13px var(--font-ui); outline: none;
+  background: var(--well) no-repeat 9px 50% / 13px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%238a8fa3' stroke-width='2'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='M11 11l4 4'/%3E%3C/svg%3E"); transition: border-color .15s, box-shadow .15s; }
+.cbar input[type=text]:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
+.cbar input::placeholder { color: var(--muted); }
+.cnoted { flex: none; padding: 6px 12px; border-radius: var(--r-pill); border: var(--bw) solid var(--border); background: transparent; color: var(--ink2); font: 13px var(--font-ui); cursor: pointer; }
+.cnoted:hover { border-color: var(--muted); }
+.cnoted.on { background: var(--tint); border-color: var(--accent); color: var(--accent-ink); }
+.clist { display: flex; flex-direction: column; gap: 16px; }
+.combo[hidden] { display: none; }
+.combo .field { margin-top: 8px; }
+.cfaces { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; }
+.csum { margin-left: auto; align-self: center; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.combo textarea { min-height: 40px; font-size: 14px; }
+.combo textarea:placeholder-shown:not(:focus) { min-height: 40px; height: 40px; background: transparent; border-style: dashed; box-shadow: none; }
+.collab-lane .none { font-size: 13px; color: var(--muted); }

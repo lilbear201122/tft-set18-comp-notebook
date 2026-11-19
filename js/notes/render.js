@@ -7,7 +7,7 @@ const T = Object.fromEntries(TRAITS.map(t => [t.id, t]));
 const MEMBERS = {};   // 每個羈絆有哪些英雄（依費用排）
 UNITS.forEach(u => u.traits.forEach(t => (MEMBERS[t] = MEMBERS[t] || []).push(u.id)));
 /* 筆記：{set, unit: {apiName: {text, at}}, trait: {...}}；key 用遊戲內部名稱，換中文名不會掉 */
-let NOTES = { set: NOTES_SET, unit: {}, trait: {} };
+let NOTES = { set: NOTES_SET, unit: {}, trait: {}, collab: {} };   // collab：合作各組合的筆記（js/notes/collab.js）
 function note(kind, id) { return (NOTES[kind][id] && NOTES[kind][id].text) || ''; }
 function setNote(kind, id, text) {
   if (text.trim()) NOTES[kind][id] = { text, at: Date.now() };
@@ -117,12 +117,13 @@ function render() {
         <div><h1>${esc(t.name)}</h1><div class="sub">${TYPE_LABEL[t.type] || t.type} · ${mem.length} 隻 ${pips(t)}</div></div></div>
         ${area('trait', t.id, '幾人口開、搭什麼、強在哪個階段…', 'data-main')}
         <div class="effect"><h4>羈絆效果</h4>${effectHtml(t)}</div></section>
-      <div class="lanes"><section class="lane card glass">${mem.map(uid => { const u = U[uid];
+      <div class="lanes">${t.id === COLLAB_ID ? collabLaneHtml() : `<section class="lane card glass">${mem.map(uid => { const u = U[uid];
         return `<div class="member">${mate(uid)}<div><div class="who"><b data-unit="${uid}">${esc(u.name)}</b>${u.cost} 費 · ${esc(u.role)}${u.unlock ? ' · 需解鎖' : ''}
           ${u.traits.filter(x => x !== t.id).map(x => `<span class="pill" data-trait="${x}">${esc(T[x].name)}</span>`).join('')}</div>
-          ${area('unit', uid, `寫 ${u.name} 的筆記…`)}</div></div>`; }).join('')}</section></div>`;
+          ${area('unit', uid, `寫 ${u.name} 的筆記…`)}</div></div>`; }).join('')}</section>`}</div>`;
   }
   main.querySelectorAll('textarea').forEach(grow);
+  if (cur.kind === 'trait' && cur.id === COLLAB_ID) requestAnimationFrame(fitCollabAreas);   // 合作清單排好版才量高度
 }
 function grow(ta) { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 2 + 'px'; }
 function go(kind, id, opts = {}) {
