@@ -72,7 +72,7 @@ def main():
         names = [t["name"] for t in u["traits"]]
         c = {"id": cid, "name": u["name"], "name_en": u["name"], "cost": u["cost"],
              "traits": names, "traits_en": names, "file": rel, "apiName": u["apiName"]}
-        if u.get("unlockable") or u.get("unlockCondition"):
+        if u.get("unlockable"):   # 有條件文字不一定要解鎖（Nasus、Renata…），以 unlockable 為準
             c["unlock"] = u.get("unlockCondition") or ""
         champs.append(c)
         jobs.append((u["face"], rel))

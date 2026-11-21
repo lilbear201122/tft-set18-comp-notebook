@@ -14,7 +14,7 @@
    - `python data/translate_draft.py --set 19`：把 build_notes_data.py 列出的待翻說明（`zh_draft_todo.json`）用免費 GPT 暫譯成中文，存 `zh_draft_set19.json`；翻完再跑一次 build_notes_data.py。
    - `python data/build_notes_data.py --set 19`：英雄筆記頁（notes.html）的資料和圖片（原畫、技能圖示 → `assets/notes/`）。順便檢查筆記裡有沒有對不到新資料的 key（只警告不刪）。
    - `python data/scrape_tactics_tools.py --set 19`（補充）：英雄方形頭像只有這裡有；直接寫成 `champions_raw.json`。
-     兩邊的差別：Akali 有兩個版本，tactics.tools 分成兩筆、MetaTFT 只有一筆；哪幾隻要解鎖，兩邊有 4 隻認定不同。
+     兩邊的差別：Akali 有兩個版本，tactics.tools 分成兩筆、MetaTFT 只有一筆；哪幾隻要解鎖，以 MetaTFT 的 `unlockable` 為準（有條件文字不代表要解鎖）。
    Community Dragon 會把要解鎖的 7 費標成 5 費，費用以 tactics.tools 為準。
 1. 重新下載最新的 cdragon 資料轉存（`en_us.json`/`zh_tw.json`，檔案很大，用完
    記得刪掉，不要進 git）：

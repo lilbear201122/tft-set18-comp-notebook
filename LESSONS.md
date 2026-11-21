@@ -211,3 +211,10 @@
 - 發生什麼：英雄資料（MetaTFT）把「合作」寫死在賽特、古拉格斯、卡爾瑟斯、布蕾爾、悠咪身上，盤面上的合作計數一直是錯的。
 - 原因：合作每局從 40 組裡隨機選一組，資料來源只抓到某一局（或某個預設）的組合；組合清單本身也會隨改版變。
 - 現在的規則：一律忽略英雄資料裡的 Collab，只認索娜＋站位版本的 `v.collab`（存成員不存編號）；組合清單照規則版本號分開存在 `js/collab-data.js`，由 `data/scrape_collab.py` 產生。選組合用 40 組清單＋篩選，不讓使用者自己勾英雄，免得勾出遊戲裡不存在的組合。
+
+### 有解鎖條件文字 ≠ 需要解鎖
+
+- 日期：2026-11-22
+- 發生什麼：Nasus、Renata、Galio、Syndra 被標成需解鎖，遊戲裡其實不用。
+- 原因：MetaTFT 這 4 隻有 `unlockCondition` 文字，但 `unlockable` 是 false；程式只要有文字就當成要解鎖。
+- 現在的規則：`build_notes_data.py`、`build_from_metatft.py` 只看 `unlockable`。

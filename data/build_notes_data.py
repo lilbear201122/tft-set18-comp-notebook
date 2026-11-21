@@ -145,7 +145,7 @@ def main():
             "id": api, "name": u["name"], "cost": u["cost"],
             "traits": [t["apiName"] for t in u["traits"] if t["apiName"] in known],
             "role": role_zh(u.get("role") or ""),
-            "unlock": zh((cp or {}).get("unlock") or u.get("unlockCondition") or ""),
+            "unlock": zh((cp or {}).get("unlock") or u.get("unlockCondition") or "") if u.get("unlockable") else "",   # 有條件文字不一定要解鎖（Nasus、Renata…），以 unlockable 為準
             "ability": (cp or {}).get("ability") or ab.get("name", ""),
             "abilityDesc": zh((cp or {}).get("desc") or (ab.get("description_dedeved") or "").replace("�", " ")),
             "img": f"assets/champions/{slug(u['name'])}.png",
