@@ -1,0 +1,10 @@
+// 複製成 wrangler.local.jsonc 再填（那份不進 git）。白名單用 secret：wrangler secret put ALLOWED_EMAILS
+{
+  "name": "<worker 名稱>",
+  "main": "worker.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "assets": { "directory": ".build/site", "binding": "ASSETS", "run_worker_first": true },
+  "d1_databases": [{ "binding": "DB", "database_name": "<資料庫名稱>", "database_id": "<資料庫 id>" }],
+  "vars": { "ACCESS_TEAM_DOMAIN": "<team>.cloudflareaccess.com", "ACCESS_AUD": "<Access AUD>" }
+}

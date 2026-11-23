@@ -1,2 +1,7 @@
 backups/history/
 data/*.tmp
+
+# 朋友版雲端：含帳號／資料庫 id 的設定和建置產物，不進 git（這個 repo 是公開的）
+tools/friend_cloud/wrangler.local.jsonc
+tools/friend_cloud/.build/
+tools/friend_cloud/.wrangler/

@@ -20,6 +20,19 @@
 - **現況寫在離程式最近的地方**：功能細節寫在程式檔開頭的說明或這份 CLAUDE.md，不要寫進 README（README 只寫不常變的事和「去哪讀」）。
   改了存檔、評分、資料更新流程，改的是 `js/state.js` 開頭、`評分標準.md`、`data/README.md`。
 - GitHub Pages 已於 2026-10-13 關閉，改完不用推上去發布；git 只當紀錄和備份。
+- **朋友版**：`python tools/export_friend.py` 產生 `../筆記本朋友版/`（當季頁面、遊戲資料、圖片＋範本 `tools/friend_template/` 的小伺服器和 Dockerfile），不帶任何存檔和舊季資料。頂端列連結、「新增版本」打規則 API 這兩處用字串替換改掉；原始檔改到那裡，匯出會報錯停下，要回來更新腳本。朋友版不要手改，改原始檔再匯出。
+- **朋友版雲端（`tools/friend_cloud/`，2026-11-23 設計）**：Cloudflare Worker＋靜態資源＋D1，網址只放行白名單 email。
+  - 登入：Cloudflare Access 擋在前面；Worker 自己再驗 `Cf-Access-Jwt-Assertion`（簽章、aud、iss、期限）和白名單。**設定缺任何一項就全部拒絕（fail closed）**，連靜態頁也一樣（`run_worker_first`）。不信任任何 email 標頭。
+  - 存檔：D1 表 `stores(email, name, rev, data, updated_at)`，主鍵 `(email, name)`，email 只取自驗過的 JWT，所以每人一份、互相讀不到。API 跟 `server.py` 相同（GET／POST `/api/store/<notebook|strategy|unitnotes>`、rev 對不上回 409），寫入用條件式 SQL 防同時覆蓋；另留快照表（每人每份最多 30 筆、至少隔 10 分鐘）。單筆上限 1.5MB。
+  - 前端：部署時在每頁最前面插入 `cloud-guard.js`。雲端版**不把存檔留在 localStorage**（換成記憶體），否則同瀏覽器換帳號時，404「用瀏覽器內容建檔」會把 A 的資料寫進 B。存檔讀寫失敗（登入過期、斷線、伺服器錯誤）會蓋住畫面要求重新整理，不默默丟資料。
+  - 跨站：POST 必須帶同網域的 `Origin`，否則拒絕。
+  - 更新：`python tools/friend_cloud/deploy.py` 先跑匯出，再只把網頁白名單檔案傳上去；更新只換網頁和遊戲資料，不碰 D1。
+  - 這個 repo 是公開的：**email、帳號 id、資料庫 id 不進 git**。白名單放 Worker secret，實際的 wrangler 設定放被 gitignore 的 `wrangler.local.jsonc`。
+  - 管理者（有 Cloudflare 帳號的人）技術上看得到 D1 內容，這是已知限制，要跟使用的人講清楚。
+  - **部署現況（2026-11-23 上線）**：Worker 名稱、網址、資料庫 id 都在 `wrangler.local.jsonc`。Zero Trust 是 Free 方案（team `techoncc-tft`），登入方式是 One-time PIN（email 收驗證碼）。不要按後台的升級。
+  - **加減使用者要改兩個地方**，兩邊不一致就進不去：Zero Trust 的原則「tft-notebook allow list」，以及 Worker secret `ALLOWED_EMAILS`（`npx wrangler secret put ALLOWED_EMAILS --config wrangler.local.jsonc`，逗號分隔）。
+  - 驗收：改 `worker.js` 後跑 `node tools/friend_cloud/test_worker.mjs`（登入繞過、兩人隔離、防覆蓋、跨站、大小），全過才部署。
+  - 朋友版的版面差異（匯出時加在 `style.css` 最後）：沒有資料庫，第二排的戰績和對應陣容不會出現，所以筆記拉成整排寬。頂端列的巴豆龍頭像從 `tft-comp-db/web/logo.png` 複製進去。
 - `strategy.html` 是獨立的「策略紀錄」頁（策略卡、陣容 tier、機制三個分頁），同樣拆成
   `strategy.html`（結構）、`strategy.css`、`js/strategy/*.js`（core → list → cards → versions →
   tier → mech → boot，載入順序寫在 html 最下面）。維度選項寫在 `js/strategy/core.js` 的 `DIMS`。`機制/` 資料夾放機制研究：問到開局／組件數／
@@ -32,6 +45,7 @@
   `js/notes/*.js`（data → store → render → roster → hover → mention → search → boot，順序以 notes.html 最下面為準）。
     頂端角色列：頭像下有名字，左邊篩選框（`roster.js`：打英雄或羈絆名、點費用、只看沒寫）只藏不符合的頭像；跟「/」搜尋（直接跳過去）分工。
   - 資料：`js/notes/data.js` 由 `data/build_notes_data.py` 產生（英雄、羈絆、技能、基礎數值、原畫、技能圖示；圖片下載到 `assets/notes/`），不要手改。
+    基礎數值（生命、雙防、攻速、攻擊距離、魔力）來自根目錄 `../遊戲資料/set<N>/units.json`，用英文名對上；改版先跑 `python 遊戲資料/update.py`，再跑 build_notes_data.py。
     羈絆各門檻效果、技能說明（1/2/3 星數字）、解鎖條件來自 `data/scrape_tftips.py`（MetaTFT 的說明沒數字）；改版要更新：先跑它、再跑 build_notes_data.py。
     中文是暫譯：說明文字查 `data/zh_draft_set19.json`（英文原文 → 譯文，`data/translate_draft.py` 用免費 GPT 翻），
     查不到的照英文顯示並列進待翻清單；名稱（英雄、羈絆、技能）保留英文。有官方繁中後整套換掉。

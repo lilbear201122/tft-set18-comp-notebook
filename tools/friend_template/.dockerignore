@@ -1,0 +1,9 @@
+.git
+.gitignore
+.friend-export
+__pycache__
+data/history
+data/notebook-state.json
+data/strategy-state.json
+data/unit-notes.json
+data/*.tmp
