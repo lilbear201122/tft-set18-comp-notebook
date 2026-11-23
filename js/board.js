@@ -176,9 +176,25 @@ function nextEmptyBenchKey(v){
   for(let i=0;i<BENCH_SIZE;i++){ if(!v.bench[i]) return i; }
   return null;
 }
+/* 點英雄上場：依定位（CHAMPIONS 的 role，MetaTFT 的 Magic Tank…）挑排。
+   坦克／戰士 → 前排（最上排，靠敵人）往後找；其他（法師、射手、刺客、特殊）→ 最後排往前找。
+   同一排從左往右填；整個棋盤滿了才放備戰席。 */
+function isFrontRole(champ){ return /Tank|Fighter/.test((champ&&champ.role)||''); }
+function nextEmptyBoardKeyFor(v, champ){
+  if(!champ || !champ.role) return nextEmptyBoardKey(v);
+  const rows=[...Array(BOARD_ROWS).keys()];          // 0 = 最上排（前排）
+  if(!isFrontRole(champ)) rows.reverse();
+  for(const row of rows){
+    for(let col=0; col<BOARD_COLS; col++){
+      const key=col+'-'+row;
+      if(!v.cells[key]) return key;
+    }
+  }
+  return null;
+}
 function placeChampionNext(champId){
   const comp=activeComp(); const v=activeVariation(comp);
-  const boardKey=nextEmptyBoardKey(v);
+  const boardKey=nextEmptyBoardKeyFor(v, CHAMPIONS.find(c=>c.id===champId));
   if(boardKey){ placeChampionAt(v, 'cells', boardKey, champId); return; }
   const benchKey=nextEmptyBenchKey(v);
   if(benchKey!=null){ placeChampionAt(v, 'bench', benchKey, champId); }

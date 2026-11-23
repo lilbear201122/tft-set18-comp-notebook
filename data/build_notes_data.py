@@ -3,6 +3,8 @@
 來源：scrape_metatft.py 的輸出 data/metatft_set<N>/（英雄、羈絆、技能、基礎數值、解鎖條件）；
 羈絆各門檻、技能（1/2/3 星數字）、解鎖條件的說明另外從 scrape_tftips.py 的 data/tftips_set<N>/ 來（MetaTFT 的說明數字是空的），
 用羈絆名稱對上；對不到的羈絆就只有 MetaTFT 的沒數字說明。改版數值變了：兩支爬蟲重跑，再跑這支。
+基礎數值（生命、雙防、攻速、攻擊距離、魔力）改讀根目錄 ../遊戲資料/set<N>/units.json（從遊戲檔抽的，跟著改版更新），
+用英文名對上（同名取第一筆，例如 Akali 對到 K/DA 版）；對不到才退回 MetaTFT 預覽頁的值。
 英雄方形頭像、羈絆圖示沿用筆記本已有的 assets/champions、assets/traits（build_from_metatft.py 下載的）。
 
 用法（在 tft-comp-notebook 執行）：python data/build_notes_data.py --set 19
@@ -28,6 +30,19 @@ ABILITY = "https://ap.tft.tools/img/s99/ability/{api}.png"
 ALIAS = {"DA_19_Akali": "DA_19_Akali_Kda", "DA_19_NunuWillump": "DA_19_Nunu"}   # tactics.tools 名稱不同的英雄
 STAT_KEYS = {"hp": "health", "ad": "attackDamage", "armor": "armor", "mr": "magicResist",
              "as": "attackSpeed", "mana": "mana", "mana0": "initialMana", "range": "range", "crit": "critChance"}
+GAME_DATA = os.path.join(os.path.dirname(ROOT), "遊戲資料", "set{n}", "units.json")
+
+
+def game_stats(set_no):
+    """遊戲資料的基礎數值，key 是小寫英文名（同名取第一筆）。檔案不在就回空的。"""
+    path = GAME_DATA.format(n=set_no)
+    if not os.path.exists(path):
+        print(f"⚠ 沒有 {path}，基礎數值只能用 MetaTFT 預覽頁的（多半是空的）")
+        return {}
+    out = {}
+    for u in load(path):
+        out.setdefault(u["name_en"].lower(), u["stats"])
+    return out
 
 
 def slug(name):
@@ -133,6 +148,7 @@ def main():
         if c["desc"]:
             champ_tips[c["key"]] = champ_tips[tnorm(c["name"])] = c
 
+    real_stats = game_stats(set_no)
     out_units = []
     for u in units:
         api, low = u["apiName"], u["apiName"].lower()
@@ -150,7 +166,8 @@ def main():
             "abilityDesc": zh((cp or {}).get("desc") or (ab.get("description_dedeved") or "").replace("�", " ")),
             "img": f"assets/champions/{slug(u['name'])}.png",
             "splash": splash, "abilityIcon": ability,
-            "stats": {k: (st.get(s) or None) for k, s in STAT_KEYS.items()},   # 0 代表來源還沒公開，存成 None
+            "stats": real_stats.get(u["name"].lower())
+                     or {k: (st.get(s) or None) for k, s in STAT_KEYS.items()},   # 0 代表來源還沒公開，存成 None
         })
     out_units.sort(key=lambda u: (u["cost"], u["name"]))
 

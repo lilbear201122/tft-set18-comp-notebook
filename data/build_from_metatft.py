@@ -71,7 +71,8 @@ def main():
         rel = f"assets/champions/{cid}.png"
         names = [t["name"] for t in u["traits"]]
         c = {"id": cid, "name": u["name"], "name_en": u["name"], "cost": u["cost"],
-             "traits": names, "traits_en": names, "file": rel, "apiName": u["apiName"]}
+             "traits": names, "traits_en": names, "file": rel, "apiName": u["apiName"],
+             "role": u.get("role") or ""}   # 定位（Magic Tank…），點英雄上場時決定放前排或後排
         if u.get("unlockable"):   # 有條件文字不一定要解鎖（Nasus、Renata…），以 unlockable 為準
             c["unlock"] = u.get("unlockCondition") or ""
         champs.append(c)

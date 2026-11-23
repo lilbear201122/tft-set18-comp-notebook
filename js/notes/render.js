@@ -51,10 +51,8 @@ const STATS = [['hp', '生命', v => Math.round(v)], ['def', '雙防', null],
 // 93 隻全部同一個值的欄位是來源還沒填的預設值，當成沒有（顯示「?」）
 const PLACEHOLDER = new Set(['hp', 'armor', 'mr', 'as', 'range'].filter(k => new Set(UNITS.map(u => u.stats[k])).size === 1));
 const statOf = (u, k) => PLACEHOLDER.has(k) ? null : u.stats[k];
-const RULES = '1 星數值。升星：攻擊力 ×1.5、生命 ×1.8（有例外）；4 費 3 星 +1000 生命、5 費 3 星 +5000。\n攻速上限 5.0。普攻回魔；只有坦克挨打也回魔。\n爆擊基礎 25%、爆擊傷害 140%。\n▲▼＝比同費用中位數高／低 10% 以上。（tftips.app）';
-const median = a => { const b = [...a].sort((x, y) => x - y), m = b.length >> 1; return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; };
+const RULES = '1 星數值。升星：攻擊力 ×1.5、生命 ×1.8（有例外）；4 費 3 星 +1000 生命、5 費 3 星 +5000。\n攻速上限 5.0。普攻回魔；只有坦克挨打也回魔。\n爆擊基礎 25%、爆擊傷害 140%。\n（tftips.app）';
 function statsHtml(u) {
-  const peers = UNITS.filter(x => x.cost === u.cost);
   const tiles = STATS.map(([k, label, fmt]) => {
     const na = `<div class="st na" title="還沒公開，PBE 數值出來後會自動補上"><div class="k">${label}</div><div class="v">?</div></div>`;
     if (k === 'mana') return { ok: !!u.stats.mana, html: `<div class="st"><div class="k">${label}</div><div class="v">${u.stats.mana ? `${u.stats.mana0 || 0}/${u.stats.mana}` : '無'}</div></div>` };
@@ -62,9 +60,7 @@ function statsHtml(u) {
       return a == null && m == null ? { ok: false, html: na } : { ok: true, html: `<div class="st" title="護甲／魔抗"><div class="k">${label}</div><div class="v">${a == null ? '?' : Math.round(a)}/${m == null ? '?' : Math.round(m)}</div></div>` }; }
     const v = statOf(u, k);
     if (v == null) return { ok: false, html: na };
-    const vals = peers.map(x => statOf(x, k)).filter(x => x != null), med = median(vals), d = med ? (v - med) / med : 0;
-    const cmp = Math.abs(d) >= .1 && vals.length > 2 ? `<span class="cmp ${d > 0 ? 'hi' : 'lo'}">${d > 0 ? '▲' : '▼'}</span>` : '';
-    return { ok: true, html: `<div class="st" ${cmp ? `title="同 ${u.cost} 費中位數 ${fmt(med)}"` : ''}><div class="k">${label}</div><div class="v">${fmt(v)}${cmp}</div></div>` };
+    return { ok: true, html: `<div class="st"><div class="k">${label}</div><div class="v">${fmt(v)}</div></div>` };
   });
   return `<div class="stats">${tiles.map(t => t.html).join('')}</div>
     <div class="stmeta"><span class="info" title="${RULES}">1 星數值 ⓘ</span></div>`;

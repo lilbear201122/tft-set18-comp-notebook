@@ -10,42 +10,109 @@
       "compositions": [
         {
           "id": "comp1",
-          "name": "新陣容",
+          "name": "我愛合作，合作愛我",
           "rating": {},
           "augmentTiers": {},
-          "activeVariationId": "v1",
+          "activeVariationId": "va77y28j",
           "variations": [
             {
               "id": "v1",
               "name": "標準站位",
               "cells": {
-                "6-3": {
-                  "champ": "senna",
+                "2-2": {
+                  "champ": "vladimir",
                   "items": []
                 },
                 "0-3": {
-                  "champ": "teemo",
-                  "items": []
-                },
-                "2-0": {
-                  "champ": "vi",
+                  "champ": "jhin",
                   "items": []
                 },
                 "4-0": {
-                  "champ": "alistar",
+                  "champ": "k_sante",
                   "items": []
                 },
-                "1-3": {
-                  "champ": "viego",
+                "3-0": {
+                  "champ": "swain",
                   "items": []
                 },
-                "5-3": {
-                  "champ": "ahri",
+                "2-0": {
+                  "champ": "galio",
+                  "items": []
+                },
+                "2-3": {
+                  "champ": "lucian",
+                  "items": []
+                },
+                "3-3": {
+                  "champ": "alune",
+                  "items": []
+                },
+                "1-0": {
+                  "champ": "leona",
+                  "items": []
+                },
+                "6-3": {
+                  "champ": "sona",
                   "items": []
                 }
               },
               "bench": {},
-              "notes": ""
+              "notes": "",
+              "collab": [
+                "yunara",
+                "zoe",
+                "illaoi",
+                "k_sante",
+                "jhin"
+              ]
+            },
+            {
+              "id": "va77y28j",
+              "name": "姬亞娜伊澤賭狗",
+              "cells": {
+                "0-3": {
+                  "champ": "ezreal",
+                  "items": []
+                },
+                "1-0": {
+                  "champ": "gragas",
+                  "items": []
+                },
+                "0-0": {
+                  "champ": "qiyana",
+                  "items": []
+                },
+                "6-0": {
+                  "champ": "ekko",
+                  "items": []
+                },
+                "6-3": {
+                  "champ": "senna",
+                  "items": []
+                },
+                "0-1": {
+                  "champ": "evelynn",
+                  "items": []
+                },
+                "1-3": {
+                  "champ": "samira",
+                  "items": []
+                },
+                "2-3": {
+                  "champ": "jhin",
+                  "items": []
+                }
+              },
+              "bench": {},
+              "notes": "",
+              "collab": [
+                "elise",
+                "gnar",
+                "ezreal",
+                "gragas",
+                "qiyana",
+                "jinx"
+              ]
             }
           ]
         }
