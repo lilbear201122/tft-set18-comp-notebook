@@ -6,7 +6,7 @@
       "name": "19.1",
       "rulesVersion": "19.1",
       "note": "",
-      "activeCompId": "comp1",
+      "activeCompId": "compo7zl3oo",
       "compositions": [
         {
           "id": "comp1",
@@ -113,6 +113,213 @@
                 "qiyana",
                 "jinx"
               ]
+            }
+          ]
+        },
+        {
+          "id": "comp4hnscdw",
+          "name": "爵士95",
+          "rating": {
+            "ceiling": 5,
+            "floor": 3,
+            "popularity": 2,
+            "economy": 3,
+            "augmentDep": 1
+          },
+          "augmentTiers": {},
+          "activeVariationId": "v4pp53by",
+          "variations": [
+            {
+              "id": "va4f50bt",
+              "name": "婕莉",
+              "cells": {
+                "0-3": {
+                  "champ": "smeech",
+                  "items": []
+                },
+                "2-3": {
+                  "champ": "bard",
+                  "items": []
+                },
+                "4-3": {
+                  "champ": "alune",
+                  "items": []
+                },
+                "5-0": {
+                  "champ": "leona",
+                  "items": []
+                },
+                "3-0": {
+                  "champ": "ekko",
+                  "items": []
+                },
+                "2-0": {
+                  "champ": "jax",
+                  "items": []
+                },
+                "4-0": {
+                  "champ": "vi",
+                  "items": []
+                },
+                "1-0": {
+                  "champ": "galio",
+                  "items": []
+                },
+                "6-3": {
+                  "champ": "zeri",
+                  "items": []
+                }
+              },
+              "bench": {},
+              "notes": ""
+            },
+            {
+              "id": "v4pp53by",
+              "name": "逆命",
+              "cells": {
+                "0-3": {
+                  "champ": "smeech",
+                  "items": []
+                },
+                "2-0": {
+                  "champ": "galio",
+                  "items": []
+                },
+                "6-3": {
+                  "champ": "twisted_fate",
+                  "items": []
+                },
+                "4-3": {
+                  "champ": "bard",
+                  "items": []
+                },
+                "2-3": {
+                  "champ": "samira",
+                  "items": []
+                },
+                "3-0": {
+                  "champ": "locke",
+                  "items": []
+                },
+                "4-0": {
+                  "champ": "pyke",
+                  "items": []
+                },
+                "5-0": {
+                  "champ": "swain",
+                  "items": []
+                },
+                "3-1": {
+                  "champ": "vladimir",
+                  "items": []
+                }
+              },
+              "bench": {},
+              "notes": ""
+            }
+          ]
+        },
+        {
+          "id": "compdzaf1op",
+          "name": "古典爵燼",
+          "rating": {
+            "ceiling": 4,
+            "floor": 4,
+            "popularity": 2,
+            "economy": 2,
+            "augmentDep": 1
+          },
+          "augmentTiers": {},
+          "activeVariationId": "vxwjpcsr",
+          "variations": [
+            {
+              "id": "vxwjpcsr",
+              "name": "標準站位",
+              "cells": {
+                "0-3": {
+                  "champ": "jhin",
+                  "items": []
+                },
+                "3-0": {
+                  "champ": "thresh",
+                  "items": []
+                },
+                "1-3": {
+                  "champ": "lucian",
+                  "items": []
+                },
+                "2-0": {
+                  "champ": "galio",
+                  "items": []
+                },
+                "4-0": {
+                  "champ": "nasus",
+                  "items": []
+                },
+                "3-1": {
+                  "champ": "vladimir",
+                  "items": []
+                },
+                "1-0": {
+                  "champ": "k_sante",
+                  "items": []
+                },
+                "2-3": {
+                  "champ": "mel",
+                  "items": []
+                }
+              },
+              "bench": {},
+              "notes": ""
+            }
+          ]
+        },
+        {
+          "id": "compo7zl3oo",
+          "name": "新陣容 4",
+          "rating": {},
+          "augmentTiers": {},
+          "activeVariationId": "v10pj6s4",
+          "variations": [
+            {
+              "id": "v10pj6s4",
+              "name": "標準站位",
+              "cells": {
+                "6-3": {
+                  "champ": "yuumi",
+                  "items": []
+                },
+                "3-0": {
+                  "champ": "braum",
+                  "items": []
+                },
+                "0-3": {
+                  "champ": "syndra",
+                  "items": []
+                },
+                "2-0": {
+                  "champ": "garen",
+                  "items": []
+                },
+                "1-0": {
+                  "champ": "alistar",
+                  "items": []
+                },
+                "2-3": {
+                  "champ": "nidalee",
+                  "items": []
+                },
+                "4-0": {
+                  "champ": "zac",
+                  "items": []
+                },
+                "4-3": {
+                  "champ": "taliyah",
+                  "items": []
+                }
+              },
+              "bench": {},
+              "notes": ""
             }
           ]
         }
