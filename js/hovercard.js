@@ -7,11 +7,11 @@
 (() => {
   const U = Object.fromEntries(NOTES_DATA.units.map(u => [u.id, u]));
   const T = Object.fromEntries(NOTES_DATA.traits.map(t => [t.id, t]));
-  const T_BY_NAME = Object.fromEntries(NOTES_DATA.traits.map(t => [t.name, t]));
+  const T_BY_NAME = Object.fromEntries(NOTES_DATA.traits.map(t => [t.name_en, t]));   // data-trait-name 是英文羈絆名
   const MEMBERS = {};
   NOTES_DATA.units.forEach(u => u.traits.forEach(t => (MEMBERS[t] = MEMBERS[t] || []).push(u.id)));
   // 合作：英雄資料把 Collab 寫死在某幾隻身上是錯的，改問 championTraits（索娜＋目前站位版本選的那組）
-  const COLLAB_TID = (NOTES_DATA.traits.find(t => /_Collab$/.test(t.id)) || {}).id;
+  const COLLAB_TID = (NOTES_DATA.traits.find(t => t.name_en === 'Collab') || {}).id;
   const CHAMP_BY_API = Object.fromEntries(CHAMPIONS.filter(c => c.apiName).map(c => [c.apiName, c]));
   function hasCollab(uid) {
     const c = CHAMP_BY_API[uid];
@@ -35,7 +35,7 @@
   let notes = { unit: {}, trait: {} };
   if (/^https?:$/.test(location.protocol)) {
     fetch('/api/store/unitnotes', { cache: 'no-store' }).then(r => r.ok ? r.json() : null)
-      .then(j => { if (j && j.data) notes = { unit: j.data.unit || {}, trait: j.data.trait || {} }; }).catch(() => {});
+      .then(j => { if (j && j.data) { migrateNoteKeys(j.data); notes = { unit: j.data.unit || {}, trait: j.data.trait || {} }; } }).catch(() => {});
   }
   const note = (kind, id) => (notes[kind][id] && notes[kind][id].text) || '';
   const myNote = n => n ? `<div class="my">${esc(n)}</div>` : '';

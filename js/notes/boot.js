@@ -81,6 +81,7 @@ function saveNotes() {
   if (st && st.data) NOTES = st.data;
   else if (local) { NOTES = local; if (st && st.missing) notesStore.push(); }
   NOTES.set = NOTES.set || NOTES_SET; NOTES.unit = NOTES.unit || {}; NOTES.trait = NOTES.trait || {}; NOTES.collab = NOTES.collab || {};
+  if (migrateNoteKeys(NOTES)) saveNotes();   // 舊 key（DA_19_X）換成遊戲檔 apiName，見 js/note-keys.js
   history.replaceState(cur, '', `#${cur.kind}=${encodeURIComponent(cur.id)}`);
   render();
 })();

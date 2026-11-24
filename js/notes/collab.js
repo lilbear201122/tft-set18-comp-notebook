@@ -6,7 +6,7 @@
    key＝成員內部名稱排序後用 + 串（存成員不存編號）。清單用最新版本，再加上有寫筆記但新清單沒有的舊組合。
    筆記本頁的同一套規則在 js/collab.js；組合 key 只由 collabKey() 產生。
    依組合費用加總排；上方搜尋框（英雄名或筆記內容）＋「有筆記」篩選，只藏不符合的列、不重畫（打字中不會掉焦點）。 */
-const COLLAB_ID = TRAITS.some(t => t.id === `DA_${NOTES_SET}_Collab`) ? `DA_${NOTES_SET}_Collab` : null;
+const COLLAB_ID = (TRAITS.find(t => t.name_en === 'Collab') || {}).id || null;   // 遊戲檔是 DA_Collab19，用英文名找不綁寫法
 const COLLAB_LATEST = (() => {
   const keys = Object.keys(typeof COLLAB_COMBOS_BY_VERSION === 'object' ? COLLAB_COMBOS_BY_VERSION : {});
   keys.sort((a, b) => { const x = a.split('.').map(Number), y = b.split('.').map(Number); return (x[0] - y[0]) || ((x[1] || 0) - (y[1] || 0)); });

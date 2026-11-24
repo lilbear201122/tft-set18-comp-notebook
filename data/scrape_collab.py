@@ -6,7 +6,7 @@
 用法（在 tft-comp-notebook 執行）：python data/scrape_collab.py --set 19 --version 19.1
 組合會改版，所以照遊戲版本分開存（--version 跟筆記本「版本」的規則版本號一樣，例如 19.1）：
 同一版重跑會覆蓋那一版，新版本就多一份，舊版本留著；換季時舊季的會清掉。
-對不到筆記本英雄（js/data.js 的 CHAMPIONS）或抓到 0 組會直接報錯停下，不寫檔。
+對不到遊戲資料的英雄或抓到 0 組會直接報錯停下，不寫檔。
 """
 import datetime
 import json
@@ -20,9 +20,9 @@ from season import current_set
 BASE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(BASE)
 # tftips 圖片名稱跟遊戲內部名稱對不上的，手寫在這裡（對不到時腳本會報錯，照錯誤訊息補一行）
-ALIAS = {"19_nunu": "DA_19_NunuWillump"}
-# 本身就有合作、不在組合清單裡的英雄（兩頁都讀 collab-data.js 的 COLLAB_INNATE）
-INNATE = {19: ["DA_19_Sona"]}
+ALIAS = {}
+# 本身就有合作、不在組合清單裡的英雄（兩頁都讀 collab-data.js 的 COLLAB_INNATE）；用遊戲檔的 apiName（2026-11-25 起）
+INNATE = {19: ["DA_Sona19"]}
 
 
 def get(url):
@@ -31,16 +31,24 @@ def get(url):
         return r.read().decode("utf-8")
 
 
+def tips_key(api: str) -> str:
+    """遊戲檔 apiName → tftips 圖片代號：DA_RenataGlasc19 → 19_renataglasc，DA_19_Ahri → 19_ahri。"""
+    m = re.match(r"DA_(\d+)_(\w+)$", api) or None
+    if m:
+        return f"{m.group(1)}_{m.group(2).lower()}"
+    m = re.match(r"DA_(\w+?)(\d+)$", api)
+    return f"{m.group(2)}_{m.group(1).lower()}" if m else api.lower()
+
+
 def notebook_champions():
-    """js/data.js 的 CHAMPIONS → {圖片代號（例如 19_renataglasc）: 遊戲內部名稱（DA_19_RenataGlasc）}"""
-    src = open(os.path.join(ROOT, "js", "data.js"), encoding="utf-8").read()
-    line = next(l for l in src.splitlines() if l.startswith("const CHAMPIONS = "))
-    champs = json.loads(line[len("const CHAMPIONS = "):].rstrip().rstrip(";"))
-    m = {c["apiName"].replace("DA_", "").lower(): c["apiName"] for c in champs}
+    """遊戲資料的英雄 → {tftips 圖片代號（例如 19_renataglasc）: 遊戲檔 apiName（DA_RenataGlasc19）}"""
+    import gamedata
+    champs = gamedata.load("units", current_set())
+    m = {tips_key(c["apiName"]): c["apiName"] for c in champs}
     ids = {c["apiName"] for c in champs}
     for k, v in ALIAS.items():
         if v not in ids:
-            sys.exit(f"別名表的 {k} → {v} 在 js/data.js 找不到")
+            sys.exit(f"別名表的 {k} → {v} 在遊戲資料找不到")
         m[k] = v
     return m
 
@@ -68,7 +76,7 @@ def main():
         ids = []
         for k in re.findall(rf"champ/sm/({set_no}_[a-z0-9]+)\.avif", row):
             if k not in by_img:
-                sys.exit(f"對不到筆記本英雄：{k}（在 ALIAS 補一行，或 js/data.js 還沒更新）")
+                sys.exit(f"對不到筆記本英雄：{k}（在 ALIAS 補一行，或遊戲資料還沒更新）")
             ids.append(by_img[k])
         if ids:
             combos.append(ids)
