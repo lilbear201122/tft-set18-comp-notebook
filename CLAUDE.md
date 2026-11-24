@@ -45,28 +45,32 @@
   tier → mech → boot，載入順序寫在 html 最下面）。維度選項寫在 `js/strategy/core.js` 的 `DIMS`。`機制/` 資料夾放機制研究：問到開局／組件數／
   最後有幾件裝備這類問題，先讀 [機制/裝備數量.md](機制/裝備數量.md)，要重算跑
   `機制/loot_model.py`。
-- **2026-11-24 決定：英雄、羈絆、增幅、技能說明也全部改讀 `../遊戲資料/`**（MetaTFT 網頁爬蟲、tftips、GPT 暫譯、tactics.tools 退場；陣容存的英文小寫 id 不改，名稱換官方中文；英雄筆記 key 要從 `DA_19_Elise` 轉成遊戲檔的 apiName）。施工順序與進度看 `../遊戲資料/CLAUDE.md`，還沒接完前照下面舊流程。
+- **遊戲資料（英雄、羈絆、增幅、裝備、技能說明）全部讀根目錄 `../遊戲資料/`**（2026-11-25 接完）：官方繁中名稱、說明數字都從那裡來。
+  - 陣容頁：`python data/build_from_gamedata.py --set 19` 產生 `champions|traits|augments.final.json`，`build_items.py` 產生裝備，`update_all_data_in_index.py` 灌回 `js/data.js`。
+    id 不變（英文小寫，存檔用的就是它，規則在 `data/gamedata.py`）；`name` 是官方繁中，`name_en`／`traits_en` 留英文（盤面羈絆計算、隊伍代碼、tft-comp-db 的 links.py 用英文對）；`apiName` 是遊戲檔的（`DA_Elise19`）。
+  - 改版不用手動跑：遊戲資料抓到新版本會叫 `data/sync_gamedata.py`（登記在 `../遊戲資料/下游.json`），全部重產並自動提交產生檔（訊息「遊戲資料自動同步 <版本>」）；產生檔本來就有沒提交的改動就不提交、跳通知。**朋友版不自動更新**。
+  - 增幅圖只用遊戲原圖（`augment_icons_cdragon.py` 從 Community Dragon 抓），對不到就留空，**絕不用 MetaTFT 的霓虹圖**（使用者明講很噁心）。
+  - 退場不再用：`build_from_metatft.py`、`scrape_metatft.py`、`scrape_tftips.py`、`translate_draft.py`、`zh_draft_*.json`、`scrape_tactics_tools.py`。`data/metatft_set19/` 還被 tft-comp-db 的 `static.py` 讀，遊戲資料第 4 步接完才能刪。
 - **裝備（Set 19 起）來自根目錄的小資料庫 `../遊戲資料/`**：`python data/build_items.py --set 19` 產生 `items.final.json`（官方繁中名、分類含輔助裝、屬性、說明數字、合成），再灌回 `js/data.js`。不要再用 Community Dragon 或 build_from_metatft.py 產生裝備。
-- 筆記本頁（index.html）滑鼠停在英雄、羈絆、增幅、裝備圖示上會跳資訊卡（`js/hovercard.js`，樣子比照英雄筆記）。英雄／羈絆資料直接載入英雄筆記的 `js/notes/data.js`（包成 `NOTES_DATA`，避免跟筆記本自己的 `TRAITS` 撞名），增幅說明是 `data.js` AUGMENTS 的 `desc`（MetaTFT 英文、沒數字）。「我的筆記」唯讀，讀 `/api/store/unitnotes`。元素要加什麼標記才會跳卡片，寫在 `js/hovercard.js` 開頭。
+- 筆記本頁（index.html）滑鼠停在英雄、羈絆、增幅、裝備圖示上會跳資訊卡（`js/hovercard.js`，樣子比照英雄筆記）。英雄／羈絆資料直接載入英雄筆記的 `js/notes/data.js`（包成 `NOTES_DATA`，避免跟筆記本自己的 `TRAITS` 撞名），增幅說明是 `data.js` AUGMENTS 的 `desc`（遊戲資料的官方繁中，數字已填好）。「我的筆記」唯讀，讀 `/api/store/unitnotes`。元素要加什麼標記才會跳卡片，寫在 `js/hovercard.js` 開頭。
 - `notes.html` 是「英雄筆記」頁（頂端列分頁「英雄筆記」）：每隻英雄、每個羈絆各一段筆記，選英雄時一起列出它的羈絆筆記。
   設計定案過程在 `../design-prototypes/set19-notes/`（prototype、Gemini／GPT 審查紀錄）。拆成 `notes.html`（結構）、`notes.css`、
   `js/notes/*.js`（data → store → render → roster → hover → mention → search → boot，順序以 notes.html 最下面為準）。
     頂端角色列：頭像下有名字，左邊篩選框（`roster.js`：打英雄或羈絆名、點費用、只看沒寫）只藏不符合的頭像；跟「/」搜尋（直接跳過去）分工。
-  - 資料：`js/notes/data.js` 由 `data/build_notes_data.py` 產生（英雄、羈絆、技能、基礎數值、原畫、技能圖示；圖片下載到 `assets/notes/`），不要手改。
-    基礎數值（生命、雙防、攻速、攻擊距離、魔力）來自根目錄 `../遊戲資料/set<N>/units.json`，用英文名對上；改版先跑 `python 遊戲資料/update.py`，再跑 build_notes_data.py。
-    羈絆各門檻效果、技能說明（1/2/3 星數字）、解鎖條件來自 `data/scrape_tftips.py`（MetaTFT 的說明沒數字）；改版要更新：先跑它、再跑 build_notes_data.py。
-    中文是暫譯：說明文字查 `data/zh_draft_set19.json`（英文原文 → 譯文，`data/translate_draft.py` 用免費 GPT 翻），
-    查不到的照英文顯示並列進待翻清單；名稱（英雄、羈絆、技能）保留英文。有官方繁中後整套換掉。
+  - 資料：`js/notes/data.js` 由 `data/build_notes_data.py` 產生，只讀 `../遊戲資料/set<N>/`（英雄、羈絆各階效果、技能說明 1/2/3 星數字、解鎖條件、基礎數值，官方繁中；PBE 還沒翻的照原文）。不要手改。
+    技能圖示下載到 `assets/notes/ability/<apiName 小寫>.png`；原畫沿用之前下載的 `assets/notes/splash/<舊 key 小寫>.webp`（遊戲資料沒有原畫），沒有的用方形頭像。
   - 筆記框只是純文字：打英雄名字不會變標籤、也沒有「其他筆記提到」（使用者 2026-11-18 拿掉，見 LESSONS）；`@` 補全還在，只插入名字。
   - 筆記存檔案 `data/unit-notes.json`（伺服器 `/api/store/unitnotes`，跟陣容存檔同一套：版本號防覆蓋、自動留歷史快照）。
-    key 用遊戲內部名稱（`DA_19_Ahri`、`DA_19_KDA`），換中文名也不會掉。沒開伺服器時退回存在瀏覽器。
+    key 用遊戲檔的 apiName（`DA_Elise19`、`DA_KDA19`），換中文名也不會掉。沒開伺服器時退回存在瀏覽器。
+    2026-11-25 前的 key 是 MetaTFT 網頁的寫法（`DA_19_Elise`）：對照凍結在 `data/notes-id-map.set19.json`，`js/note-keys.js` 在讀到存檔時換成新 key 再存回
+    （本機和朋友雲端都在下次打開時轉好；新 key 已有內容就不蓋，舊的留在 `_舊key`）。
   - 外觀是例外：這頁用「立體＋圓體」（使用者 2026-11-18 選定），其他頁還是設計標準 v1 的平面＋系統字；登記在 `theme/DESIGN.md`「已知的例外」。
   - 換季：`unit-notes.json` 跟其他存檔一樣另存 `*.set<N>.json` 再清空（換季清單）。
 - **合作羈絆（Collab）**：每局從 40 組英雄裡隨機選一組獲得合作，索娜本身就有。英雄資料（MetaTFT）把合作寫死在某幾隻身上，
   是錯的，筆記本計算時一律忽略英雄資料裡的 Collab，只認「索娜＋這個站位版本設定的組合」。
-  - 組合清單：`js/collab-data.js`（`COLLAB_COMBOS_BY_VERSION`，照規則版本號分開存，例如 `19.1`；每組是遊戲內部名稱陣列 `DA_19_Sett`；
+  - 組合清單：`js/collab-data.js`（`COLLAB_COMBOS_BY_VERSION`，照規則版本號分開存，例如 `19.1`；每組是遊戲檔 apiName 陣列 `DA_Sett19`；
     本身就有合作的英雄寫在同檔 `COLLAB_INNATE`），筆記本頁和英雄筆記頁共用這一份，由
-    `python data/scrape_collab.py --set 19 --version 19.1` 從 tftips 產生，不要手改；改版用新版本號重跑，舊版本留著。
+    `python data/scrape_collab.py --set 19 --version 19.1` 從 tftips 產生（合作組合不在遊戲檔裡，是唯一還從外面抓的；英雄對照讀遊戲資料），不要手改；改版用新版本號重跑，舊版本留著。
     筆記本版本用它自己的規則版本號找清單，沒有那一版就用不超過它的最新一版。
   - 存法：站位版本上的 `v.collab`＝那組英雄 id 陣列（筆記本自己的 id，跟盤面一樣；從清單的內部名稱對 CHAMPIONS 的 apiName 換過來）（存成員不存編號，改版重排也不會指錯組）；沒有這個欄位＝只算索娜。
     存的組合不在目前版本的清單裡時照存的成員照算，選單上標「舊組合」。不用新的 migrate。

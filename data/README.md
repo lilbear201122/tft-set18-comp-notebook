@@ -1,9 +1,11 @@
 # 改版時怎麼更新資料
 
-資料來源（2026-11-19 起）：**裝備**來自根目錄的小資料庫 `../遊戲資料/`（`data/build_items.py`）；
-**英雄、羈絆、增幅**新季剛開時先爬 MetaTFT（下面第 0 步），之後也會改讀 `../遊戲資料/`；
-舊季或 Community Dragon 有該季時，才走下面第 1 步以後的正規流程（Community Dragon 是 Riot 官方資料的社群鏡像）。
-各網站可不可信、網址怎麼組，看 `../外部工具/資料來源.md`。大致流程：
+**2026-11-25 起：英雄、羈絆、增幅、裝備、英雄筆記全部來自根目錄 `../遊戲資料/`，改版不用手動做事。**
+遊戲資料抓到新版本會自動跑 `python data/sync_gamedata.py --set 19`（build_items → build_from_gamedata → update_all_data_in_index → build_notes_data，
+重產完自動提交產生檔）。要手動重產就跑這一支。換季：改 `data/season.py` 的 `DEFAULT_SET`，先讓遊戲資料有新季，再跑它。
+唯一還從外面抓的是合作組合（`scrape_collab.py`，tftips）和增幅圖（`augment_icons_cdragon.py`，Community Dragon 遊戲原圖；**不用 MetaTFT 霓虹圖**）。
+
+**以下是舊流程（MetaTFT／tftips／Community Dragon 爬蟲），2026-11-25 起不用，留著備查；腳本在遊戲資料第 4 步接完後刪。**
 
 0. **先決定抓第幾季**：改 `data/season.py` 的 `DEFAULT_SET`，或每支腳本後面加 `--set 19`。
    新季剛開 PBE、Community Dragon 還沒更新時，先爬網站：
