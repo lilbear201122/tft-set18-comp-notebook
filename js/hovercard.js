@@ -10,6 +10,21 @@
   const T_BY_NAME = Object.fromEntries(NOTES_DATA.traits.map(t => [t.name, t]));
   const MEMBERS = {};
   NOTES_DATA.units.forEach(u => u.traits.forEach(t => (MEMBERS[t] = MEMBERS[t] || []).push(u.id)));
+  // 合作：英雄資料把 Collab 寫死在某幾隻身上是錯的，改問 championTraits（索娜＋目前站位版本選的那組）
+  const COLLAB_TID = (NOTES_DATA.traits.find(t => /_Collab$/.test(t.id)) || {}).id;
+  const CHAMP_BY_API = Object.fromEntries(CHAMPIONS.filter(c => c.apiName).map(c => [c.apiName, c]));
+  function hasCollab(uid) {
+    const c = CHAMP_BY_API[uid];
+    return !!c && championTraits(c, activeVariation()).includes(COLLAB);
+  }
+  function traitsOf(u) {
+    const ts = u.traits.filter(t => t !== COLLAB_TID);
+    if (COLLAB_TID && hasCollab(u.id)) ts.push(COLLAB_TID);
+    return ts;
+  }
+  function membersOf(tid) {
+    return tid === COLLAB_TID ? NOTES_DATA.units.filter(u => hasCollab(u.id)).map(u => u.id) : (MEMBERS[tid] || []);
+  }
   const A = Object.fromEntries(AUGMENTS.map(a => [a.id, a]));
   const TIER = { bronze: 'var(--t-bronze)', silver: 'var(--t-silver)', gold: 'var(--t-gold)', prismatic: 'var(--t-prism)', prism: 'var(--t-prism)', chromatic: 'var(--t-prism)', unique: 'var(--t-unique)' };
   const TYPE_LABEL = { Band: '樂團', Class: '職業', Unique: '單人', Origin: '特殊' };
@@ -33,13 +48,13 @@
   }
 
   function unitCard(u) {
-    return `<div class="art" style="background-image:url('${u.splash}')"><h3>${esc(u.name)}</h3><div class="tl">${u.traits.map(t => `<span>${T[t].icon ? `<img src="${T[t].icon}">` : ''}${esc(T[t].name)}</span>`).join('')}</div>
+    return `<div class="art" style="background-image:url('${u.splash}')"><h3>${esc(u.name)}</h3><div class="tl">${traitsOf(u).map(t => `<span>${T[t].icon ? `<img src="${T[t].icon}">` : ''}${esc(T[t].name)}</span>`).join('')}</div>
       <span class="c" style="background:${COST_VAR(u.cost)}">${u.cost} 費</span></div>
       <div class="body"><div class="ab"><img src="${u.abilityIcon}" onerror="this.remove()"><b>${esc(u.ability)}</b>${u.stats.mana ? `<span class="mana">◆ ${u.stats.mana0 || 0}/${u.stats.mana}</span>` : ''}</div>
       <p>${esc(u.abilityDesc)}</p>${u.unlock ? `<p style="color:var(--warn-ink);-webkit-line-clamp:3">解鎖：${esc(u.unlock)}</p>` : ''}${myNote(note('unit', u.id))}</div>`;
   }
   function traitCard(t) {
-    const ms = MEMBERS[t.id] || [];
+    const ms = membersOf(t.id);
     return `<div class="th">${t.icon ? `<img src="${t.icon}">` : ''}<h3>${esc(t.name)}</h3><small>${TYPE_LABEL[t.type] || t.type}</small></div><div class="pipsrow">${pips(t)}</div>
       <div class="body" style="padding-top:4px">${effectHtml(t)}<div class="mem">${ms.map(m => `<img src="${U[m].img}" style="border-color:${COST_VAR(U[m].cost)}">`).join('')}</div>${myNote(note('trait', t.id))}</div>`;
   }

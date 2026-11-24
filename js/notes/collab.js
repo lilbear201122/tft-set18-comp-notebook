@@ -28,6 +28,19 @@ function collabCombos() {
   return list.filter(c => c.ids.every(id => U[id]))
     .sort((a, b) => comboCost(a.ids) - comboCost(b.ids));
 }
+/* 合作寶珠：每累積幾次鼓舞開一顆，依階段機率開出合作英雄（資料：遊戲資料 traits.json 的 cashouts，build_notes_data.py 帶進來）。
+   第一張表＝這階段及以前、最後一張＝這階段及以後；平均價值＝機率 × 開出英雄費用加總。 */
+function collabOrbsHtml(t) {
+  const st = t.cashouts || []; if (!st.length) return '';
+  const pct = c => Math.round(c * 100) + '%';
+  const label = (s, i) => `階段 ${s.stage}${i === 0 ? ' 及以前' : i === st.length - 1 ? ' 及以後' : ''}`;
+  const pick = o => o.units.map(u => `<b style="color:${COST_VAR(u.cost)}">${u.cost} 費${u.count > 1 ? ` ×${u.count}` : ''}</b>`).join('＋');
+  return `<div class="effect orbs"><h4>寶珠開出機率</h4><div class="ostages">${st.map((s, i) => {
+    const ev = s.options.reduce((a, o) => a + o.chance * o.units.reduce((b, u) => b + u.cost * u.count, 0), 0);
+    return `<div class="ostage"><div class="oh"><span>${label(s, i)}</span><small>平均 ${ev.toFixed(1)} 金</small></div>${s.options.map(o =>
+      `<div class="orow" style="--p:${o.chance * 100}%"><span>${pick(o)}</span><span class="op">${pct(o.chance)}</span></div>`).join('')}</div>`;
+  }).join('')}</div></div>`;
+}
 function collabLaneHtml() {
   const rows = collabCombos().map(c => {
     const ids = [...c.ids].sort((a, b) => U[a].cost - U[b].cost), has = !!note('collab', c.key);

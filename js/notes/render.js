@@ -112,7 +112,7 @@ function render() {
     main.innerHTML = `<section class="hero card glass"><div class="thead"><div class="ticon">${t.icon ? `<img src="${t.icon}">` : ''}</div>
         <div><h1>${esc(t.name)}</h1><div class="sub">${TYPE_LABEL[t.type] || t.type} · ${mem.length} 隻 ${pips(t)}</div></div></div>
         ${area('trait', t.id, '幾人口開、搭什麼、強在哪個階段…', 'data-main')}
-        <div class="effect"><h4>羈絆效果</h4>${effectHtml(t)}</div></section>
+        <div class="effect"><h4>羈絆效果</h4>${effectHtml(t)}</div>${t.id === COLLAB_ID ? collabOrbsHtml(t) : ''}</section>
       <div class="lanes">${t.id === COLLAB_ID ? collabLaneHtml() : `<section class="lane card glass">${mem.map(uid => { const u = U[uid];
         return `<div class="member">${mate(uid)}<div><div class="who"><b data-unit="${uid}">${esc(u.name)}</b>${u.cost} 費 · ${esc(u.role)}${u.unlock ? ' · 需解鎖' : ''}
           ${u.traits.filter(x => x !== t.id).map(x => `<span class="pill" data-trait="${x}">${esc(T[x].name)}</span>`).join('')}</div>

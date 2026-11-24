@@ -45,6 +45,14 @@ def game_stats(set_no):
     return out
 
 
+def game_cashouts(set_no):
+    """遊戲資料 traits.json 裡羈絆的寶珠表（合作：每累積幾次鼓舞開一顆，依階段機率），key 是小寫英文名。檔案不在就回空的。"""
+    path = os.path.join(os.path.dirname(GAME_DATA), "traits.json").format(n=set_no)
+    if not os.path.exists(path):
+        return {}
+    return {t["name_en"].lower(): t["cashouts"] for t in load(path) if t.get("cashouts")}
+
+
 def slug(name):
     return re.sub(r"_+", "_", re.sub(r"[^a-z0-9]+", "_", name.lower())).strip("_")
 
@@ -126,6 +134,7 @@ def main():
     if not tips:
         print(f"⚠ 沒有 {tips_path}，羈絆門檻沒有數字（先跑 scrape_tftips.py）")
 
+    cash = game_cashouts(set_no)
     out_traits = []
     for t in traits:
         tid = slug(t["name"])
@@ -139,6 +148,7 @@ def main():
             "desc": zh((tip["desc"] if tip else (t.get("description_dedeved") or "")).replace("�", " ")),
             "levels": [dict(l, text=zh(l["text"])) for l in tip["levels"]] if tip else [],   # [{n, star, text}]：每個門檻的效果（有數字）
             "icon": icon if os.path.exists(os.path.join(ROOT, icon)) else "",
+            **({"cashouts": cash[t["name"].lower()]} if t["name"].lower() in cash else {}),   # [{stage, options:[{chance, units:[{cost, count}], orb, gold}]}]
         })
     known = {t["id"] for t in out_traits}
 

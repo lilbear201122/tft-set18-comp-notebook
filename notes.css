@@ -345,3 +345,11 @@ summary b { color: var(--ink); }
 .combo.noted .cdot { visibility: visible; }
 .combo textarea { min-height: 64px; font-size: 14px; }
 .collab-lane .none { font-size: 13px; color: var(--muted); }
+.ostages { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.ostage { background: var(--well); border-radius: var(--r-ctl); padding: 8px 10px; }
+.oh { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; margin-bottom: 4px; font-size: 13px; font-weight: 700; color: var(--ink); }
+.oh small { font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.orow { display: flex; justify-content: space-between; gap: 6px; padding: 3px 0 5px; font-size: 13px; color: var(--ink2);
+  background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 100% / var(--p) 2px; }
+.orow b { font-weight: 700; }
+.orow .op { font-variant-numeric: tabular-nums; color: var(--ink); }
