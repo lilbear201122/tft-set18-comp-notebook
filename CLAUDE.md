@@ -33,6 +33,13 @@
   - **加減使用者要改兩個地方**，兩邊不一致就進不去：Zero Trust 的原則「tft-notebook allow list」，以及 Worker secret `ALLOWED_EMAILS`（`npx wrangler secret put ALLOWED_EMAILS --config wrangler.local.jsonc`，逗號分隔）。
   - 驗收：改 `worker.js` 後跑 `node tools/friend_cloud/test_worker.mjs`（登入繞過、兩人隔離、防覆蓋、跨站、大小），全過才部署。
   - 朋友版的版面差異（匯出時加在 `style.css` 最後）：沒有資料庫，第二排的戰績和對應陣容不會出現，所以筆記拉成整排寬。頂端列的巴豆龍頭像從 `tft-comp-db/web/logo.png` 複製進去。
+- **陣容分享連結（2026-11-23 上線）**：更新分享頁跑 `python tools/share_site/deploy.py`（會重寫 `js/share-config.js`），朋友版要拿到新按鈕再跑 `python tools/friend_cloud/deploy.py`。羈絆計算在 `js/board-rules.js`（筆記本和分享頁共用）。一次分享一個陣容，資料壓縮後放在網址 `#` 後面（瀏覽器不會把 `#` 後面送給伺服器），沒有資料庫、沒有寫入 API。
+  - 誰能看：有連結的人都能看，不用登入。連結是快照，發出去收不回來，之後改陣容也不會更新。
+  - 內容：站位、裝備、備戰席、增幅分級、合作組合。筆記要在分享視窗勾「附上筆記」才帶，預設不勾；英雄／羈絆筆記不分享。超過 2,000 字（Discord 一則上限）時提示太長。
+  - 分享頁放在獨立的公開 Cloudflare Worker（`tools/share_site/`，純靜態、只有分享頁和圖片），跟朋友版分開，不在 Access 門禁上開洞。
+  - 存到自己的筆記本：在筆記本按「匯入連結」貼上分享連結，確認後新增成目前版本裡的一個新陣容，不覆蓋、id 重新產生；伺服器確認存好才顯示成功。分享頁不跳轉到朋友版，這樣朋友版網址不會公開，也不受登入跳轉影響。
+  - 連結內容不可信：編碼／解碼／清洗放 `js/share-codec.js`（筆記本和分享頁共用），限制解壓後大小，物件重建（擋 `__proto__`），只留認得的英雄、裝備、增幅、合法格子；畫面一律用 textContent，不插 HTML。連結開頭明文帶「賽季.格式版本」，賽季不同顯示已過季、不匯入。
+  - 網址設定：`js/share-config.js`（被 gitignore，只放分享站網址，`window.SHARE_CONFIG`），缺檔就藏分享按鈕；朋友版由 `friend_cloud/deploy.py` 放進去，`export_friend.py` 不帶。
 - `strategy.html` 是獨立的「策略紀錄」頁（策略卡、陣容 tier、機制三個分頁），同樣拆成
   `strategy.html`（結構）、`strategy.css`、`js/strategy/*.js`（core → list → cards → versions →
   tier → mech → boot，載入順序寫在 html 最下面）。維度選項寫在 `js/strategy/core.js` 的 `DIMS`。`機制/` 資料夾放機制研究：問到開局／組件數／

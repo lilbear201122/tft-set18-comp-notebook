@@ -22,6 +22,8 @@
       <span class="sub">Team Comp Notebook — Set 19 Prismatic Tour</span>
     </div>
     <div class="top-actions">
+      <button class="btn" id="btnImportShare" hidden>匯入連結</button>
+      <button class="btn" id="btnShare" hidden>分享</button>
       <button class="btn danger" id="btnClearBoard">清空棋盤</button>
     </div>
   </div>
@@ -111,8 +113,7 @@
         <div class="hint">這個陣容的海克斯強化分級表。把強化拖曳到想要的分級，右鍵點擊可移回未分級。</div>
         <div class="palette-controls">
           <div class="mode-toggle" id="rarityToggle">
-            <button data-rarity="all" class="active">全部</button>
-            <button data-rarity="silver">銀</button>
+            <button data-rarity="silver" class="active">銀</button>
             <button data-rarity="gold">金</button>
             <button data-rarity="prism">彩</button>
           </div>
@@ -142,10 +143,36 @@
   </div>
 </div>
 
+<div class="modal-backdrop" id="shareBackdrop">
+  <div class="modal">
+    <h3>分享陣容</h3>
+    <label class="share-check"><input type="checkbox" id="shareWithNotes"> 附上筆記</label>
+    <input type="text" class="share-input" id="shareLink" readonly>
+    <div class="share-status" id="shareStatus"></div>
+    <div class="modal-actions">
+      <button class="btn" id="shareClose">關閉</button>
+      <button class="btn primary" id="shareCopy">複製連結</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="importBackdrop">
+  <div class="modal">
+    <h3>匯入連結</h3>
+    <input type="text" class="share-input" id="importLink" placeholder="貼上分享連結">
+    <div class="share-status" id="importStatus"></div>
+    <div class="modal-actions">
+      <button class="btn" id="importClose">關閉</button>
+      <button class="btn primary" id="importConfirm" disabled>加入筆記本</button>
+    </div>
+  </div>
+</div>
+
 <script src="js/data.js"></script>
 <script src="js/state.js"></script>
-<script src="js/board.js"></script>
 <script src="js/collab-data.js"></script>
+<script src="js/board-rules.js"></script>
+<script src="js/board.js"></script>
 <script src="js/collab.js"></script>
 <script src="js/augments.js"></script>
 <script src="js/palette.js"></script>
@@ -156,7 +183,11 @@
 <script src="js/events.js"></script>
 <script src="js/row2.js"></script>
 <script src="js/save.js"></script>
+<script src="js/share-config.js"></script>
+<script src="js/share-codec.js"></script>
+<script src="js/share.js"></script>
 <script src="js/boot.js"></script>
+<script src="js/section-scroll.js"></script>
 <script src="js/no-contextmenu.js"></script>
 <script src="js/notes/data.js"></script>
 <script src="js/hovercard.js"></script>

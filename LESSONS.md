@@ -232,3 +232,10 @@
 - 發生什麼：在 Worker 頁直接開 Access，預設給的原則欄位是「電子郵件網域」，照填朋友的 Gmail 會放行所有 Gmail 使用者；另外登入頁一開始只有「Cloudflare 帳號」，朋友沒帳號進不去。
 - 原因：Worker 頁的快速設定只有網域和 Cloudflare 帳號兩種原則；One-time PIN 要另外到 Zero Trust 的識別提供者加。
 - 現在的規則：白名單一律在 Zero Trust「原則」用「電子郵件」（精確比對）建好再套用；登入方式要有 One-time PIN。Worker 自己也驗白名單，Access 設錯也不會放人進來。
+
+### 滾一下就跳過陣容區
+
+- 日期：2026-11-23
+- 發生什麼：頁首滾一下直接掉到海克斯，陣容區停不住。
+- 原因：CSS scroll-snap 的頁首和陣容區停靠點只差約 50px，滾輪一格（約 100px）就越過去。
+- 現在的規則：分段捲動由 `js/section-scroll.js` 控制，一下走一段；不要再加回 scroll-snap。

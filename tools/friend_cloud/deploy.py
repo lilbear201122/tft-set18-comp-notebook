@@ -31,6 +31,10 @@ def build():
     for d in DIRS:
         shutil.copytree(EXPORT / d, SITE / d)
     shutil.copy2(HERE / "cloud-guard.js", SITE / "js" / "cloud-guard.js")
+    share_config = NOTEBOOK / "js" / "share-config.js"
+    if not share_config.is_file():
+        raise SystemExit("缺 js/share-config.js，先跑 python tools/share_site/deploy.py")
+    shutil.copy2(share_config, SITE / "js" / "share-config.js")
     for page in PAGES:
         path = SITE / page
         text = path.read_text(encoding="utf-8")

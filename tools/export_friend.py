@@ -72,7 +72,7 @@ def main():
         (OUT / f).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(SRC / f, OUT / f)
     for d in DIRS:
-        shutil.copytree(SRC / d, OUT / d, ignore=shutil.ignore_patterns("__pycache__"))
+        shutil.copytree(SRC / d, OUT / d, ignore=shutil.ignore_patterns("__pycache__", "share-config.js"))
     for p in TEMPLATE.iterdir():
         shutil.copy2(p, OUT / p.name)
     (OUT / ".gitignore").write_text(GITIGNORE, encoding="utf-8")

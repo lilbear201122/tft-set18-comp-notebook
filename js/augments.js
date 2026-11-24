@@ -30,7 +30,7 @@ function renderAugmentTierBoard(){
   // rarityFiltered drives the tier rows (S/A/B/C/D always show everything you've assigned, search shouldn't hide them);
   // visible additionally applies the text search and only drives the unranked pool below.
   const rarityFiltered = AUGMENTS
-    .filter(a=>augmentRarityFilter==='all' || a.rarity===augmentRarityFilter);
+    .filter(a=>a.rarity===augmentRarityFilter);
   const visible = rarityFiltered.filter(a=>matchesSearch(a,q));
 
   function makeAugEl(a){

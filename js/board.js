@@ -66,28 +66,6 @@ function championPopulationCost(champId){
   return EXTRA_POPULATION_COST[champId] || 1;
 }
 
-/* emblem items grant their wearer membership in the matching trait, e.g. "Executioner Emblem" -> "Executioner" */
-const EMBLEM_TRAIT_MAP={};
-ITEMS.forEach(it=>{
-  if(it.cat==='emblem' && it.trait){ EMBLEM_TRAIT_MAP[it.id]=it.trait; }   // build_items.py 已對好羈絆（K/DA ↔ K|DA）
-  else if(it.cat==='emblem' && it.name_en && it.name_en.endsWith(' Emblem')){
-    EMBLEM_TRAIT_MAP[it.id]=it.name_en.slice(0,-' Emblem'.length);
-  }
-});
-/* some units count as more than one member of a trait (e.g. Elder Dragon counts double for Riftbeast) */
-const TRAIT_COUNT_OVERRIDE={ elder_dragon:{ 'Riftbeast':2 } };
-function traitCountFor(champId, traitNameEn){
-  const o=TRAIT_COUNT_OVERRIDE[champId];
-  return (o && o[traitNameEn]) || 1;
-}
-function effectiveTraitsFor(champ, cellData, v){
-  const traits=new Set(championTraits(champ, v));   // 合作看站位版本設定（js/collab.js）
-  (cellData.items||[]).forEach(itemId=>{
-    const grantedTrait=EMBLEM_TRAIT_MAP[itemId];
-    if(grantedTrait) traits.add(grantedTrait);
-  });
-  return traits;
-}
 function renderPopulation(v){
   const total=Object.values(v.cells||{}).reduce((sum,cd)=>sum+championPopulationCost(cd.champ),0);
   document.getElementById('populationBadge').textContent='人口 '+total;
@@ -305,12 +283,6 @@ function renderBench(){
 }
 
 /* ---------------- traits ---------------- */
-function traitCurrentTier(trait, count){
-  let best=null;
-  (trait.tiers||[]).forEach(t=>{ if(count>=t.min) best=t; });
-  return best;
-}
-
 /* 跟遊戲一樣一頁最多顯示 9 個羈絆，多的用箭頭翻頁 */
 const TRAITS_PER_PAGE=9;
 let traitPage=0, traitPageOwner=null, traitListH=0;

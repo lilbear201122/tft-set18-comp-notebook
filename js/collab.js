@@ -6,11 +6,6 @@
    清單空的、或 TRAITS 沒有 Collab（新季沒有這個羈絆）時，按鈕自己藏起來。
    清單和 COLLAB_INNATE 存的是遊戲內部名稱（兩頁共用），這頁的盤面用筆記本 id，換算只在 collabIds()。
    英雄筆記頁的同一套規則在 js/notes/collab.js。 */
-const COLLAB='Collab';
-const COLLAB_ID_BY_API=Object.fromEntries(CHAMPIONS.filter(c=>c.apiName).map(c=>[c.apiName, c.id]));
-function collabIds(apiNames){ return (apiNames||[]).map(a=>COLLAB_ID_BY_API[a]).filter(Boolean); }
-const COLLAB_INNATE_IDS=new Set(collabIds(typeof COLLAB_INNATE==='undefined'?[]:COLLAB_INNATE));   // 本身就有合作的英雄
-
 function collabEnabled(){
   return TRAITS.some(t=>t.name_en===COLLAB) && Object.keys(COLLAB_COMBOS_BY_VERSION||{}).length>0;
 }
@@ -31,13 +26,6 @@ function collabListKey(rulesVersion){
 function collabCombos(){
   const k=collabListKey(activeVersion().rulesVersion);
   return k ? COLLAB_COMBOS_BY_VERSION[k].combos.map(collabIds) : [];
-}
-
-function championTraits(champ, v){
-  const base=(champ.traits_en||champ.traits).filter(t=>t!==COLLAB);
-  const has=COLLAB_INNATE_IDS.has(champ.id) || (v && Array.isArray(v.collab) && v.collab.includes(champ.id));
-  if(has && TRAITS.some(t=>t.name_en===COLLAB)) base.push(COLLAB);
-  return base;
 }
 
 /* ---- 按鈕與選單 ---- */

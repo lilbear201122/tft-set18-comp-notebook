@@ -1,0 +1,6 @@
+{
+  // 公開的陣容分享頁：純靜態，沒有 Worker 程式、沒有資料庫
+  "name": "tft-comp-share",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": ".build/site" }
+}

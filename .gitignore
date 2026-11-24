@@ -5,3 +5,9 @@ data/*.tmp
 tools/friend_cloud/wrangler.local.jsonc
 tools/friend_cloud/.build/
 tools/friend_cloud/.wrangler/
+
+# 分享站：網址設定和建置產物
+js/share-config.js
+tools/share_site/.build/
+tools/share_site/.wrangler/
+__pycache__/

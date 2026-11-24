@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>陣容分享</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="share.css">
+</head>
+<body>
+<header class="tft-bar"><span class="brand"><img src="assets/logo.png" alt=""><b>TFT</b></span><span class="tool">陣容分享</span></header>
+
+<div class="app">
+  <div class="topbar">
+    <div class="brand"><span class="mark"></span><h1 id="shareName">陣容</h1></div>
+    <div class="top-actions"><button class="btn primary" id="btnSaveShared" hidden>存到我的筆記本</button></div>
+  </div>
+
+  <div class="share-error" id="shareError" hidden></div>
+
+  <main id="shareMain" hidden>
+    <div class="share-vars" id="shareVars"></div>
+    <div class="share-grid">
+      <section class="traits-panel"><h3>目前羈絆</h3><div class="traits-list" id="shareTraits"></div></section>
+      <section class="board-panel">
+        <div class="board-wrap"><div id="shareBoard"></div></div>
+        <div class="bench-panel"><div class="section-label">備戰席</div><div id="shareBench"></div></div>
+      </section>
+    </div>
+    <section class="side-panel" id="shareNotesPanel" hidden><h3>筆記</h3><div class="share-notes" id="shareNotes"></div></section>
+    <section class="side-panel" id="shareAugPanel" hidden><h3>海克斯</h3><div id="shareAugs"></div></section>
+  </main>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/collab-data.js"></script>
+<script src="js/board-rules.js"></script>
+<script src="js/share-config.js"></script>
+<script src="js/share-codec.js"></script>
+<script src="share-view.js"></script>
+</body>
+</html>

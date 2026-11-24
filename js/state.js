@@ -107,15 +107,16 @@ async function storeLoad(){
     return {data:j.data};
   }catch(e){ return null; }
 }
-async function storeSend(keepalive){
-  if(!storeOk||storeConflict) return;
+async function storeSend(keepalive){   // 回傳這次有沒有真的存進去
+  if(!storeOk||storeConflict) return false;
   try{
     const r=await fetch(STORE_URL,{method:'POST',keepalive:!!keepalive,body:JSON.stringify({rev:storeRev,data:state})});
     if(r.status===409){
       storeConflict=true;
       alert('筆記本的資料檔在別處被改過，這個分頁後來的修改沒有存進檔案。\n請重新整理頁面，會載入檔案裡的版本。');
-    }else if(r.ok){ storeRev=(await r.json()).rev; }
+    }else if(r.ok){ storeRev=(await r.json()).rev; return true; }
   }catch(e){}
+  return false;
 }
 function storePush(){
   if(!storeOk||storeConflict) return;
@@ -182,7 +183,7 @@ function uid(prefix){ return prefix+Math.random().toString(36).slice(2,9); }
 let selectedItem=null;
 let paletteMode='unit';
 let currentTab='augments';
-let augmentRarityFilter='all';
+let augmentRarityFilter='silver';
 let pendingVariationEdit=null;
 let highlightedTraits=new Map(); // trait name_en -> highlight color
 const TRAIT_HIGHLIGHT_PALETTE=['#6fb8c9','#e07fe0','#f0c04d','#7ee0a0','#e88a6f','#8f9bff','#e0d97f','#7ecfe0'];
