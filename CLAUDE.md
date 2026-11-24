@@ -45,6 +45,7 @@
   tier → mech → boot，載入順序寫在 html 最下面）。維度選項寫在 `js/strategy/core.js` 的 `DIMS`。`機制/` 資料夾放機制研究：問到開局／組件數／
   最後有幾件裝備這類問題，先讀 [機制/裝備數量.md](機制/裝備數量.md)，要重算跑
   `機制/loot_model.py`。
+- **2026-11-24 決定：英雄、羈絆、增幅、技能說明也全部改讀 `../遊戲資料/`**（MetaTFT 網頁爬蟲、tftips、GPT 暫譯、tactics.tools 退場；陣容存的英文小寫 id 不改，名稱換官方中文；英雄筆記 key 要從 `DA_19_Elise` 轉成遊戲檔的 apiName）。施工順序與進度看 `../遊戲資料/CLAUDE.md`，還沒接完前照下面舊流程。
 - **裝備（Set 19 起）來自根目錄的小資料庫 `../遊戲資料/`**：`python data/build_items.py --set 19` 產生 `items.final.json`（官方繁中名、分類含輔助裝、屬性、說明數字、合成），再灌回 `js/data.js`。不要再用 Community Dragon 或 build_from_metatft.py 產生裝備。
 - 筆記本頁（index.html）滑鼠停在英雄、羈絆、增幅、裝備圖示上會跳資訊卡（`js/hovercard.js`，樣子比照英雄筆記）。英雄／羈絆資料直接載入英雄筆記的 `js/notes/data.js`（包成 `NOTES_DATA`，避免跟筆記本自己的 `TRAITS` 撞名），增幅說明是 `data.js` AUGMENTS 的 `desc`（MetaTFT 英文、沒數字）。「我的筆記」唯讀，讀 `/api/store/unitnotes`。元素要加什麼標記才會跳卡片，寫在 `js/hovercard.js` 開頭。
 - `notes.html` 是「英雄筆記」頁（頂端列分頁「英雄筆記」）：每隻英雄、每個羈絆各一段筆記，選英雄時一起列出它的羈絆筆記。
@@ -77,6 +78,7 @@
     所以合作只列索娜；合作羈絆頁的右邊改成「每一組一則筆記」：清單用最新版本，加上有寫筆記但新清單沒有的舊組合；
     每組收合著（點開才出現筆記欄，有筆記的右邊亮綠點），依組合費用加總排（低的在前），上方一個搜尋框（英雄名或筆記內容，逗號分隔多個關鍵字＝全部都要對到）和「有筆記」篩選按鈕（使用者 2026-11-20 指定，不把寫過的排上面）。筆記存在 `unit-notes.json` 的 `collab`：
     `{組合 key: {text, at}}`，key＝成員內部名稱排序後用 `+` 串起來（存成員不存編號，改版重排不會掉）。
-  - 已知落差：資料庫的 `tft-comp-db/tft/links.py`（盤面羈絆比對）和筆記本頁的資訊卡（hovercard.js）不認 `v.collab`，仍照英雄資料顯示合作。
+  - 筆記本頁的資訊卡（hovercard.js）英雄卡的羈絆列、合作羈絆卡的成員也走 `championTraits(champ, activeVariation())`。
+  - 已知落差：資料庫的 `tft-comp-db/tft/links.py`（盤面羈絆比對）不認 `v.collab`，仍照英雄資料顯示合作。
 - 踩到坑、做了決定，在 [LESSONS.md](LESSONS.md) 補一條（四行：日期、發生什麼、原因、現在的規則），只記「為什麼」。
   改了什麼交給 git。
