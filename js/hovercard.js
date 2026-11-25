@@ -86,8 +86,10 @@
     const html = cardFor(el); if (!html) return;
     shownFor = el; hc.innerHTML = html;
     const r = el.getBoundingClientRect(), w = 300, h = hc.offsetHeight || 360;
-    let x = r.right + 10, y = r.top;
-    if (x + w > innerWidth - 8) x = r.left - w - 10;
+    // 盤面上的英雄：卡片放到整個棋盤外側（右邊優先），連續看相鄰幾隻時不會擋住下一隻
+    const board = el.closest('#board'), br = board ? board.getBoundingClientRect() : r;
+    let x = br.right + 10, y = r.top;
+    if (x + w > innerWidth - 8) x = br.left - w - 10;
     if (x < 8) { x = Math.min(innerWidth - w - 8, Math.max(8, r.left)); y = r.bottom + 10; }
     y = Math.max(8, Math.min(y, innerHeight - h - 8));
     hc.style.left = x + 'px'; hc.style.top = y + 'px'; hc.classList.add('on');

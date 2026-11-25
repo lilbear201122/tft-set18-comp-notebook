@@ -36,13 +36,19 @@ function renderAugmentTierBoard(){
   function makeAugEl(a){
     const el=document.createElement('div');
     el.className='tier-aug';
-    const icon=document.createElement('div');
-    icon.className='tier-aug-icon';
-    icon.style.borderColor = {silver:'var(--rarity-silver)',gold:'var(--rarity-gold)',prism:'var(--rarity-prism)'}[a.rarity] || 'var(--border)';
-    icon.appendChild(augIconEl(a));
+    const rc={silver:'var(--rarity-silver)',gold:'var(--rarity-gold)',prism:'var(--rarity-prism)'}[a.rarity] || 'var(--border)';
     const nm=document.createElement('div');
     nm.className='tier-aug-name'; nm.textContent=a.name;
-    el.appendChild(icon); el.appendChild(nm);
+    if(a.file){
+      const icon=document.createElement('div');
+      icon.className='tier-aug-icon';
+      icon.style.borderColor=rc;
+      icon.appendChild(augIconEl(a));
+      el.appendChild(icon);
+    } else {   // 還沒有遊戲原圖：整個名字放進稀有度色框的膠囊，不截字（不拿別站的霓虹圖補）
+      el.classList.add('no-icon'); el.style.setProperty('--rc', rc);
+    }
+    el.appendChild(nm);
     el.dataset.aug=a.id;   // 滑鼠資訊卡
     el.draggable=true;
     el.ondragstart=(e)=>{
