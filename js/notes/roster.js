@@ -8,7 +8,7 @@ rcost.innerHTML = [...new Set(UNITS.map(u => u.cost))].map(c => `<button data-rc
 const rnorm = x => x.toLowerCase().replace(/[^a-z0-9一-鿿]/g, '');
 function rosterMatch(u, s) {
   return (!rCost || u.cost === rCost) && (!rtodo.checked || !note('unit', u.id)) &&
-    (!s || rnorm(u.name).includes(s) || u.traits.some(t => rnorm(T[t].name).includes(s)));
+    (!s || [u.name, u.name_en, ...u.traits.flatMap(t => [T[t].name, T[t].name_en])].some(n => rnorm(n || '').includes(s)));   // 中英文都可以
 }
 function applyRoster() {
   const s = rnorm(rq.value), on = !!(s || rCost || rtodo.checked);

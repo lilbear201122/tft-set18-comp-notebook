@@ -2,12 +2,13 @@
 /* ---------- @ 補全：打 @ 加幾個字，選英雄或羈絆插入名字 ---------- */
 const mention = document.getElementById('mention');
 let mTa = null, mHits = [], mAct = 0, mStart = 0;
-const mNorm = x => x.toLowerCase().replace(/[^a-z0-9]/g, '');
+const mNorm = x => x.toLowerCase().replace(/[^a-z0-9一-鿿]/g, '');   // 留中文：之前把中文也濾掉，打 @中文 會列出全部
 function mentionCheck(ta) {
   const before = ta.value.slice(0, ta.selectionStart), m = /@([^\s@]{0,20})$/.exec(before);
   if (!m) return mentionClose();
   const q = mNorm(m[1]);
-  mHits = ENTITIES.filter(e => mNorm(e.name).includes(q)).sort((a, b) => mNorm(b.name).startsWith(q) - mNorm(a.name).startsWith(q)).slice(0, 7);
+  const en = e => mNorm((e.kind === 'unit' ? U[e.id] : T[e.id]).name_en || '');   // 打英文也補得出來，插入的還是中文名
+  mHits = ENTITIES.filter(e => mNorm(e.name).includes(q) || en(e).includes(q)).sort((a, b) => (mNorm(b.name).startsWith(q) || en(b).startsWith(q)) - (mNorm(a.name).startsWith(q) || en(a).startsWith(q))).slice(0, 7);
   if (!mHits.length) return mentionClose();
   mTa = ta; mStart = m.index; mAct = 0;
   const r = ta.getBoundingClientRect(), lines = before.split('\n').length;

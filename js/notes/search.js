@@ -1,5 +1,5 @@
 "use strict";
-/* ---------- 搜尋：名稱、「4費」、羈絆連成員 ---------- */
+/* ---------- 搜尋：名稱（中英文）、「4費」、羈絆連成員 ---------- */
 const pal = $('#pal'), palq = $('#palq'), pall = $('#pall'), palTodo = $('#palTodo');
 let hits = [], act = 0;
 function openPal() { hideCard(); pal.classList.add('open'); palq.value = ''; filterPal(); palq.focus(); }
@@ -11,10 +11,11 @@ function filterPal() {
   let out = [];
   if (cost) out = UNITS.filter(u => u.cost === +cost[1]).map(u => uHit(u));
   else {
-    const us = UNITS.filter(u => !s || norm(u.name).includes(s));
-    const ts = TRAITS.filter(t => !s || norm(t.name).includes(s));
-    const starts = n => norm(n).startsWith(s) ? 0 : 1;
-    us.sort((a, b) => starts(a.name) - starts(b.name)); ts.sort((a, b) => starts(a.name) - starts(b.name));
+    // 中文名、英文名都比對（「Ahri」「K/DA」也找得到）
+    const hit = x => !s || norm(x.name).includes(s) || norm(x.name_en || '').includes(s);
+    const us = UNITS.filter(hit), ts = TRAITS.filter(hit);
+    const starts = x => (norm(x.name).startsWith(s) || norm(x.name_en || '').startsWith(s)) ? 0 : 1;
+    us.sort((a, b) => starts(a) - starts(b)); ts.sort((a, b) => starts(a) - starts(b));
     out = us.map(u => uHit(u));
     ts.forEach(t => { out.push({ kind: 'trait', id: t.id, name: t.name, img: t.icon, sub: TYPE_LABEL[t.type] || t.type });
       if (s) (MEMBERS[t.id] || []).forEach(m => out.push(uHit(U[m], true))); });

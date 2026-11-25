@@ -5,7 +5,7 @@
    合作羈絆頁的右邊改成「每一組一則筆記」，存在 NOTES.collab：{組合 key: {text, at}}，
    key＝成員內部名稱排序後用 + 串（存成員不存編號）。清單用最新版本，再加上有寫筆記但新清單沒有的舊組合。
    筆記本頁的同一套規則在 js/collab.js；組合 key 只由 collabKey() 產生。
-   依組合費用加總排；上方搜尋框（英雄名或筆記內容）＋「有筆記」篩選，只藏不符合的列、不重畫（打字中不會掉焦點）。 */
+   依組合費用加總排；上方搜尋框（英雄中英文名或筆記內容）＋「有筆記」篩選，只藏不符合的列、不重畫（打字中不會掉焦點）。 */
 const COLLAB_ID = (TRAITS.find(t => t.name_en === 'Collab') || {}).id || null;   // 遊戲檔是 DA_Collab19，用英文名找不綁寫法
 const COLLAB_LATEST = (() => {
   const keys = Object.keys(typeof COLLAB_COMBOS_BY_VERSION === 'object' ? COLLAB_COMBOS_BY_VERSION : {});
@@ -45,7 +45,7 @@ function collabLaneHtml() {
   const rows = collabCombos().map(c => {
     const ids = [...c.ids].sort((a, b) => U[a].cost - U[b].cost), has = !!note('collab', c.key);
     // 收合：點開才出現筆記欄（summary 裡的頭像點了是展開，不是跳去英雄頁；boot.js 的點擊會略過 summary）
-    return `<details class="combo ${has ? 'noted' : ''}" data-combo="${c.key}" data-names="${esc(ids.map(id => U[id].name).join(' ').toLowerCase())}">
+    return `<details class="combo ${has ? 'noted' : ''}" data-combo="${c.key}" data-names="${esc(ids.map(id => U[id].name + ' ' + (U[id].name_en || '')).join(' ').toLowerCase())}">
       <summary class="cfaces">${ids.map(id => mate(id)).join('')}<span class="csum"><span class="cdot"></span>${comboCost(ids)} 費${c.old ? ' · 舊組合' : ''}</span></summary>
       ${area('collab', c.key, '這組怎麼湊、跟什麼搭…')}</details>`;
   }).join('');
