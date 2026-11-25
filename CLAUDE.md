@@ -51,7 +51,7 @@
 - **遊戲資料（英雄、羈絆、增幅、裝備、技能說明）全部讀根目錄 `../遊戲資料/`**（2026-11-25 接完）：官方繁中名稱、說明數字都從那裡來。
   - 陣容頁：`python data/build_from_gamedata.py --set 19` 產生 `champions|traits|augments.final.json`，`build_items.py` 產生裝備，`update_all_data_in_index.py` 灌回 `js/data.js`。
     id 不變（英文小寫，存檔用的就是它，規則在 `data/gamedata.py`）；`name` 是官方繁中，`name_en`／`traits_en` 留英文（盤面羈絆計算、隊伍代碼、tft-comp-db 的 links.py 用英文對）；`apiName` 是遊戲檔的（`DA_Elise19`）。
-  - 改版不用手動跑：遊戲資料抓到新版本會叫 `data/sync_gamedata.py`（登記在 `../遊戲資料/下游.json`），全部重產並自動提交產生檔（訊息「遊戲資料自動同步 <版本>」）；產生檔本來就有沒提交的改動就不提交、跳通知。**朋友版不自動更新**。
+  - 改版不用手動跑：遊戲資料抓到新版本會叫 `data/sync_gamedata.py`（登記在 `../遊戲資料/下游.json`），全部重產並自動提交產生檔（訊息「遊戲資料自動同步 <版本>」）；產生檔本來就有沒提交的改動就不提交、跳通知。**朋友版也自動部署**（2026-11-25 使用者拍板）：`tools/friend_cloud/deploy.py` 登記在 `../遊戲資料/下游.json`，排在 `sync_gamedata.py` 之後，只有「擋下游」0 筆才跑，失敗由 check_patch 補跑。
   - 增幅圖只用遊戲原圖（`augment_icons_cdragon.py` 從 Community Dragon 抓），對不到就留空，**絕不用 MetaTFT 的霓虹圖**（使用者明講很噁心）。
   - 退場不再用：`build_from_metatft.py`、`scrape_metatft.py`、`scrape_tftips.py`、`translate_draft.py`、`zh_draft_*.json`、`scrape_tactics_tools.py`。`data/metatft_set19/` 還被 tft-comp-db 的 `static.py` 讀，遊戲資料第 4 步接完才能刪。
 - **裝備（Set 19 起）來自根目錄的小資料庫 `../遊戲資料/`**：`python data/build_items.py --set 19` 產生 `items.final.json`（官方繁中名、分類含輔助裝、屬性、說明數字、合成），再灌回 `js/data.js`。不要再用 Community Dragon 或 build_from_metatft.py 產生裝備。
