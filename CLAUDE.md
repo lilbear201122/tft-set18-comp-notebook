@@ -30,7 +30,7 @@
   - 這個 repo 是公開的：**email、帳號 id、資料庫 id 不進 git**。白名單放 Worker secret，實際的 wrangler 設定放被 gitignore 的 `wrangler.local.jsonc`。
   - 管理者（有 Cloudflare 帳號的人）技術上看得到 D1 內容，這是已知限制，要跟使用的人講清楚。
   - **部署現況（2026-11-23 上線）**：Worker 名稱、網址、資料庫 id 都在 `wrangler.local.jsonc`。Zero Trust 是 Free 方案（team `techoncc-tft`），登入方式是 One-time PIN（email 收驗證碼）。不要按後台的升級。
-  - **加減使用者要改兩個地方**，兩邊不一致就進不去：Zero Trust 的原則「tft-notebook allow list」，以及 Worker secret `ALLOWED_EMAILS`（`npx wrangler secret put ALLOWED_EMAILS --config wrangler.local.jsonc`，逗號分隔）。
+  - **放行名單正本在 `tools/friend_cloud/allowed_emails.local.txt`**（不進 git）。加減使用者：先改這個檔，再改兩個地方，兩邊不一致就進不去：Worker secret `ALLOWED_EMAILS`（跑 `python tools/friend_cloud/sync_allowlist.py`，整份覆蓋；secret 讀不回來，所以一定要從檔案推），以及 Zero Trust 的原則「tft-notebook allow list」（後台手動，條件用「電子郵件」）。
   - 驗收：改 `worker.js` 後跑 `node tools/friend_cloud/test_worker.mjs`（登入繞過、兩人隔離、防覆蓋、跨站、大小），全過才部署。
   - 朋友版的版面差異（匯出時加在 `style.css` 最後）：沒有資料庫，第二排的戰績和對應陣容不會出現，所以筆記拉成整排寬。頂端列的巴豆龍頭像從 `tft-comp-db/web/logo.png` 複製進去。
 - **陣容分享連結（2026-11-23 上線）**：更新分享頁跑 `python tools/share_site/deploy.py`（會重寫 `js/share-config.js`），朋友版要拿到新按鈕再跑 `python tools/friend_cloud/deploy.py`。羈絆計算在 `js/board-rules.js`（筆記本和分享頁共用）。一次分享一個陣容，資料壓縮後放在網址 `#` 後面（瀏覽器不會把 `#` 後面送給伺服器），沒有資料庫、沒有寫入 API。
@@ -40,6 +40,9 @@
   - 存到自己的筆記本：在筆記本按「匯入連結」貼上分享連結，確認後新增成目前版本裡的一個新陣容，不覆蓋、id 重新產生；伺服器確認存好才顯示成功。分享頁不跳轉到朋友版，這樣朋友版網址不會公開，也不受登入跳轉影響。
   - 連結內容不可信：編碼／解碼／清洗放 `js/share-codec.js`（筆記本和分享頁共用），限制解壓後大小，物件重建（擋 `__proto__`），只留認得的英雄、裝備、增幅、合法格子；畫面一律用 textContent，不插 HTML。連結開頭明文帶「賽季.格式版本」，賽季不同顯示已過季、不匯入。
   - 網址設定：`js/share-config.js`（被 gitignore，只放分享站網址，`window.SHARE_CONFIG`），缺檔就藏分享按鈕；朋友版由 `friend_cloud/deploy.py` 放進去，`export_friend.py` 不帶。
+- **匯入 TFT Academy（2026-11-25）**：頂端列「匯入 TFT Academy」按鈕（`js/academy.js`，給朋友版一開始空空的用）。瀏覽器直接抓 `tftacademy.com/api/tierlist/comps?set=<季>`（對方允許跨站讀取；那是對方網站自用的網址、沒公開保證，抓不到只顯示訊息）。
+  勾選陣容（預設 S、A）→ 加進沒有規則版本號的「TFT Academy」版本；每個陣容兩個組法「Academy 終局」（照對方格子編號 0～27＝7×4、前排在上）「Academy 前期」（對方沒給位置，照定位自動排），推薦增幅放分級 A，星級／打法提示／替代出裝／原網址寫在終局組法的筆記（英文原文）。
+  `comp.source` 記對方 id 和更新時間：再匯入只換掉 Academy 那兩個組法，自己加的組法、陣容筆記、自己排的增幅分級都留著。代號直接對 `apiName`，對不到的（樂器、神像）略過。
 - `strategy.html` 是獨立的「策略紀錄」頁（策略卡、陣容 tier、機制三個分頁），同樣拆成
   `strategy.html`（結構）、`strategy.css`、`js/strategy/*.js`（core → list → cards → versions →
   tier → mech → boot，載入順序寫在 html 最下面）。維度選項寫在 `js/strategy/core.js` 的 `DIMS`。`機制/` 資料夾放機制研究：問到開局／組件數／

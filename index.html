@@ -22,6 +22,7 @@
       <span class="sub">Team Comp Notebook — Set 19 Prismatic Tour</span>
     </div>
     <div class="top-actions">
+      <button class="btn" id="btnAcademy">匯入 TFT Academy</button>
       <button class="btn" id="btnImportShare" hidden>匯入連結</button>
       <button class="btn" id="btnShare" hidden>分享</button>
       <button class="btn danger" id="btnClearBoard">清空棋盤</button>
@@ -168,6 +169,18 @@
   </div>
 </div>
 
+<div class="modal-backdrop" id="academyBackdrop">
+  <div class="modal">
+    <h3>匯入 TFT Academy 陣容</h3>
+    <div class="share-status" id="academyStatus"></div>
+    <div class="academy-list" id="academyList"></div>
+    <div class="modal-actions">
+      <button class="btn" id="academyClose">關閉</button>
+      <button class="btn primary" id="academyConfirm" disabled>匯入</button>
+    </div>
+  </div>
+</div>
+
 <script src="js/data.js"></script>
 <script src="js/state.js"></script>
 <script src="js/collab-data.js"></script>
@@ -191,6 +204,7 @@
 <script src="js/no-contextmenu.js"></script>
 <script src="js/notes/data.js"></script>
 <script src="js/note-keys.js"></script>
+<script src="js/academy.js"></script>
 <script src="js/hovercard.js"></script>
 </body>
 </html>
