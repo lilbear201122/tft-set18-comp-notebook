@@ -22,7 +22,16 @@ function makeStore(name, getData, label) {
       return { data: j.data };
     } catch (e) { return null; }
   }
-  async function send(keepalive) {
+  /* 排隊：上一次還沒存完就不送下一次（雲端版較慢，重疊時第二次會帶舊版本號、被當成別處改過而 409）。排著的那次送的是輪到它時最新的內容和版本號。 */
+  let chain = Promise.resolve(), queued = null;
+  function send(keepalive) {
+    if (!ok || conflict) return Promise.resolve();
+    if (queued) return queued;
+    const p = chain.then(() => { queued = null; return sendNow(keepalive); });
+    queued = p; chain = p.catch(() => {});
+    return p;
+  }
+  async function sendNow(keepalive) {
     if (!ok || conflict) return;
     try {
       const r = await fetch(url, { method: 'POST', keepalive: !!keepalive, body: JSON.stringify({ rev, data: getData() }) });

@@ -63,7 +63,16 @@ async function storeLoad(){
     return {data:j.data};
   }catch(e){ return null; }
 }
-async function storeSend(keepalive){
+/* 排隊：上一次還沒存完就不送下一次（雲端版較慢，重疊時第二次會帶舊版本號、被當成別處改過而 409）。排著的那次送的是輪到它時最新的內容和版本號。 */
+let storeChain=Promise.resolve(), storeQueued=null;
+function storeSend(keepalive){
+  if(!storeOk||storeConflict) return Promise.resolve();
+  if(storeQueued) return storeQueued;
+  const p=storeChain.then(()=>{ storeQueued=null; return storeSendNow(keepalive); });
+  storeQueued=p; storeChain=p.catch(()=>{});
+  return p;
+}
+async function storeSendNow(keepalive){
   if(!storeOk||storeConflict) return;
   try{
     const r=await fetch(STORE_URL,{method:'POST',keepalive:!!keepalive,body:JSON.stringify({rev:storeRev,data:state})});
