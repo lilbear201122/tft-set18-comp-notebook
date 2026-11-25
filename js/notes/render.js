@@ -9,8 +9,10 @@ UNITS.forEach(u => u.traits.forEach(t => (MEMBERS[t] = MEMBERS[t] || []).push(u.
 /* 筆記：{set, unit: {apiName: {text, at}}, trait: {...}}；key 用遊戲內部名稱，換中文名不會掉 */
 let NOTES = { set: NOTES_SET, unit: {}, trait: {}, collab: {} };   // collab：合作各組合的筆記（js/notes/collab.js）
 function note(kind, id) { return (NOTES[kind][id] && NOTES[kind][id].text) || ''; }
-function setNote(kind, id, text) {
-  if (text.trim()) NOTES[kind][id] = { text, at: Date.now() };
+function setNote(kind, id, text) {   // 只換 text／at，同一筆的其他欄位（合作組合的 tag：comps）留著
+  const { text: _t, at: _a, ...rest } = NOTES[kind][id] || {};
+  if (text.trim()) NOTES[kind][id] = { ...rest, text, at: Date.now() };
+  else if (Object.keys(rest).length) NOTES[kind][id] = rest;
   else delete NOTES[kind][id];
   saveNotes();
 }

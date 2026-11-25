@@ -5,7 +5,8 @@ function openFromHash(){
   const m=/^#comp=([^&]+)(?:&var=(.*))?$/.exec(location.hash);
   if(!m || !state) return false;
   const cid=decodeURIComponent(m[1]), vid=m[2]?decodeURIComponent(m[2]):'';
-  for(const ver of state.versions){
+  // 新增版本會原樣複製陣容 id，同一個 id 可能在好幾個版本：先找目前的版本，再從最新的往回找
+  for(const ver of [activeVersion(), ...state.versions.slice().reverse()]){
     const c=ver.compositions.find(x=>x.id===cid);
     if(!c) continue;
     state.activeVersionId=ver.id; ver.activeCompId=c.id;

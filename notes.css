@@ -342,7 +342,7 @@ summary b { color: var(--ink); }
 .csum { margin-left: auto; align-self: center; display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .combo .m .pic img { border-width: 3px; }   /* 費用框要一眼看得出來 */
 .cdot { width: 8px; height: 8px; border-radius: 50%; background: var(--good); visibility: hidden; }
-.combo.noted .cdot { visibility: visible; }
+.combo.noted .cdot, .combo.tagged .cdot { visibility: visible; }
 .combo textarea { min-height: 64px; font-size: 14px; }
 .collab-lane .none { font-size: 13px; color: var(--muted); }
 .ostages { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
@@ -353,3 +353,24 @@ summary b { color: var(--ink); }
   background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 100% / var(--p) 2px; }
 .orow b { font-weight: 700; }
 .orow .op { font-variant-numeric: tabular-nums; color: var(--ink); }
+
+/* 合作組合的 tag（js/notes/comp-tags.js）：連到陣容頁的組法 */
+.ctags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; }
+.ctag { display: inline-flex; align-items: center; gap: 2px; padding: 2px 4px 2px 10px; border-radius: var(--r-pill); background: var(--tint); border: var(--bw) solid color-mix(in srgb, var(--accent) 45%, transparent); font-size: 12.5px; }
+.ctag a { color: var(--accent-ink); text-decoration: none; font-weight: 600; }
+.ctag a:hover { text-decoration: underline; }
+.ctag.gone { background: transparent; border-style: dashed; border-color: var(--border); color: var(--muted); }
+.ctag-x { border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 11px; padding: 2px 5px; border-radius: 50%; }
+.ctag-x:hover { color: var(--ink); background: var(--press); }
+.ctag-add { border: var(--bw) dashed var(--border); background: none; color: var(--ink2); border-radius: var(--r-pill); padding: 3px 11px; font: 12.5px var(--font-ui); cursor: pointer; }
+.ctag-add:hover { border-color: var(--accent); color: var(--accent-ink); }
+.tagpick { margin-top: 8px; padding: 8px; border-radius: var(--r-ctl); border: var(--bw) solid var(--border); background: var(--well, var(--card)); display: flex; flex-direction: column; gap: 6px; }
+.tagpick input { box-sizing: border-box; width: 100%; padding: 6px 10px; border-radius: var(--r-pill); border: var(--bw) solid var(--border); background: var(--card); color: var(--ink); font: 13px var(--font-ui); outline: none; }
+.tagpick input:focus { border-color: var(--accent); }
+.tp-list { display: flex; flex-direction: column; gap: 2px; max-height: 220px; overflow: auto; }
+.tp-row { display: flex; gap: 8px; align-items: baseline; text-align: left; padding: 6px 8px; border: 0; border-radius: 8px; background: none; color: var(--ink); font: 13px var(--font-ui); cursor: pointer; }
+.tp-row:hover { background: var(--press); }
+.tp-row span { color: var(--ink2); }
+.tp-row em { margin-left: auto; font-style: normal; font-size: 11.5px; color: var(--accent-ink); }
+.tp-row.on { opacity: .5; cursor: default; }
+.tagpick small { color: var(--muted); font-size: 11.5px; }
