@@ -116,11 +116,35 @@ function openCollabPop(){
   chip.onclick=()=>{ collabOnlyBoard=!collabOnlyBoard; chip.classList.toggle('on', collabOnlyBoard); renderCollabList(); };
   bar.append(input, chip);
   const list=document.createElement('div'); list.className='collab-list';
-  collabPop.append(bar, list);
+  const noteBox=collabNoteBox(activeVariation());
+  collabPop.append(...(noteBox?[noteBox]:[]), bar, list);
   collabPop.hidden=false;
   collabBtn.setAttribute('aria-expanded','true');
   renderCollabList();
   input.focus();
+}
+/* 選了組合時，選單最上面放這組在英雄筆記寫的筆記（唯讀），「到英雄筆記寫」開 notes.html#combo=<key>。
+   key 跟英雄筆記頁一樣：成員的遊戲內部名稱排序後用 + 串（js/notes/collab.js 的 collabKey）。 */
+let collabNotesCache=null;
+function collabNoteBox(v){
+  if(!Array.isArray(v.collab) || !v.collab.length) return null;
+  const key=v.collab.map(id=>(champById(id)||{}).apiName).filter(Boolean).sort().join('+');
+  const box=document.createElement('div'); box.className='collab-note';
+  const head=document.createElement('div'); head.className='collab-note-head';
+  const t=document.createElement('b'); t.textContent='這組的筆記';
+  const a=document.createElement('a'); a.href='notes.html#combo='+encodeURIComponent(key); a.textContent='到英雄筆記寫 ›';
+  head.append(t, a);
+  const body=document.createElement('div'); body.className='collab-note-body';
+  box.append(head, body);
+  const fill=notes=>{
+    const text=((((notes||{}).collab||{})[key])||{}).text||'';
+    body.textContent=text || '還沒寫';
+    body.classList.toggle('empty', !text);
+  };
+  if(collabNotesCache) fill(collabNotesCache); else body.textContent='讀取中…';
+  fetch('/api/store/unitnotes',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{ collabNotesCache=j&&j.data; fill(collabNotesCache); })
+    .catch(()=>{ if(!collabNotesCache) body.textContent='讀不到英雄筆記'; });
+  return box;
 }
 function closeCollabPop(){
   collabPop.hidden=true;

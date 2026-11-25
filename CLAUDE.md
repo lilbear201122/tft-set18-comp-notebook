@@ -91,10 +91,10 @@
   - 已知落差：資料庫的 `tft-comp-db/tft/links.py`（盤面羈絆比對）不認 `v.collab`，仍照英雄資料顯示合作。
 - **網址直接打開某個陣容**：`index.html#comp=<陣容id>&var=<組法id>`（`js/boot.js`，只換畫面不存檔）。分級頁點陣容卡展開後的「到陣容頁打開」用它，之後跨頁連結也用它。
 - **復原**：`js/undo.js`（Ctrl+Z／Ctrl+Y），包住 `save()` 記整份 state 快照，只在這個分頁、重新整理就清空；游標在輸入框時讓瀏覽器自己復原文字。
-- **合作組合 tag（2026-11-26）**：英雄筆記頁合作羈絆每組展開後，筆記框下面一排 tag，「＋ 連結組法」手動挑陣容頁的組法（目前版本；`v.collab` 正好是這組的排最前面、標「選了這組」，只是建議）。程式在 `js/notes/comp-tags.js`（collab.js 之後載入）。
-  - 存 `unit-notes.json` 的 `collab[key].comps = [{comp, var}]`（存 id 不存名字；不叫 links，免得跟 `js/links.js`／`comp-links.json` 的「組法→資料庫規則」搞混）。`setNote` 只換 text／at，其他欄位留著。
-  - 陣容存檔只讀：GET `/api/store/notebook`（朋友雲端同一個 API），切回分頁時重讀。新增版本會原樣複製陣容／組法 id，所以 tag 在新版本也對得到；刪掉的變灰、可手動移除，不自動刪。
-  - 點 tag 開 `index.html#comp=&var=`（先找目前版本，再從最新版本往回找）。
-  - 只做手動 tag。「英雄筆記列出用到這隻的陣容」「陣容頁看英雄筆記」這種自動算的清單使用者不要（角色在陣容裡不一定關鍵，見 LESSONS）。
+- **合作組合 ⇄ 組法（2026-11-26）**：連結的來源是陣容頁「合作」按鈕選的組合（`v.collab`），不另外存東西。
+  - 英雄筆記頁：合作羈絆每組展開後，筆記框下面列「選了這組的組法」（陣容頁目前版本），點了開 `index.html#comp=&var=`。程式 `js/notes/collab-comps.js`（collab.js 之後載入），陣容存檔只讀（GET `/api/store/notebook`，朋友雲端同一個 API），切回分頁時重讀。
+  - 陣容頁：合作選單最上面顯示這組的筆記（唯讀，讀 `/api/store/unitnotes`），「到英雄筆記寫」開 `notes.html#combo=<key>`（`js/notes/render.js` 的 fromHash 打開合作羈絆頁，collab-comps.js 展開那一組）。程式在 `js/collab.js` 的 `collabNoteBox`。
+  - `v.collab` 存陣容頁英雄 id，英雄筆記頁換算規則同 `data/gamedata.py` 的 champ_id（`nbId`），那邊改了這邊要跟著改。
+  - 只做這條。「英雄筆記列出用到這隻的陣容」「陣容頁看英雄筆記」這種自動清單使用者不要（見 LESSONS）。
 - 踩到坑、做了決定，在 [LESSONS.md](LESSONS.md) 補一條（四行：日期、發生什麼、原因、現在的規則），只記「為什麼」。
   改了什麼交給 git。

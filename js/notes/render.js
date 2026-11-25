@@ -23,7 +23,13 @@ const LOCK = '<svg viewBox="0 0 16 16"><path d="M4 7V5a4 4 0 1 1 8 0v2h1v8H3V7h1
 const TIER = { bronze: 'var(--t-bronze)', silver: 'var(--t-silver)', gold: 'var(--t-gold)', prismatic: 'var(--t-prism)', prism: 'var(--t-prism)', chromatic: 'var(--t-prism)', unique: 'var(--t-unique)' };
 const $ = s => document.querySelector(s);
 const film = $('#film'), main = $('#main');
-function fromHash() { const m = /^#(unit|trait)=(.+)$/.exec(decodeURIComponent(location.hash)); return m && (m[1] === 'unit' ? U[m[2]] : T[m[2]]) ? { kind: m[1], id: m[2] } : null; }
+/* #combo=<合作組合 key>：陣容頁「合作」選單連過來，打開合作羈絆頁並展開那一組（js/notes/collab-comps.js） */
+let HASH_COMBO = null;
+function fromHash() {
+  const h = decodeURIComponent(location.hash), c = /^#combo=(.+)$/.exec(h);
+  if (c) { const t = TRAITS.find(x => x.name_en === 'Collab'); if (t) { HASH_COMBO = c[1]; return { kind: 'trait', id: t.id }; } }
+  const m = /^#(unit|trait)=(.+)$/.exec(h); return m && (m[1] === 'unit' ? U[m[2]] : T[m[2]]) ? { kind: m[1], id: m[2] } : null;
+}
 let cur = fromHash() || { kind: 'unit', id: UNITS[0].id };
 
 /* ---------- 小元件 ---------- */

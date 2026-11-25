@@ -402,6 +402,12 @@ input,textarea,select{font:inherit;}
   display:flex;flex-direction:column;gap:8px;
 }
 .collab-pop[hidden]{display:none;}
+.collab-note{border:1px solid var(--border);border-radius:var(--r-sm);padding:7px 9px;background:var(--surface-2);display:flex;flex-direction:column;gap:4px;}
+.collab-note-head{display:flex;align-items:center;gap:8px;font-size:12px;}
+.collab-note-head a{margin-left:auto;color:var(--accent);font-weight:700;text-decoration:none;}
+.collab-note-head a:hover{text-decoration:underline;}
+.collab-note-body{font-size:12.5px;white-space:pre-wrap;max-height:6.6em;overflow:auto;line-height:1.55;color:var(--text);}
+.collab-note-body.empty{color:var(--text-faint);}
 .collab-bar{display:flex;gap:8px;align-items:center;}
 .collab-bar input{
   flex:1;min-width:0;background:var(--surface-2);border:1px solid var(--border);color:var(--text);

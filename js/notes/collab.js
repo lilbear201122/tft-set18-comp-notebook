@@ -59,7 +59,7 @@ function applyCollabFilter() {
   let n = 0;
   main.querySelectorAll('.combo').forEach(r => {
     const text = note('collab', r.dataset.combo), low = text.toLowerCase();
-    const ok = (!collabOnlyNoted || text || r.classList.contains('tagged')) && terms.every(q => r.dataset.names.includes(q) || low.includes(q));
+    const ok = (!collabOnlyNoted || text) && terms.every(q => r.dataset.names.includes(q) || low.includes(q));
     r.hidden = !ok; if (ok) n++;
   });
   const none = $('#cnone'); if (none) none.hidden = n > 0;
