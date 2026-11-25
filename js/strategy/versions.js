@@ -27,7 +27,7 @@ function linkVersions(){
   nv.forEach(n=>{
     let sv=state.versions.find(v=>v.id===n.id);
     if(!sv){   // 筆記本多了新版本：複製上一版的卡片（狀態歸零、標承襲）
-      const cards=prev?prev.cards.map(c=>({...c,id:uid(),tags:c.tags.slice(),augs:(c.augs||[]).slice(),status:0,carried:true})):[];
+      const cards=prev?prev.cards.map(c=>({...c,id:uid(),augs:(c.augs||[]).slice()})):[];
       sv={id:n.id,name:n.name,cards}; state.versions.push(sv); changed=true;
     }
     if(sv.name!==n.name){ sv.name=n.name; changed=true; }
@@ -39,7 +39,7 @@ function linkVersions(){
   return changed;
 }
 async function switchVersion(id){
-  state.current=id; editingId=null; filter.tags.clear(); filter.augs.clear(); save(); render();
+  state.current=id; editingId=null; filter.cat=null; filter.augs.clear(); save(); render();
   if(!nbBook) return;
   nbBook.activeVersionId=id;
   try{ localStorage.setItem('tftCompNotebookV3',JSON.stringify(nbBook)); }catch(e){}

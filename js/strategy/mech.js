@@ -70,5 +70,5 @@ function showTab(t){
   if(t==='tier'){ renderTier(); if(!tierLoaded) loadNotebook().then(renderTier); }
 }
 
-function render(){ renderVer(); renderSide(); renderCards(); }
+function render(){ renderVer(); renderSide(); renderQuickAdd(); renderCards(); }
 

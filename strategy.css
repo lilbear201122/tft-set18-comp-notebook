@@ -212,3 +212,27 @@ select{width:auto;}
 .td-items{display:flex;gap:1px;min-height:16px;}
 .td-items img{width:16px;height:16px;border-radius:3px;}
 .td-notes{white-space:pre-wrap;font-size:13px;color:var(--text-dim,var(--text));max-height:9.5em;overflow:auto;line-height:1.55;}
+
+/* 字卡（2026-11-26）：一句話一張，排成格子；上緣色條＝大類，編輯／刪除滑過才出現 */
+.chip .n{opacity:.6;font-weight:400;}
+.quickadd{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px;padding:12px;background:var(--surface);border:1px solid var(--border-soft);border-radius:var(--radius);}
+.quickadd .qa-text{flex:1 1 320px;min-width:0;}
+.quickadd .tagedit{flex:1 1 100%;}
+.quickadd .tagedit input{width:300px;max-width:100%;}
+.catpick{display:flex;gap:4px;flex-wrap:wrap;}
+.qa-text{font-size:14px;padding:8px 12px;box-sizing:border-box;}
+#cards.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;align-items:start;}
+#cards .empty{grid-column:1/-1;}
+.card.wc{position:relative;border-left-width:1px;border-top:3px solid var(--c,var(--border));padding:10px 12px 12px;gap:6px;}
+.card.wc .cat{align-self:flex-start;cursor:default;}
+.card.wc .wc-main{display:flex;flex-direction:column;gap:6px;min-width:0;}
+.card.wc .title{font-size:14.5px;font-weight:600;line-height:1.55;margin:0;word-break:break-word;}
+.card.wc .wc-act{position:absolute;top:8px;right:8px;gap:4px;opacity:0;transition:opacity .12s;}
+.card.wc:hover .wc-act,.card.wc:focus-within .wc-act{opacity:1;}
+.card.wc.editing{grid-column:1/-1;border-top-color:var(--accent);}
+.card.wc.editing .qa-text{width:100%;}
+.cat-head{grid-column:1/-1;margin:6px 0 0;font-size:13px;font-weight:700;color:var(--c);display:flex;align-items:center;gap:6px;}
+.cat-head::after{content:"";flex:1;height:1px;background:color-mix(in srgb,var(--c) 35%,transparent);}
+.cat-head .n{color:var(--text-faint);font-weight:400;}
+.cat-head:first-child{margin-top:0;}
+.cards.grouped .card.wc .cat{display:none;}   /* 分區時標題已經寫了大類 */

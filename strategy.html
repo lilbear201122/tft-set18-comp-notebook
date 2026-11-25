@@ -36,31 +36,18 @@
   <div class="layout" id="strategyView">
     <aside class="side">
       <div>
-        <input type="text" id="q" placeholder="搜尋標題／內容">
+        <input type="text" id="q" placeholder="搜尋卡片、海克斯（中英文）">
       </div>
       <div>
-        <h3>準備狀態</h3>
-        <div class="chips" id="statusChips"></div>
+        <h3>分類</h3>
+        <div class="chips" id="catChips"></div>
       </div>
-      <div id="dimBox"></div>
       <div id="augBox"></div>
-      <div>
-        <h3>其他標籤</h3>
-        <div class="chips" id="tagChips"></div>
-      </div>
       <button class="btn small" id="clearFilter">清除篩選</button>
     </aside>
 
     <main>
-      <div class="row" style="margin-bottom:10px;justify-content:space-between;">
-        <button class="btn primary" id="addCard">＋ 新增一條策略</button>
-        <label class="row hint">排序
-          <select id="sortSel">
-            <option value="status">還沒準備的在前</option>
-            <option value="updated">最近修改在前</option>
-          </select>
-        </label>
-      </div>
+      <div class="quickadd" id="quickAdd"></div>
       <div class="cards" id="cards"></div>
     </main>
   </div>

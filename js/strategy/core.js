@@ -1,13 +1,18 @@
 "use strict";
 const KEY='tft-strategy-v1';
-const STATUS=['記下了','複習過','實戰用過'];
-const COSTS=['1費','2費','3費','4費','5費'];
+/* 策略卡（2026-11-26 改版）：一張卡一句話，只分三個大類；跟特定海克斯有關可以掛海克斯（選填）。
+   細標籤（開局、場地效果細項、前期勝負、準備狀態）使用者用起來維護太累、分太細，拿掉了；舊卡的 tags／status 欄位留著不顯示。
+   卡片：{id, title(那一句話), cat: big|field|aug, augs:[海克斯 id], updated}。 */
+const CATS=[
+  {key:'big',name:'大方向',color:'#d8a44e'},
+  {key:'field',name:'場地效果',color:'#6fb8c9'},
+  {key:'aug',name:'特定海克斯',color:'#d17ee0'},
+];
+const catOf=c=>CATS.find(x=>x.key===c.cat)||CATS[0];
 
 let state=load();
 let editingId=null;
-const filter={q:'',status:null,tags:new Set(),augs:new Set(),sort:'status'};
-function isDimTag(t){ return DIMS.some(d=>d.values.includes(t)); }
-function dimValues(){ return DIMS.flatMap(d=>d.values); }
+const filter={q:'',cat:null,augs:new Set()};
 
 let AUGS=[];
 function augById(id){ return AUGS.find(a=>a.id===id); }
@@ -15,28 +20,7 @@ function augName(id){ const a=augById(id); return a?a.name:id; }
 fetch('data/augments.final.json').then(r=>r.json()).then(j=>{AUGS=j;render();}).catch(()=>{});
 function uid(){return Math.random().toString(36).slice(2,9);}
 function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
-/* 維度跟選項以賽季為單位，直接改這裡（跟 Claude 口頭說就會幫你改），頁面上不提供編輯。
-   卡片上另外手打的標籤會落在「其他標籤」。 */
 const SEASON='Set 19';
-const DIMS=[
-  /* 開局＝stage 1 野怪掉的晶球，換算成「金幣當量＋組件數」（圖：littlebuddybot.com 的
-     loot-distribution-system 與 loot-orb-contents，18.3）。
-     換算：灰球 2g、藍球 6g（英雄照費用算錢，複製器 3g）；組件球不算錢，另外數顆數。
-       一般開 70%：3組件＋6g（3灰 或 1藍）
-       錢開   21%：2組件＋12g（8%+8%）、3組件＋12g（2%）、1組件＋18g（2%）、3組件＋10g（1%）
-       多裝開  9%：4～5組件＋6g（5組件 3%+3%、4組件 3%）
-     鍛造器／鐵砧這類少見內容（各 1～3%）沒算進金額。名稱是照你的叫法推的，不對再改 */
-  {name:'開局',color:'#d8a44e',values:['一般開','錢開','多裝開']},
-  /* 開局事件（encounter，圖：littlebuddybot.com/tft-encounter-odds，18.4）。繁中是暫譯，非官方名稱 */
-  {name:'場地效果',color:'#6fb8c9',values:[
-    '黃金盛宴','組件鐵砧','完成裝備鐵砧','嚎哭深淵','最終決戰','升級開局','2費開局',
-    '3費開局','升級折扣','偵查隊','金幣訂閱','黃金序曲','黃金尾聲','棱彩序曲',
-    '棱彩終曲','無場地效果','重骰訂閱','裝備鍛造','紋章合奏','棱彩派對']},
-  {name:'前期勝負',color:'#8fd17a',values:['連勝','連敗','一般局']},
-  /* 三個海克斯回合 × 三種大方向 */
-  {name:'海克斯（大方向）',color:'#d17ee0',values:[
-    '2-1 經濟','2-1 裝備','2-1 戰力','3-2 經濟','3-2 裝備','3-2 戰力','4-2 經濟','4-2 裝備','4-2 戰力']},
-];
 function defaults(){
   return {versions:[{id:uid(),name:'19.1',cards:[]}],current:null};
 }
