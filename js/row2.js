@@ -5,13 +5,14 @@ const ROW2_KEY='tftNotebookRow2';
 function setRow2(mode){
   const grid=document.querySelector('.main-grid');
   grid.classList.toggle('mode-palette', mode==='palette');
+  fitUnitPalette();   // 選擇器剛顯示出來才量得到寬度
   document.querySelectorAll('#row2Toggle button').forEach(b=>b.classList.toggle('on', b.dataset.mode===mode));
   try{ localStorage.setItem(ROW2_KEY, mode); }catch(e){}
 }
 function setPaletteMode(mode){
   paletteMode=mode;
   document.querySelectorAll('#paletteModeToggle button').forEach(b=>b.classList.toggle('active', b.dataset.pal===mode));
-  document.getElementById('paletteSearch').placeholder = mode==='item' ? '搜尋道具…' : '搜尋單位…';
+  document.getElementById('paletteSearch').placeholder = mode==='item' ? '搜尋道具…' : '搜尋英雄或羈絆…';
   renderPalette();
 }
 document.querySelectorAll('#row2Toggle button').forEach(b=>{ b.onclick=()=>setRow2(b.dataset.mode); });

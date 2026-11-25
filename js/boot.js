@@ -1,4 +1,20 @@
 "use strict";
 /* ---------------- boot ---------------- */
-load().then(versionsSync).then(renderAll);
+/* 網址 #comp=<陣容id>&var=<組法id> 直接打開那個陣容（分級頁、英雄筆記頁連過來用）。只換目前畫面，不存檔。 */
+function openFromHash(){
+  const m=/^#comp=([^&]+)(?:&var=(.*))?$/.exec(location.hash);
+  if(!m || !state) return false;
+  const cid=decodeURIComponent(m[1]), vid=m[2]?decodeURIComponent(m[2]):'';
+  for(const ver of state.versions){
+    const c=ver.compositions.find(x=>x.id===cid);
+    if(!c) continue;
+    state.activeVersionId=ver.id; ver.activeCompId=c.id;
+    if(vid && c.variations.some(x=>x.id===vid)) c.activeVariationId=vid;
+    break;
+  }
+  history.replaceState(null,'',location.pathname+location.search);
+  return true;
+}
+addEventListener('hashchange',()=>{ if(openFromHash()) renderAll(); });
+load().then(versionsSync).then(openFromHash).then(renderAll);
 linksLoad().then(renderLinks);

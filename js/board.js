@@ -306,6 +306,9 @@ function renderTraits(){
     const champ=CHAMPIONS.find(c=>c.id===cd.champ);
     if(champ) effectiveTraitsFor(champ,cd,v).forEach(t=>counts[t]=(counts[t]||0)+traitCountFor(cd.champ,t));
   });
+  // 篩選中的羈絆在棋盤上已經沒有角色了（例如把那隻拿掉）→ 自動取消篩選，免得忘記關
+  // （呼叫的地方之後都會 renderPalette，選角器會跟著更新）
+  for(const t of [...highlightedTraits.keys()]) if(!counts[t]) highlightedTraits.delete(t);
   const list=document.getElementById('traitsList');
   const entries=Object.keys(counts)
     .map(nameEn=>({trait:TRAITS.find(t=>t.name_en===nameEn), count:counts[nameEn]}))
@@ -337,14 +340,10 @@ function renderTraits(){
     row.className='trait-row'+(current?'':' inactive')+(hlColor?' highlighted':'');
     if(hlColor) row.style.setProperty('--hl-color', hlColor);
     row.dataset.traitName=trait.name_en;   // 滑鼠資訊卡
-    row.onclick=()=>{
-      if(highlightedTraits.has(trait.name_en)){
-        highlightedTraits.delete(trait.name_en);
-      } else {
-        const used=new Set(highlightedTraits.values());
-        const color=TRAIT_HIGHLIGHT_PALETTE.find(c=>!used.has(c)) || TRAIT_HIGHLIGHT_PALETTE[highlightedTraits.size % TRAIT_HIGHLIGHT_PALETTE.length];
-        highlightedTraits.set(trait.name_en, color);
-      }
+    row.onclick=()=>{   // 一次只篩一個羈絆：點別的就換過去，點同一個就取消
+      const was=highlightedTraits.has(trait.name_en);
+      highlightedTraits.clear();
+      if(!was) highlightedTraits.set(trait.name_en, TRAIT_HIGHLIGHT_PALETTE[0]);
       renderTraits(); renderPalette();
     };
 

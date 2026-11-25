@@ -33,7 +33,7 @@
   - **放行名單正本在 `tools/friend_cloud/allowed_emails.local.txt`**（不進 git）。加減使用者：先改這個檔，再改兩個地方，兩邊不一致就進不去：Worker secret `ALLOWED_EMAILS`（跑 `python tools/friend_cloud/sync_allowlist.py`，整份覆蓋；secret 讀不回來，所以一定要從檔案推），以及 Zero Trust 的原則「tft-notebook allow list」（後台手動，條件用「電子郵件」）。
   - 驗收：改 `worker.js` 後跑 `node tools/friend_cloud/test_worker.mjs`（登入繞過、兩人隔離、防覆蓋、跨站、大小），全過才部署。
   - 朋友版的版面差異（匯出時加在 `style.css` 最後）：沒有資料庫，第二排的戰績和對應陣容不會出現，所以筆記拉成整排寬。頂端列的巴豆龍頭像從 `tft-comp-db/web/logo.png` 複製進去。
-- **陣容分享連結（2026-11-23 上線）**：更新分享頁跑 `python tools/share_site/deploy.py`（會重寫 `js/share-config.js`），朋友版要拿到新按鈕再跑 `python tools/friend_cloud/deploy.py`。羈絆計算在 `js/board-rules.js`（筆記本和分享頁共用）。一次分享一個陣容，資料壓縮後放在網址 `#` 後面（瀏覽器不會把 `#` 後面送給伺服器），沒有資料庫、沒有寫入 API。
+- **陣容分享連結（2026-11-23 上線）**：更新分享頁跑 `python tools/share_site/deploy.py`（會重寫 `js/share-config.js`；改版時由 `../遊戲資料/下游.json` 自動跑，2026-11-26 起），朋友版要拿到新按鈕再跑 `python tools/friend_cloud/deploy.py`。羈絆計算在 `js/board-rules.js`（筆記本和分享頁共用）。一次分享一個陣容，資料壓縮後放在網址 `#` 後面（瀏覽器不會把 `#` 後面送給伺服器），沒有資料庫、沒有寫入 API。
   - 誰能看：有連結的人都能看，不用登入。連結是快照，發出去收不回來，之後改陣容也不會更新。
   - 內容：站位、裝備、備戰席、增幅分級、合作組合。筆記要在分享視窗勾「附上筆記」才帶，預設不勾；英雄／羈絆筆記不分享。超過 2,000 字（Discord 一則上限）時提示太長。
   - 分享頁放在獨立的公開 Cloudflare Worker（`tools/share_site/`，純靜態、只有分享頁和圖片），跟朋友版分開，不在 Access 門禁上開洞。
@@ -89,5 +89,7 @@
     由 build_notes_data.py 帶進 `js/notes/data.js` 的羈絆，畫面在 `js/notes/collab.js` 的 `collabOrbsHtml`。數字跟 MaomiTFT「合奏組合」頁同源（遊戲規則表）。
   - 筆記本頁的資訊卡（hovercard.js）英雄卡的羈絆列、合作羈絆卡的成員也走 `championTraits(champ, activeVariation())`。
   - 已知落差：資料庫的 `tft-comp-db/tft/links.py`（盤面羈絆比對）不認 `v.collab`，仍照英雄資料顯示合作。
+- **網址直接打開某個陣容**：`index.html#comp=<陣容id>&var=<組法id>`（`js/boot.js`，只換畫面不存檔）。分級頁點陣容卡展開後的「到陣容頁打開」用它，之後跨頁連結也用它。
+- **復原**：`js/undo.js`（Ctrl+Z／Ctrl+Y），包住 `save()` 記整份 state 快照，只在這個分頁、重新整理就清空；游標在輸入框時讓瀏覽器自己復原文字。
 - 踩到坑、做了決定，在 [LESSONS.md](LESSONS.md) 補一條（四行：日期、發生什麼、原因、現在的規則），只記「為什麼」。
   改了什麼交給 git。

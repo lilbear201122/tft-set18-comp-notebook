@@ -81,7 +81,18 @@
     if((g.earlyComp || []).length) vs.push({ id: uid('v'), name: 'Academy 前期', source: 'academy:early', cells: earlyCells(g.earlyComp), bench: {}, notes: '' });
     return vs;
   }
-  const compName = g => str(g.tier, 4) + '｜' + str(g.metaTitle || g.title, 200);
+  /* 陣容名：對方標題裡的英雄、羈絆英文換成官方繁中（長的詞先換，K/DA、True Damage 這種多字的才不會被拆開），其他字照留。
+     不再加「S｜」：那是對方的評級，跟自己的評分混在一起會誤會；對方評級記在 comp.source.tier 和終局組法筆記。 */
+  const NAME_WORDS = [...CHAMPIONS.map(c => [c.name_en, c.name]), ...TRAITS.map(t => [t.name_en, t.name])]
+    .filter(([en, zh]) => en && zh && en !== zh).sort((a, b) => b[0].length - a[0].length);
+  const esc = w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const NAME_RE = NAME_WORDS.length ? new RegExp('(^|[^A-Za-z])(' + NAME_WORDS.map(([en]) => esc(en)).join('|') + ')(?![A-Za-z])', 'gi') : null;
+  const NAME_MAP = Object.fromEntries(NAME_WORDS.map(([en, zh]) => [en.toLowerCase(), zh]));
+  const compName = g => {
+    const t = str(g.metaTitle || g.title, 200);
+    return NAME_RE ? t.replace(NAME_RE, (m, pre, w) => pre + (NAME_MAP[w.toLowerCase()] || w)).replace(/\s+/g, ' ').trim() : t;
+  };
+  const autoNamed = old => old.name === (old.source && old.source.autoName) || /^[SABCDX]\s*[|｜]/.test(old.name || '');
 
   function apply(g){
     const ver = academyVersion(true), old = existing(g), vs = variations(g);
@@ -89,7 +100,7 @@
     (g.augments || []).forEach(a => { if(AU[a.apiName]) augs[AU[a.apiName]] = 'A'; else skipped.add(a.apiName); });
     if(!old){
       const comp = { id: uid('comp'), name: compName(g), rating: {}, augmentTiers: augs, activeVariationId: vs[0].id, variations: vs,
-                     source: { site: 'tftacademy', id: g.id, updated: g.updated } };
+                     source: { site: 'tftacademy', id: g.id, updated: g.updated, tier: str(g.tier, 4), autoName: compName(g) } };
       ver.compositions.push(comp);
       return comp;
     }
@@ -97,8 +108,8 @@
     old.variations = [...vs, ...keep];
     if(!old.variations.some(v => v.id === old.activeVariationId)) old.activeVariationId = vs[0].id;
     Object.entries(augs).forEach(([id, t]) => { if(old.augmentTiers[id] === undefined) old.augmentTiers[id] = t; });
-    old.name = compName(g);
-    old.source.updated = g.updated;
+    if(autoNamed(old)) old.name = compName(g);   // 自己改過名字就不蓋
+    old.source.updated = g.updated; old.source.tier = str(g.tier, 4); old.source.autoName = compName(g);
     return old;
   }
 
@@ -117,7 +128,7 @@
         const row = document.createElement('label'); row.className = 'share-check academy-row';
         const cb = document.createElement('input'); cb.type = 'checkbox'; cb.value = g.id;
         cb.checked = DEFAULT_TIERS.has(tier) && st !== '已匯入';
-        const name = document.createElement('span'); name.textContent = str(g.metaTitle || g.title, 200);
+        const name = document.createElement('span'); name.textContent = compName(g); name.title = str(g.metaTitle || g.title, 200);
         const meta = document.createElement('small'); meta.textContent = str(g.style, 60) + (st === '新' ? '' : '・' + st);
         row.append(cb, name, meta);
         box.appendChild(row);

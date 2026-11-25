@@ -21,6 +21,26 @@ function compTier(comp){
   return avg>=3.75?'S':avg>=3.25?'A':avg>=2.5?'B':'C';
 }
 let notebookState=null, tierLoaded=false;
+/* 點陣容卡在那一列下面展開（像 TFT Academy）：組法切換、盤面＋裝備、筆記，和「到陣容頁打開」。一次只開一個。 */
+let tierOpen=null;   // {comp, variation}
+function tierDetail(c){
+  const vars=c.variations||[];
+  const v=vars.find(x=>x.id===tierOpen.variation)||vars[0]||{cells:{}};
+  const cells=Object.values(v.cells||{}).filter(x=>x.champ);
+  const notes=[c.sharedNotes, v.notes].map(t=>(t||'').trim()).filter(Boolean);
+  const href='index.html#comp='+encodeURIComponent(c.id)+'&var='+encodeURIComponent(v.id||'');
+  return el('div',{class:'tier-detail',onclick:e=>e.stopPropagation()},
+    el('div',{class:'td-head'},
+      el('b',{text:c.name}),
+      el('div',{class:'td-vars'}, vars.map(x=>el('button',{type:'button',class:'td-var'+(x.id===v.id?' on':''),text:x.name||'組法',
+        onclick:()=>{ tierOpen={comp:c.id,variation:x.id}; renderTier(); }}))),
+      el('a',{class:'td-go',href,text:'到陣容頁打開 ›'})),
+    el('div',{class:'td-board'}, cells.length? cells.map(x=>el('div',{class:'td-unit'},
+      el('img',{src:'assets/champions/'+x.champ+'.png',alt:x.champ,title:x.champ}),
+      el('div',{class:'td-items'},(x.items||[]).map(it=>el('img',{src:'assets/items/'+it+'.png',alt:it,title:it})))))
+      : el('span',{class:'hint',text:'這個組法還沒擺人'})),
+    notes.length? el('div',{class:'td-notes',text:notes.join('\n\n')}) : null);
+}
 async function loadNotebook(){
   try{ const raw=localStorage.getItem('tftCompNotebookV3'); if(raw) notebookState=JSON.parse(raw); }catch(e){}
   if(/^https?:$/.test(location.protocol)){
@@ -56,13 +76,17 @@ function renderTier(){
     groups[k].forEach(c=>{
       const v=(c.variations||[]).find(v=>v.id===c.activeVariationId)||(c.variations||[])[0]||{cells:{}};
       const champs=Object.values(v.cells||{}).map(x=>x.champ).filter(Boolean);
-      const box=el('div',{style:'background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius);padding:6px 8px;min-width:120px'},
+      const open=tierOpen && tierOpen.comp===c.id;
+      const box=el('div',{class:'tier-card'+(open?' open':''),title:'點一下展開',onclick:()=>{ tierOpen=open?null:{comp:c.id,variation:v.id}; renderTier(); },
+        style:'background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius);padding:6px 8px;min-width:120px;cursor:pointer'},
         el('div',{style:'font-weight:700;margin-bottom:4px',text:c.name}),
         el('div',{style:'display:flex;gap:2px;flex-wrap:wrap'},
           champs.map(id=>el('img',{src:'assets/champions/'+id+'.png',width:'26',height:'26',alt:id,title:id,
             style:'border-radius:var(--r-sm);background:var(--surface)'}))));
       body.append(box);
     });
+    const opened=groups[k].find(c=>tierOpen && tierOpen.comp===c.id);
+    if(opened) body.append(tierDetail(opened));
     row.append(body); tbl.append(row);
   });
 }
