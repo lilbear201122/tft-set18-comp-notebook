@@ -41,7 +41,7 @@
   - 指令：`python tools/friend_cloud/deploy.py`（預設＝發布：骨架用目前 HEAD，骨架檔有沒提交的改動就停下；部署成功後把 `friend-release` 移到 HEAD）；`--content-only`（改版自動部署用，登記在 `../遊戲資料/下游.json`）。分享頁 `tools/share_site/deploy.py` 同樣有 `--content-only`。
   - 格式檢查（release.py check_format）：只推內容時跟標記那版的內容比，資料表少欄位、固定選項出新值（裝備 cat、增幅 rarity、羈絆 type）、英雄 traits_en 對不到 TRAITS → 停下不部署、印「要找 Claude」讓 check_patch 跳通知。多出欄位不擋。
   - 標記只在本機（`git tag -f`），不推到 GitHub。
-- **AI 連接器（MCP，2026-11-27，架構師、安全審過、使用者點頭；程式做好、本機測過，還沒部署）**：讓朋友自己的 AI（先以 Cursor 為準）邊聊邊直接讀寫他的朋友版筆記本。起因：朋友有 Word 筆記（Tactics.tools 陣容圖＋自己的筆記＋一組合作），貼上匯入不夠方便（使用者 11-27）。看圖認英雄和站位交給朋友的 AI，這邊只收「名字＋格子」。
+- **AI 連接器（MCP，2026-11-27 上線）**：Access 後台多一個應用程式「tft-notebook AI (mcp)」（目的地 `<朋友版網址>/mcp`，原則「略過／所有人」），上線後用暫時金鑰實測讀取通過、已刪掉那把金鑰；還沒用真的 Cursor 連過。：讓朋友自己的 AI（先以 Cursor 為準）邊聊邊直接讀寫他的朋友版筆記本。起因：朋友有 Word 筆記（Tactics.tools 陣容圖＋自己的筆記＋一組合作），貼上匯入不夠方便（使用者 11-27）。看圖認英雄和站位交給朋友的 AI，這邊只收「名字＋格子」。
   - 入口：同一個 Worker，只有 `pathname === "/mcp"` 完全相同才走金鑰驗證（`Authorization: Bearer <金鑰>`），其他路徑（含 `/mcp/xxx`）照舊只認 Access JWT，fail closed 不變。Access 對 `/mcp` 設 Bypass（後台手動）。MCP 自己手寫（無狀態 Streamable HTTP：POST JSON-RPC、回 JSON），不用 SDK。
   - 金鑰：朋友登入後在頁面按「產生 AI 金鑰」（產生／作廢的 API 在要登入的 `/api/` 底下），`tftnb_` 開頭＋32 位元組亂數，只顯示一次並附 Cursor 設定（教他放使用者層的 `~/.cursor/mcp.json`，不放專案裡）。D1 只存 SHA-256（新表 `ai_keys(email, hash, created_at, last_used, revoked_at)`），每人一把（重產＝舊的作廢），頁面顯示最後使用時間。每次用都再查 email 還在白名單；email 一律從金鑰查，不收 AI 傳來的。不記 Authorization 標頭。
   - 能做的事（工具）：讀＝版本／陣容清單、單一陣容（盤面用英雄名和「第幾排第幾格」表示）、英雄／羈絆筆記、合作組合清單、名字查詢。寫＝新增陣容或組法（盤面、裝備、合作組合、筆記）、改組法的盤面／筆記、英雄／羈絆筆記（**只能接在後面**，第一版沒有取代）。**沒有刪除工具**。
