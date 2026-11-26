@@ -43,14 +43,13 @@ function collabOrbsHtml(t) {
 }
 function collabLaneHtml() {
   const rows = collabCombos().map(c => {
-    const ids = [...c.ids].sort((a, b) => U[a].cost - U[b].cost), has = !!note('collab', c.key);
-    // 收合：點開才出現筆記欄（summary 裡的頭像點了是展開，不是跳去英雄頁；boot.js 的點擊會略過 summary）
-    return `<details class="combo ${has ? 'noted' : ''}" data-combo="${c.key}" data-names="${esc(ids.map(id => U[id].name + ' ' + (U[id].name_en || '') + ' ' + ((typeof ALIASES === 'object' && ALIASES[id]) || []).join(' ')).join(' ').toLowerCase())}">
-      <summary class="cfaces">${ids.map(id => mate(id)).join('')}<span class="csum"><span class="cdot"></span>${comboCost(ids)} 費${c.old ? ' · 舊組合' : ''}</span></summary>
-      ${area('collab', c.key, '這組怎麼湊、跟什麼搭…')}</details>`;
+    const ids = [...c.ids].sort((a, b) => U[a].cost - U[b].cost);
+    // 2026-11-26 使用者改：一律展開、不在這裡寫組合筆記；下面列出選了這組的組法和它們在陣容頁寫的筆記（collab-comps.js 放進來）
+    return `<div class="combo" data-combo="${c.key}" data-names="${esc(ids.map(id => U[id].name + ' ' + (U[id].name_en || '') + ' ' + ((typeof ALIASES === 'object' && ALIASES[id]) || []).join(' ')).join(' ').toLowerCase())}">
+      <div class="cfaces">${ids.map(id => mate(id)).join('')}<span class="csum"><span class="cdot"></span>${comboCost(ids)} 費${c.old ? ' · 舊組合' : ''}</span></div></div>`;
   }).join('');
-  return `<section class="lane card glass collab-lane"><div class="cbar"><input type="text" id="cq" placeholder="搜尋：英雄名或筆記" autocomplete="off">
-    <button type="button" class="cnoted ${collabOnlyNoted ? 'on' : ''}" id="cnoted">有筆記</button></div>
+  return `<section class="lane card glass collab-lane"><div class="cbar"><input type="text" id="cq" placeholder="搜尋：英雄名或組法筆記" autocomplete="off">
+    <button type="button" class="cnoted ${collabOnlyNoted ? 'on' : ''}" id="cnoted" title="只看有組法選了的組合">有組法</button></div>
     <div class="clist">${rows}</div><span class="none" id="cnone" hidden>沒有符合的組合</span></section>`;
 }
 function applyCollabFilter() {
@@ -58,22 +57,14 @@ function applyCollabFilter() {
   const terms = ($('#cq') || { value: '' }).value.toLowerCase().split(/[,，、]/).map(s => s.trim()).filter(Boolean);
   let n = 0;
   main.querySelectorAll('.combo').forEach(r => {
-    const text = note('collab', r.dataset.combo), low = text.toLowerCase();
-    const ok = (!collabOnlyNoted || text) && terms.every(q => r.dataset.names.includes(q) || low.includes(q));
+    const low = (r.dataset.notes || '').toLowerCase();   // 選了這組的組法在陣容頁寫的筆記（collab-comps.js 填）
+    const ok = (!collabOnlyNoted || r.classList.contains('tagged')) && terms.every(q => r.dataset.names.includes(q) || low.includes(q));
     r.hidden = !ok; if (ok) n++;
   });
   const none = $('#cnone'); if (none) none.hidden = n > 0;
 }
-main.addEventListener('input', e => {
-  if (e.target.id === 'cq') return applyCollabFilter();
-  const ta = e.target.closest('textarea[data-kind="collab"]'); if (!ta) return;
-  ta.closest('.combo').classList.toggle('noted', !!ta.value.trim());   // 有筆記的標記（這個比 boot.js 存檔早跑，看框裡的字）
-});
+main.addEventListener('input', e => { if (e.target.id === 'cq') applyCollabFilter(); });
 main.addEventListener('click', e => {
   if (e.target.id !== 'cnoted') return;
   collabOnlyNoted = !collabOnlyNoted; e.target.classList.toggle('on', collabOnlyNoted); applyCollabFilter();
 });
-main.addEventListener('toggle', e => {
-  const d = e.target; if (!d.matches || !d.matches('.combo') || !d.open) return;
-  const ta = d.querySelector('textarea'); grow(ta); ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length);
-}, true);

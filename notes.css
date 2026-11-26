@@ -338,16 +338,14 @@ summary b { color: var(--ink); }
 .cnoted.on { background: var(--tint); border-color: var(--accent); color: var(--accent-ink); }
 .clist { display: flex; flex-direction: column; gap: 4px; }
 .combo[hidden] { display: none; }
-.combo { border-radius: var(--r-ctl); padding: 8px; }
-.combo[open] { background: var(--well); }
+.combo { border-radius: var(--r-ctl); padding: 8px; background: var(--well); }   /* 一律展開（2026-11-26） */
 .combo .field { margin-top: 8px; }
 .cfaces { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; cursor: pointer; list-style: none; }
 .cfaces::-webkit-details-marker { display: none; }
-.combo:not([open]) .cfaces:hover .csum { color: var(--ink); }
 .csum { margin-left: auto; align-self: center; display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .combo .m .pic img { border-width: 3px; }   /* 費用框要一眼看得出來 */
 .cdot { width: 8px; height: 8px; border-radius: 50%; background: var(--good); visibility: hidden; }
-.combo.noted .cdot { visibility: visible; }
+.combo.tagged .cdot { visibility: visible; }   /* 有組法選了這組 */
 .combo textarea { min-height: 64px; font-size: 14px; }
 .collab-lane .none { font-size: 13px; color: var(--muted); }
 .ostages { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
@@ -362,7 +360,7 @@ summary b { color: var(--ink); }
 /* 合作組合：選了這組的組法（js/notes/collab-comps.js），點了開陣容頁 */
 .ccomps { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; font-size: 12.5px; }
 .ccomps > small { color: var(--muted); }
-.ccomp { display: flex; flex-direction: column; gap: 8px; padding: 10px; border-radius: var(--r-ctl); background: var(--tint); border: var(--bw) solid color-mix(in srgb, var(--accent) 40%, transparent); color: var(--ink); text-decoration: none; }
+.ccomp { display: flex; flex-direction: row; gap: 12px; align-items: stretch; padding: 10px; border-radius: var(--r-ctl); background: var(--tint); border: var(--bw) solid color-mix(in srgb, var(--accent) 40%, transparent); color: var(--ink); text-decoration: none; }
 .ccomp:hover { border-color: var(--accent); }
 .cc-head { display: flex; align-items: baseline; gap: 4px; }
 .cc-head span { color: var(--ink2); }
@@ -376,3 +374,9 @@ summary b { color: var(--ink); }
 .combo.flash { box-shadow: 0 0 0 2px var(--accent); border-radius: var(--r-ctl); }
 /* 角色列高度固定（左邊篩選區撐高），頭像那排上下置中（2026-11-26） */
 .film { align-items: center; padding-top: 6px; padding-bottom: 6px; }
+
+/* 組法卡右邊：那個組法在陣容頁寫的筆記（唯讀） */
+.cc-main { display: flex; flex-direction: column; gap: 8px; flex: none; }
+.cc-note { flex: 1; min-width: 0; padding: 6px 10px; border-left: var(--bw) solid color-mix(in srgb, var(--accent) 30%, transparent); font-size: 13px; line-height: 1.55; color: var(--ink); white-space: pre-wrap; max-height: 7.8em; overflow: hidden; }
+.cc-note.empty { color: var(--muted); display: flex; flex-direction: column; justify-content: center; gap: 2px; }
+.cc-note.empty em { font-style: normal; font-weight: 700; color: var(--accent-ink); }

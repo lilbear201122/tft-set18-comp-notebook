@@ -90,9 +90,9 @@
     「這隻英雄在這個站位版本有沒有合作」全專案只問 `championTraits(champ, v)`（一定要傳 v，不偷讀目前畫面）；
     羈絆計數（board.js effectiveTraitsFor）和單位面板高亮（palette.js）都走它。清單是空的或 TRAITS 沒有 Collab（新季）時按鈕自己藏起來。
   - 英雄筆記頁（`js/notes/collab.js`，render.js 之後載入）：載入時把英雄資料裡寫死的 Collab 拿掉（只留 COLLAB_INNATE），
-    所以合作只列索娜；合作羈絆頁的右邊改成「每一組一則筆記」：清單用最新版本，加上有寫筆記但新清單沒有的舊組合；
-    每組收合著（點開才出現筆記欄，有筆記的右邊亮綠點），依組合費用加總排（低的在前），上方一個搜尋框（英雄名或筆記內容，逗號分隔多個關鍵字＝全部都要對到）和「有筆記」篩選按鈕（使用者 2026-11-20 指定，不把寫過的排上面）。筆記存在 `unit-notes.json` 的 `collab`：
-    `{組合 key: {text, at}}`，key＝成員內部名稱排序後用 `+` 串起來（存成員不存編號，改版重排不會掉）。
+    所以合作只列索娜；合作羈絆頁的右邊列出所有組合（最新清單，加上舊存檔裡有但新清單沒有的舊組合），**一律展開、沒有自己的筆記框**（2026-11-26 使用者改）：每組下面是「選了這組的組法」小卡，卡片右邊顯示那個組法在陣容頁寫的組法筆記（唯讀，沒寫就提示到陣容頁寫）。
+    依組合費用加總排（低的在前），上方搜尋框（英雄名或組法筆記，逗號分隔多個關鍵字＝全部都要對到）和「有組法」篩選、右邊綠點＝有組法選了這組。
+    舊的組合筆記還留在 `unit-notes.json` 的 `collab`（`{組合 key: {text, at}}`），畫面不再顯示。
   - 合作羈絆頁左邊「羈絆效果」下面有「寶珠開出機率」（每累積 7 次鼓舞開一顆，依階段開出幾費合作英雄＋平均價值）：資料是 `../遊戲資料/set19/traits.json` 的 `cashouts`，
     由 build_notes_data.py 帶進 `js/notes/data.js` 的羈絆，畫面在 `js/notes/collab.js` 的 `collabOrbsHtml`。數字跟 MaomiTFT「合奏組合」頁同源（遊戲規則表）。
   - 筆記本頁的資訊卡（hovercard.js）英雄卡的羈絆列、合作羈絆卡的成員也走 `championTraits(champ, activeVariation())`。
@@ -102,8 +102,8 @@
 - **回到英雄筆記會還原畫面**：`js/notes/view-memory.js`（boot.js 之前載入），離開時把看到哪一頁、篩選、合作搜尋、「有筆記」、展開的組合、捲動位置、角色列英雄／羈絆記在 sessionStorage。上一頁／下一頁回到同一頁，或從頂端列點「英雄筆記」進來（網址沒有 #，2026-11-26 起）都套回去；網址有指定 #unit／#trait／#combo 就照網址。
 - **復原**：`js/undo.js`（Ctrl+Z／Ctrl+Y），包住 `save()` 記整份 state 快照，只在這個分頁、重新整理就清空；游標在輸入框時讓瀏覽器自己復原文字。
 - **合作組合 ⇄ 組法（2026-11-26）**：連結的來源是陣容頁「合作」按鈕選的組合（`v.collab`），不另外存東西。
-  - 英雄筆記頁：合作羈絆每組展開後，筆記框下面列「選了這組的組法」（陣容頁目前版本；每個組法一張小卡：盤面英雄頭像照費用排、不含站位，這組合作的成員和索娜加橘框＋右下角小顆的遊戲合作羈絆圖示 `assets/traits/collab_gold.png`；使用者從幾個版本選的，不要用「合」字），點了開 `index.html#comp=&var=`。程式 `js/notes/collab-comps.js`（collab.js 之後載入），陣容存檔只讀（GET `/api/store/notebook`，朋友雲端同一個 API），切回分頁時重讀。
-  - 陣容頁：合作選單最上面顯示這組的筆記（唯讀，讀 `/api/store/unitnotes`），「到英雄筆記寫」開 `notes.html#combo=<key>`（`js/notes/render.js` 的 fromHash 打開合作羈絆頁，collab-comps.js 展開那一組）。程式在 `js/collab.js` 的 `collabNoteBox`。
+  - 英雄筆記頁：合作羈絆每組下面列「選了這組的組法」（陣容頁目前版本；每個組法一張小卡：盤面英雄頭像照費用排、不含站位，這組合作的成員和索娜加橘框＋右下角小顆的遊戲合作羈絆圖示 `assets/traits/collab_gold.png`；使用者從幾個版本選的，不要用「合」字），點了開 `index.html#comp=&var=`。程式 `js/notes/collab-comps.js`（collab.js 之後載入），陣容存檔只讀（GET `/api/store/notebook`，朋友雲端同一個 API），切回分頁時重讀。
+  - 陣容頁：合作選單最上面一行「在英雄筆記看這組 ›」，開 `notes.html#combo=<key>`（`js/notes/render.js` 的 fromHash 打開合作羈絆頁，collab-comps.js 捲到那一組）。程式在 `js/collab.js` 的 `collabNoteBox`。
   - `v.collab` 存陣容頁英雄 id，英雄筆記頁換算規則同 `data/gamedata.py` 的 champ_id（`nbId`），那邊改了這邊要跟著改。
   - 只做這條。「英雄筆記列出用到這隻的陣容」「陣容頁看英雄筆記」這種自動清單使用者不要（見 LESSONS）。
 - 踩到坑、做了決定，在 [LESSONS.md](LESSONS.md) 補一條（四行：日期、發生什麼、原因、現在的規則），只記「為什麼」。

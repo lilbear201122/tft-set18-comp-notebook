@@ -2,8 +2,8 @@
 /* ---------------- 英雄筆記：合作組合 ⇄ 陣容頁的組法 ----------------
    連結的來源是陣容頁「合作」按鈕選的組合（站位版本的 v.collab）：那是使用者自己選的，不是從文字或盤面推的。
    - 這頁：每組合作展開後，筆記框下面列出「選了這組的組法」（陣容頁目前的版本），點了開 index.html#comp=&var=。
-   - 陣容頁：合作選單最上面顯示這組的筆記，「到英雄筆記寫」開 notes.html#combo=<key>（render.js 的 fromHash 認得，
-     打開合作羈絆頁；這裡負責展開那一組、捲過去）。
+   - 每張組法卡右邊顯示那個組法在陣容頁寫的「組法筆記」（唯讀），沒寫就提示到陣容頁寫（2026-11-26 使用者改：合作頁不再有自己的筆記框）。
+   - notes.html#combo=<key>（render.js 的 fromHash 認得）打開合作羈絆頁並捲到那一組。
    陣容存檔只讀：GET /api/store/notebook（朋友雲端同一個 API），沒伺服器就讀瀏覽器裡的；切回這個分頁時重讀。
    不存任何東西。v.collab 存的是陣容頁的英雄 id，換算規則同 data/gamedata.py 的 champ_id。 */
 let NB = null;
@@ -33,17 +33,23 @@ function compsHtml(key) {
   const members = new Set([...key.split('+'), ...(typeof COLLAB_INNATE === 'undefined' ? [] : COLLAB_INNATE)]);
   return `<div class="ccomps"><small>選了這組的組法</small>${list.map(({ c, v }) => {
     const units = Object.values(v.cells || {}).map(x => U[apiOf(x.champ)]).filter(Boolean).sort((a, b) => a.cost - b.cost);
+    const text = (v.notes || '').trim();   // 陣容頁右邊那格「組法筆記」（隨組法）；這裡唯讀，鼓勵回陣容頁寫
     return `<a class="ccomp" href="index.html#comp=${encodeURIComponent(c.id)}&var=${encodeURIComponent(v.id)}" title="到陣容頁打開">
-      <span class="cc-head"><b>${esc(c.name || '未命名陣容')}</b><span>／${esc(v.name || '組法')}</span><em>到陣容頁 ›</em></span>
-      <span class="cc-faces">${units.map(u => `<span class="cc-u ${members.has(u.id) ? 'on' : ''}" title="${esc(u.name)}${members.has(u.id) ? '（合作）' : ''}"><img src="${u.img}" alt="${esc(u.name)}" style="--cc:${COST_VAR(u.cost)}"></span>`).join('')}</span></a>`;
+      <span class="cc-main"><span class="cc-head"><b>${esc(c.name || '未命名陣容')}</b><span>／${esc(v.name || '組法')}</span></span>
+      <span class="cc-faces">${units.map(u => `<span class="cc-u ${members.has(u.id) ? 'on' : ''}" title="${esc(u.name)}${members.has(u.id) ? '（合作）' : ''}"><img src="${u.img}" alt="${esc(u.name)}" style="--cc:${COST_VAR(u.cost)}"></span>`).join('')}</span></span>
+      <span class="cc-note ${text ? '' : 'empty'}">${text ? esc(text) : '這個組法還沒寫筆記<em>到陣容頁寫 ›</em>'}</span></a>`;
   }).join('')}</div>`;
 }
 function mountCollabComps() {
   main.querySelectorAll('.combo').forEach(d => {
     const old = d.querySelector('.ccomps'); if (old) old.remove();
-    d.querySelector('.field').insertAdjacentHTML('afterend', compsHtml(d.dataset.combo));
+    d.insertAdjacentHTML('beforeend', compsHtml(d.dataset.combo));
+    const list = compsUsing(d.dataset.combo);
+    d.classList.toggle('tagged', list.length > 0);   // 「有組法」篩選、右邊綠點
+    d.dataset.notes = list.map(({ v }) => v.notes || '').join(' ');
     d.dataset.mounted = '1';
   });
+  if (typeof applyCollabFilter === 'function') applyCollabFilter();
   if (HASH_COMBO) {   // 從陣容頁連過來：展開那一組
     const d = main.querySelector(`.combo[data-combo="${CSS.escape(HASH_COMBO)}"]`);
     HASH_COMBO = null;
