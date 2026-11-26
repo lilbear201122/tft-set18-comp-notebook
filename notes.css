@@ -355,8 +355,14 @@ summary b { color: var(--ink); }
 .orow .op { font-variant-numeric: tabular-nums; color: var(--ink); }
 
 /* 合作組合：選了這組的組法（js/notes/collab-comps.js），點了開陣容頁 */
-.ccomps { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; font-size: 12.5px; }
+.ccomps { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; font-size: 12.5px; }
 .ccomps > small { color: var(--muted); }
-.ccomp { padding: 2px 10px; border-radius: var(--r-pill); background: var(--tint); border: var(--bw) solid color-mix(in srgb, var(--accent) 45%, transparent); color: var(--accent-ink); text-decoration: none; font-weight: 600; }
-.ccomp:hover { text-decoration: underline; }
+.ccomp { display: flex; flex-direction: column; gap: 8px; padding: 10px; border-radius: var(--r-ctl); background: var(--tint); border: var(--bw) solid color-mix(in srgb, var(--accent) 40%, transparent); color: var(--ink); text-decoration: none; }
+.ccomp:hover { border-color: var(--accent); }
+.cc-head { display: flex; align-items: baseline; gap: 4px; }
+.cc-head span { color: var(--ink2); }
+.cc-head em { margin-left: auto; font-style: normal; font-weight: 700; color: var(--accent-ink); }
+.cc-faces { display: flex; flex-wrap: wrap; gap: 6px; }
+.cc-faces img { width: 40px; height: 40px; border-radius: 8px; border: 2px solid var(--cc); object-fit: cover; box-sizing: border-box; }
+.cc-faces img.on { border: 3px solid #ff8a6b; box-shadow: 0 0 8px color-mix(in srgb, #ff8a6b 55%, transparent); }   /* 這組合作的成員 */
 .combo.flash { box-shadow: 0 0 0 2px var(--accent); border-radius: var(--r-ctl); }

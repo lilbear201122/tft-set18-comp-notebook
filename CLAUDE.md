@@ -93,7 +93,7 @@
 - **網址直接打開某個陣容**：`index.html#comp=<陣容id>&var=<組法id>`（`js/boot.js`，只換畫面不存檔）。分級頁點陣容卡展開後的「到陣容頁打開」用它，之後跨頁連結也用它。
 - **復原**：`js/undo.js`（Ctrl+Z／Ctrl+Y），包住 `save()` 記整份 state 快照，只在這個分頁、重新整理就清空；游標在輸入框時讓瀏覽器自己復原文字。
 - **合作組合 ⇄ 組法（2026-11-26）**：連結的來源是陣容頁「合作」按鈕選的組合（`v.collab`），不另外存東西。
-  - 英雄筆記頁：合作羈絆每組展開後，筆記框下面列「選了這組的組法」（陣容頁目前版本），點了開 `index.html#comp=&var=`。程式 `js/notes/collab-comps.js`（collab.js 之後載入），陣容存檔只讀（GET `/api/store/notebook`，朋友雲端同一個 API），切回分頁時重讀。
+  - 英雄筆記頁：合作羈絆每組展開後，筆記框下面列「選了這組的組法」（陣容頁目前版本；每個組法一張小卡：盤面英雄頭像照費用排、不含站位，這組合作的成員和索娜加框，使用者從四個版本選的，不要加「合」字角標），點了開 `index.html#comp=&var=`。程式 `js/notes/collab-comps.js`（collab.js 之後載入），陣容存檔只讀（GET `/api/store/notebook`，朋友雲端同一個 API），切回分頁時重讀。
   - 陣容頁：合作選單最上面顯示這組的筆記（唯讀，讀 `/api/store/unitnotes`），「到英雄筆記寫」開 `notes.html#combo=<key>`（`js/notes/render.js` 的 fromHash 打開合作羈絆頁，collab-comps.js 展開那一組）。程式在 `js/collab.js` 的 `collabNoteBox`。
   - `v.collab` 存陣容頁英雄 id，英雄筆記頁換算規則同 `data/gamedata.py` 的 champ_id（`nbId`），那邊改了這邊要跟著改。
   - 只做這條。「英雄筆記列出用到這隻的陣容」「陣容頁看英雄筆記」這種自動清單使用者不要（見 LESSONS）。
