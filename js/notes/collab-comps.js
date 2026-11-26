@@ -31,9 +31,9 @@ let NB_TO_API = null;
 const apiOf = id => { if (!NB_TO_API) NB_TO_API = Object.fromEntries(UNITS.map(u => [nbId(u.id), u.id])); return NB_TO_API[id]; };
 function compsHtml(key) {
   const list = compsUsing(key);
-  if (!list.length) return NB ? `<div class="ccomps"><a class="ccomp-empty" href="index.html" title="到陣容頁">還沒有組法選這組合作<em>到陣容頁新增 ›</em></a></div>` : '';   // 鼓勵去陣容頁建（2026-11-26 使用者要求）
+  if (!list.length) return NB ? `<div class="ccomps"><a class="ccomp-empty" href="index.html" title="到陣容頁"><em>到陣容頁新增組法 ›</em></a></div>` : '';   // 鼓勵去陣容頁建（2026-11-26 使用者要求）
   const members = new Set([...key.split('+'), ...(typeof COLLAB_INNATE === 'undefined' ? [] : COLLAB_INNATE)]);
-  return `<div class="ccomps"><small>選了這組的組法</small>${list.map(({ c, v }) => {
+  return `<div class="ccomps">${list.map(({ c, v }) => {
     // 棋盤理論上有 28 格：最多秀 10 隻（使用者 2026-11-26），先留合作成員、再挑費用高的，剩下的收成「+N」；顯示時照費用排
     const all = Object.values(v.cells || {}).map(x => U[apiOf(x.champ)]).filter(Boolean);
     const picked = [...all].sort((a, b) => (members.has(b.id) - members.has(a.id)) || (b.cost - a.cost)).slice(0, MAX_FACES);
@@ -42,7 +42,7 @@ function compsHtml(key) {
     return `<a class="ccomp" href="index.html#comp=${encodeURIComponent(c.id)}&var=${encodeURIComponent(v.id)}" title="到陣容頁打開">
       <span class="cc-main"><span class="cc-head"><b>${esc(c.name || '未命名陣容')}</b><span>／${esc(v.name || '組法')}</span></span>
       <span class="cc-faces">${units.map(u => `<span class="cc-u ${members.has(u.id) ? 'on' : ''}" title="${esc(u.name)}${members.has(u.id) ? '（合作）' : ''}"><img src="${u.img}" alt="${esc(u.name)}" style="--cc:${COST_VAR(u.cost)}"></span>`).join('')}${more > 0 ? `<span class="cc-more" title="還有 ${more} 隻，到陣容頁看">+${more}</span>` : ''}</span></span>
-      <span class="cc-note ${text ? '' : 'empty'}">${text ? esc(text) : '這個組法還沒寫筆記<em>到陣容頁寫 ›</em>'}</span></a>`;
+      <span class="cc-note ${text ? '' : 'empty'}">${text ? esc(text) : '<em>到陣容頁寫筆記 ›</em>'}</span></a>`;
   }).join('')}</div>`;
 }
 function mountCollabComps() {

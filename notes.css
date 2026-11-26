@@ -384,3 +384,6 @@ summary b { color: var(--ink); }
 .ccomp-empty em { font-style: normal; font-weight: 700; color: var(--accent-ink); }
 .ccomp-empty:hover { border-color: var(--accent); }
 .cc-more { align-self: center; font-size: 12px; font-weight: 700; color: var(--muted); padding: 0 4px; }   /* 超過 10 隻收起來的數量 */
+/* 組合之間拉開、各自一塊（2026-11-26：不用「選了這組的組法」標題，靠區隔看懂） */
+.clist { display: flex; flex-direction: column; gap: 14px; }
+.combo { border: var(--bw) solid color-mix(in srgb, var(--ink) 10%, transparent); padding: 10px; }
