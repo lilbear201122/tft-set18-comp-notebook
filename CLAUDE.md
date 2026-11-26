@@ -97,7 +97,7 @@
     由 build_notes_data.py 帶進 `js/notes/data.js` 的羈絆，畫面在 `js/notes/collab.js` 的 `collabOrbsHtml`。數字跟 MaomiTFT「合奏組合」頁同源（遊戲規則表）。
   - 筆記本頁的資訊卡（hovercard.js）英雄卡的羈絆列、合作羈絆卡的成員也走 `championTraits(champ, activeVariation())`。
   - 已知落差：資料庫的 `tft-comp-db/tft/links.py`（盤面羈絆比對）不認 `v.collab`，仍照英雄資料顯示合作。
-- **搜尋一律中英文都認**（使用者 2026-11-26 定的通用規則）：英雄、羈絆、裝備、增幅的搜尋都要同時比對 `name`（官方繁中）和 `name_en`，英雄再加羈絆名（中英）。新加的搜尋框照做。目前有：選角器（`js/palette.js` unitMatches）、裝備／增幅（`js/data.js` matchesSearch）、合作選單（`js/collab.js`）、英雄筆記的 / 搜尋、角色列篩選、@ 補全、合作組合搜尋（`js/notes/`）。
+- **搜尋一律中英文都認**（使用者 2026-11-26 定的通用規則）：英雄、羈絆、裝備、增幅的搜尋都要同時比對 `name`（官方繁中）和 `name_en`，英雄再加羈絆名（中英）。俗稱也認（EZ、TF、大劍、殺五…）：`js/aliases.js` 的 `ALIASES`（apiName → 別名，可手改），搜尋一律呼叫 `aliasHit(apiName, q)`；來源是專案檔「tft-譯名對照/set19_譯名對照.json」的玩家叫法，換季重整。新加的搜尋框照做。目前有：選角器（`js/palette.js` unitMatches）、裝備／增幅（`js/data.js` matchesSearch）、合作選單（`js/collab.js`）、英雄筆記的 / 搜尋、角色列篩選、@ 補全、合作組合搜尋（`js/notes/`）。
 - **網址直接打開某個陣容**：`index.html#comp=<陣容id>&var=<組法id>`（`js/boot.js`，只換畫面不存檔）。分級頁點陣容卡展開後的「到陣容頁打開」用它，之後跨頁連結也用它。
 - **英雄筆記按上一頁回來會還原畫面**：`js/notes/view-memory.js`（boot.js 之前載入），離開時把篩選、合作搜尋、「有筆記」、展開的組合、捲動位置記在 sessionStorage，只有上一頁／下一頁回到同一頁才套回去。
 - **復原**：`js/undo.js`（Ctrl+Z／Ctrl+Y），包住 `save()` 記整份 state 快照，只在這個分頁、重新整理就清空；游標在輸入框時讓瀏覽器自己復原文字。

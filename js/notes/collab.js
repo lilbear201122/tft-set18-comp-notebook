@@ -45,7 +45,7 @@ function collabLaneHtml() {
   const rows = collabCombos().map(c => {
     const ids = [...c.ids].sort((a, b) => U[a].cost - U[b].cost), has = !!note('collab', c.key);
     // 收合：點開才出現筆記欄（summary 裡的頭像點了是展開，不是跳去英雄頁；boot.js 的點擊會略過 summary）
-    return `<details class="combo ${has ? 'noted' : ''}" data-combo="${c.key}" data-names="${esc(ids.map(id => U[id].name + ' ' + (U[id].name_en || '')).join(' ').toLowerCase())}">
+    return `<details class="combo ${has ? 'noted' : ''}" data-combo="${c.key}" data-names="${esc(ids.map(id => U[id].name + ' ' + (U[id].name_en || '') + ' ' + ((typeof ALIASES === 'object' && ALIASES[id]) || []).join(' ')).join(' ').toLowerCase())}">
       <summary class="cfaces">${ids.map(id => mate(id)).join('')}<span class="csum"><span class="cdot"></span>${comboCost(ids)} 費${c.old ? ' · 舊組合' : ''}</span></summary>
       ${area('collab', c.key, '這組怎麼湊、跟什麼搭…')}</details>`;
   }).join('');

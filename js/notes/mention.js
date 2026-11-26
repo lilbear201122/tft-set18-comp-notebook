@@ -8,7 +8,7 @@ function mentionCheck(ta) {
   if (!m) return mentionClose();
   const q = mNorm(m[1]);
   const en = e => mNorm((e.kind === 'unit' ? U[e.id] : T[e.id]).name_en || '');   // 打英文也補得出來，插入的還是中文名
-  mHits = ENTITIES.filter(e => mNorm(e.name).includes(q) || en(e).includes(q)).sort((a, b) => (mNorm(b.name).startsWith(q) || en(b).startsWith(q)) - (mNorm(a.name).startsWith(q) || en(a).startsWith(q))).slice(0, 7);
+  mHits = ENTITIES.filter(e => mNorm(e.name).includes(q) || en(e).includes(q) || aliasHit(e.id, m[1])).sort((a, b) => (mNorm(b.name).startsWith(q) || en(b).startsWith(q)) - (mNorm(a.name).startsWith(q) || en(a).startsWith(q))).slice(0, 7);
   if (!mHits.length) return mentionClose();
   mTa = ta; mStart = m.index; mAct = 0;
   const r = ta.getBoundingClientRect(), lines = before.split('\n').length;

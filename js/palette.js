@@ -8,7 +8,7 @@ let paletteFirstMatch=null;
 function unitMatches(c, q){
   if(!q) return true;
   const hay=[c.name, c.name_en, ...(c.traits||[]), ...(c.traits_en||[])].filter(Boolean).map(x=>x.toLowerCase());
-  return hay.some(x=>x.includes(q));
+  return hay.some(x=>x.includes(q)) || (typeof aliasHit==='function' && aliasHit(c.apiName, q));   // 俗稱（js/aliases.js）
 }
 // 同名不同卡（兩隻阿卡莉）在名字後面補第一個羈絆
 const DUP_UNIT_NAMES=new Set(CHAMPIONS.map(c=>c.name).filter((n,i,a)=>a.indexOf(n)!==i));

@@ -3,7 +3,8 @@
 const COST_COLORS = {1:'var(--cost1)',2:'var(--cost2)',3:'var(--cost3)',4:'var(--cost4)',5:'var(--cost5)',6:'var(--cost6)',7:'var(--cost7)'};
 function matchesSearch(entity, q){
   if(!q) return true;
-  return entity.name.toLowerCase().includes(q) || (entity.name_en && entity.name_en.toLowerCase().includes(q));
+  return entity.name.toLowerCase().includes(q) || (entity.name_en && entity.name_en.toLowerCase().includes(q))
+    || (typeof aliasHit==='function' && aliasHit(entity.apiName, q));   // 俗稱（js/aliases.js）
 }
 const ITEM_CATEGORY_ORDER = ['completed','artifact','emblem','support'];   // 選擇器只列這四類（半成品、聖光、棋手專屬、消耗品不放）
 const ITEM_CATEGORY_LABELS = {   // 分類由 遊戲資料/items.py 依遊戲標籤決定；ITEMS 由 data/build_items.py 產生

@@ -92,7 +92,7 @@ function renderCollabList(){
   const shown=combos
     .map(c=>({c, hit:c.filter(id=>onBoard.has(id)).length}))
     .filter(({c,hit})=>!collabOnlyBoard || !onBoard.size || hit>0)
-    .filter(({c})=>!q || c.some(id=>{ const ch=champById(id); return ch && (ch.name.toLowerCase().includes(q) || (ch.name_en||'').toLowerCase().includes(q)); }))
+    .filter(({c})=>!q || c.some(id=>{ const ch=champById(id); return ch && (ch.name.toLowerCase().includes(q) || (ch.name_en||'').toLowerCase().includes(q) || (typeof aliasHit==='function' && aliasHit(ch.apiName, q))); }))
     .sort((a,b)=>b.hit-a.hit);
   shown.forEach(({c})=>{
     const r=collabRow(c, onBoard, cur && sameCombo(c,cur));

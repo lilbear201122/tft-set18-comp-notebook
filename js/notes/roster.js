@@ -9,14 +9,15 @@ rcost.innerHTML = [...new Set(UNITS.map(u => u.cost))].map(c => `<button data-rc
 const rnorm = x => x.toLowerCase().replace(/[^a-z0-9一-鿿]/g, '');
 function rosterMatch(u, s) {
   return (!rCost || u.cost === rCost) &&
-    (!s || [u.name, u.name_en, ...u.traits.flatMap(t => [T[t].name, T[t].name_en])].some(n => rnorm(n || '').includes(s)));   // 中英文都可以
+    (!s || [u.name, u.name_en, ...u.traits.flatMap(t => [T[t].name, T[t].name_en])].some(n => rnorm(n || '').includes(s))
+      || aliasHit(u.id, rq.value) || u.traits.some(t => aliasHit(t, rq.value)));   // 中英文、俗稱都可以
 }
 function applyRoster() {
   const traits = filmMode === 'trait', s = rnorm(rq.value), on = !!(s || (!traits && rCost));
   rcost.hidden = traits; rq.placeholder = traits ? '篩選：羈絆名' : '篩選：英雄或羈絆名';
   let n = 0;
   film.querySelectorAll('.f').forEach(f => {
-    const ok = f.dataset.trait ? (!s || [T[f.dataset.trait].name, T[f.dataset.trait].name_en].some(x => rnorm(x || '').includes(s))) : rosterMatch(U[f.dataset.unit], s);
+    const ok = f.dataset.trait ? (!s || [T[f.dataset.trait].name, T[f.dataset.trait].name_en].some(x => rnorm(x || '').includes(s)) || aliasHit(f.dataset.trait, rq.value)) : rosterMatch(U[f.dataset.unit], s);
     f.hidden = !ok; n += ok; });
   film.querySelectorAll('.grp').forEach(g => g.hidden = !g.querySelector('.f:not([hidden])'));
   film.classList.toggle('filtered', on);

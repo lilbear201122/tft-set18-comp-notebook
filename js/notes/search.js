@@ -12,7 +12,7 @@ function filterPal() {
   if (cost) out = UNITS.filter(u => u.cost === +cost[1]).map(u => uHit(u));
   else {
     // 中文名、英文名都比對（「Ahri」「K/DA」也找得到）
-    const hit = x => !s || norm(x.name).includes(s) || norm(x.name_en || '').includes(s);
+    const hit = x => !s || norm(x.name).includes(s) || norm(x.name_en || '').includes(s) || aliasHit(x.id, raw);   // 俗稱（js/aliases.js）
     const us = UNITS.filter(hit), ts = TRAITS.filter(hit);
     const starts = x => (norm(x.name).startsWith(s) || norm(x.name_en || '').startsWith(s)) ? 0 : 1;
     us.sort((a, b) => starts(a) - starts(b)); ts.sort((a, b) => starts(a) - starts(b));
