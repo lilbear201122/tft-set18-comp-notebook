@@ -6,7 +6,7 @@
 依序：裝備（build_items.py）→ 英雄／羈絆／增幅（build_from_gamedata.py）→ 灌回 js/data.js → 英雄筆記資料（build_notes_data.py）。
 自動提交只碰產生出來的檔（GENERATED），訊息固定「遊戲資料自動同步 <release>」；
 跑之前這些檔就有沒提交的改動（有人正在手改或做到一半）→ 照樣重產，但不提交，印「要找 Claude：…」讓 check_patch 跳通知。
-朋友版（export_friend.py＋deploy.py）不自動更新，改版通知會提醒。
+朋友版（tools/friend_cloud/deploy.py）由遊戲資料的下游接著自動部署（登記在 ../遊戲資料/下游.json），這支不管。
 """
 import json
 import os
@@ -15,7 +15,7 @@ import sys
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(BASE)
-GENERATED = ["js/data.js", "js/notes/data.js", "data/champions.final.json", "data/traits.final.json",
+GENERATED = ["js/data-generated.js", "js/notes/data.js", "data/champions.final.json", "data/traits.final.json",
              "data/augments.final.json", "data/items.final.json", "assets/notes/ability", "assets/champions", "assets/traits"]
 STEPS = [["data/build_items.py"], ["data/build_from_gamedata.py"], ["data/update_all_data_in_index.py"], ["data/build_notes_data.py"]]
 
@@ -41,7 +41,7 @@ def main():
     meta = json.load(open(os.path.join(os.path.dirname(ROOT), "遊戲資料", f"set{set_no}", "meta.json"), encoding="utf-8"))
     git("add", "--", *GENERATED)
     git("commit", "-q", "-m", f"遊戲資料自動同步 {meta['snapshot']}")
-    print(f"筆記本已自動提交：遊戲資料自動同步 {meta['snapshot']}（朋友版沒更新，要更新跑 tools/friend_cloud/deploy.py）")
+    print(f"筆記本已自動提交：遊戲資料自動同步 {meta['snapshot']}（朋友版由遊戲資料下游接著自動部署）")
 
 
 if __name__ == "__main__":
