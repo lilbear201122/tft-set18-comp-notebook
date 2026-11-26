@@ -99,7 +99,7 @@
   - 已知落差：資料庫的 `tft-comp-db/tft/links.py`（盤面羈絆比對）不認 `v.collab`，仍照英雄資料顯示合作。
 - **搜尋一律中英文都認**（使用者 2026-11-26 定的通用規則）：英雄、羈絆、裝備、增幅的搜尋都要同時比對 `name`（官方繁中）和 `name_en`，英雄再加羈絆名（中英）。俗稱也認（EZ、TF、大劍、殺五…）：`js/aliases.js` 的 `ALIASES`（apiName → 別名，可手改），搜尋一律呼叫 `aliasHit(apiName, q)`；來源是專案檔「tft-譯名對照/set19_譯名對照.json」的玩家叫法，換季重整。新加的搜尋框照做。目前有：選角器（`js/palette.js` unitMatches）、裝備／增幅（`js/data.js` matchesSearch）、合作選單（`js/collab.js`）、英雄筆記的 / 搜尋、角色列篩選、@ 補全、合作組合搜尋（`js/notes/`）。
 - **網址直接打開某個陣容**：`index.html#comp=<陣容id>&var=<組法id>`（`js/boot.js`，只換畫面不存檔）。分級頁點陣容卡展開後的「到陣容頁打開」用它，之後跨頁連結也用它。
-- **英雄筆記按上一頁回來會還原畫面**：`js/notes/view-memory.js`（boot.js 之前載入），離開時把篩選、合作搜尋、「有筆記」、展開的組合、捲動位置記在 sessionStorage，只有上一頁／下一頁回到同一頁才套回去。
+- **回到英雄筆記會還原畫面**：`js/notes/view-memory.js`（boot.js 之前載入），離開時把看到哪一頁、篩選、合作搜尋、「有筆記」、展開的組合、捲動位置、角色列英雄／羈絆記在 sessionStorage。上一頁／下一頁回到同一頁，或從頂端列點「英雄筆記」進來（網址沒有 #，2026-11-26 起）都套回去；網址有指定 #unit／#trait／#combo 就照網址。
 - **復原**：`js/undo.js`（Ctrl+Z／Ctrl+Y），包住 `save()` 記整份 state 快照，只在這個分頁、重新整理就清空；游標在輸入框時讓瀏覽器自己復原文字。
 - **合作組合 ⇄ 組法（2026-11-26）**：連結的來源是陣容頁「合作」按鈕選的組合（`v.collab`），不另外存東西。
   - 英雄筆記頁：合作羈絆每組展開後，筆記框下面列「選了這組的組法」（陣容頁目前版本；每個組法一張小卡：盤面英雄頭像照費用排、不含站位，這組合作的成員和索娜加橘框＋右下角小顆的遊戲合作羈絆圖示 `assets/traits/collab_gold.png`；使用者從幾個版本選的，不要用「合」字），點了開 `index.html#comp=&var=`。程式 `js/notes/collab-comps.js`（collab.js 之後載入），陣容存檔只讀（GET `/api/store/notebook`，朋友雲端同一個 API），切回分頁時重讀。
