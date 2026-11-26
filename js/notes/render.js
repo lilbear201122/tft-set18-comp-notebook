@@ -81,8 +81,11 @@ const TRAIT_GROUP_ORDER = ['Band', 'Origin', 'Class', 'Unique'];
 function renderTraitFilm() {
   const mine = new Set(cur.kind === 'unit' ? U[cur.id].traits : []);
   const types = [...TRAIT_GROUP_ORDER, ...new Set(TRAITS.map(t => t.type))].filter((t, i, a) => a.indexOf(t) === i);
-  film.innerHTML = types.map(ty => { const ts = TRAITS.filter(t => t.type === ty); if (!ts.length) return '';
-    return `<div class="grp"><span class="cl">${esc(TYPE_LABEL[ty] || ty)}</span>${ts.map(t =>
+  // 合作永遠排第一個（使用者最常用，2026-11-26 指定），自己一組放最前面
+  const first = TRAITS.filter(t => t.name_en === 'Collab'), rest = TRAITS.filter(t => t.name_en !== 'Collab');
+  const groups = [...(first.length ? [['', first]] : []), ...types.map(ty => [ty, rest.filter(t => t.type === ty)])];
+  film.innerHTML = groups.map(([ty, ts]) => { if (!ts.length) return '';
+    return `<div class="grp">${ty ? `<span class="cl">${esc(TYPE_LABEL[ty] || ty)}</span>` : ''}${ts.map(t =>
       `<div class="f tr ${cur.kind === 'trait' && t.id === cur.id ? 'cur' : ''} ${mine.has(t.id) ? 'mate' : ''}" data-trait="${t.id}"><div class="av ${note('trait', t.id) ? 'dot' : ''}" data-dot="${t.id}"><img src="${t.icon}" draggable="false"></div><span class="fn">${esc(t.name)}</span></div>`).join('')}</div>`; }).join('');
 }
 function renderFilm() {
@@ -102,11 +105,8 @@ function filmScrollToCur() {
   const c = film.querySelector('.cur') || film.querySelector('.mate');
   if (c && (c.offsetLeft < film.scrollLeft || c.offsetLeft + c.offsetWidth > film.scrollLeft + film.clientWidth)) film.scrollTo({ left: c.offsetLeft - film.clientWidth / 2, behavior: 'smooth' });
 }
-function progress() {
-  const nu = Object.keys(NOTES.unit).length, nt = Object.keys(NOTES.trait).length;
-  $('#pu').textContent = `${nu}/${UNITS.length}`; $('#pt').textContent = `${nt}/${TRAITS.length}`;
-  $('#next').hidden = nu >= UNITS.length && nt >= TRAITS.length;   // 全部寫完就收起來
-}
+/* 進度數字和「下一個沒寫的」按鈕 2026-11-26 拿掉（使用者想到才寫，用不到進度；綠點就看得出寫過沒）。N 鍵留著。 */
+function progress() {}   // 呼叫的地方（render、boot.js）留著，之後要加回進度不用到處改
 
 /* ---------- 主畫面 ---------- */
 function render() {

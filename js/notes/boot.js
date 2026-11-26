@@ -61,7 +61,6 @@ addEventListener('keydown', e => {
   else if (e.key.toLowerCase() === 'n') nextTodo(false);
   else if (e.key === 'Escape') hideCard();
 });
-$('#next').onclick = () => nextTodo(true);
 
 /* ---------- 載入、存檔 ----------
    有伺服器（從總入口開）：存 data/unit-notes.json（js/store.js，版本號防覆蓋、伺服器自動留歷史快照）。
