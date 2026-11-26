@@ -387,3 +387,6 @@ summary b { color: var(--ink); }
 /* 組合之間拉開、各自一塊（2026-11-26：不用「選了這組的組法」標題，靠區隔看懂） */
 .clist { display: flex; flex-direction: column; gap: 14px; }
 .combo { border: var(--bw) solid color-mix(in srgb, var(--ink) 10%, transparent); padding: 10px; }
+/* 筆記欄切在固定位置：左邊放得下 10 隻頭像＋「+N」的固定寬度，不跟陣容長短走（2026-11-26） */
+.cc-main { flex: 0 0 500px; max-width: 60%; }
+.cc-faces { flex-wrap: nowrap; overflow: hidden; }
