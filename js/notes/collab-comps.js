@@ -29,7 +29,8 @@ function compsUsing(key) {
 let NB_TO_API = null;
 const apiOf = id => { if (!NB_TO_API) NB_TO_API = Object.fromEntries(UNITS.map(u => [nbId(u.id), u.id])); return NB_TO_API[id]; };
 function compsHtml(key) {
-  const list = compsUsing(key); if (!list.length) return '';
+  const list = compsUsing(key);
+  if (!list.length) return NB ? `<div class="ccomps"><a class="ccomp-empty" href="index.html" title="到陣容頁">還沒有組法選這組合作<em>到陣容頁新增 ›</em></a></div>` : '';   // 鼓勵去陣容頁建（2026-11-26 使用者要求）
   const members = new Set([...key.split('+'), ...(typeof COLLAB_INNATE === 'undefined' ? [] : COLLAB_INNATE)]);
   return `<div class="ccomps"><small>選了這組的組法</small>${list.map(({ c, v }) => {
     const units = Object.values(v.cells || {}).map(x => U[apiOf(x.champ)]).filter(Boolean).sort((a, b) => a.cost - b.cost);

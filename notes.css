@@ -380,3 +380,6 @@ summary b { color: var(--ink); }
 .cc-note { flex: 1; min-width: 0; padding: 6px 10px; border-left: var(--bw) solid color-mix(in srgb, var(--accent) 30%, transparent); font-size: 13px; line-height: 1.55; color: var(--ink); white-space: pre-wrap; max-height: 7.8em; overflow: hidden; }
 .cc-note.empty { color: var(--muted); display: flex; flex-direction: column; justify-content: center; gap: 2px; }
 .cc-note.empty em { font-style: normal; font-weight: 700; color: var(--accent-ink); }
+.ccomp-empty { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: var(--r-ctl); border: var(--bw) dashed var(--border); color: var(--muted); font-size: 12.5px; text-decoration: none; }
+.ccomp-empty em { font-style: normal; font-weight: 700; color: var(--accent-ink); }
+.ccomp-empty:hover { border-color: var(--accent); }
