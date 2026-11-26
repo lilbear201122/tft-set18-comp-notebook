@@ -102,6 +102,28 @@ def traits(gt):
     return out
 
 
+ACADEMY_AUG = "https://assets.tftacademy.com/augments/{api}.webp"
+
+
+def academy_icon(api: str, rel: str) -> bool:
+    """新增幅沒圖時，從 TFT Academy 的圖庫拿（用遊戲 apiName 對，是遊戲圖示、不是 MetaTFT 的霓虹佔位圖）。
+    為什麼：Set 19 起遊戲換 Unreal，Community Dragon 拆不出新增幅圖；TFT Academy 有（2026-11-26 查過，看過不是霓虹圖）。
+    跟舊圖一樣存成 128×128、黑底的 PNG，畫面上才不會一半透明一半黑底。對不到就留空（畫面顯示文字膠囊）。"""
+    try:
+        req = urllib.request.Request(ACADEMY_AUG.format(api=api), headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            data = r.read()
+        from io import BytesIO
+        from PIL import Image
+        im = Image.open(BytesIO(data)).convert("RGBA").resize((128, 128), Image.LANCZOS)
+        bg = Image.new("RGBA", im.size, (0, 0, 0, 255))
+        bg.alpha_composite(im)
+        bg.convert("RGB").save(os.path.join(ROOT, rel))
+        return True
+    except Exception:
+        return False
+
+
 def augments(ga):
     out, seen = [], set()
     for a in ga:
@@ -110,8 +132,25 @@ def augments(ga):
             raise SystemExit(f"增幅 id 撞了：{aid}（{a['apiName']}），看 aug_id 的規則")
         seen.add(aid)
         rel = f"assets/augments/{aid}.png"
+        if not os.path.exists(os.path.join(ROOT, rel)):
+            # TFT Academy 的檔名多半是遊戲 apiName；有些是英文名拼起來（盲盒 DA_VIPAccess → DA_BlindBox）
+            camel = "DA_" + re.sub(r"[^A-Za-z0-9]", "", (a.get("name_en") or "").title().replace("Ii", "II").replace("IIi", "III"))
+            for cand in (a["apiName"], camel, camel + "I"):
+                if academy_icon(cand, rel):
+                    break
         out.append({"id": aid, "apiName": a["apiName"], "name": a["name"], "name_en": a["name_en"], "rarity": RARITY.get(a["rarity"], a["rarity"]),
                     "file": rel if os.path.exists(os.path.join(ROOT, rel)) else None, "desc": a["desc"]})
+    # 還沒圖的「+／Plus／II」等級版本，借同一個增幅基本版的圖（遊戲裡同系列共用圖示），例：暴擊符文+ 用 暴擊符文
+    by_api = {a["apiName"]: a for a in out}
+    for a in out:
+        if a["file"]:
+            continue
+        base = re.sub(r"(\+|Plus)+$", "", a["apiName"])
+        for cand in (base, re.sub(r"(III|II|I)$", "", base), re.sub(r"(III|II|I)$", "", base) + "I"):
+            b = by_api.get(cand)
+            if b and b is not a and b["file"]:
+                a["file"] = b["file"]
+                break
     out.sort(key=lambda a: (a["name_en"].lower(), a["id"]))
     return out
 
