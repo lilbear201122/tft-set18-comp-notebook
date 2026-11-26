@@ -383,3 +383,4 @@ summary b { color: var(--ink); }
 .ccomp-empty { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: var(--r-ctl); border: var(--bw) dashed var(--border); color: var(--muted); font-size: 12.5px; text-decoration: none; }
 .ccomp-empty em { font-style: normal; font-weight: 700; color: var(--accent-ink); }
 .ccomp-empty:hover { border-color: var(--accent); }
+.cc-more { align-self: center; font-size: 12px; font-weight: 700; color: var(--muted); padding: 0 4px; }   /* 超過 10 隻收起來的數量 */
