@@ -16,7 +16,7 @@ import sys
 BASE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(BASE)
 GENERATED = ["js/data.js", "js/notes/data.js", "data/champions.final.json", "data/traits.final.json",
-             "data/augments.final.json", "data/items.final.json", "assets/notes/ability", "assets/champions"]
+             "data/augments.final.json", "data/items.final.json", "assets/notes/ability", "assets/champions", "assets/traits"]
 STEPS = [["data/build_items.py"], ["data/build_from_gamedata.py"], ["data/update_all_data_in_index.py"], ["data/build_notes_data.py"]]
 
 

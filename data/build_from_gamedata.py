@@ -90,7 +90,13 @@ def traits(gt):
                 tiers[-1]["color"] = color                 # 同人數好幾階（心之鋼 7）：取最後一階的顏色
             else:
                 tiers.append({"min": x["min"], "color": color})
-        out.append({"id": tid, "name": t["name"], "name_en": t["name_en"], "file": f"assets/traits/{tid}.png",
+        rel = f"assets/traits/{tid}.png"
+        if not os.path.exists(os.path.join(ROOT, rel)) and t.get("icon"):   # 新羈絆：下載圖示、染好六色（不然頁面是破圖）
+            print(f"新羈絆圖示：{t['name']} → {rel}")
+            if download(t["icon"], rel):
+                from tint_trait_icons import make_variants
+                make_variants(rel)
+        out.append({"id": tid, "name": t["name"], "name_en": t["name_en"], "file": rel,
                      "tiers": tiers, "variants": {v: f"assets/traits/{tid}_{v}.png" for v in VARIANTS}})
     out.sort(key=lambda t: t["name_en"].lower())
     return out
