@@ -103,7 +103,7 @@ function renderFilm() {
 }
 function filmScrollToCur() {
   const c = film.querySelector('.cur') || film.querySelector('.mate');
-  if (c && (c.offsetLeft < film.scrollLeft || c.offsetLeft + c.offsetWidth > film.scrollLeft + film.clientWidth)) film.scrollTo({ left: c.offsetLeft - film.clientWidth / 2, behavior: 'smooth' });
+  if (c && (c.offsetLeft < film.scrollLeft || c.offsetLeft + c.offsetWidth > film.scrollLeft + film.clientWidth)) film.scrollLeft = c.offsetLeft - film.clientWidth / 2;   // 直接跳，不用滑動動畫（使用者覺得太花）
 }
 /* 進度數字和「下一個沒寫的」按鈕 2026-11-26 拿掉（使用者想到才寫，用不到進度；綠點就看得出寫過沒）。N 鍵留著。 */
 function progress() {}   // 呼叫的地方（render、boot.js）留著，之後要加回進度不用到處改
