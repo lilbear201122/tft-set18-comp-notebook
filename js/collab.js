@@ -29,7 +29,10 @@ function collabCombos(){
 }
 
 /* ---- 按鈕與選單 ---- */
-const collabBtn=document.getElementById('collabBtn');
+/* 合作列（2026-11-26，取代原本標題旁的「合作」按鈕）：羈絆欄標題下面一條，列出這組合作的英雄（不含本身就有的索娜）。
+   盤面上有的亮＋橘框，沒上場的變暗、點了直接放上棋盤；點其他地方打開合作選單（換組合、看筆記）。
+   沒選組合時也照樣佔同樣高度（虛線框「選擇合作組合」），版面不跳；6 隻也塞得下（頭像會縮）。 */
+const collabBtn=document.getElementById('collabStrip');
 const collabPop=document.getElementById('collabPop');
 let collabQuery='', collabOnlyBoard=true;
 
@@ -38,12 +41,29 @@ function champById(id){ return CHAMPIONS.find(c=>c.id===id); }
 function boardChampIds(v){ return new Set(Object.values(v.cells||{}).map(cd=>cd.champ)); }
 
 function renderCollabBtn(){
-  if(!collabEnabled()){ collabBtn.style.display='none'; collabPop.hidden=true; return; }
-  collabBtn.style.display='';
+  if(!collabEnabled()){ collabBtn.hidden=true; collabPop.hidden=true; return; }
+  collabBtn.hidden=false;
   const v=activeVariation();
   const set=Array.isArray(v.collab) && v.collab.length>0;
   collabBtn.classList.toggle('on', set);
-  collabBtn.title=set ? v.collab.map(id=>(champById(id)||{name:id}).name).join('、') : '';
+  collabBtn.title=set ? '點這裡換合作組合、看這組的筆記；點沒上場的英雄直接放上棋盤' : '';
+  collabBtn.innerHTML='';
+  const icon=document.createElement('img'); icon.className='cs-icon'; icon.alt='合作'; icon.draggable=false;
+  const ct=TRAITS.find(t=>t.name_en===COLLAB); icon.src=(ct&&ct.variants&&ct.variants.gold)||(ct&&ct.file)||'';
+  collabBtn.appendChild(icon);
+  if(!set){
+    const ph=document.createElement('span'); ph.className='cs-empty'; ph.textContent='選擇合作組合';
+    collabBtn.appendChild(ph); return;
+  }
+  const onBoard=boardChampIds(v);
+  const innate=new Set(collabIds(COLLAB_INNATE||[]));
+  v.collab.filter(id=>!innate.has(id)).map(champById).filter(Boolean).sort((a,b)=>a.cost-b.cost).forEach(c=>{
+    const img=document.createElement('img'); img.className='cs-u'+(onBoard.has(c.id)?' on':''); img.src=c.file; img.alt=c.name; img.draggable=false;
+    img.style.setProperty('--cc', COST_COLORS[c.cost]);
+    if(c.apiName) img.dataset.unit=c.apiName;   // 滑鼠資訊卡
+    if(!onBoard.has(c.id)) img.onclick=(e)=>{ e.stopPropagation(); closeCollabPop(); selectedItem=null; placeChampionNext(c.id); };
+    collabBtn.appendChild(img);
+  });
 }
 
 function collabRow(members, onBoard, selected, tag){
@@ -151,5 +171,6 @@ function closeCollabPop(){
   collabBtn.setAttribute('aria-expanded','false');
 }
 collabBtn.onclick=(e)=>{ e.stopPropagation(); collabPop.hidden ? openCollabPop() : closeCollabPop(); };
-document.addEventListener('click', (e)=>{ if(!collabPop.hidden && !collabPop.contains(e.target) && e.target!==collabBtn) closeCollabPop(); });
+collabBtn.onkeydown=(e)=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); collabBtn.click(); } };
+document.addEventListener('click', (e)=>{ if(!collabPop.hidden && !collabPop.contains(e.target) && !collabBtn.contains(e.target)) closeCollabPop(); });
 document.addEventListener('keydown', (e)=>{ if(e.key==='Escape' && !collabPop.hidden) closeCollabPop(); });

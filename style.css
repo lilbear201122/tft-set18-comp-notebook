@@ -395,13 +395,24 @@ input,textarea,select{font:inherit;}
 .collab-btn:hover{border-color:var(--text-faint);color:var(--text);}
 .collab-btn.on{background:var(--tint);border-color:var(--accent);color:var(--accent-ink);}
 .collab-pop{
-  position:absolute;top:48px;left:0;z-index:50;
+  position:absolute;top:86px;left:0;z-index:50;
   width:340px;max-width:calc(100vw - 32px);
   background:var(--surface);border:1px solid var(--border);border-radius:var(--r-ctl);
   box-shadow:0 8px 24px rgba(0,0,0,.45);padding:8px;
   display:flex;flex-direction:column;gap:8px;
 }
 .collab-pop[hidden]{display:none;}
+/* 合作列（js/collab.js renderCollabBtn）：固定高度，沒選組合也不縮；最多 6 隻，頭像跟著欄寬縮 */
+.collab-strip{display:flex;align-items:center;gap:5px;height:38px;box-sizing:border-box;margin:-6px 0 8px;padding:4px 8px;border-radius:var(--r-ctl);
+  background:color-mix(in srgb,#ff8a6b 9%,transparent);border:1px solid color-mix(in srgb,#ff8a6b 35%,transparent);cursor:pointer;min-width:0;}
+.collab-strip[hidden]{display:none;}
+.collab-strip:hover,.collab-strip:focus-visible{border-color:#ff8a6b;outline:none;}
+.collab-strip .cs-icon{width:18px;height:18px;flex:none;}
+.collab-strip .cs-u{flex:0 1 28px;min-width:0;width:28px;max-width:28px;aspect-ratio:1;height:auto;border-radius:6px;border:2px solid var(--cc);box-sizing:border-box;object-fit:cover;opacity:.4;filter:grayscale(.6);}
+.collab-strip .cs-u:not(.on){cursor:copy;}
+.collab-strip .cs-u:not(.on):hover{opacity:.8;filter:none;}
+.collab-strip .cs-u.on{opacity:1;filter:none;border-color:#ff8a6b;box-shadow:0 0 6px color-mix(in srgb,#ff8a6b 55%,transparent);}
+.collab-strip .cs-empty{font-size:12px;color:var(--text-faint);border:1px dashed var(--border);border-radius:var(--r-sm);padding:3px 10px;}
 .collab-note{border:1px solid var(--border);border-radius:var(--r-sm);padding:7px 9px;background:var(--surface-2);display:flex;flex-direction:column;gap:4px;}
 .collab-note-head{display:flex;align-items:center;gap:8px;font-size:12px;}
 .collab-note-head a{margin-left:auto;color:var(--accent);font-weight:700;text-decoration:none;}
