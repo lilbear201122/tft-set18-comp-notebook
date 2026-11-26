@@ -75,13 +75,30 @@ function statsHtml(u) {
 }
 
 /* ---------- 角色列 ---------- */
+/* 角色列有兩種：英雄（照費用）／羈絆（照種類）。換頁時跟著頁面種類走，手動切的維持到下次換種類（roster.js 的切換鈕） */
+let filmMode = null, filmModeFor = null;
+const TRAIT_GROUP_ORDER = ['Band', 'Origin', 'Class', 'Unique'];
+function renderTraitFilm() {
+  const mine = new Set(cur.kind === 'unit' ? U[cur.id].traits : []);
+  const types = [...TRAIT_GROUP_ORDER, ...new Set(TRAITS.map(t => t.type))].filter((t, i, a) => a.indexOf(t) === i);
+  film.innerHTML = types.map(ty => { const ts = TRAITS.filter(t => t.type === ty); if (!ts.length) return '';
+    return `<div class="grp"><span class="cl">${esc(TYPE_LABEL[ty] || ty)}</span>${ts.map(t =>
+      `<div class="f tr ${cur.kind === 'trait' && t.id === cur.id ? 'cur' : ''} ${mine.has(t.id) ? 'mate' : ''}" data-trait="${t.id}"><div class="av ${note('trait', t.id) ? 'dot' : ''}" data-dot="${t.id}"><img src="${t.icon}" draggable="false"></div><span class="fn">${esc(t.name)}</span></div>`).join('')}</div>`; }).join('');
+}
 function renderFilm() {
-  const mates = new Set(cur.kind === 'unit' ? U[cur.id].traits.flatMap(t => MEMBERS[t] || []) : (MEMBERS[cur.id] || []));
+  if (filmModeFor !== cur.kind) { filmMode = cur.kind; filmModeFor = cur.kind; }
+  document.querySelectorAll('#vtog button').forEach(b => b.classList.toggle('on', b.dataset.film === filmMode));
+  film.classList.toggle('traits', filmMode === 'trait');
   const keep = film.scrollLeft;
+  if (filmMode === 'trait') { renderTraitFilm(); applyRoster(); film.scrollLeft = keep; return filmScrollToCur(); }
+  const mates = new Set(cur.kind === 'unit' ? U[cur.id].traits.flatMap(t => MEMBERS[t] || []) : (MEMBERS[cur.id] || []));
   film.innerHTML = [...new Set(UNITS.map(u => u.cost))].map(c => `<div class="grp" data-cost="${c}"><span class="cl" data-jump="${c}" style="color:${COST_VAR(c)}">${c} 費</span>${UNITS.filter(u => u.cost === c).map(u =>
     `<div class="f ${u.id === cur.id ? 'cur' : ''} ${mates.has(u.id) && u.id !== cur.id ? 'mate' : ''}" data-unit="${u.id}"><div class="av ${note('unit', u.id) ? 'dot' : ''}" data-dot="${u.id}" style="border-color:${COST_VAR(u.cost)}"><img src="${u.img}" draggable="false">${u.unlock ? `<span class="lockb">${LOCK}</span>` : ''}</div><span class="fn">${esc(u.name)}</span></div>`).join('')}</div>`).join('');
   applyRoster();   // 篩選（roster.js）
   film.scrollLeft = keep;
+  filmScrollToCur();
+}
+function filmScrollToCur() {
   const c = film.querySelector('.cur') || film.querySelector('.mate');
   if (c && (c.offsetLeft < film.scrollLeft || c.offsetLeft + c.offsetWidth > film.scrollLeft + film.clientWidth)) film.scrollTo({ left: c.offsetLeft - film.clientWidth / 2, behavior: 'smooth' });
 }

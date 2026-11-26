@@ -59,7 +59,7 @@
 - `notes.html` 是「英雄筆記」頁（頂端列分頁「英雄筆記」）：每隻英雄、每個羈絆各一段筆記，選英雄時一起列出它的羈絆筆記。
   設計定案過程在 `../design-prototypes/set19-notes/`（prototype、Gemini／GPT 審查紀錄）。拆成 `notes.html`（結構）、`notes.css`、
   `js/notes/*.js`（data → store → render → roster → hover → mention → search → boot，順序以 notes.html 最下面為準）。
-    頂端角色列：頭像下有名字，左邊篩選框（`roster.js`：打英雄或羈絆名、點費用、只看沒寫）只藏不符合的頭像；跟「/」搜尋（直接跳過去）分工。
+    頂端角色列：頭像下有名字，左上「英雄｜羈絆」切換（羈絆列照種類分組、點了進羈絆頁；換頁時跟著頁面種類，手動切的維持到下次換種類），左邊篩選框（`roster.js`：打英雄或羈絆中英文名、點費用）只藏不符合的頭像；跟「/」搜尋（直接跳過去）分工。「只看沒寫」2026-11-26 拿掉了（用「下一個沒寫的」）。
   - 資料：`js/notes/data.js` 由 `data/build_notes_data.py` 產生，只讀 `../遊戲資料/set<N>/`（英雄、羈絆各階效果、技能說明 1/2/3 星數字、解鎖條件、基礎數值，官方繁中；PBE 還沒翻的照原文）。不要手改。
     技能圖示下載到 `assets/notes/ability/<apiName 小寫>.png`；原畫沿用之前下載的 `assets/notes/splash/<舊 key 小寫>.webp`（遊戲資料沒有原畫），沒有的用方形頭像。
   - 筆記框只是純文字：打英雄名字不會變標籤、也沒有「其他筆記提到」（使用者 2026-11-18 拿掉，見 LESSONS）；`@` 補全還在，只插入名字。

@@ -136,8 +136,14 @@ kbd { font: 11px var(--font-mono); color: var(--muted); padding: 0 4px; border: 
 .rcost button { width: 20px; height: 20px; padding: 0; border-radius: 50%; border: 1.5px solid var(--cc); background: transparent; color: var(--cc); font: 800 11px var(--font-ui); cursor: pointer; transition: background .15s, color .15s; }
 .rcost button:hover { background: color-mix(in srgb, var(--cc) 18%, transparent); }
 .rcost button.on { background: var(--cc); color: var(--on-color); }
-.rtodo { display: flex; align-items: center; gap: 3px; font-size: 11px; color: var(--muted); cursor: pointer; white-space: nowrap; }
-.rtodo input { margin: 0; accent-color: var(--accent); }
+.vtog { display: flex; gap: 2px; padding: 2px; border-radius: var(--r-pill); border: var(--bw) solid var(--border); background: var(--well); }
+.vtog button { flex: 1; border: 0; background: none; color: var(--ink2); font: 600 12px var(--font-ui); padding: 3px 0; border-radius: var(--r-pill); cursor: pointer; }
+.vtog button.on { background: var(--tint); color: var(--accent-ink); }
+.rcost[hidden] { display: none; }
+.film .f.tr .av { border-radius: 50%; border-color: var(--border); background: color-mix(in srgb, var(--sunk) 70%, transparent); display: grid; place-items: center; }
+.film .f.tr .av img { width: 70%; height: 70%; object-fit: contain; border-radius: 0; }
+.film .cl:not([data-jump]) { color: var(--ink2); cursor: default; }
+.film .cl:not([data-jump]):hover { background: none; }
 .rclear { margin-left: auto; width: 20px; height: 20px; padding: 0; border: 0; border-radius: 50%; background: var(--press); color: var(--ink2); font-size: 10px; cursor: pointer; }
 .rclear:hover { background: var(--accent); color: var(--on-color); }
 .film { flex: 1; min-width: 0; display: flex; gap: 6px; overflow-x: auto; padding: 10px var(--wrap) 8px 12px; scrollbar-width: none; cursor: grab; user-select: none; }
@@ -369,3 +375,4 @@ summary b { color: var(--ink); }
 .cc-u.on::after { content: ""; position: absolute; right: -5px; bottom: -5px; width: 17px; height: 17px; border-radius: 50%; box-sizing: border-box;
   background: #14161c url(assets/traits/collab_gold.png) center / 12px no-repeat; border: 1.5px solid #ffb020; }   /* 遊戲的合作羈絆圖示當角標 */
 .combo.flash { box-shadow: 0 0 0 2px var(--accent); border-radius: var(--r-ctl); }
+.film.traits:not(.filtered) .f:not(.cur):not(.mate):not(:hover) { opacity: 1; }   /* 羈絆列不調暗：要一眼找到要去的羈絆 */
