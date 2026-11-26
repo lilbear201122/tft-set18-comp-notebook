@@ -32,6 +32,7 @@
   - **部署現況（2026-11-23 上線）**：Worker 名稱、網址、資料庫 id 都在 `wrangler.local.jsonc`。Zero Trust 是 Free 方案（team `techoncc-tft`），登入方式是 One-time PIN（email 收驗證碼）。不要按後台的升級。
   - **放行名單正本在 `tools/friend_cloud/allowed_emails.local.txt`**（不進 git）。加減使用者：先改這個檔，再改兩個地方，兩邊不一致就進不去：Worker secret `ALLOWED_EMAILS`（跑 `python tools/friend_cloud/sync_allowlist.py`，整份覆蓋；secret 讀不回來，所以一定要從檔案推），以及 Zero Trust 的原則「tft-notebook allow list」（後台手動，條件用「電子郵件」）。
   - 驗收：改 `worker.js` 後跑 `node tools/friend_cloud/test_worker.mjs`（登入繞過、兩人隔離、防覆蓋、跨站、大小），全過才部署。
+  - **Riot 規定**（2026-11-26）：匯出時在三頁頂端列最右邊加 Legal Jibber Jabber 免責聲明（`export_friend.py` 的 `RIOT_NOTE`，只有朋友版有）；匯出後掃程式和遊戲資料，出現勝率／平均名次類欄位（`FORBIDDEN`）就停，Riot TFT 政策不准給別人看這些。增幅記錄器的數字不要接進筆記本。
   - 朋友版的版面差異（匯出時加在 `style.css` 最後）：沒有資料庫，第二排的戰績和對應陣容不會出現，所以筆記拉成整排寬。頂端列的巴豆龍頭像從 `tft-comp-db/web/logo.png` 複製進去。
 - **朋友版／分享頁：內容和骨架分開出貨（2026-11-26 設計，使用者拍板）**：改版自動部署只推「內容」，介面程式（骨架）只在使用者說「更新朋友版」時才推。
   起因：自動部署原本整包匯出筆記本當下的樣子，使用者本機還在試的介面跟著遊戲資料一起推給朋友（11-26 發生）。

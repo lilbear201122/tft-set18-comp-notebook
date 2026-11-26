@@ -46,6 +46,12 @@ EXTRA_CSS = """
 .center-col>.side-panel.notes-card{grid-area:2/1/3/4;}
 @media (max-width:900px){ .center-col>.side-panel.notes-card{grid-area:auto;} }
 """
+# Riot「Legal Jibber Jabber」政策要求分享出去的作品顯眼地放這段（2026-11-26，使用者指定放頂端列最右邊）。只有朋友版加，自己用的筆記本不放。
+RIOT_NOTE = ('<span class="riot-note" style="margin-left:auto;max-width:430px;font-size:10.5px;line-height:1.35;'
+             'color:var(--muted,#8d96a6);text-align:right">陣容筆記本 was created under Riot Games\' "Legal Jibber Jabber" '
+             'policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.</span>')
+# 朋友版不准出現的數據（Riot TFT 政策：不能顯示增幅／英雄的勝率、平均名次）。匯出後掃一遍程式和遊戲資料，出現這類欄位名就停。
+FORBIDDEN = re.compile(r"""["']?(win_?rate|avg_?place(ment)?|average_?place(ment)?|top_?4_?rate|placement_avg)["']?\s*:""", re.I)
 GITIGNORE ="data/*.json\n!data/augments.final.json\ndata/history/\ndata/*.tmp\n__pycache__/\n"
 
 
@@ -90,6 +96,9 @@ def main():
         text, n = BRAND.subn(BRAND_HTML, text)
         if n != 1:
             raise SystemExit(f"{html}：頂端列連結應該剛好 1 處，找到 {n} 處，先更新 export_friend.py")
+        text, n = re.subn(r"</header>", RIOT_NOTE + "</header>", text, count=1)
+        if n != 1:
+            raise SystemExit(f"{html}：找不到頂端列的 </header>，免責聲明放不進去")
         path.write_text(text, encoding="utf-8")
     for rel, pairs in PATCHES.items():
         path = OUT / rel
@@ -98,6 +107,13 @@ def main():
             text = replace_once(text, old, new, rel)
         path.write_text(text, encoding="utf-8")
 
+    shipped = [p for p in OUT.rglob("*") if p.is_file() and p.suffix in (".js", ".json")
+               and ".git" not in p.parts and p.relative_to(OUT).parts[0] != "data"]   # data/ 是朋友自己的存檔，不掃
+    shipped.append(OUT / "data" / "augments.final.json")
+    bad = [str(p.relative_to(OUT)) for p in shipped
+           if p.is_file() and FORBIDDEN.search(p.read_text(encoding="utf-8", errors="ignore"))]
+    if bad:
+        raise SystemExit("朋友版裡出現勝率／平均名次類的欄位（Riot 規定不能給別人看）：" + "、".join(bad))
     left = [str(p.relative_to(OUT)) for p in OUT.rglob("*")
             if p.is_file() and p.suffix in (".html", ".js", ".css")
             and ".git" not in p.parts and "127.0.0.1:8765" in p.read_text(encoding="utf-8", errors="ignore")]
