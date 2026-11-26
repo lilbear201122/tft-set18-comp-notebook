@@ -103,6 +103,42 @@ def traits(gt):
 
 
 ACADEMY_AUG = "https://assets.tftacademy.com/augments/{api}.webp"
+# --refresh-augment-icons：已有的增幅圖也全部重抓 TFT Academy 的（使用者 2026-11-26：統一一個來源，舊的 Community Dragon／MetaTFT 圖跟新圖長得不一樣）。
+# Academy 沒有的保留原本的檔，不會刪。
+REFRESH_AUG = "--refresh-augment-icons" in sys.argv
+
+
+def _mask(im):
+    from PIL import Image
+    return [1 if a > 128 else 0 for a in im.convert("RGBA").resize((32, 32), Image.BILINEAR).getchannel("A").getdata()]
+
+
+_T_MASK = None
+
+
+def looks_like_T(im) -> bool:
+    """跟 TFT Academy 的缺圖 T（data/augment_placeholder_T.webp）形狀比，重疊 85% 以上就當佔位圖。
+    佔位圖有藍灰、金色等不同顏色（2026-11-26：利害關係人管理+ 是金色的），所以比形狀不比顏色。"""
+    global _T_MASK
+    from PIL import Image
+    if _T_MASK is None:
+        _T_MASK = _mask(Image.open(os.path.join(BASE, "augment_placeholder_T.webp")))
+    m = _mask(im)
+    inter = sum(a & b for a, b in zip(m, _T_MASK)); union = sum(a | b for a, b in zip(m, _T_MASK))
+    return union > 0 and inter / union > 0.85
+
+
+def is_placeholder(im) -> bool:
+    """遊戲的「缺圖 T」佔位圖（藍灰底大 T）：真的增幅圖四個角是透明或黑底，佔位圖四角是不透明的藍灰色。
+    TFT Academy 有些等級版本（金字塔計畫等級 2～8）就是這張，不能拿來用。"""
+    im = im.convert("RGBA")
+    w, h = im.size
+    ins = [int(w * 0.12), int(w * 0.88)]   # 佔位圖是圓角方塊，最角落是透明的，往內一點取樣
+    corners = [im.getpixel((x, y)) for x in ins for y in ins]
+    return all(a > 200 and max(r, g, b) > 40 and b > r for r, g, b, a in corners)   # 不透明的藍灰色
+
+
+PLACEHOLDER_MD5 = {"c7146ab6bfbc97083f859d7f6273c7a4"}   # TFT Academy 的缺圖 T（2026-11-26 金字塔計畫等級 2～8 是這張）
 
 
 def academy_icon(api: str, rel: str) -> bool:
@@ -115,7 +151,13 @@ def academy_icon(api: str, rel: str) -> bool:
             data = r.read()
         from io import BytesIO
         from PIL import Image
-        im = Image.open(BytesIO(data)).convert("RGBA").resize((128, 128), Image.LANCZOS)
+        import hashlib
+        if hashlib.md5(data).hexdigest() in PLACEHOLDER_MD5:
+            return False
+        im = Image.open(BytesIO(data)).convert("RGBA")
+        if is_placeholder(im) or looks_like_T(im):
+            return False
+        im = im.resize((128, 128), Image.LANCZOS)
         bg = Image.new("RGBA", im.size, (0, 0, 0, 255))
         bg.alpha_composite(im)
         bg.convert("RGB").save(os.path.join(ROOT, rel))
@@ -132,7 +174,13 @@ def augments(ga):
             raise SystemExit(f"增幅 id 撞了：{aid}（{a['apiName']}），看 aug_id 的規則")
         seen.add(aid)
         rel = f"assets/augments/{aid}.png"
-        if not os.path.exists(os.path.join(ROOT, rel)):
+        dest = os.path.join(ROOT, rel)
+        if os.path.exists(dest):
+            from PIL import Image
+            with Image.open(dest) as cur:
+                if is_placeholder(cur):
+                    os.remove(dest)   # 之前抓到的缺圖佔位圖，刪掉重找
+        if REFRESH_AUG or not os.path.exists(dest):
             # TFT Academy 的檔名多半是遊戲 apiName；有些是英文名拼起來（盲盒 DA_VIPAccess → DA_BlindBox）
             camel = "DA_" + re.sub(r"[^A-Za-z0-9]", "", (a.get("name_en") or "").title().replace("Ii", "II").replace("IIi", "III"))
             for cand in (a["apiName"], camel, camel + "I"):
@@ -145,7 +193,7 @@ def augments(ga):
     for a in out:
         if a["file"]:
             continue
-        base = re.sub(r"(\+|Plus)+$", "", a["apiName"])
+        base = re.sub(r"_?Level\d+$", "", re.sub(r"(\+|Plus|Minus)+$", "", a["apiName"]))   # 金字塔計畫等級 2～8 借等級 1
         for cand in (base, re.sub(r"(III|II|I)$", "", base), re.sub(r"(III|II|I)$", "", base) + "I"):
             b = by_api.get(cand)
             if b and b is not a and b["file"]:
