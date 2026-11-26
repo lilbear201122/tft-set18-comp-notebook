@@ -390,3 +390,15 @@ summary b { color: var(--ink); }
 /* 筆記欄切在固定位置：左邊放得下 10 隻頭像＋「+N」的固定寬度，不跟陣容長短走（2026-11-26） */
 .cc-main { flex: 0 0 500px; max-width: 60%; }
 .cc-faces { flex-wrap: nowrap; overflow: hidden; }
+
+/* 頂端列、角色列、左邊卡片固定，只捲右邊（js/notes/boot.js stickOffsets 算高度） */
+.roster { position: sticky; top: var(--bar-h, 56px); z-index: 9; }
+.hero { top: calc(var(--stick-h, 171px) + 16px); max-height: calc(100vh - var(--stick-h, 171px) - 32px); }
+/* 寶珠開出機率小視窗 */
+.orb-btn { margin-top: 12px; width: 100%; }
+.orb-pop { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: rgba(0,0,0,.45); }
+.orb-pop[hidden] { display: none; }
+.orb-box { position: relative; width: min(720px, calc(100vw - 40px)); max-height: calc(100vh - 80px); overflow: auto; padding: 16px 18px; box-sizing: border-box; }
+.orb-box .effect.orbs { margin-top: 0; }
+.orb-x { position: absolute; top: 10px; right: 10px; border: 0; background: none; color: var(--muted); font-size: 14px; cursor: pointer; }
+.orb-x:hover { color: var(--ink); }

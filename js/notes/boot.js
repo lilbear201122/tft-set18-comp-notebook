@@ -84,3 +84,12 @@ function saveNotes() {
   history.replaceState(cur, '', `#${cur.kind}=${encodeURIComponent(cur.id)}`);
   render();
 })();
+
+/* 頂端列、角色列、左邊卡片固定不動，只有右邊捲（2026-11-26 使用者要求）：角色列和左卡的 sticky 位置照實際高度算（頂端列會換行，高度不固定） */
+function stickOffsets() {
+  const bar = document.querySelector('.tft-bar'), roster = document.querySelector('.roster');
+  const b = bar ? bar.offsetHeight : 0, r = roster ? roster.offsetHeight : 0;
+  document.documentElement.style.setProperty('--bar-h', b + 'px');
+  document.documentElement.style.setProperty('--stick-h', (b + r) + 'px');
+}
+stickOffsets(); addEventListener('resize', stickOffsets);

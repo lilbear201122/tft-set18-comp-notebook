@@ -68,3 +68,18 @@ main.addEventListener('click', e => {
   if (e.target.id !== 'cnoted') return;
   collabOnlyNoted = !collabOnlyNoted; e.target.classList.toggle('on', collabOnlyNoted); applyCollabFilter();
 });
+
+/* 寶珠開出機率：羈絆卡上一顆按鈕，點了跳小視窗（2026-11-26 使用者要求，不再直接攤在羈絆效果下面）。點外面、按 Esc、按 ✕ 關。 */
+function openOrbs() {
+  const t = T[COLLAB_ID]; if (!t) return;
+  let pop = document.getElementById('orbPop');
+  if (!pop) { pop = document.createElement('div'); pop.id = 'orbPop'; pop.className = 'orb-pop'; document.body.appendChild(pop); }
+  pop.innerHTML = `<div class="orb-box glass card" role="dialog" aria-label="寶珠開出機率"><button type="button" class="orb-x" data-orb-close title="關閉">✕</button>${collabOrbsHtml(t)}</div>`;
+  pop.hidden = false;
+}
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-orbs]')) { openOrbs(); return; }
+  const pop = document.getElementById('orbPop');
+  if (pop && !pop.hidden && (e.target.closest('[data-orb-close]') || !e.target.closest('.orb-box'))) pop.hidden = true;
+});
+document.addEventListener('keydown', e => { const pop = document.getElementById('orbPop'); if (e.key === 'Escape' && pop && !pop.hidden) { e.stopPropagation(); pop.hidden = true; } }, true);
