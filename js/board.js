@@ -209,7 +209,7 @@ function setCleanDragImage(e, container){
 }
 /* 拖放效果：來源一律允許 copyMove，放下時照 Ctrl 有沒有按著回 copy／move。
    原本只允許 move：Windows 上 Ctrl 被按著（或卡鍵）時系統把拖曳當成「複製」，跟 move 對不上 → 整個放不下、只看到游標旁一個小方框。
-   11-14 使用者遇過、11-26 朋友版又被回報（見 LESSONS）。程式不分複製或移動，放下後一律照「移動」處理。 */
+   保險用（11-26 朋友回報拖不動，最後是瀏覽器卡住、重開就好，見 LESSONS）。程式不分複製或移動，放下後一律照「移動」處理。 */
 function dragEffectFor(e){ return (e.ctrlKey || e.metaKey) ? 'copy' : 'move'; }
 function wireDropTarget(el, onDrop){
   const restoreZ=()=>{ el.style.zIndex = el.dataset.baseZ || ''; };
