@@ -26,7 +26,7 @@
   - 存檔：D1 表 `stores(email, name, rev, data, updated_at)`，主鍵 `(email, name)`，email 只取自驗過的 JWT，所以每人一份、互相讀不到。API 跟 `server.py` 相同（GET／POST `/api/store/<notebook|strategy|unitnotes>`、rev 對不上回 409），寫入用條件式 SQL 防同時覆蓋；另留快照表（每人每份最多 30 筆、至少隔 10 分鐘）。單筆上限 1.5MB。
   - 前端：部署時在每頁最前面插入 `cloud-guard.js`。雲端版**不把存檔留在 localStorage**（換成記憶體），否則同瀏覽器換帳號時，404「用瀏覽器內容建檔」會把 A 的資料寫進 B。存檔讀寫失敗（登入過期、斷線、伺服器錯誤）會蓋住畫面要求重新整理，不默默丟資料。
   - 跨站：POST 必須帶同網域的 `Origin`，否則拒絕。
-  - 更新：`python tools/friend_cloud/deploy.py` 先跑匯出，再只把網頁白名單檔案傳上去；更新只換網頁和遊戲資料，不碰 D1。
+  - 更新：`python tools/friend_cloud/deploy.py` 先跑匯出，再只把網頁白名單檔案傳上去；更新只換網頁和遊戲資料，不碰 D1 的存檔（會順便跑一次 `schema.sql`，全是 IF NOT EXISTS）。Worker 程式和 cloud-guard／ai-key 也算骨架，`--content-only` 時從 `friend-release` 那版拿。上傳設定是從 `wrangler.local.jsonc` 產生的 `.build/wrangler.deploy.jsonc`。
   - 這個 repo 是公開的：**email、帳號 id、資料庫 id 不進 git**。白名單放 Worker secret，實際的 wrangler 設定放被 gitignore 的 `wrangler.local.jsonc`。
   - 管理者（有 Cloudflare 帳號的人）技術上看得到 D1 內容，這是已知限制，要跟使用的人講清楚。
   - **部署現況（2026-11-23 上線）**：Worker 名稱、網址、資料庫 id 都在 `wrangler.local.jsonc`。Zero Trust 是 Free 方案（team `techoncc-tft`），登入方式是 One-time PIN（email 收驗證碼）。不要按後台的升級。
@@ -41,6 +41,20 @@
   - 指令：`python tools/friend_cloud/deploy.py`（預設＝發布：骨架用目前 HEAD，骨架檔有沒提交的改動就停下；部署成功後把 `friend-release` 移到 HEAD）；`--content-only`（改版自動部署用，登記在 `../遊戲資料/下游.json`）。分享頁 `tools/share_site/deploy.py` 同樣有 `--content-only`。
   - 格式檢查（release.py check_format）：只推內容時跟標記那版的內容比，資料表少欄位、固定選項出新值（裝備 cat、增幅 rarity、羈絆 type）、英雄 traits_en 對不到 TRAITS → 停下不部署、印「要找 Claude」讓 check_patch 跳通知。多出欄位不擋。
   - 標記只在本機（`git tag -f`），不推到 GitHub。
+- **AI 連接器（MCP，2026-11-27，架構師、安全審過、使用者點頭；程式做好、本機測過，還沒部署）**：讓朋友自己的 AI（先以 Cursor 為準）邊聊邊直接讀寫他的朋友版筆記本。起因：朋友有 Word 筆記（Tactics.tools 陣容圖＋自己的筆記＋一組合作），貼上匯入不夠方便（使用者 11-27）。看圖認英雄和站位交給朋友的 AI，這邊只收「名字＋格子」。
+  - 入口：同一個 Worker，只有 `pathname === "/mcp"` 完全相同才走金鑰驗證（`Authorization: Bearer <金鑰>`），其他路徑（含 `/mcp/xxx`）照舊只認 Access JWT，fail closed 不變。Access 對 `/mcp` 設 Bypass（後台手動）。MCP 自己手寫（無狀態 Streamable HTTP：POST JSON-RPC、回 JSON），不用 SDK。
+  - 金鑰：朋友登入後在頁面按「產生 AI 金鑰」（產生／作廢的 API 在要登入的 `/api/` 底下），`tftnb_` 開頭＋32 位元組亂數，只顯示一次並附 Cursor 設定（教他放使用者層的 `~/.cursor/mcp.json`，不放專案裡）。D1 只存 SHA-256（新表 `ai_keys(email, hash, created_at, last_used, revoked_at)`），每人一把（重產＝舊的作廢），頁面顯示最後使用時間。每次用都再查 email 還在白名單；email 一律從金鑰查，不收 AI 傳來的。不記 Authorization 標頭。
+  - 能做的事（工具）：讀＝版本／陣容清單、單一陣容（盤面用英雄名和「第幾排第幾格」表示）、英雄／羈絆筆記、合作組合清單、名字查詢。寫＝新增陣容或組法（盤面、裝備、合作組合、筆記）、改組法的盤面／筆記、英雄／羈絆筆記（**只能接在後面**，第一版沒有取代）。**沒有刪除工具**。
+  - 格子：第 1 排＝最上排（前排，跟 Tactics.tools 圖一樣），1～4 排 × 1～7 格，對到存檔 `cells["<格-1>-<排-1>"]`。名字、裝備、合作組合全部在伺服器端驗：有一個對不到（或對到兩個）就整筆不寫，回傳候選讓 AI 重問。名字比對跟網頁共用 `js/aliases.js` 的同一套邏輯，不另寫一份。
+  - 遊戲資料：**不打包進 Worker**。匯出時用同一份內容產生名字表 json 放進靜態資源，Worker 執行時從 ASSETS 讀，改版只推內容也會跟上。
+  - 骨架：`worker.js`、`mcp-tools.js` 算骨架，部署時從 `friend-release` 標記那版拿，不拿工作目錄（不然改版自動部署會把本機試到一半的程式推出去，同 11-26 那次）。
+  - 寫入：照網頁同一套規則（讀最新 rev → 改 → 條件式寫回，被搶先就重試一次）；寫前把舊內容存進 `ai_log`（每份留最近 20 筆），「復原上一次 AI 修改」工具**只有現在的 rev 還等於那次 AI 寫入後的 rev 才准**（不蓋掉朋友後來在網頁改的）。另外每天留一份不會被 AI 寫入擠掉的快照（防被注入的 AI 連改 21 次把原樣洗掉）。朋友網頁開著時 AI 寫入，網頁下次存檔會撞 409 跳「請重新整理」（現有行為，要跟朋友講）。
+  - 上限：每次請求 256KB，每把金鑰每分鐘最多寫 30 次（數 `ai_log`），每個 IP 每分鐘最多 60 次請求（Workers 限流綁定 `MCP_LIMIT`，deploy.py 自動加進上傳設定；workers.dev 不能設 WAF 限流）。金鑰 256 位元，用猜的不可能。
+  - 程式：`mcp-tools.js`＝工具（只吃存檔物件和名字表，不碰 D1，能在 node 直接測，名字比對也在這）；`mcp-route.js`＝/mcp 和 /api/aikey（金鑰、D1 讀寫、復原、限流）；`worker.js` 只多兩行分流；`ai-key.js`＝頁面上的「AI 連接」（部署時插在每頁最後）；`build_names.mjs`＝名字表 `ai/names.json`；`package.json` 只為了讓 node 把這些 .js 當 ES module。
+  - 後台要手動設的（只做一次）：[tools/friend_cloud/AI連接器-後台設定.md](tools/friend_cloud/AI連接器-後台設定.md)。
+  - 驗收：`test_worker.mjs` 加「沒金鑰／作廢金鑰／移出白名單都進不來、`/mcp/xxx` 和沒 JWT 的 `/api/*` 照樣擋、A 的金鑰碰不到 B、名字對不到整筆不寫、rev 變了不准復原」；另外用 Cursor 實際連一次。
+  - 提示注入：最壞只碰得到他自己的資料（金鑰綁 email）。來源不只朋友貼的，分享連結、TFT Academy 匯入的別人文字也算。
+  - 先只做朋友雲端版；使用者本機版不做（本機的 Claude 直接改 json 就好）。Claude.ai／ChatGPT 的自訂連接器要 OAuth 登入，第一版不做，有人要用再加。
 - **陣容分享連結（2026-11-23 上線）**：更新分享頁跑 `python tools/share_site/deploy.py`（會重寫 `js/share-config.js`；改版時由 `../遊戲資料/下游.json` 自動跑，2026-11-26 起），朋友版要拿到新按鈕再跑 `python tools/friend_cloud/deploy.py`。羈絆計算在 `js/board-rules.js`（筆記本和分享頁共用）。一次分享一個陣容，資料壓縮後放在網址 `#` 後面（瀏覽器不會把 `#` 後面送給伺服器），沒有資料庫、沒有寫入 API。
   - 誰能看：有連結的人都能看，不用登入。連結是快照，發出去收不回來，之後改陣容也不會更新。
   - 內容：站位、裝備、備戰席、增幅分級、合作組合。筆記要在分享視窗勾「附上筆記」才帶，預設不勾；英雄／羈絆筆記不分享。超過 2,000 字（Discord 一則上限）時提示太長。

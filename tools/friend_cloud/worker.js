@@ -3,7 +3,9 @@
      ACCESS_TEAM_DOMAIN  例如 myteam.cloudflareaccess.com
      ACCESS_AUD          Access 應用程式的 AUD
      ALLOWED_EMAILS      逗號分隔的白名單（放 secret，不進 git）
-   綁定：DB（D1）、ASSETS（靜態檔）。 */
+   綁定：DB（D1）、ASSETS（靜態檔）。
+   例外只有一條：pathname 完全等於 "/mcp" 給 AI 連接器用，改驗個人金鑰（mcp-route.js），Access 對這條路徑設 Bypass。 */
+import { handleMcp, handleKeyApi } from "./mcp-route.js";
 
 const STORES = new Set(["notebook", "strategy", "unitnotes"]);
 const MAX_BYTES = 1_500_000;
@@ -45,10 +47,12 @@ async function keyFor(domain, kid) {
 }
 
 /* 回傳驗過的 email；任何一項不對就回 null。 */
+const allowedEmails = env => new Set((env.ALLOWED_EMAILS || "").split(",").map(e => e.trim().toLowerCase()).filter(Boolean));
+
 async function verifiedEmail(request, env) {
   const domain = (env.ACCESS_TEAM_DOMAIN || "").trim();
   const aud = (env.ACCESS_AUD || "").trim();
-  const allowed = new Set((env.ALLOWED_EMAILS || "").split(",").map(e => e.trim().toLowerCase()).filter(Boolean));
+  const allowed = allowedEmails(env);
   if (!domain || !aud || !allowed.size) return null;
   const token = request.headers.get("Cf-Access-Jwt-Assertion");
   if (!token) return null;
@@ -132,10 +136,17 @@ async function writeStore(request, env, email, name) {
 
 export default {
   async fetch(request, env) {
+    if (new URL(request.url).pathname === "/mcp") {   // 完全相同才算；/mcp/xxx、/mcp/ 照下面走 Access
+      try { return await handleMcp(request, env, allowedEmails(env)); }
+      catch { return json({ error: "server error" }, 500); }
+    }
     const email = await verifiedEmail(request, env);
     if (!email) return new Response("Forbidden", { status: 403, headers: { "Cache-Control": "no-store" } });
 
     const url = new URL(request.url);
+    if (url.pathname === "/api/aikey") {
+      try { return await handleKeyApi(request, env, email); } catch { return json({ error: "storage error" }, 500); }
+    }
     if (url.pathname.startsWith("/api/")) {
       const m = url.pathname.match(/^\/api\/store\/([a-z]+)$/);
       if (!m || !STORES.has(m[1])) return json({ error: "not found" }, 404);

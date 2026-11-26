@@ -17,3 +17,36 @@ CREATE TABLE IF NOT EXISTS snapshots (
   created_at INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS snapshots_owner ON snapshots (email, name, id);
+
+-- AI 連接器（/mcp，見 mcp-tools.js 和筆記本 CLAUDE.md「AI 連接器」）
+-- 個人金鑰：只存 SHA-256，每人同時只有一把有效（重產＝舊的作廢）。
+CREATE TABLE IF NOT EXISTS ai_keys (
+  hash       TEXT    PRIMARY KEY,
+  email      TEXT    NOT NULL,
+  created_at INTEGER NOT NULL,
+  last_used  INTEGER,
+  revoked_at INTEGER
+);
+CREATE INDEX IF NOT EXISTS ai_keys_owner ON ai_keys (email);
+
+-- AI 每次寫入前的舊內容（復原用），每人每份留最近 20 筆；也拿來算每分鐘寫幾次。
+CREATE TABLE IF NOT EXISTS ai_log (
+  id         INTEGER PRIMARY KEY AUTOINCREMENT,
+  email      TEXT    NOT NULL,
+  name       TEXT    NOT NULL,
+  tool       TEXT    NOT NULL,
+  before_rev TEXT,
+  after_rev  TEXT    NOT NULL,
+  data       TEXT,
+  created_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS ai_log_owner ON ai_log (email, id);
+
+-- 每天第一次 AI 寫入前的原樣，AI 寫再多次也擠不掉（每人每份留 14 天）。還原要管理者用 wrangler d1 手動做。
+CREATE TABLE IF NOT EXISTS daily_snapshots (
+  email TEXT NOT NULL,
+  name  TEXT NOT NULL,
+  day   TEXT NOT NULL,
+  data  TEXT NOT NULL,
+  PRIMARY KEY (email, name, day)
+);
