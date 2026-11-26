@@ -374,3 +374,5 @@ summary b { color: var(--ink); }
 .cc-u.on::after { content: ""; position: absolute; right: -5px; bottom: -5px; width: 17px; height: 17px; border-radius: 50%; box-sizing: border-box;
   background: #14161c url(assets/traits/collab_gold.png) center / 12px no-repeat; border: 1.5px solid #ffb020; }   /* 遊戲的合作羈絆圖示當角標 */
 .combo.flash { box-shadow: 0 0 0 2px var(--accent); border-radius: var(--r-ctl); }
+/* 角色列高度固定（左邊篩選區撐高），頭像那排上下置中（2026-11-26） */
+.film { align-items: center; padding-top: 6px; padding-bottom: 6px; }
