@@ -2,7 +2,7 @@ import os
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(BASE)
-INDEX_PATH = os.path.join(ROOT, "js", "data.js")
+INDEX_PATH = os.path.join(ROOT, "js", "data-generated.js")   # 2026-11-26 從 data.js 拆出來（內容／骨架分開）
 
 files = {
     "const CHAMPIONS = ": "champions.final.json",

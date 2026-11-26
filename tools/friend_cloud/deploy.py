@@ -1,7 +1,9 @@
 """更新朋友版雲端：重新匯出 → 只挑網頁檔 → 插入 cloud-guard.js → 上傳。不碰 D1 裡的存檔。
 
-    python tools/friend_cloud/deploy.py              # 建置並上傳
-    python tools/friend_cloud/deploy.py --build-only # 只建置到 .build/site
+    python tools/friend_cloud/deploy.py                 # 發布：介面＋資料都用目前的，成功後標記 friend-release（使用者說「更新朋友版」）
+    python tools/friend_cloud/deploy.py --content-only  # 只推遊戲資料：介面用 friend-release 那版（改版自動部署用）
+    python tools/friend_cloud/deploy.py --build-only    # 只建置到 .build/site（可跟 --content-only 一起用）
+內容／骨架怎麼分、格式檢查，見 tools/release.py。
 """
 import re
 import shutil
@@ -21,8 +23,17 @@ PAGES = ["index.html", "strategy.html", "notes.html"]
 GUARD = '<script src="js/cloud-guard.js"></script>'
 
 
-def build():
-    subprocess.run([sys.executable, str(NOTEBOOK / "tools" / "export_friend.py"), str(EXPORT)], check=True)
+sys.path.insert(0, str(NOTEBOOK / "tools"))
+import release  # noqa: E402
+
+
+def build(content_only: bool):
+    cmd = [sys.executable, str(NOTEBOOK / "tools" / "export_friend.py"), str(EXPORT)]
+    if content_only:
+        cmd += ["--src", str(release.content_only_source("friend"))]
+    elif "--build-only" not in sys.argv:
+        release.require_clean_skeleton()
+    subprocess.run(cmd, check=True)
     if SITE.exists():
         shutil.rmtree(SITE)
     for f in FILES:
@@ -49,7 +60,8 @@ def build():
 
 
 def main():
-    build()
+    content_only = "--content-only" in sys.argv
+    build(content_only)
     if "--build-only" in sys.argv:
         return
     if not CONFIG.is_file():
@@ -58,6 +70,8 @@ def main():
     if not npx:
         raise SystemExit("找不到 npx，要先裝 Node.js")
     subprocess.run([npx, "--yes", "wrangler@latest", "deploy", "--config", CONFIG.name], cwd=HERE, check=True)
+    if not content_only:
+        release.mark_released("friend")
 
 
 if __name__ == "__main__":

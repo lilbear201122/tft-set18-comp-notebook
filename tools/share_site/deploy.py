@@ -1,6 +1,7 @@
 """建置並部署公開分享頁，部署後把網址寫進 js/share-config.js（筆記本的分享按鈕靠它出現）。
 
-    python tools/share_site/deploy.py              # 建置並上傳
+    python tools/share_site/deploy.py              # 發布：介面＋資料都用目前的，成功後標記 share-release
+    python tools/share_site/deploy.py --content-only  # 只推遊戲資料：介面用 share-release 那版（改版自動部署用；見 tools/release.py）
     python tools/share_site/deploy.py --build-only # 只建置到 .build/site
     python tools/share_site/deploy.py --build-only --base http://127.0.0.1:8799/  # 本機測試用
 
@@ -19,9 +20,11 @@ NOTEBOOK = HERE.parent.parent
 SITE = HERE / ".build" / "site"
 FRIEND_CONFIG = HERE.parent / "friend_cloud" / "wrangler.local.jsonc"
 OWN_FILES = ["index.html", "share.css", "share-view.js", "_headers"]
-JS_FILES = ["data.js", "collab-data.js", "board-rules.js", "share-codec.js"]
+JS_FILES = ["data-generated.js", "data.js", "collab-data.js", "board-rules.js", "share-codec.js"]
 ASSET_DIRS = ["champions", "items", "traits", "augments"]
 LOGO = NOTEBOOK.parent / "tft-comp-db" / "web" / "logo.png"
+sys.path.insert(0, str(NOTEBOOK / "tools"))
+import release  # noqa: E402
 
 sys.path.insert(0, str(NOTEBOOK / "data"))
 from season import DEFAULT_SET  # noqa: E402
@@ -31,18 +34,20 @@ def config_js(base):
     return "window.SHARE_CONFIG=" + json.dumps({"base": base, "season": DEFAULT_SET}) + ";\n"
 
 
-def build():
+def build(src: Path = NOTEBOOK):
+    """src：筆記本來源（只推內容時是 release.py 組好的資料夾，分享頁自己的檔也從那裡拿）。"""
+    own = src / "tools" / "share_site"
     if SITE.exists():
         shutil.rmtree(SITE)
     (SITE / "js").mkdir(parents=True)
     (SITE / "assets").mkdir()
     for name in OWN_FILES:
-        shutil.copy2(HERE / name, SITE / name)
-    shutil.copy2(NOTEBOOK / "style.css", SITE / "style.css")
+        shutil.copy2(own / name, SITE / name)
+    shutil.copy2(src / "style.css", SITE / "style.css")
     for name in JS_FILES:
-        shutil.copy2(NOTEBOOK / "js" / name, SITE / "js" / name)
+        shutil.copy2(src / "js" / name, SITE / "js" / name)
     for name in ASSET_DIRS:
-        shutil.copytree(NOTEBOOK / "assets" / name, SITE / "assets" / name)
+        shutil.copytree(src / "assets" / name, SITE / "assets" / name)
     shutil.copy2(LOGO, SITE / "assets" / "logo.png")
     (SITE / "js" / "share-config.js").write_text(config_js(""), encoding="utf-8")
     print(f"建置完成：{SITE}")
@@ -53,7 +58,13 @@ def write_notebook_config(base):
 
 
 def main():
-    build()
+    content_only = "--content-only" in sys.argv
+    if content_only:
+        build(release.content_only_source("share"))
+    else:
+        if "--build-only" not in sys.argv:
+            release.require_clean_skeleton()
+        build()
     if "--base" in sys.argv:
         write_notebook_config(sys.argv[sys.argv.index("--base") + 1])
     if "--build-only" in sys.argv:
@@ -75,6 +86,8 @@ def main():
         raise SystemExit("部署完成，但輸出裡找不到網址，js/share-config.js 沒更新")
     write_notebook_config(found.group(0) + "/")
     print("分享站已部署，js/share-config.js 已更新")
+    if not content_only:
+        release.mark_released("share")
 
 
 if __name__ == "__main__":

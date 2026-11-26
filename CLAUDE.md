@@ -33,6 +33,13 @@
   - **放行名單正本在 `tools/friend_cloud/allowed_emails.local.txt`**（不進 git）。加減使用者：先改這個檔，再改兩個地方，兩邊不一致就進不去：Worker secret `ALLOWED_EMAILS`（跑 `python tools/friend_cloud/sync_allowlist.py`，整份覆蓋；secret 讀不回來，所以一定要從檔案推），以及 Zero Trust 的原則「tft-notebook allow list」（後台手動，條件用「電子郵件」）。
   - 驗收：改 `worker.js` 後跑 `node tools/friend_cloud/test_worker.mjs`（登入繞過、兩人隔離、防覆蓋、跨站、大小），全過才部署。
   - 朋友版的版面差異（匯出時加在 `style.css` 最後）：沒有資料庫，第二排的戰績和對應陣容不會出現，所以筆記拉成整排寬。頂端列的巴豆龍頭像從 `tft-comp-db/web/logo.png` 複製進去。
+- **朋友版／分享頁：內容和骨架分開出貨（2026-11-26 設計，使用者拍板）**：改版自動部署只推「內容」，介面程式（骨架）只在使用者說「更新朋友版」時才推。
+  起因：自動部署原本整包匯出筆記本當下的樣子，使用者本機還在試的介面跟著遊戲資料一起推給朋友（11-26 發生）。
+  - 骨架＝git 標記指的那個 commit（頁面、js、css；朋友版 `friend-release`、分享頁 `share-release` 各一個）。內容＝HEAD 的（`git show`，不拿工作目錄沒提交的）：`js/data-generated.js`（從 `js/data.js` 拆出來的產生資料，2026-11-26 架構師建議，整份是內容）、`js/notes/data.js`、`js/collab-data.js`、`data/augments.final.json`、`assets/`。
+  - 組裝在 `tools/release.py`：標記那版解到 `.build/release-src-<friend|share>`，再把 HEAD 的內容蓋上去；`export_friend.py --src <資料夾>`、`share_site/deploy.py` 用這份來源。找不到標記就停（不退回用 HEAD）。
+  - 指令：`python tools/friend_cloud/deploy.py`（預設＝發布：骨架用目前 HEAD，骨架檔有沒提交的改動就停下；部署成功後把 `friend-release` 移到 HEAD）；`--content-only`（改版自動部署用，登記在 `../遊戲資料/下游.json`）。分享頁 `tools/share_site/deploy.py` 同樣有 `--content-only`。
+  - 格式檢查（release.py check_format）：只推內容時跟標記那版的內容比，資料表少欄位、固定選項出新值（裝備 cat、增幅 rarity、羈絆 type）、英雄 traits_en 對不到 TRAITS → 停下不部署、印「要找 Claude」讓 check_patch 跳通知。多出欄位不擋。
+  - 標記只在本機（`git tag -f`），不推到 GitHub。
 - **陣容分享連結（2026-11-23 上線）**：更新分享頁跑 `python tools/share_site/deploy.py`（會重寫 `js/share-config.js`；改版時由 `../遊戲資料/下游.json` 自動跑，2026-11-26 起），朋友版要拿到新按鈕再跑 `python tools/friend_cloud/deploy.py`。羈絆計算在 `js/board-rules.js`（筆記本和分享頁共用）。一次分享一個陣容，資料壓縮後放在網址 `#` 後面（瀏覽器不會把 `#` 後面送給伺服器），沒有資料庫、沒有寫入 API。
   - 誰能看：有連結的人都能看，不用登入。連結是快照，發出去收不回來，之後改陣容也不會更新。
   - 內容：站位、裝備、備戰席、增幅分級、合作組合。筆記要在分享視窗勾「附上筆記」才帶，預設不勾；英雄／羈絆筆記不分享。超過 2,000 字（Discord 一則上限）時提示太長。
@@ -49,12 +56,12 @@
   最後有幾件裝備這類問題，先讀 [機制/裝備數量.md](機制/裝備數量.md)，要重算跑
   `機制/loot_model.py`。
 - **遊戲資料（英雄、羈絆、增幅、裝備、技能說明）全部讀根目錄 `../遊戲資料/`**（2026-11-25 接完）：官方繁中名稱、說明數字都從那裡來。
-  - 陣容頁：`python data/build_from_gamedata.py --set 19` 產生 `champions|traits|augments.final.json`，`build_items.py` 產生裝備，`update_all_data_in_index.py` 灌回 `js/data.js`。
+  - 陣容頁：`python data/build_from_gamedata.py --set 19` 產生 `champions|traits|augments.final.json`，`build_items.py` 產生裝備，`update_all_data_in_index.py` 灌回 `js/data-generated.js`。
     id 不變（英文小寫，存檔用的就是它，規則在 `data/gamedata.py`）；`name` 是官方繁中，`name_en`／`traits_en` 留英文（盤面羈絆計算、隊伍代碼、tft-comp-db 的 links.py 用英文對）；`apiName` 是遊戲檔的（`DA_Elise19`）。
   - 改版不用手動跑：遊戲資料抓到新版本會叫 `data/sync_gamedata.py`（登記在 `../遊戲資料/下游.json`），全部重產並自動提交產生檔（訊息「遊戲資料自動同步 <版本>」）；產生檔本來就有沒提交的改動就不提交、跳通知。**朋友版也自動部署**（2026-11-25 使用者拍板）：`tools/friend_cloud/deploy.py` 登記在 `../遊戲資料/下游.json`，排在 `sync_gamedata.py` 之後，只有「擋下游」0 筆才跑，失敗由 check_patch 補跑。
   - 增幅圖只用遊戲原圖（`augment_icons_cdragon.py` 從 Community Dragon 抓），對不到就留空，**絕不用 MetaTFT 的霓虹圖**（使用者明講很噁心）。
   - 退場不再用：`build_from_metatft.py`、`scrape_metatft.py`、`scrape_tftips.py`、`translate_draft.py`、`zh_draft_*.json`、`scrape_tactics_tools.py`。`data/metatft_set19/` 還被 tft-comp-db 的 `static.py` 讀，遊戲資料第 4 步接完才能刪。
-- **裝備（Set 19 起）來自根目錄的小資料庫 `../遊戲資料/`**：`python data/build_items.py --set 19` 產生 `items.final.json`（官方繁中名、分類含輔助裝、屬性、說明數字、合成），再灌回 `js/data.js`。不要再用 Community Dragon 或 build_from_metatft.py 產生裝備。
+- **裝備（Set 19 起）來自根目錄的小資料庫 `../遊戲資料/`**：`python data/build_items.py --set 19` 產生 `items.final.json`（官方繁中名、分類含輔助裝、屬性、說明數字、合成），再灌回 `js/data-generated.js`。不要再用 Community Dragon 或 build_from_metatft.py 產生裝備。
 - 筆記本頁（index.html）滑鼠停在英雄、羈絆、增幅、裝備圖示上會跳資訊卡（`js/hovercard.js`，樣子比照英雄筆記）。英雄／羈絆資料直接載入英雄筆記的 `js/notes/data.js`（包成 `NOTES_DATA`，避免跟筆記本自己的 `TRAITS` 撞名），增幅說明是 `data.js` AUGMENTS 的 `desc`（遊戲資料的官方繁中，數字已填好）。「我的筆記」唯讀，讀 `/api/store/unitnotes`。元素要加什麼標記才會跳卡片，寫在 `js/hovercard.js` 開頭。
 - `notes.html` 是「英雄筆記」頁（頂端列分頁「英雄筆記」）：每隻英雄、每個羈絆各一段筆記，選英雄時一起列出它的羈絆筆記。
   設計定案過程在 `../design-prototypes/set19-notes/`（prototype、Gemini／GPT 審查紀錄）。拆成 `notes.html`（結構）、`notes.css`、

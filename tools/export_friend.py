@@ -2,6 +2,7 @@
 
     python tools/export_friend.py               # 輸出到 ../筆記本朋友版（Z:\\tft\\筆記本朋友版）
     python tools/export_friend.py <輸出資料夾>
+    python tools/export_friend.py <輸出資料夾> --src <來源資料夾>   # 改版只推內容時：來源是 tools/release.py 組好的（骨架＝已發布那版）
 
 - 會帶：陣容、分級／策略紀錄／機制（strategy.html）、英雄筆記（notes.html）的程式、樣式、圖片，
   以及策略頁要讀的 data/augments.final.json。
@@ -16,9 +17,12 @@ import shutil
 import sys
 from pathlib import Path
 
-SRC = Path(__file__).resolve().parent.parent
-TEMPLATE = SRC / "tools" / "friend_template"
-OUT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else SRC.parent / "筆記本朋友版"
+NOTEBOOK = Path(__file__).resolve().parent.parent
+_args = sys.argv[1:]
+SRC = Path(_args[_args.index("--src") + 1]).resolve() if "--src" in _args else NOTEBOOK
+_pos = [a for i, a in enumerate(_args) if a != "--src" and (i == 0 or _args[i - 1] != "--src")]
+TEMPLATE = NOTEBOOK / "tools" / "friend_template"
+OUT = Path(_pos[0]).resolve() if _pos else NOTEBOOK.parent / "筆記本朋友版"
 
 FILES = ["index.html", "strategy.html", "notes.html", "style.css", "strategy.css", "notes.css",
          "strategy-seed.json", "data/augments.final.json"]
@@ -34,7 +38,7 @@ PATCHES = {  # 檔案 → [(原字串, 新字串)]，每個原字串必須剛好
         "async function newVersion(){\n  if(false){   // 朋友版：沒有資料庫的規則 API，新增版本只在筆記本裡做",
     )],
 }
-LOGO = SRC.parent / "tft-comp-db" / "web" / "logo.png"   # 頂端列的巴豆龍頭像（原本從資料庫網站讀）
+LOGO = NOTEBOOK.parent / "tft-comp-db" / "web" / "logo.png"   # 頂端列的巴豆龍頭像（原本從資料庫網站讀）
 BRAND_HTML = '<span class="brand"><img src="assets/logo.png" alt=""><b>TFT</b></span>'
 # 朋友版沒有資料庫，第二排左右的「戰績」「對應陣容」不會出現，筆記改成整排寬、左右對齊上一排
 EXTRA_CSS = """
