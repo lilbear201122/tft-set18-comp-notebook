@@ -139,7 +139,7 @@ kbd { font: 11px var(--font-mono); color: var(--muted); padding: 0 4px; border: 
 .vtog { display: flex; gap: 2px; padding: 2px; border-radius: var(--r-pill); border: var(--bw) solid var(--border); background: var(--well); }
 .vtog button { flex: 1; border: 0; background: none; color: var(--ink2); font: 600 12px var(--font-ui); padding: 3px 0; border-radius: var(--r-pill); cursor: pointer; }
 .vtog button.on { background: var(--tint); color: var(--accent-ink); }
-.rcost[hidden] { display: none; }
+.rcost[hidden] { display: flex; visibility: hidden; }   /* 羈絆列用不到費用，但保留位置：英雄／羈絆互切時角色列高度不變 */
 .film .f.tr .av { border-radius: 50%; border-color: var(--border); background: color-mix(in srgb, var(--sunk) 70%, transparent); display: grid; place-items: center; }
 .film .f.tr .av img { width: 70%; height: 70%; object-fit: contain; border-radius: 0; }
 .film .cl:not([data-jump]) { color: var(--ink2); cursor: default; }
