@@ -263,7 +263,7 @@
 - 日期：2026-11-26
 - 發生什麼：369 個增幅有 180 個沒圖。照 Set 18 的做法去 DataTFT 找（`static.datatft.com/images/hex2/<代號>_<階>_.png`），各種寫法都 404；MetaTFT 這些增幅的 icon 欄位是空的，網頁上的霓虹圖是它自己的佔位圖，不是壞掉。
 - 原因：Set 19 還在 PBE，遊戲換 Unreal 後新增幅的圖（遊戲資料裡的 `icon_asset`，例如 `T_AugmentIcon_3_4_Time`）Community Dragon 還沒匯出，DataTFT 也還沒有 Set 19。
-- 現在的規則：沒圖的增幅顯示「稀有度色框＋全名」的文字膠囊（`js/augments.js`）。改版自動同步每次都會重跑 `augment_icons_cdragon.py`，正式上線、來源有圖時會自己補上。還是不用霓虹圖。
+- 現在的規則：（同日更新）TFT Academy 的圖庫有 Set 19 的新增幅圖（`assets.tftacademy.com/augments/<apiName或英文名拼字>.webp`，看過是遊戲圖示、不是霓虹圖），`build_from_gamedata.py` 沒圖時自動從那裡補（轉成 128×128 黑底 PNG），+／Plus 等級版本借基本版的圖；372 個剩 5 個沒圖，那幾個也照樣畫成圓圖示（圓裡放名字前兩字），不再用文字膠囊（混在一起很醜，使用者說）。還是不用霓虹圖。
 
 ### 筆記互連只做手動 tag，不做自動清單
 - 日期：2026-11-26
