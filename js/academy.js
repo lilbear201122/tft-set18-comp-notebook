@@ -88,11 +88,24 @@
   const esc = w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const NAME_RE = NAME_WORDS.length ? new RegExp('(^|[^A-Za-z])(' + NAME_WORDS.map(([en]) => esc(en)).join('|') + ')(?![A-Za-z])', 'gi') : null;
   const NAME_MAP = Object.fromEntries(NAME_WORDS.map(([en, zh]) => [en.toLowerCase(), zh]));
-  const compName = g => {
-    const t = str(g.metaTitle || g.title, 200);
-    return NAME_RE ? t.replace(NAME_RE, (m, pre, w) => pre + (NAME_MAP[w.toLowerCase()] || w)).replace(/\s+/g, ' ').trim() : t;
+  const zhTitle = t => NAME_RE ? t.replace(NAME_RE, (m, pre, w) => pre + (NAME_MAP[w.toLowerCase()] || w)).replace(/\s+/g, ' ').trim() : t;
+  const compName = g => zhTitle(str(g.metaTitle || g.title, 200));
+  const OLD_NAME = /^([SABCDX])\s*[|｜]\s*/;   // 11-26 以前匯入的名字「S｜Juggernaut Graves」
+  const autoNamed = old => old.name === (old.source && old.source.autoName) || OLD_NAME.test(old.name || '');
+  /* 舊名字換成新規則（不用重新匯入）：開頁時跑一次（js/boot.js），有改就存。只動程式取的名字，自己改過的不碰。
+     朋友反映 11-26 以前匯入的還是英文：因為「已匯入、對方沒更新」的陣容按匯入會被略過，名字一直沒換。 */
+  window.academyRenameOld = () => {
+    let n = 0;
+    (state.versions || []).forEach(v => (v.compositions || []).forEach(c => {
+      if (!(c.source && c.source.site === 'tftacademy')) return;
+      const m = OLD_NAME.exec(c.name || '');
+      if (!m) return;
+      c.name = zhTitle(c.name.slice(m[0].length));
+      c.source.autoName = c.name; if (!c.source.tier) c.source.tier = m[1];
+      n++;
+    }));
+    return n;
   };
-  const autoNamed = old => old.name === (old.source && old.source.autoName) || /^[SABCDX]\s*[|｜]/.test(old.name || '');
 
   function apply(g){
     const ver = academyVersion(true), old = existing(g), vs = variations(g);

@@ -17,5 +17,7 @@ function openFromHash(){
   return true;
 }
 addEventListener('hashchange',()=>{ if(openFromHash()) renderAll(); });
-load().then(versionsSync).then(openFromHash).then(renderAll);
+load().then(versionsSync).then(openFromHash)
+  .then(()=>{ if(typeof academyRenameOld==='function' && academyRenameOld()) save(); })   // js/academy.js：舊的「S｜英文名」改成繁中
+  .then(renderAll);
 linksLoad().then(renderLinks);
