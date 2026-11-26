@@ -364,5 +364,8 @@ summary b { color: var(--ink); }
 .cc-head em { margin-left: auto; font-style: normal; font-weight: 700; color: var(--accent-ink); }
 .cc-faces { display: flex; flex-wrap: wrap; gap: 6px; }
 .cc-faces img { width: 40px; height: 40px; border-radius: 8px; border: 2px solid var(--cc); object-fit: cover; box-sizing: border-box; }
-.cc-faces img.on { border: 3px solid #ff8a6b; box-shadow: 0 0 8px color-mix(in srgb, #ff8a6b 55%, transparent); }   /* 這組合作的成員 */
+.cc-u { position: relative; display: inline-block; }
+.cc-u.on img { border: 3px solid #ff8a6b; box-shadow: 0 0 8px color-mix(in srgb, #ff8a6b 55%, transparent); }   /* 這組合作的成員 */
+.cc-u.on::after { content: ""; position: absolute; right: -5px; bottom: -5px; width: 17px; height: 17px; border-radius: 50%; box-sizing: border-box;
+  background: #14161c url(assets/traits/collab_gold.png) center / 12px no-repeat; border: 1.5px solid #ffb020; }   /* 遊戲的合作羈絆圖示當角標 */
 .combo.flash { box-shadow: 0 0 0 2px var(--accent); border-radius: var(--r-ctl); }

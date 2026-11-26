@@ -24,8 +24,8 @@ function compsUsing(key) {
   }));
   return out;
 }
-/* 一個組法一張小卡：名稱＋盤面英雄頭像（照費用排、不含站位），這組合作的成員（和本身就有合作的索娜）加框。
-   使用者 2026-11-26 從四個版本選的 C，拿掉「合」角標只留框。 */
+/* 一個組法一張小卡：名稱＋盤面英雄頭像（照費用排、不含站位），這組合作的成員（和本身就有合作的索娜）加框＋右下角合作羈絆圖示。
+   使用者 2026-11-26 從四個版本選的 C；標記從五種選了「遊戲的合作圖示當小角標」（不要「合」字）。 */
 let NB_TO_API = null;
 const apiOf = id => { if (!NB_TO_API) NB_TO_API = Object.fromEntries(UNITS.map(u => [nbId(u.id), u.id])); return NB_TO_API[id]; };
 function compsHtml(key) {
@@ -35,7 +35,7 @@ function compsHtml(key) {
     const units = Object.values(v.cells || {}).map(x => U[apiOf(x.champ)]).filter(Boolean).sort((a, b) => a.cost - b.cost);
     return `<a class="ccomp" href="index.html#comp=${encodeURIComponent(c.id)}&var=${encodeURIComponent(v.id)}" title="到陣容頁打開">
       <span class="cc-head"><b>${esc(c.name || '未命名陣容')}</b><span>／${esc(v.name || '組法')}</span><em>到陣容頁 ›</em></span>
-      <span class="cc-faces">${units.map(u => `<img src="${u.img}" alt="${esc(u.name)}" title="${esc(u.name)}" class="${members.has(u.id) ? 'on' : ''}" style="--cc:${COST_VAR(u.cost)}">`).join('')}</span></a>`;
+      <span class="cc-faces">${units.map(u => `<span class="cc-u ${members.has(u.id) ? 'on' : ''}" title="${esc(u.name)}${members.has(u.id) ? '（合作）' : ''}"><img src="${u.img}" alt="${esc(u.name)}" style="--cc:${COST_VAR(u.cost)}"></span>`).join('')}</span></a>`;
   }).join('')}</div>`;
 }
 function mountCollabComps() {
