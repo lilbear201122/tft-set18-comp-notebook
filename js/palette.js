@@ -65,7 +65,7 @@ function renderPalette(){
       el.appendChild(img);
       if(c.apiName) el.dataset.unit=c.apiName;   // 滑鼠資訊卡（js/hovercard.js）
       el.draggable=true;
-      el.ondragstart=(e)=>{ e.dataTransfer.setData('text/plain', JSON.stringify({type:'champion', id:c.id})); e.dataTransfer.effectAllowed='move'; setCleanDragImage(e, el); };
+      el.ondragstart=(e)=>{ e.dataTransfer.setData('text/plain', JSON.stringify({type:'champion', id:c.id})); e.dataTransfer.effectAllowed='copyMove'; setCleanDragImage(e, el); };
       el.onclick=()=>{
         selectedItem=null;
         placeChampionNext(c.id);
@@ -98,7 +98,7 @@ function renderPalette(){
       el.appendChild(img);
       el.dataset.item=it.id;   // 滑鼠資訊卡（js/hovercard.js）
       el.draggable=true;
-      el.ondragstart=(e)=>{ e.dataTransfer.setData('text/plain', JSON.stringify({type:'item', id:it.id})); e.dataTransfer.effectAllowed='move'; setCleanDragImage(e, el); };
+      el.ondragstart=(e)=>{ e.dataTransfer.setData('text/plain', JSON.stringify({type:'item', id:it.id})); e.dataTransfer.effectAllowed='copyMove'; setCleanDragImage(e, el); };
       el.onclick=()=>{
         selectedItem = selectedItem===it.id ? null : it.id;
         renderAll();

@@ -7,13 +7,13 @@ function wireVariationDrag(chip, comp, v){
   chip.ondragstart=(e)=>{
     draggingVarId=v.id;
     e.dataTransfer.setData('application/x-variation', v.id);
-    e.dataTransfer.effectAllowed='move';
+    e.dataTransfer.effectAllowed='copyMove';
     chip.classList.add('dragging');
   };
   chip.ondragend=()=>{ draggingVarId=null; document.querySelectorAll('.var-chip').forEach(c=>c.classList.remove('dragging','drop-before','drop-after')); };
   chip.ondragover=(e)=>{
     if(!draggingVarId || draggingVarId===v.id) return;
-    e.preventDefault(); e.dataTransfer.dropEffect='move';
+    e.preventDefault(); e.dataTransfer.dropEffect=dragEffectFor(e);
     const r=chip.getBoundingClientRect(), before=e.clientX<r.left+r.width/2;
     chip.classList.toggle('drop-before',before); chip.classList.toggle('drop-after',!before);
   };

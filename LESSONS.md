@@ -289,3 +289,9 @@
 - 發生什麼：英雄筆記的羈絆列上「神祕樂器」是破圖。
 - 原因：build_from_gamedata.py 只會替新英雄下載頭像，羈絆圖沿用 assets/ 已有的；PBE 中途加的新羈絆沒人下載，路徑指到不存在的檔案。
 - 現在的規則：build_from_gamedata.py 遇到沒有圖的羈絆，照遊戲資料的 icon 網址下載，並用 tint_trait_icons.make_variants 染好六色；sync_gamedata.py 的自動提交包含 assets/traits。
+
+### Ctrl 被按著時棋盤拖不動
+- 日期：2026-11-26
+- 發生什麼：朋友版回報棋盤英雄拖不動（錄影：按住英雄拖，完全沒反應）。11-14 使用者自己也遇過，當時是 Ctrl 卡鍵（游標旁多一個小方框、Ctrl+C 也壞）。
+- 原因：拖曳來源只允許 move；Windows 上按著 Ctrl 拖曳，系統會當成「複製」，跟 move 對不上就整個放不下。換成別台電腦、headless 測試都重現不出來，因為跟鍵盤狀態有關。
+- 現在的規則：拖曳來源一律 `effectAllowed='copyMove'`，放下時用 `dragEffectFor(e)`（Ctrl 按著回 copy、其他 move），程式放下後一律照移動處理。新的拖放也照這樣寫。

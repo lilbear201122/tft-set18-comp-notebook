@@ -53,7 +53,7 @@ function renderAugmentTierBoard(){
     el.draggable=true;
     el.ondragstart=(e)=>{
       e.dataTransfer.setData('text/plain', JSON.stringify({type:'augment', id:a.id}));
-      e.dataTransfer.effectAllowed='move';
+      e.dataTransfer.effectAllowed='copyMove';
       setCleanDragImage(e, el);
     };
     el.oncontextmenu=(e)=>{

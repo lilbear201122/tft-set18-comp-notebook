@@ -41,7 +41,7 @@ function renderBoard(){
         hex.draggable=true;
         hex.ondragstart=(e)=>{
           e.dataTransfer.setData('text/plain', JSON.stringify({type:'champion', id:cellData.champ, fromGroup:'cells', fromKey:key}));
-          e.dataTransfer.effectAllowed='move';
+          e.dataTransfer.effectAllowed='copyMove';
           setCleanDragImage(e, hex);
         };
         hex.ondragend=(e)=>{
@@ -207,9 +207,13 @@ function setCleanDragImage(e, container){
     e.dataTransfer.setDragImage(img, img.offsetWidth/2, img.offsetHeight/2);
   }
 }
+/* 拖放效果：來源一律允許 copyMove，放下時照 Ctrl 有沒有按著回 copy／move。
+   原本只允許 move：Windows 上 Ctrl 被按著（或卡鍵）時系統把拖曳當成「複製」，跟 move 對不上 → 整個放不下、只看到游標旁一個小方框。
+   11-14 使用者遇過、11-26 朋友版又被回報（見 LESSONS）。程式不分複製或移動，放下後一律照「移動」處理。 */
+function dragEffectFor(e){ return (e.ctrlKey || e.metaKey) ? 'copy' : 'move'; }
 function wireDropTarget(el, onDrop){
   const restoreZ=()=>{ el.style.zIndex = el.dataset.baseZ || ''; };
-  el.ondragover=(e)=>{ e.preventDefault(); e.dataTransfer.dropEffect='move'; el.classList.add('drag-over'); el.style.zIndex=50; };
+  el.ondragover=(e)=>{ e.preventDefault(); e.dataTransfer.dropEffect=dragEffectFor(e); el.classList.add('drag-over'); el.style.zIndex=50; };
   el.ondragleave=()=>{ el.classList.remove('drag-over'); restoreZ(); };
   el.ondrop=(e)=>{
     e.preventDefault();
@@ -265,7 +269,7 @@ function renderBench(){
       slot.draggable=true;
       slot.ondragstart=(e)=>{
         e.dataTransfer.setData('text/plain', JSON.stringify({type:'champion', id:cellData.champ, fromGroup:'bench', fromKey:key}));
-        e.dataTransfer.effectAllowed='move';
+        e.dataTransfer.effectAllowed='copyMove';
         setCleanDragImage(e, slot);
       };
       slot.ondragend=(e)=>{
