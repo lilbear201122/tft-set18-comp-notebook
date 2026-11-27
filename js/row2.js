@@ -24,7 +24,18 @@ try{ if(localStorage.getItem(ROW2_KEY)==='palette') setRow2('palette'); }catch(e
 
 /* 第二排高度跟著螢幕剩下的空間走（2026-11-27：固定 270 在矮一點的螢幕會被切掉一截）：
    滾到第二段（陣容名稱貼著畫面上緣）時，陣容名稱到第二排底部剛好在畫面裡；最少 200、最多 360。 */
+/* 上排高度＝棋盤那塊的自然高度：羈絆欄、評分欄再高也只是自己捲，不會把整排（和下面的第二排）撐高 */
+function fitRow1(){
+  const grid=document.querySelector('.main-grid'), board=document.querySelector('.board-panel');
+  if(!grid||!board||innerWidth<=900){ if(grid) grid.style.removeProperty('--row1-h'); return; }
+  grid.style.setProperty('--row1-h','auto');
+  board.style.alignSelf='start';          // 先讓它照自己的內容高，不然量到的是整排（被羈絆撐高）的高度
+  const h=board.offsetHeight;
+  board.style.alignSelf='';
+  if(h) grid.style.setProperty('--row1-h', h+'px');
+}
 function fitRow2(){
+  fitRow1();
   const grid=document.querySelector('.main-grid'), first=document.querySelector('.board-panel');
   if(!grid||!first||innerWidth<=900) return;
   // 量的是「陣容名稱上緣到陣容區底部」：滾輪第二段停在陣容名稱貼著畫面上緣（js/section-scroll.js），那時整塊剛好塞滿畫面

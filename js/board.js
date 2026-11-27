@@ -299,7 +299,7 @@ function renderTraitPager(total, pages){
   const pager=document.getElementById('traitPager');
   pager.innerHTML='';
   pager.style.display='';
-  pager.style.visibility=pages>1?'':'hidden';   // 沒用到也留位置（見 reserveTraitHeight）
+  pager.style.visibility=pages>1?'':'hidden';   // 沒用到也留位置，羈絆滿了才不會突然撐高
   if(pages<=1){ const ph=document.createElement('button'); ph.type='button'; ph.className='trait-pager-btn'; ph.tabIndex=-1; ph.textContent='2+'; pager.append(ph); return; }   // 隱形的佔位鈕，高度跟真的一樣
   // 跟遊戲一樣：清單底下一顆「2+」按鈕，點一下看下一頁；最後一頁點了回第一頁
   const last=traitPage>=pages-1;
@@ -322,7 +322,7 @@ function renderTraits(){
   if(!entries.length){
     list.innerHTML='<div class="empty-note">棋盤上還沒有單位</div>';
     renderTraitPager(0,1);
-    reserveTraitHeight();
+    list.style.minHeight='';
     return;
   }
   entries.forEach(e=>{ e.current=traitCurrentTier(e.trait, e.count); });
@@ -397,15 +397,7 @@ function renderTraits(){
     row.appendChild(info);
     list.appendChild(row);
   });
-  reserveTraitHeight();
-}
-/* 羈絆欄高度固定（2026-11-27 使用者講過很多次）：不管幾個羈絆、有沒有翻頁鈕，都佔「滿 9 個＋翻頁鈕」的高度，
-   不然羈絆一滿到出現「2+」，整排（含棋盤、評分）就被撐高一截。翻頁鈕沒用到時只是看不見，位置照留。 */
-let traitRowH=40;   // 一列羈絆的實際高度（量到就更新）；先給量過的值，空棋盤剛載入時也能先佔好高度
-function reserveTraitHeight(){
-  const list=document.getElementById('traitsList');
-  const rows=list.querySelectorAll('.trait-row');   // 每列高度不一定一樣：用實際的平均，滿 9 列時剛好等於內容高度、不會多出空白
-  if(rows.length) traitRowH=[...rows].reduce((n,r)=>n+r.offsetHeight,0)/rows.length;
-  const gap=parseFloat(getComputedStyle(list).rowGap)||5;
-  list.style.minHeight=traitRowH ? Math.round(TRAITS_PER_PAGE*traitRowH+(TRAITS_PER_PAGE-1)*gap)+'px' : '';
+  // 翻頁時維持第一頁的高度（只有這時固定）；羈絆數多寡照內容跑，不多留空白。
+  // 「2+」翻頁鈕一律存在（沒用到時看不見，renderTraitPager），所以羈絆剛好滿到要翻頁時也不會突然把整排撐高（2026-11-27）。
+  if(pages>1){ if(traitPage===0) traitListH=list.offsetHeight; list.style.minHeight=traitListH+'px'; } else list.style.minHeight='';
 }
