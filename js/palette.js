@@ -99,23 +99,11 @@ function renderPalette(){
       el.dataset.item=it.id;   // 滑鼠資訊卡（js/hovercard.js）
       el.draggable=true;
       el.ondragstart=(e)=>{ e.dataTransfer.setData('text/plain', JSON.stringify({type:'item', id:it.id})); e.dataTransfer.effectAllowed='copyMove'; setCleanDragImage(e, el); };
-      el.onclick=()=>{
-        selectedItem = selectedItem===it.id ? null : it.id;
-        renderAll();
-      };
-      sw.appendChild(el);
+      sw.appendChild(el);   // 道具只用拖的（2026-11-27 使用者拿掉「點道具再點單位」和「未選取」提示）
     });
     group.appendChild(sw);
     itemWrap.appendChild(group);
   });
-
-  const hint=document.getElementById('selectionHint');
-  if(selectedItem){
-    const it=ITEMS.find(x=>x.id===selectedItem);
-    hint.textContent='已選取道具：'+it.name+'（點單位附加）';
-  } else {
-    hint.textContent='未選取';
-  }
 }
 
 /* ---------------- notes ---------------- */
