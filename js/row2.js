@@ -23,12 +23,14 @@ document.querySelectorAll('#paletteModeToggle button').forEach(b=>{ b.onclick=()
 try{ if(localStorage.getItem(ROW2_KEY)==='palette') setRow2('palette'); }catch(e){}
 
 /* 第二排高度跟著螢幕剩下的空間走（2026-11-27：固定 270 在矮一點的螢幕會被切掉一截）：
-   頁面在最上面時，整個陣容區（上排＋第二排）剛好在畫面裡；最少 200、最多 340。 */
+   滾到第二段（陣容名稱貼著畫面上緣）時，陣容名稱到第二排底部剛好在畫面裡；最少 200、最多 360。 */
 function fitRow2(){
   const grid=document.querySelector('.main-grid'), first=document.querySelector('.board-panel');
   if(!grid||!first||innerWidth<=900) return;
-  const top=grid.getBoundingClientRect().top+scrollY, gap=parseFloat(getComputedStyle(grid).rowGap)||12;
-  const h=Math.round(Math.max(200, Math.min(340, innerHeight-top-first.offsetHeight-gap-16)));
+  // 量的是「陣容名稱上緣到陣容區底部」：滾輪第二段停在陣容名稱貼著畫面上緣（js/section-scroll.js），那時整塊剛好塞滿畫面
+  const bar=document.querySelector('.topbar');
+  const top=grid.getBoundingClientRect().top-(bar?bar.getBoundingClientRect().top-6:0), gap=parseFloat(getComputedStyle(grid).rowGap)||12;
+  const h=Math.round(Math.max(200, Math.min(360, innerHeight-top-first.offsetHeight-gap-10)));
   if(grid.style.getPropertyValue('--row2-h')!==h+'px'){ grid.style.setProperty('--row2-h', h+'px'); fitUnitPalette(); fitItemPalette(); }
 }
 addEventListener('resize', fitRow2);

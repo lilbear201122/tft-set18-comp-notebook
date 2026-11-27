@@ -404,8 +404,8 @@ function renderTraits(){
 let traitRowH=40;   // 一列羈絆的實際高度（量到就更新）；先給量過的值，空棋盤剛載入時也能先佔好高度
 function reserveTraitHeight(){
   const list=document.getElementById('traitsList');
-  const row=list.querySelector('.trait-row');
-  if(row) traitRowH=row.offsetHeight;
+  const rows=list.querySelectorAll('.trait-row');   // 每列高度不一定一樣：用實際的平均，滿 9 列時剛好等於內容高度、不會多出空白
+  if(rows.length) traitRowH=[...rows].reduce((n,r)=>n+r.offsetHeight,0)/rows.length;
   const gap=parseFloat(getComputedStyle(list).rowGap)||5;
-  list.style.minHeight=traitRowH ? (TRAITS_PER_PAGE*traitRowH+(TRAITS_PER_PAGE-1)*gap)+'px' : '';
+  list.style.minHeight=traitRowH ? Math.round(TRAITS_PER_PAGE*traitRowH+(TRAITS_PER_PAGE-1)*gap)+'px' : '';
 }

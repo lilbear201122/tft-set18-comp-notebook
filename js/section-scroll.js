@@ -7,16 +7,16 @@
   const STREAM_GAP = 50;    // 觸控板慣性的事件間隔很短，連續事件算同一下
   const AIM_MS = 1200;      // 動畫最久算這麼長，超過就改看實際位置
   const EPS = 2;
-  const MIN_STEP = 150;     // 比這個近的停點不停
+  const MIN_STEP = 30;      // 比這個近的停點不停（停了也像沒動）
   let lockUntil = 0, lastWheel = 0, inStream = false, aimY = 0, aimUntil = 0;
 
   function stops(){
     const max = document.documentElement.scrollHeight - innerHeight;
     const top = el => el.getBoundingClientRect().top + scrollY;
-    const grid = document.querySelector('.main-grid');
-    const gridEnd = top(grid) + grid.offsetHeight + 16 - innerHeight;   // 陣容區剛好看完
-    const augments = top(document.querySelector('.tabbed')) - 12;   // 停在海克斯區上緣再往上一點，看得到框線（2026-11-27）
-    return [0, gridEnd, augments].map(y => Math.round(Math.max(0, Math.min(max, y))));
+    // 三段（2026-11-27 使用者講清楚）：頁首 → 「陣容名稱到英雄／裝備那塊底部」（陣容名稱貼著畫面上緣）→ 海克斯區
+    const work = top(document.querySelector('.topbar')) - 6;
+    const augments = top(document.querySelector('.tabbed')) - 12;   // 停在海克斯區上緣再往上一點，看得到框線
+    return [0, work, augments].map(y => Math.round(Math.max(0, Math.min(max, y))));
   }
 
   // 滑鼠底下有能往這個方向捲的小框（道具清單、筆記框、選單）就讓它自己捲
@@ -58,8 +58,7 @@
       go(augments, 'auto', now);
       return;
     }
-    // 太近的段落（< MIN_STEP）跳過：頁首和陣容區常常只差幾十 px，停在那裡像沒動（2026-11-27 使用者：切點不對）。
-    // 結果：往下一次就到海克斯區；往上回到「陣容區剛好看完」那一格（棋盤＋第二排整塊都在畫面裡）。
+    // 太近的段落（< MIN_STEP）跳過，停了也像沒動。
     const target = dir > 0 ? list.find(s => s > y + MIN_STEP)
                            : list.slice().reverse().find(s => s < y - MIN_STEP);
     if(target === undefined) return;
