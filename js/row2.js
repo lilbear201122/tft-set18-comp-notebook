@@ -8,7 +8,6 @@ function setRow2(mode){
   }
   const grid=document.querySelector('.main-grid');
   grid.classList.toggle('mode-palette', mode==='palette');
-  grid.classList.toggle('mode-aug', mode==='aug');   // 海克斯分級（2026-11-27 從頁面下方搬進第二排）
   fitUnitPalette();   // 選擇器剛顯示出來才量得到寬度
   document.querySelectorAll('#row2Toggle button').forEach(b=>b.classList.toggle('on', b.dataset.mode===mode));
   try{ localStorage.setItem(ROW2_KEY, mode); }catch(e){}
@@ -21,4 +20,4 @@ function setPaletteMode(mode){
 }
 document.querySelectorAll('#row2Toggle button').forEach(b=>{ b.onclick=()=>setRow2(b.dataset.mode); });
 document.querySelectorAll('#paletteModeToggle button').forEach(b=>{ b.onclick=()=>setPaletteMode(b.dataset.pal); });
-try{ const m=localStorage.getItem(ROW2_KEY); if(m==='palette'||m==='aug') setRow2(m); }catch(e){}
+try{ if(localStorage.getItem(ROW2_KEY)==='palette') setRow2('palette'); }catch(e){}
