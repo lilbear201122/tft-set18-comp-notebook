@@ -176,26 +176,51 @@ function renderCompBar(){
   }
   const add=document.createElement('button'); add.type='button';
   add.className='icon-btn plus'; add.textContent='＋';
-  add.title='新增組法（複製第一個組法的站位當起點）';
+  add.title='新增組法（複製目前這個組法當起點）';
   add.onclick=()=>{
-    const base=comp.variations[0];
-    const nv={
-      id:uid('v'), name:'組法 '+(comp.variations.length+1),
-      cells: base ? JSON.parse(JSON.stringify(base.cells)) : {},
-      bench: base ? JSON.parse(JSON.stringify(base.bench)) : {},
-      notes: base ? (base.notes||'') : '',
-      ...(base && base.summons ? {summons: {...base.summons}} : {}),   // 召喚物、合作組合也一起帶（2026-11-27）
-      ...(base && Array.isArray(base.collab) ? {collab: base.collab.slice()} : {}),
-    };
-    comp.variations.push(nv);
+    // 複製「目前選的」組法（原本固定第一個：選第三個按新增卻拿到第一個的站位，容易搞錯）。clone.js 會連召喚物、合作一起帶。
+    const base=activeVariation(comp);
+    const nv=base ? cloneVariation(base) : {id:uid('v'), cells:{}, bench:{}, notes:''};
+    nv.name='組法 '+(comp.variations.length+1);
+    addVariationTo(comp, nv);
     comp.activeVariationId=nv.id;
     varPage=Math.floor((comp.variations.length-1)/varPerPage());   // 跳到新組法那一頁
     pendingVariationEdit=nv.id;
     save(); renderAll();
   };
-  tools.appendChild(add);
+  tools.append(variationCopyButton(comp), add);
   row.appendChild(tools);
 }
+/* 組法「複製到…」（2026-11-27，三層複製的組法那層）：目前的組法複製到這個陣容／同版本其他陣容／其他版本的陣容。
+   用 clone.js 的 cloneVariation（id 重產、拿掉 source、同名加（2））；原本那份不動，畫面停在原地。 */
+function variationCopyButton(comp){
+  const wrap=document.createElement('div'); wrap.className='version-wrap var-copy';
+  const btn=document.createElement('button'); btn.type='button'; btn.className='icon-btn'; btn.textContent='⧉';
+  btn.title='把目前這個組法複製到…';
+  const menu=document.createElement('div'); menu.className='version-menu';
+  const copyTo=(target)=>{
+    wrap.classList.remove('open');
+    addVariationTo(target, cloneVariation(activeVariation(comp)));
+    save(); renderAll();
+  };
+  btn.onclick=(e)=>{
+    e.stopPropagation();
+    menu.replaceChildren(copyMenuRow('這裡（複製一份）', '', ()=>copyTo(comp)));
+    const cur=activeVersion();
+    [cur, ...state.versions.filter(v=>v!==cur)].forEach(ver=>{
+      const others=ver.compositions.filter(c=>c!==comp);
+      if(!others.length) return;
+      const head=document.createElement('div'); head.className='copy-menu-head'; head.textContent=ver===cur?'這個版本的其他陣容':'版本 '+versionName(ver);
+      menu.appendChild(head);
+      others.forEach(c=>menu.appendChild(copyMenuRow(c.name, c.variations.length+' 個組法', ()=>copyTo(c))));
+    });
+    document.querySelectorAll('.var-copy.open').forEach(w=>{ if(w!==wrap) w.classList.remove('open'); });
+    wrap.classList.toggle('open');
+  };
+  wrap.append(btn, menu);
+  return wrap;
+}
+document.addEventListener('click', (e)=>{ document.querySelectorAll('.var-copy.open').forEach(w=>{ if(!w.contains(e.target)) w.classList.remove('open'); }); });
 /* 一頁放幾格：組法列可用寬度（扣掉右邊按鈕）÷ 每格最小寬度，1～7 格 */
 const VAR_SLOT_MIN=130, VAR_MAX_PER_PAGE=7;
 function varPerPage(){

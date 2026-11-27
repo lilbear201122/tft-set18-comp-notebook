@@ -51,6 +51,8 @@ def build(content_only: bool) -> Path:
         cmd += ["--src", str(src)]
     elif "--build-only" not in sys.argv:
         release.require_clean_skeleton()
+    if "--build-only" not in sys.argv:   # 分享頁要先認得雲端版會產的連結格式（tools/release.py）
+        release.require_share_decodes(release.TAGS["friend"] if content_only else "HEAD")
     cloud = src / "tools" / "friend_cloud"
     subprocess.run(cmd, check=True)
     for d in (SITE, WORKER):

@@ -12,9 +12,13 @@
   - 資料表少了欄位（舊骨架會讀到 undefined）；多出欄位不擋。
   - 固定選項出現舊版沒有的值：裝備 cat、增幅 rarity、英雄筆記羈絆 type。
   - 英雄的 traits_en 對不到 TRAITS 的 name_en（盤面算羈絆靠這個對）。
+
+分享格式順序（require_share_decodes，雲端版每次部署都查）：雲端版會產生的分享連結格式（js/share-codec.js 的 SHARE_FORMAT_MAX），
+已發布的分享頁（share-release）一定要解得開，不然朋友點新連結只看到「格式比較新」。不靠人記部署順序：分享頁沒先發布就擋。
 """
 import io
 import json
+import re
 import shutil
 import subprocess
 import tarfile
@@ -142,6 +146,23 @@ def require_clean_skeleton():
     dirty = git("status", "--porcelain", "--untracked-files=no", "--", *SKELETON_PATHS).decode("utf-8", "replace").strip()
     if dirty:
         raise SystemExit("介面程式有沒提交的改動，先提交再發布（標記要對得到推出去的版本）：\n" + dirty)
+
+
+def share_format_max(ref: str) -> int:
+    """某一版的 share-codec.js 解得開（也會產生）的最新格式；舊版只有 SHARE_FORMAT。"""
+    src = git("show", f"{ref}:js/share-codec.js").decode("utf-8")
+    m = re.search(r"SHARE_FORMAT_MAX\s*=\s*(\d+)", src) or re.search(r"SHARE_FORMAT\s*=\s*(\d+)", src)
+    if not m:
+        raise SystemExit(f"要找 Claude：{ref} 的 js/share-codec.js 找不到 SHARE_FORMAT_MAX")
+    return int(m.group(1))
+
+
+def require_share_decodes(friend_ref: str):
+    """雲端版骨架（friend_ref）會產的分享格式，已發布的分享頁要解得開，不然停。"""
+    need = share_format_max(friend_ref)
+    have = share_format_max(require_tag("share"))
+    if have < need:
+        raise SystemExit(f"分享頁還不認得新的分享格式（分享頁 {have}、雲端版要 {need}）：先跑 python tools/share_site/deploy.py 發布分享頁，再部署雲端版。")
 
 
 def mark_released(target: str):

@@ -1,8 +1,9 @@
 "use strict";
-/* 公開分享頁：把網址 # 後面的陣容畫成唯讀畫面。內容不可信，一律用 textContent。 */
+/* 公開分享頁：把網址 # 後面的陣容或組法畫成唯讀畫面（整個版本是檔案，不走這裡）。內容不可信，一律用 textContent。 */
 const $=id=>document.getElementById(id);
 const champById=new Map(CHAMPIONS.map(c=>[c.id,c]));
 const itemById=new Map(ITEMS.map(i=>[i.id,i]));
+const summonById=new Map((typeof SUMMONS!=='undefined'?SUMMONS:[]).map(s=>[s.apiName,s]));
 const TIER_ORDER=['S','A','B','C','D'];
 let comp=null, current=null;
 
@@ -48,6 +49,11 @@ function renderBoard(v){
       hex.classList.add('filled');
       hex.style.setProperty('--glow', COST_COLORS[champById.get(cell.champ).cost]);
       hex.append(unitAvatar(cell));
+    }else if(v.summons && summonById.has(v.summons[col+'-'+row])){   // 樂器、煉獄偶像（清洗時已確認那格沒英雄）
+      const sm=summonById.get(v.summons[col+'-'+row]);
+      const outer=el('div','unit-slot'), wrap=el('div','unit-avatar');
+      wrap.append(image(sm.file, sm.name)); outer.append(wrap);
+      hex.classList.add('filled'); hex.append(outer);
     }
     board.append(hex);
   }
@@ -135,10 +141,12 @@ async function show(){
   if(!location.hash.slice(1)){ showError('這個連結沒有陣容資料。'); return; }
   const result=await shareDecode(location.hash, window.SHARE_CONFIG&&window.SHARE_CONFIG.season);
   if(result.error){ showError(shareErrorText(result)); return; }
+  if(!result.comp){ showError('這是整個版本的資料，請在筆記本按「匯入」選檔案。'); return; }
   comp=result.comp;
   current=comp.variations.find(v=>v.id===comp.activeVariationId);
-  document.title=comp.name+'｜陣容分享';
-  $('shareName').textContent=comp.name;
+  const title=result.kind==='var' ? comp.name+'｜'+current.name : comp.name;
+  document.title=title+'｜陣容分享';
+  $('shareName').textContent=title;
   $('shareError').hidden=true;
   $('shareMain').hidden=false;
   $('btnSaveShared').hidden=false;
@@ -158,8 +166,8 @@ $('btnSaveShared').onclick=async()=>{
   const btn=$('btnSaveShared');
   try{
     await navigator.clipboard.writeText(location.href);
-    btn.textContent='已複製，到筆記本按「匯入連結」貼上';
-  }catch(e){ btn.textContent='請複製網址，到筆記本按「匯入連結」貼上'; }
+    btn.textContent='已複製，到筆記本按「匯入」貼上';
+  }catch(e){ btn.textContent='請複製網址，到筆記本按「匯入」貼上'; }
 };
 addEventListener('hashchange',show);
 show();

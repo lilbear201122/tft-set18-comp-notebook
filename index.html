@@ -23,7 +23,7 @@
     </div>
     <div class="top-actions">
       <button class="btn" id="btnAcademy">匯入 TFT Academy</button>
-      <button class="btn" id="btnImportShare" hidden>匯入連結</button>
+      <button class="btn" id="btnImportShare" hidden>匯入</button>
       <button class="btn" id="btnShare" hidden>分享</button>
       <button class="btn danger" id="btnClearBoard">清空棋盤</button>
     </div>
@@ -146,7 +146,13 @@
 
 <div class="modal-backdrop" id="shareBackdrop">
   <div class="modal">
-    <h3>分享陣容</h3>
+    <h3>分享</h3>
+    <div class="share-levels" id="shareLevels">
+      <button class="btn small" data-level="var">這個組法</button>
+      <button class="btn small" data-level="comp">這個陣容</button>
+      <button class="btn small" data-level="ver">整個版本</button>
+    </div>
+    <div class="share-what" id="shareWhat"></div>
     <label class="share-check"><input type="checkbox" id="shareWithNotes"> 附上筆記</label>
     <input type="text" class="share-input" id="shareLink" readonly>
     <div class="share-status" id="shareStatus"></div>
@@ -159,9 +165,11 @@
 
 <div class="modal-backdrop" id="importBackdrop">
   <div class="modal">
-    <h3>匯入連結</h3>
+    <h3>匯入</h3>
     <input type="text" class="share-input" id="importLink" placeholder="貼上分享連結">
+    <div class="import-file"><button class="btn small" id="importPick">或選版本檔案…</button><input type="file" id="importFile" accept=".tftnb,.txt" hidden></div>
     <div class="share-status" id="importStatus"></div>
+    <label class="import-target" id="importTarget" hidden><span>放到</span><select id="importWhere"></select></label>
     <div class="modal-actions">
       <button class="btn" id="importClose">關閉</button>
       <button class="btn primary" id="importConfirm" disabled>加入筆記本</button>
@@ -185,6 +193,7 @@
 <script src="js/data.js"></script>
 <script src="js/aliases.js"></script>
 <script src="js/state.js"></script>
+<script src="js/clone.js"></script>
 <script src="js/collab-data.js"></script>
 <script src="js/board-rules.js"></script>
 <script src="js/board.js"></script>
