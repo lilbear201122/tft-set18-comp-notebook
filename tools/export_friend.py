@@ -34,8 +34,8 @@ FRIEND_DATA = {"notebook-state.json", "strategy-state.json", "unit-notes.json", 
 BRAND = re.compile(r'<a class="brand" href="http://127\.0\.0\.1:8765/"[^>]*>.*?</a>', re.S)
 PATCHES = {  # 檔案 → [(原字串, 新字串)]，每個原字串必須剛好出現一次
     "js/versions.js": [(
-        "async function newVersion(){\n  if(storeOk){",
-        "async function newVersion(){\n  if(false){   // 朋友版：沒有資料庫的規則 API，新增版本只在筆記本裡做",
+        "async function newVersion(blank){\n  if(storeOk){",
+        "async function newVersion(blank){\n  if(false){   // 朋友版：沒有資料庫的規則 API，新增版本只在筆記本裡做",
     )],
 }
 LOGO = NOTEBOOK.parent / "tft-comp-db" / "web" / "logo.png"   # 頂端列的巴豆龍頭像（原本從資料庫網站讀）

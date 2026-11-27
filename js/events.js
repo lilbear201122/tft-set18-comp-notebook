@@ -22,9 +22,7 @@ function startCompRename(){
 }
 document.getElementById('btnNewComp').onclick=()=>{
   const ver=activeVersion();
-  const nc={id:uid('comp'), name:'新陣容 '+(ver.compositions.length+1), rating:{}, augmentTiers:{}, activeVariationId:null, variations:[]};
-  const v={id:uid('v'), name:'標準站位', cells:{}, bench:{}, notes:''};
-  nc.variations.push(v); nc.activeVariationId=v.id;
+  const nc=blankComposition(ver.compositions.length+1);
   ver.compositions.push(nc);
   ver.activeCompId=nc.id;
   save(); renderAll();

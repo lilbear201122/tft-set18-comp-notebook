@@ -121,6 +121,7 @@
   - 匯入 TFT Academy：對方陣容裡的樂器／偶像改成放進 `v.summons`（原本略過）。分享連結和 AI 連接器第一版不帶召喚物，之後要再加。
   - 架構師審（2026-11-27）補的：「＋新增組法」（comps.js）要連 summons（和本來就漏的 collab）一起複製；清盤（events.js）也清 summons；「一格只放一個」畫格子時再擋一次（同格有英雄就不畫召喚物，syncSummons 也會把它挪走，因為 AI 連接器會整盤換 cells、不管 summons）；`tools/release.py` check_format 的 tables 加 `SUMMONS`；第一次上線要完整發布（骨架＋內容）。
 - **羈絆篩選 ⇄ 第二排分頁**（2026-11-27 使用者要求）：點羈絆篩選會跳到「單位／道具」的單位（`js/board.js` 羈絆列 onclick）；切回「資訊」就清掉篩選（`js/row2.js` setRow2）。因為篩選只在選角器看得到。
+- **跨版本（2026-11-27，雲端版朋友想把 TFT Academy 的陣容放進自己的版本）**：陣容列「複製到…」把目前陣容整份複製到另一個版本（id 重產、拿掉 `comp.source`，所以 Academy 再匯入不會蓋到複製出去的那份）；版本選單「＋ 新版本」先選「複製目前版本」或「空白版本」（空白＝一個空陣容）。程式在 `js/versions.js`；`export_friend.py` 替換的那行 `newVersion(blank)` 要跟著改。
 - **網址直接打開某個陣容**：`index.html#comp=<陣容id>&var=<組法id>`（`js/boot.js`，只換畫面不存檔）。分級頁點陣容卡展開後的「到陣容頁打開」用它，之後跨頁連結也用它。
 - **英雄筆記只捲右邊**：頂端列、角色列、左邊卡片都固定（sticky），位置照實際高度算（`js/notes/boot.js` 的 `stickOffsets`，設 `--bar-h`／`--stick-h`）。
 - **回到英雄筆記會還原畫面**：`js/notes/view-memory.js`（boot.js 之前載入），離開時把看到哪一頁、篩選、合作搜尋、「有筆記」、展開的組合、捲動位置、角色列英雄／羈絆記在 sessionStorage。上一頁／下一頁回到同一頁，或從頂端列點「英雄筆記」進來（網址沒有 #，2026-11-26 起）都套回去；網址有指定 #unit／#trait／#combo 就照網址。
