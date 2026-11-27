@@ -13,10 +13,16 @@ function unitMatches(c, q){
 // 同名不同卡（兩隻阿卡莉）在名字後面補第一個羈絆
 const DUP_UNIT_NAMES=new Set(CHAMPIONS.map(c=>c.name).filter((n,i,a)=>a.indexOf(n)!==i));
 function unitLabel(c){ return DUP_UNIT_NAMES.has(c.name) ? c.name+'（'+(c.traits||[])[0]+'）' : c.name; }
+/* 頭像大小跟著第二排的空間變（2026-11-27 一屏工作台）：3 排高，從大到小試，第一個寬高都放得下的就用；
+   最小 31px 還放不下才加排數（原本的做法）。 */
 function fitUnitPalette(){
   const wrap=document.getElementById('unitPalette'), box=wrap.parentElement;
   wrap.style.setProperty('--rows', 3);
   if(!box.clientWidth) return;   // 選擇器沒顯示（資訊模式），切換時再算
+  for(let sw=56; sw>=31; sw-=1){
+    wrap.style.setProperty('--sw', sw+'px');
+    if(box.scrollWidth<=box.clientWidth && box.scrollHeight<=box.clientHeight) return;
+  }
   for(let r=4; r<=8 && box.scrollWidth>box.clientWidth; r++) wrap.style.setProperty('--rows', r);
 }
 addEventListener('resize', ()=>fitUnitPalette());

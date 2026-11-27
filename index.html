@@ -68,6 +68,7 @@
       <div class="population-row"><div class="row2-toggle" id="row2Toggle">
       <button type="button" data-mode="info" class="on" title="戰績、筆記、規則陣容連結">資訊</button>
       <button type="button" data-mode="palette" title="單位／道具選擇">單位／道具</button>
+      <button type="button" data-mode="aug" title="這個陣容的海克斯分級：拖到想要的分級，右鍵移回未分級">海克斯</button>
     </div><span class="spacer"></span><span class="population-badge" id="populationBadge" title="棋盤上的人口數（遠古巨龍佔 2 人口）">人口 0</span><button class="btn small" id="btnTeamCode" title="把棋盤上目前的英雄（不看站位、最多10隻）轉成隊伍規劃器代碼，貼進遊戲「隊伍規劃器」的匯入欄就能用">複製陣容代碼</button><button type="button" class="icon-btn clear-board" id="btnClearBoard" title="清空棋盤（目前組法的棋盤和備戰席）">⌫</button></div>
       <div class="board-wrap"><div id="board"></div></div>
       <div class="bench-panel">
@@ -95,6 +96,17 @@
         <div id="linksBody"></div>
       </div>
     </div>
+    <div class="side-panel aug-card" id="augCard">
+      <div class="palette-controls">
+        <div class="mode-toggle" id="rarityToggle">
+          <button data-rarity="silver" class="active">銀</button>
+          <button data-rarity="gold">金</button>
+          <button data-rarity="prism">彩</button>
+        </div>
+        <input type="text" id="augmentSearch" placeholder="搜尋海克斯強化…">
+      </div>
+      <div class="aug-scroll"><div id="augmentTierBoard"></div></div>
+    </div>
     <div class="side-panel palette-card" id="paletteCard">
       <div class="palette-controls">
         <div class="mode-toggle" id="paletteModeToggle">
@@ -107,29 +119,6 @@
         <div id="unitPalette"></div>
         <div id="itemPalette" style="display:none;"></div>
       </div>
-    </div>
-  </div>
-
-  <div class="tabbed">
-    <div class="tabs">
-      <button class="tab-btn active" data-tab="augments">海克斯</button>
-    </div>
-    <div class="tab-body">
-
-      <div class="tab-panel active" id="tab-augments">
-        <div class="hint">這個陣容的海克斯強化分級表。把強化拖曳到想要的分級，右鍵點擊可移回未分級。</div>
-        <div class="palette-controls">
-          <div class="mode-toggle" id="rarityToggle">
-            <button data-rarity="silver" class="active">銀</button>
-            <button data-rarity="gold">金</button>
-            <button data-rarity="prism">彩</button>
-          </div>
-          <input type="text" id="augmentSearch" placeholder="搜尋海克斯強化…">
-        </div>
-        <div id="augmentTierBoard"></div>
-      </div>
-
-
     </div>
   </div>
 
@@ -221,7 +210,6 @@
 <script src="js/share.js"></script>
 <script src="js/header.js"></script>
 <script src="js/boot.js"></script>
-<script src="js/section-scroll.js"></script>
 <script src="js/no-contextmenu.js"></script>
 <script src="js/notes/data.js"></script>
 <script src="js/note-keys.js"></script>

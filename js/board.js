@@ -64,6 +64,7 @@ function renderBoard(){
     }
   }
   renderPopulation(v);
+  fitBoard();
 }
 
 const EXTRA_POPULATION_COST={elder_dragon:2};
@@ -398,3 +399,14 @@ function renderTraits(){
   // 翻頁時讓清單高度維持第一頁的高度，版面不會跳動
   if(pages>1){ if(traitPage===0) traitListH=list.offsetHeight; list.style.minHeight=traitListH+'px'; } else list.style.minHeight='';
 }
+
+/* 棋盤跟著空間縮放（2026-11-27 一屏工作台）：格子座標照舊用 HEX_W／HEX_H 算，整塊用 transform 放大，
+   拖放、點擊照常（瀏覽器的點擊判定會跟著 transform）。比例＝可用寬高能放下的最大值，上限 1.7 倍。 */
+function fitBoard(){
+  const wrap=document.querySelector('.board-wrap'), board=document.getElementById('board');
+  if(!wrap||!board) return;
+  const w=BOARD_COLS*HEX_W+HEX_W/2+10, h=boardHeight();
+  const s=Math.max(0.6, Math.min(1.7, wrap.clientWidth/w, wrap.clientHeight/h));
+  board.style.transform='scale('+s.toFixed(3)+')';
+}
+if(window.ResizeObserver) new ResizeObserver(()=>fitBoard()).observe(document.querySelector('.board-wrap'));
