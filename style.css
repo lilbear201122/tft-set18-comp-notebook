@@ -940,8 +940,12 @@ input,textarea,select{font:inherit;}
 .unit-swatch.search-dimmed{opacity:.18;}
 .unit-swatch.search-first{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--accent);}
 .main-grid{grid-template-rows:var(--row1-h,auto) var(--row2-h,270px);}
-/* 上排高度照棋盤那塊算（js/row2.js fitRows）：羈絆再多也不會把整排撐高，多的自己捲（2026-11-27 使用者反覆提） */
-.traits-panel,.sidebar>.side-panel{min-height:0;overflow:auto;}   /* 第二排固定高度：資訊／選擇器切換時版面不跳動（2026-11-27 使用者：200 太小，放大到 270） */
+/* 上排高度照棋盤那塊算（js/row2.js fitRow1）：羈絆再多也不會把整排撐高（2026-11-27 使用者反覆提）。
+   羈絆欄自己不捲：捲的是中間的清單，標題和「2+」翻頁鈕固定在上下，所以多一顆按鈕也不會把欄位變長。 */
+.traits-panel,.sidebar>.side-panel{min-height:0;overflow:hidden;}
+.traits-panel .traits-head,.traits-panel .collab-strip,.traits-panel .trait-pager{flex:none;}
+.traits-panel .traits-list{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;}
+.sidebar>.side-panel{overflow:auto;}   /* 第二排固定高度：資訊／選擇器切換時版面不跳動（2026-11-27 使用者：200 太小，放大到 270） */
 .population-row{align-items:center;gap:8px;}
 .population-row .spacer{display:none;}
 @media (max-width:900px){ .main-grid{grid-template-rows:none;} }
