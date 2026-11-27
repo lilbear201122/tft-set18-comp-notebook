@@ -15,6 +15,7 @@ function renderBoard(){
   board.style.width=(BOARD_COLS*HEX_W+HEX_W/2+10)+'px';
   board.innerHTML='';
   const comp=activeComp(); const v=activeVariation(comp);
+  const inactive=typeof inactiveSummonKeys==='function' ? inactiveSummonKeys(v) : new Set();   // 召喚物（js/summons.js）
 
   for(let col=0; col<BOARD_COLS; col++){
     for(let row=0; row<BOARD_ROWS; row++){
@@ -48,11 +49,12 @@ function renderBoard(){
           if(e.dataTransfer.dropEffect==='none'){ delete v.cells[key]; save(); renderAll(); }
         };
         hex.oncontextmenu=(e)=>{ e.preventDefault(); delete v.cells[key]; save(); renderAll(); };
-      }
+      } else if(typeof renderSummonInHex==='function') renderSummonInHex(hex, v, key, inactive);   // 同格有英雄就不畫召喚物
 
       hex.onclick=()=>onCellClick(v,'cells',key,cellData);
       wireDropTarget(hex, (data)=>{
-        if(data.type==='champion') moveOrSwapChampion(v, data, 'cells', key);
+        if(data.type==='champion'){ if(v.summons) delete v.summons[key]; moveOrSwapChampion(v, data, 'cells', key); }   // 召喚物退回待放區
+        else if(data.type==='summon') dropSummonAt(v, data, key);
         else if(data.type==='item') attachItemAt(cellData, data.id);
       });
       board.appendChild(hex);
@@ -145,7 +147,7 @@ function nextEmptyBoardKey(v){
   for(let row=BOARD_ROWS-1; row>=0; row--){
     for(let col=0; col<BOARD_COLS; col++){
       const key=col+'-'+row;
-      if(!v.cells[key]) return key;
+      if(!v.cells[key] && !(v.summons||{})[key]) return key;   // 有召喚物的格子也不算空
     }
   }
   return null;
@@ -165,7 +167,7 @@ function nextEmptyBoardKeyFor(v, champ){
   for(const row of rows){
     for(let col=0; col<BOARD_COLS; col++){
       const key=col+'-'+row;
-      if(!v.cells[key]) return key;
+      if(!v.cells[key] && !(v.summons||{})[key]) return key;
     }
   }
   return null;
@@ -305,11 +307,7 @@ function renderTraitPager(total, pages){
 }
 function renderTraits(){
   const comp=activeComp(); const v=activeVariation(comp);
-  const counts={};
-  Object.values(v.cells||{}).forEach(cd=>{
-    const champ=CHAMPIONS.find(c=>c.id===cd.champ);
-    if(champ) effectiveTraitsFor(champ,cd,v).forEach(t=>counts[t]=(counts[t]||0)+traitCountFor(cd.champ,t));
-  });
+  const counts=traitCounts(v);
   // 篩選中的羈絆在棋盤上已經沒有角色了（例如把那隻拿掉）→ 自動取消篩選，免得忘記關
   // （呼叫的地方之後都會 renderPalette，選角器會跟著更新）
   for(const t of [...highlightedTraits.keys()]) if(!counts[t]) highlightedTraits.delete(t);

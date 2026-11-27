@@ -42,7 +42,7 @@ document.getElementById('btnDeleteComp').onclick=()=>{
 document.getElementById('btnClearBoard').onclick=()=>{
   if(!confirm('清空目前組法的棋盤與備戰席？')) return;
   const v=activeVariation();
-  v.cells={}; v.bench={};
+  v.cells={}; v.bench={}; delete v.summons;
   save(); renderAll();
 };
 document.getElementById('btnTeamCode').onclick=async ()=>{

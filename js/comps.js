@@ -159,6 +159,8 @@ function renderCompBar(){
       cells: base ? JSON.parse(JSON.stringify(base.cells)) : {},
       bench: base ? JSON.parse(JSON.stringify(base.bench)) : {},
       notes: base ? (base.notes||'') : '',
+      ...(base && base.summons ? {summons: {...base.summons}} : {}),   // 召喚物、合作組合也一起帶（2026-11-27）
+      ...(base && Array.isArray(base.collab) ? {collab: base.collab.slice()} : {}),
     };
     comp.variations.push(nv);
     comp.activeVariationId=nv.id;

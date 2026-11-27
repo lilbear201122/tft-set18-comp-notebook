@@ -203,14 +203,55 @@ def augments(ga):
     return out
 
 
+ACADEMY_UNIT = "https://assets.tftacademy.com/champions/champion_icons/{api}.webp"
+METATFT_UNIT = "https://cdn.metatft.com/file/metatft/champions/{api}.png"   # 只給 TFT Academy 沒有的召喚物用（使用者 2026-11-27 同意，限樂器）
+
+
+def summon_icon(api: str, rel: str) -> bool:
+    """召喚物（樂器、煉獄偶像）的圖：先拿 TFT Academy；它沒有（邦哥鼓、排笛、雨笙、鋼鐵鼓）才拿 MetaTFT 英雄圖庫的同一張遊戲貼圖。
+    MetaTFT 的增幅圖是霓虹佔位圖不能用，但英雄圖庫是遊戲原圖（2026-11-27 看過）。Academy 的找不到佔位檔不收。存 128×128 PNG。"""
+    from io import BytesIO
+    from PIL import Image
+    import hashlib
+    for url in (ACADEMY_UNIT.format(api=api), METATFT_UNIT.format(api=api.lower())):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                data = r.read()
+            if len(data) == 27150 or hashlib.md5(data).hexdigest() in PLACEHOLDER_MD5:   # Academy 找不到時回的佔位檔
+                continue
+            im = Image.open(BytesIO(data)).convert("RGBA")   # 增幅那套「缺圖 T」判斷是照增幅圖調的，這裡不用（烏克麗麗這種細長圖會誤判）
+            os.makedirs(os.path.dirname(os.path.join(ROOT, rel)), exist_ok=True)
+            im.resize((128, 128), Image.LANCZOS).save(os.path.join(ROOT, rel))
+            return True
+        except Exception:
+            continue
+    return False
+
+
+def summons(gs, trait_name):
+    """羈絆給、玩家自己放的召喚物 → SUMMONS（js/summons.js 用）。trait 存英文名，跟盤面羈絆計數（name_en）對。"""
+    out = []
+    for s in gs:
+        rel = f"assets/summons/{s['apiName'].lower()}.png"
+        if not os.path.exists(os.path.join(ROOT, rel)):
+            summon_icon(s["apiName"], rel)
+        out.append({"id": s["apiName"], "apiName": s["apiName"], "name": s["name"], "name_en": s["name_en"],
+                    "trait": trait_name.get(s["trait"], ("", ""))[1], "grants": s["grants"],
+                    "file": rel if os.path.exists(os.path.join(ROOT, rel)) else None})
+    return out
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     set_no = current_set()
     gu, gt, ga = (gamedata.load(k, set_no) for k in ("units", "traits", "augments"))
     trait_name = {t["apiName"]: (t["name"], t["name_en"]) for t in gt}
     old = {k: {x["id"]: x for x in json.load(open(os.path.join(BASE, f"{k}.final.json"), encoding="utf-8"))}
-           for k in ("champions", "traits", "augments")}
-    new = {"champions": champions(gu, trait_name), "traits": traits(gt), "augments": augments(ga)}
+           if os.path.exists(os.path.join(BASE, f"{k}.final.json")) else {}
+           for k in ("champions", "traits", "augments", "summons")}
+    new = {"champions": champions(gu, trait_name), "traits": traits(gt), "augments": augments(ga),
+           "summons": summons(gamedata.load("summons", set_no), trait_name)}
     for k, rows in new.items():
         ids = {r["id"] for r in rows}
         if len(ids) != len(rows):
@@ -222,6 +263,9 @@ def main():
             json.dump(rows, f, ensure_ascii=False)
     no_icon = [a["name"] for a in new["augments"] if not a["file"]]
     print(f"增幅沒有圖（留空，不用霓虹圖）：{len(no_icon)} 個")
+    no_icon = [x["name"] for x in new["summons"] if not x["file"]]
+    if no_icon:
+        print(f"召喚物沒有圖：{no_icon}")
 
 
 if __name__ == "__main__":

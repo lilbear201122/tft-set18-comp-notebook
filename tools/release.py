@@ -91,7 +91,7 @@ def check_format(tag: str):
         for name in old:
             if name not in new:
                 problems.append(f"{path}：少了 {name}")
-        tables = [(f"{path} {k}", old[k], new.get(k)) for k in ("CHAMPIONS", "ITEMS", "AUGMENTS", "TRAITS") if k in old]
+        tables = [(f"{path} {k}", old[k], new.get(k)) for k in ("CHAMPIONS", "ITEMS", "AUGMENTS", "TRAITS", "SUMMONS") if k in old]
         if "NOTES_DATA" in old:
             tables += [(f"{path} NOTES_DATA.{k}", old["NOTES_DATA"].get(k), new.get("NOTES_DATA", {}).get(k)) for k in ("units", "traits")]
             miss = set(old["NOTES_DATA"]) - set(new.get("NOTES_DATA", {}))

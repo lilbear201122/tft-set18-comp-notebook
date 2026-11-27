@@ -2,7 +2,7 @@
 /* 「匯入 TFT Academy」：從 tftacademy.com 的陣容分級抓陣容，勾選後加進筆記本的「TFT Academy」版本。
    - 資料在瀏覽器直接抓（對方 API 允許跨站讀取），不經過我們的伺服器；那是對方網站自己用的網址、沒有公開保證，
      哪天改版抓不到就顯示「抓不到」，不影響其他功能。
-   - 對方用的是遊戲檔代號（DA_Zeri19、DA_SpearOfShojin），跟 CHAMPIONS／ITEMS／AUGMENTS 的 apiName 一樣，直接對；對不到的（樂器、神像這類不是英雄的）略過。
+   - 對方用的是遊戲檔代號（DA_Zeri19、DA_SpearOfShojin），跟 CHAMPIONS／ITEMS／AUGMENTS 的 apiName 一樣，直接對；樂器、煉獄偶像放進 v.summons（js/summons.js，2026-11-27 起；原本略過）。
    - 每個陣容：終局站位＋裝備 → 組法「Academy 終局」；前期 → 組法「Academy 前期」（對方沒給位置，照定位自動排）；
      推薦增幅 → 增幅分級 A；星級、打法提示、替代出裝、原網址 → 組法筆記（對方寫的英文原文，只給自己看）。
    - 匯入到沒有規則版本號的「TFT Academy」版本，不混進自己的陣容。comp.source 記對方的 id 和更新時間：
@@ -38,13 +38,15 @@
   function items(list){
     return (Array.isArray(list) ? list : []).map(a => IT[a] || (skipped.add(a), null)).filter(Boolean).slice(0, 3);   // 不去重：常常兩把同樣的武器
   }
-  function finalCells(units){
+  function finalCells(units, summons){
     const cells = {};
     (units || []).forEach(u => {
       const id = CH[u.apiName], i = u.boardIndex;
-      if(!id){ skipped.add(u.apiName); return; }
+      if(!id && !(summons && SUMMON_BY_API[u.apiName])){ skipped.add(u.apiName); return; }
       if(!Number.isInteger(i) || i < 0 || i >= BOARD_COLS * BOARD_ROWS) return;
-      cells[(i % BOARD_COLS) + '-' + Math.floor(i / BOARD_COLS)] = { champ: id, items: items(u.items) };
+      const key = (i % BOARD_COLS) + '-' + Math.floor(i / BOARD_COLS);
+      if(id) cells[key] = { champ: id, items: items(u.items) };
+      else summons[key] = u.apiName;
     });
     return cells;
   }
@@ -76,7 +78,9 @@
     return out.join('\n');
   }
   function variations(g){
-    const fin = { id: uid('v'), name: 'Academy 終局', source: 'academy:final', cells: finalCells(g.finalComp), bench: {}, notes: notes(g) };
+    const sm = {};
+    const fin = { id: uid('v'), name: 'Academy 終局', source: 'academy:final', cells: finalCells(g.finalComp, sm), bench: {}, notes: notes(g) };
+    if(Object.keys(sm).length) fin.summons = sm;
     const vs = [fin];
     if((g.earlyComp || []).length) vs.push({ id: uid('v'), name: 'Academy 前期', source: 'academy:early', cells: earlyCells(g.earlyComp), bench: {}, notes: '' });
     return vs;

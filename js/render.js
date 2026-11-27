@@ -56,6 +56,7 @@ function renderAll(){
   renderCompRating();
   renderBoard();
   renderBench();
+  renderSummonTray();
   renderTraits();
   renderCollabBtn();
   renderAugmentTierBoard();

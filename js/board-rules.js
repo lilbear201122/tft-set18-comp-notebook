@@ -34,6 +34,15 @@ function effectiveTraitsFor(champ, cellData, v){
   });
   return traits;
 }
+/* 盤面上每個羈絆幾人（英文名 → 人數）；備戰席不算 */
+function traitCounts(v){
+  const counts={};
+  Object.values(v.cells||{}).forEach(cd=>{
+    const champ=CHAMPIONS.find(c=>c.id===cd.champ);
+    if(champ) effectiveTraitsFor(champ,cd,v).forEach(t=>counts[t]=(counts[t]||0)+traitCountFor(cd.champ,t));
+  });
+  return counts;
+}
 function traitCurrentTier(trait, count){
   let best=null;
   (trait.tiers||[]).forEach(t=>{ if(count>=t.min) best=t; });

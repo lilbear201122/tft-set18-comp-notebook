@@ -9,6 +9,7 @@ files = {
     "const ITEMS = ": "items.final.json",
     "const AUGMENTS = ": "augments.final.json",
     "const TRAITS = ": "traits.final.json",
+    "const SUMMONS = ": "summons.final.json",   # 羈絆給的召喚物（樂器、煉獄偶像），js/summons.js 用（2026-11-27）
 }
 
 with open(INDEX_PATH, "r", encoding="utf-8") as f:
