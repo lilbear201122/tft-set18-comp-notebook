@@ -1077,3 +1077,11 @@ input.inline-edit.crumb-edit{font:700 19px var(--font-display);color:var(--text)
 input.inline-edit.crumb-edit.ver{font-size:17px;color:var(--gold);}
 .var-seg .var-chip input.inline-edit{font:inherit;color:inherit;text-align:center;}
 .crumb-btn[hidden]{display:none;}
+
+/* 選單每一列：名字靠左、放不下就「…」，數字和 ✕ 靠右對齊不折行（版本、陣容、複製選單共用，2026-11-27 修歪掉） */
+.version-menu{min-width:260px;}
+.version-item{align-items:center;}
+.version-item > span:first-child{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.version-item .count{flex:none;white-space:nowrap;text-align:right;}
+.version-item .ver-x{flex:none;width:12px;text-align:center;}
+.version-item > span.tier-chip:first-child{flex:none;overflow:visible;}
