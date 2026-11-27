@@ -90,34 +90,8 @@ function computeCompTier(comp){
   return 'C';
 }
 function renderCompBar(){
-  const wrap=document.getElementById('compSelectWrap');
-  wrap.innerHTML='<select id="compSelect"></select>';
-  const select=document.getElementById('compSelect');
-  const ver=activeVersion();
-  const sorted=[...ver.compositions].sort((a,b)=>{
-    const ta=computeCompTier(a), tb=computeCompTier(b);
-    const ra=ta!=null?COMP_TIER_ORDER[ta]:99;
-    const rb=tb!=null?COMP_TIER_ORDER[tb]:99;
-    return ra-rb;
-  });
-  sorted.forEach(c=>{
-    const opt=document.createElement('option');
-    const t=computeCompTier(c);
-    opt.value=c.id; opt.textContent=(t?'【'+t+'】':'')+c.name;
-    if(c.id===ver.activeCompId) opt.selected=true;
-    select.appendChild(opt);
-  });
-  select.onchange=(e)=>{
-    ver.activeCompId=e.target.value;
-    selectedItem=null;
-    save(); renderAll();
-  };
-
+  renderCompPicker();   // 路徑上的陣容名＋評級色塊（js/header.js）
   const comp=activeComp();
-  const tier=computeCompTier(comp);
-  const badge=document.getElementById('compTierBadge');
-  badge.className='comp-tier-badge'+(tier?' tier-'+tier:'');
-  badge.textContent=tier||'未評分';
 
   /* 組法列（2026-11-27 使用者從三版選 C）：分段按鈕連成一條（像分頁標籤），每格一樣寬，選中的底下一條金線；
      一頁放幾格照寬度算（每格至少 VAR_SLOT_MIN，最多 7 格），不左右捲、不換行（換行會讓下面整塊跳位置）。
@@ -188,39 +162,39 @@ function renderCompBar(){
     pendingVariationEdit=nv.id;
     save(); renderAll();
   };
-  tools.append(variationCopyButton(comp), add);
+  tools.append(variationMoreMenu(comp), add);
   row.appendChild(tools);
 }
-/* 組法「複製到…」（2026-11-27，三層複製的組法那層）：目前的組法複製到這個陣容／同版本其他陣容／其他版本的陣容。
-   用 clone.js 的 cloneVariation（id 重產、拿掉 source、同名加（2））；原本那份不動，畫面停在原地。 */
-function variationCopyButton(comp){
-  const wrap=document.createElement('div'); wrap.className='version-wrap var-copy';
-  const btn=document.createElement('button'); btn.type='button'; btn.className='icon-btn'; btn.textContent='⧉';
-  btn.title='把目前這個組法複製到…';
-  const menu=document.createElement('div'); menu.className='version-menu';
-  const copyTo=(target)=>{
-    wrap.classList.remove('open');
-    addVariationTo(target, cloneVariation(activeVariation(comp)));
+/* 組法的 ⋯（2026-11-27 跟版本、陣容同一套，js/more-menu.js）：改名／複製到…／分享／刪除。
+   複製到…：這個陣容／同版本其他陣容／其他版本的陣容，用 clone.js 的 cloneVariation（id 重產、拿掉 source、同名加（2））；原本那份不動。 */
+function variationMoreMenu(comp){
+  const copyTo=(target)=>{ addVariationTo(target, cloneVariation(activeVariation(comp))); save(); renderAll(); };
+  const rename=()=>{
+    const chip=document.querySelector('#variationRow .var-chip.active'), nm=chip && chip.querySelector('.name');
+    if(chip && nm) startVariationRename(activeVariation(comp), chip, nm);
+  };
+  const del=()=>{
+    const v=activeVariation(comp);
+    comp.variations=comp.variations.filter(x=>x.id!==v.id);
+    comp.activeVariationId=comp.variations[0].id;
     save(); renderAll();
   };
-  btn.onclick=(e)=>{
-    e.stopPropagation();
-    menu.replaceChildren(copyMenuRow('這裡（複製一份）', '', ()=>copyTo(comp)));
-    const cur=activeVersion();
-    [cur, ...state.versions.filter(v=>v!==cur)].forEach(ver=>{
-      const others=ver.compositions.filter(c=>c!==comp);
-      if(!others.length) return;
-      const head=document.createElement('div'); head.className='copy-menu-head'; head.textContent=ver===cur?'這個版本的其他陣容':'版本 '+versionName(ver);
-      menu.appendChild(head);
-      others.forEach(c=>menu.appendChild(copyMenuRow(c.name, c.variations.length+' 個組法', ()=>copyTo(c))));
-    });
-    document.querySelectorAll('.var-copy.open').forEach(w=>{ if(w!==wrap) w.classList.remove('open'); });
-    wrap.classList.toggle('open');
-  };
-  wrap.append(btn, menu);
-  return wrap;
+  return moreMenu('這個組法：改名、複製到、分享、刪除', ()=>[
+    {label:'✎ 改名', fn:rename},
+    {label:'⧉ 複製到…', sub:()=>{
+      const cur=activeVersion(), out=[{label:'這裡（複製一份）', fn:()=>copyTo(comp)}];
+      [cur, ...state.versions.filter(v=>v!==cur)].forEach(ver=>{
+        const others=ver.compositions.filter(c=>c!==comp);
+        if(!others.length) return;
+        out.push({head:ver===cur?'這個版本的其他陣容':'版本 '+versionName(ver)});
+        others.forEach(c=>out.push({label:c.name, count:c.variations.length+' 個組法', fn:()=>copyTo(c)}));
+      });
+      return out;
+    }},
+    {label:'↑ 分享連結', fn:()=>openShare('var'), hidden:typeof window.openShare!=='function'},
+    {label:'🗑 刪除組法', fn:del, danger:true, hidden:comp.variations.length<=1},
+  ]);
 }
-document.addEventListener('click', (e)=>{ document.querySelectorAll('.var-copy.open').forEach(w=>{ if(!w.contains(e.target)) w.classList.remove('open'); }); });
 /* 一頁放幾格：組法列可用寬度（扣掉右邊按鈕）÷ 每格最小寬度，1～7 格 */
 const VAR_SLOT_MIN=130, VAR_MAX_PER_PAGE=7;
 function varPerPage(){

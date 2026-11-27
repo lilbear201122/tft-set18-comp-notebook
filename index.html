@@ -11,34 +11,36 @@
 
 <div class="app">
 
-  <div class="topbar">
-    <div class="brand">
-      <span class="mark"></span>
-      <h1>陣容</h1>
+  <!-- 頂部（2026-11-27 使用者從三案選 A＋優化）：版本 › 陣容 一條路徑當標題，每層一顆 ⋯（改名／複製到／分享／刪除），
+       右邊只放整頁的 匯入／分享；組法在下一排。程式：js/header.js（路徑、陣容選單、⋯）、js/more-menu.js（⋯ 選單）。 -->
+  <div class="topbar nb-path">
+    <div class="crumbs">
       <div class="version-wrap" id="versionWrap">
-        <button type="button" class="version-pill" id="versionPill" title="切換／新增版本"></button>
+        <button type="button" class="crumb-btn ver" id="versionPill" title="切換／新增版本"></button>
         <div class="version-menu" id="versionMenu"></div>
       </div>
-      <span class="sub">Team Comp Notebook — Set 19 Prismatic Tour</span>
+      <span class="more-slot" id="verMoreSlot"></span>
+      <span class="crumb-sep">›</span>
+      <div class="version-wrap" id="compPickWrap">
+        <button type="button" class="crumb-btn comp" id="compPick" title="切換／新增陣容"><span class="crumb-name" id="compName"></span><span class="caret">▾</span></button>
+        <div class="version-menu comp-menu" id="compMenu"></div>
+      </div>
+      <button type="button" class="tier-chip" id="compTierBadge" title="評級（依右側「陣容評分」算出）：點了跳到評分"></button>
+      <span class="more-slot" id="compMoreSlot"></span>
     </div>
     <div class="top-actions">
-      <button class="btn" id="btnAcademy">匯入 TFT Academy</button>
-      <button class="btn" id="btnImportShare" hidden>匯入</button>
-      <button class="btn" id="btnShare" hidden>分享</button>
-      <button class="btn danger" id="btnClearBoard">清空棋盤</button>
+      <div class="version-wrap" id="importWrap">
+        <button type="button" class="btn" id="btnImportMenu">↓ 匯入</button>
+        <div class="version-menu" id="importMenu"></div>
+      </div>
+      <button class="btn" id="btnShare" hidden>↑ 分享</button>
+      <button class="btn" id="btnAcademy" hidden>匯入 TFT Academy</button>
+      <button class="btn" id="btnImportShare" hidden>匯入連結或檔案</button>
     </div>
   </div>
 
   <div class="comp-bar">
-    <span class="field-label">陣容</span>
-    <div class="comp-select-wrap" id="compSelectWrap"><select id="compSelect"></select></div>
-    <span class="comp-tier-badge" id="compTierBadge" title="依右側「陣容評分」五維評分自動算出的評級，陣容選單會依這個排序">未評分</span>
-    <button class="btn small" id="btnRenameComp">重新命名</button>
-    <div class="version-wrap" id="copyCompWrap"><button class="btn small" id="btnCopyComp" title="把這個陣容整份複製到另一個版本">複製到…</button><div class="version-menu" id="copyCompMenu"></div></div>
-    <button class="btn small primary" id="btnNewComp">＋ 新增陣容</button>
-    <button class="btn small danger ghost" id="btnDeleteComp">刪除此陣容</button>
     <div class="var-line">
-      <span class="field-label">組法</span>
       <div class="chip-row" id="variationRow"></div>
     </div>
   </div>
@@ -63,7 +65,7 @@
       <div class="population-row"><div class="row2-toggle" id="row2Toggle">
       <button type="button" data-mode="info" class="on" title="戰績、筆記、規則陣容連結">資訊</button>
       <button type="button" data-mode="palette" title="單位／道具選擇">單位／道具</button>
-    </div><span class="spacer"></span><span class="population-badge" id="populationBadge" title="棋盤上的人口數（遠古巨龍佔 2 人口）">人口 0</span><button class="btn small" id="btnTeamCode" title="把棋盤上目前的英雄（不看站位、最多10隻）轉成隊伍規劃器代碼，貼進遊戲「隊伍規劃器」的匯入欄就能用">複製陣容代碼</button></div>
+    </div><span class="spacer"></span><span class="population-badge" id="populationBadge" title="棋盤上的人口數（遠古巨龍佔 2 人口）">人口 0</span><button class="btn small" id="btnTeamCode" title="把棋盤上目前的英雄（不看站位、最多10隻）轉成隊伍規劃器代碼，貼進遊戲「隊伍規劃器」的匯入欄就能用">複製陣容代碼</button><button type="button" class="icon-btn clear-board" id="btnClearBoard" title="清空棋盤（目前組法的棋盤和備戰席）">⌫</button></div>
       <div class="board-wrap"><div id="board"></div></div>
       <div class="bench-panel">
         <div class="section-label">備戰席</div>
@@ -205,6 +207,7 @@
 <script src="js/links.js"></script>
 <script src="js/render.js"></script>
 <script src="js/versions.js"></script>
+<script src="js/more-menu.js"></script>
 <script src="js/events.js"></script>
 <script src="js/row2.js"></script>
 <script src="js/save.js"></script>
@@ -212,6 +215,7 @@
 <script src="js/share-config.js"></script>
 <script src="js/share-codec.js"></script>
 <script src="js/share.js"></script>
+<script src="js/header.js"></script>
 <script src="js/boot.js"></script>
 <script src="js/section-scroll.js"></script>
 <script src="js/no-contextmenu.js"></script>

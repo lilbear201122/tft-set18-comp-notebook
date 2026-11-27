@@ -1,42 +1,45 @@
 "use strict";
 /* ---------------- events ---------------- */
+/* 陣容改名：路徑上的陣容名換成輸入框（js/header.js 的 ⋯ → 改名、新增陣容後都叫這個） */
 function startCompRename(){
   const comp=activeComp();
-  const wrap=document.getElementById('compSelectWrap');
+  const btn=document.getElementById('compPick');
   const input=document.createElement('input');
   input.className='comp-name-edit';
   input.value=comp.name;
-  wrap.innerHTML='';
-  wrap.appendChild(input);
+  btn.hidden=true;
+  btn.parentNode.insertBefore(input, btn);
   input.focus(); input.select();
-  const commit=()=>{
+  let done=false;
+  const finish=(keep)=>{
+    if(done) return; done=true;
     const val=input.value.trim();
-    if(val) comp.name=val;
+    if(keep && val) comp.name=val;
+    input.remove(); btn.hidden=false;
     save(); renderAll();
   };
-  input.onblur=commit;
+  input.onblur=()=>finish(true);
   input.onkeydown=(ke)=>{
-    if(ke.key==='Enter'){ ke.preventDefault(); commit(); }
-    else if(ke.key==='Escape'){ ke.preventDefault(); renderAll(); }
+    if(ke.key==='Enter'){ ke.preventDefault(); finish(true); }
+    else if(ke.key==='Escape'){ ke.preventDefault(); finish(false); }
   };
 }
-document.getElementById('btnNewComp').onclick=()=>{
+function newComp(){
   const ver=activeVersion();
   const nc=blankComposition(ver.compositions.length+1);
   ver.compositions.push(nc);
   ver.activeCompId=nc.id;
   save(); renderAll();
   startCompRename();
-};
-document.getElementById('btnRenameComp').onclick=startCompRename;
-document.getElementById('btnDeleteComp').onclick=()=>{
+}
+function deleteComp(){
   const ver=activeVersion();
   if(ver.compositions.length<=1){ alert('至少要保留一個陣容。'); return; }
   if(!confirm('確定要刪除「'+activeComp().name+'」嗎？')) return;
   ver.compositions=ver.compositions.filter(c=>c.id!==ver.activeCompId);
   ver.activeCompId=ver.compositions[0].id;
   save(); renderAll();
-};
+}
 document.getElementById('btnClearBoard').onclick=()=>{
   if(!confirm('清空目前組法的棋盤與備戰席？')) return;
   const v=activeVariation();

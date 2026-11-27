@@ -56,7 +56,7 @@ function closeVersionMenu(){ versionWrap.classList.remove('open'); }
 function renderVersionBar(){
   const cur=activeVersion();
   const pill=document.getElementById('versionPill');
-  pill.textContent=versionName(cur);
+  pill.textContent=versionName(cur)+' ▾';
   pill.style.display='';
   const oldInput=versionWrap.querySelector('.version-name-edit');
   if(oldInput) oldInput.remove();
@@ -93,9 +93,7 @@ function renderVersionBar(){
     mk('複製目前版本','primary','複製目前版本的所有陣容（含組法、評分、筆記、強化分級），舊版本原封不動保留', ()=>newVersion(false));
     mk('空白版本','','從一個空的陣容開始', ()=>newVersion(true));
   };
-  actions.appendChild(pick);
-  mk(cur.rulesVersion?'補描述':'改名','','', startVersionRename);
-  if(state.versions.length>1 && !cur.rulesVersion) mk('刪除','danger ghost','刪除目前這個版本', deleteVersion);
+  actions.appendChild(pick);   // 改名、刪除在路徑旁的 ⋯（js/header.js）
   menu.appendChild(actions);
 
   if(pendingVersionRename){ pendingVersionRename=false; startVersionRename(); }
@@ -159,15 +157,12 @@ document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeVersionMen
 
 /* ---------------- 陣容「複製到…」（2026-11-27） ----------------
    起因：朋友用 TFT Academy 匯入後，陣容在「TFT Academy」版本，想放進自己的版本整理。
-   選單第一行「這裡（複製一份）」＝同一個版本再複製一份（三層的「複製到…」都這樣排）。
+   選單第一行「這裡（複製一份）」＝同一個版本再複製一份（三層的「複製到…」都這樣排）。入口是路徑旁陣容的 ⋯（js/header.js）。
    複製用 clone.js 的 cloneComp：整份深拷貝、id 全部重產、拿掉 comp.source（Academy 再匯入不會蓋到複製出去的那份）；同名加（2）。 */
-const copyCompWrap=document.getElementById('copyCompWrap');
 function copyCompTo(ver){
   const c=addCompTo(ver, cloneComp(activeComp()));
   if(ver===activeVersion()) ver.activeCompId=c.id;
   save(); renderAll();
-  const b=document.getElementById('btnCopyComp');
-  b.textContent=ver===activeVersion()?'已複製一份':'已複製到 '+versionName(ver); setTimeout(()=>{ b.textContent='複製到…'; }, 1500);
 }
 /* 「複製到…」選單的一行（組法的複製選單也用） */
 function copyMenuRow(label, count, onPick){
@@ -178,12 +173,3 @@ function copyMenuRow(label, count, onPick){
   row.onclick=(ev)=>{ ev.stopPropagation(); onPick(); };
   return row;
 }
-document.getElementById('btnCopyComp').onclick=(e)=>{
-  e.stopPropagation();
-  const menu=document.getElementById('copyCompMenu'), cur=activeVersion();
-  const pick=ver=>()=>{ copyCompWrap.classList.remove('open'); copyCompTo(ver); };
-  menu.replaceChildren(copyMenuRow('這裡（複製一份）', '', pick(cur)));
-  state.versions.filter(v=>v!==cur).forEach(ver=>menu.appendChild(copyMenuRow(versionName(ver), ver.compositions.length+' 個陣容', pick(ver))));
-  copyCompWrap.classList.toggle('open');
-};
-document.addEventListener('click', (e)=>{ if(!copyCompWrap.contains(e.target)) copyCompWrap.classList.remove('open'); });

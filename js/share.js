@@ -32,12 +32,14 @@
     $('shareLink').value=link;
     if(link.length>SHARE_DISCORD_LIMIT) $('shareStatus').textContent='連結 '+link.length+' 字，超過 Discord 一則 2,000 字的上限。';
   }
-  shareBtn.onclick=()=>{
-    level='comp';
+  /* 三層各自的「⋯ → 分享」直接開到那一層（js/header.js、comps.js 呼叫）；頂端「分享」預設陣容 */
+  window.openShare=(lvl)=>{
+    level=lvl||'comp';
     $('shareWithNotes').checked=false;
     $('shareBackdrop').classList.add('open');
     refresh();
   };
+  shareBtn.onclick=()=>openShare('comp');
   $('shareLevels').onclick=(e)=>{
     const b=e.target.closest('button');
     if(!b) return;

@@ -1020,3 +1020,41 @@ input,textarea,select{font:inherit;}
 .hex.summon{--glow:color-mix(in srgb, var(--cyan) 55%, transparent);}
 .summon-avatar img{object-position:center;}
 .summon-avatar{font-size:12px;color:var(--text-dim);}
+
+/* ---------- 頂部路徑：版本 › 陣容 ＋ 各層 ⋯（js/header.js、js/more-menu.js，2026-11-27） ---------- */
+.topbar.nb-path{align-items:center;}
+.crumbs{display:flex;align-items:center;gap:4px;flex:1;min-width:0;}
+.crumb-btn{display:inline-flex;align-items:center;gap:8px;background:transparent;border:1px solid transparent;border-radius:8px;padding:4px 8px;cursor:pointer;
+  font:700 19px var(--font-display);color:var(--text);max-width:520px;white-space:nowrap;}
+.crumb-btn:hover,.version-wrap.open>.crumb-btn{background:var(--surface-2);border-color:var(--border);}
+.crumb-btn.ver{color:var(--gold);font-size:17px;}
+.crumb-btn .crumb-name{overflow:hidden;text-overflow:ellipsis;}
+.crumb-btn .caret{font-size:11px;color:var(--text-faint);}
+.crumb-sep{color:var(--text-faint);font-size:18px;margin:0 2px;}
+.comp-name-edit{font:700 17px var(--font-display);min-width:260px;}
+.tier-chip{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 4px;border-radius:6px;border:1px solid transparent;
+  font:800 12px var(--font-display);background:var(--surface-3);color:var(--text-dim);cursor:pointer;flex:none;}
+.tier-chip.none{background:transparent;border:1px dashed var(--border);color:var(--text-faint);}
+.tier-chip.tier-S{background:var(--tier-s);color:var(--on-color);}
+.tier-chip.tier-A{background:var(--tier-a);color:var(--on-color);}
+.tier-chip.tier-B{background:var(--tier-b);color:var(--on-color);}
+.tier-chip.tier-C{background:var(--tier-c);color:var(--on-color);}
+.tier-chip.tier-X{background:var(--surface-3);color:var(--text-dim);border-color:var(--danger);}
+span.tier-chip{cursor:default;}
+.more-btn{width:28px;height:28px;border-radius:8px;border:1px solid transparent;background:transparent;color:var(--text-dim);font-size:16px;line-height:1;cursor:pointer;padding:0;}
+.more-btn:hover,.more-wrap.open .more-btn{background:var(--surface-2);border-color:var(--border);color:var(--text);}
+.more-menu{min-width:190px;max-height:380px;overflow-y:auto;}
+.var-tools .more-menu{left:auto;right:0;}
+.version-item.danger{color:var(--danger);}
+.more-sep{border-top:1px solid var(--border-soft);margin:4px 0;}
+.comp-menu{width:320px;padding:6px;}
+.comp-menu input{width:100%;box-sizing:border-box;background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:6px 9px;color:var(--text);font-size:13px;margin-bottom:4px;outline:none;}
+.comp-menu input:focus{border-color:var(--cyan);}
+.comp-list{max-height:340px;overflow-y:auto;}
+.comp-item{align-items:center;justify-content:flex-start;gap:8px;}
+.comp-item .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.version-item.add-item{color:var(--cyan);border-top:1px solid var(--border-soft);border-radius:0;margin-top:4px;padding-top:8px;}
+#btnAcademy,#btnImportShare{display:none !important;}   /* 從「↓ 匯入」選單進去，原本的按鈕只留著給流程用 */
+.side-panel.flash{box-shadow:0 0 0 2px var(--gold);transition:box-shadow .3s;}
+.icon-btn.clear-board{color:color-mix(in srgb,var(--danger) 75%,var(--text-dim));}
+.icon-btn.clear-board:hover{color:var(--danger);border-color:var(--danger);}
