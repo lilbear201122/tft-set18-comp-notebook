@@ -51,12 +51,12 @@ function renderCompRating(){
 }
 
 function renderAll(){
+  if(typeof syncSummons==='function' && syncSummons(activeVariation())) save();   // 樂器、煉獄偶像跟著羈絆自己彈上棋盤（js/summons.js）
   renderVersionBar();
   renderCompBar();
   renderCompRating();
   renderBoard();
   renderBench();
-  renderSummonTray();
   renderTraits();
   renderCollabBtn();
   renderAugmentTierBoard();

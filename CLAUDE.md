@@ -114,11 +114,11 @@
 - **搜尋一律中英文都認**（使用者 2026-11-26 定的通用規則）：英雄、羈絆、裝備、增幅的搜尋都要同時比對 `name`（官方繁中）和 `name_en`，英雄再加羈絆名（中英）。俗稱也認（EZ、TF、大劍、殺五…）：`js/aliases.js` 的 `ALIASES`（apiName → 別名，可手改），搜尋一律呼叫 `aliasHit(apiName, q)`；來源是專案檔「tft-譯名對照/set19_譯名對照.json」的玩家叫法，換季重整。新加的搜尋框照做。目前有：選角器（`js/palette.js` unitMatches）、裝備／增幅（`js/data.js` matchesSearch）、合作選單（`js/collab.js`）、英雄筆記的 / 搜尋、角色列篩選、@ 補全、合作組合搜尋（`js/notes/`）。
 - **羈絆給的召喚物：樂器、煉獄偶像（2026-11-27）**：海灘流行樂 3 人給 1 個樂器、5 人給 2 個（樂器 6 種：邦哥鼓、沙鈴、排笛、雨笙、鋼鐵鼓、烏克麗麗，放在格子上強化相鄰友軍）；搖滾樂 3 人以上給 1 隻煉獄偶像。使用者要它們能放上棋盤一起規劃，但不進隊伍代碼。
   - 資料：名稱、圖、哪個羈絆給、幾人給幾個，都從 `../遊戲資料/set19/summons.json` 來（見遊戲資料 CLAUDE.md），`build_from_gamedata.py` 寫進 `js/data-generated.js` 的 `SUMMONS`。圖存 `assets/summons/<apiName 小寫>.webp`：TFT Academy 有的用它（沙鈴、烏克麗麗、偶像），沒有的用 MetaTFT 英雄圖庫的同一張遊戲貼圖（不是增幅那種霓虹佔位圖）。
-  - 存法：組法上另一個欄位 `v.summons = {"<格子 key>": "<apiName>"}`，**不放進 `v.cells`**。理由：cells 的每一格都被當成英雄（羈絆計數、人口、隊伍代碼、分享連結、資料庫 links.py、AI 連接器），放進去每處都要加例外；分開放，這些地方完全不用改，隊伍代碼自然不含。一格只能有英雄或召喚物其中一個：英雄放到召喚物的格子上，召喚物退回待放區。
-  - 畫面：羈絆達門檻時，備戰席下面自己出現「待放區」（`#summonTray`）：偶像一顆；樂器列出 6 種，旁邊寫「已放/可放」，放滿了其他變暗。拖上棋盤或點一下放到空格；拖回待放區、右鍵或 ✕ 拿掉。同一種樂器不放兩個。羈絆掉到門檻以下時，多出來的召喚物位置照留、畫成半透明（表示這時不算），不自動刪。召喚物不算人口、不算羈絆。
-  - 程式：新檔 `js/summons.js`（board.js 之後載入）：判斷可放幾個、待放區、拖放；board.js 畫格子時沒英雄就交給 `renderSummonInHex`，找空格（`nextEmptyBoardKey*`）跳過有召喚物的格子；盤面羈絆計數抽成 `board-rules.js` 的 `traitCounts(v)`。
+  - 存法：組法上另一個欄位 `v.summons = {"<格子 key>": "<apiName>"}`，**不放進 `v.cells`**。理由：cells 的每一格都被當成英雄（羈絆計數、人口、隊伍代碼、分享連結、資料庫 links.py、AI 連接器），放進去每處都要加例外；分開放，這些地方完全不用改，隊伍代碼自然不含。一格只能有英雄或召喚物其中一個：英雄放到召喚物的格子上，召喚物換到別的空格。
+  - 畫面：跟遊戲一樣自己彈上棋盤（2026-11-27 使用者改，原本做了待放區、他說太麻煩）：每次重畫前 `syncSummons` 對數量，少了放到空格（最後排往前找），多了收掉後放的。樂器沒差別（遊戲隨機給），照 SUMMONS 順序拿。只能在棋盤上拖來拖去換位置（跟另一個召喚物交換），不能拿掉、不能放備戰席。英雄放上召喚物的格子，召喚物換到別的空格。召喚物不算人口、不算羈絆。
+  - 程式：新檔 `js/summons.js`（board.js 之後載入）：判斷幾個、自動放、拖放；board.js 畫格子時沒英雄就交給 `renderSummonInHex`，找空格（`nextEmptyBoardKey*`）跳過有召喚物的格子；盤面羈絆計數抽成 `board-rules.js` 的 `traitCounts(v)`。
   - 匯入 TFT Academy：對方陣容裡的樂器／偶像改成放進 `v.summons`（原本略過）。分享連結和 AI 連接器第一版不帶召喚物，之後要再加。
-  - 架構師審（2026-11-27）補的：「＋新增組法」（comps.js）要連 summons（和本來就漏的 collab）一起複製；清盤（events.js）也清 summons；「一格只放一個」畫格子時再擋一次（同格有英雄就不畫召喚物，因為 AI 連接器會整盤換 cells、不管 summons）；`tools/release.py` check_format 的 tables 加 `SUMMONS`；第一次上線要完整發布（骨架＋內容）。
+  - 架構師審（2026-11-27）補的：「＋新增組法」（comps.js）要連 summons（和本來就漏的 collab）一起複製；清盤（events.js）也清 summons；「一格只放一個」畫格子時再擋一次（同格有英雄就不畫召喚物，syncSummons 也會把它挪走，因為 AI 連接器會整盤換 cells、不管 summons）；`tools/release.py` check_format 的 tables 加 `SUMMONS`；第一次上線要完整發布（骨架＋內容）。
 - **網址直接打開某個陣容**：`index.html#comp=<陣容id>&var=<組法id>`（`js/boot.js`，只換畫面不存檔）。分級頁點陣容卡展開後的「到陣容頁打開」用它，之後跨頁連結也用它。
 - **英雄筆記只捲右邊**：頂端列、角色列、左邊卡片都固定（sticky），位置照實際高度算（`js/notes/boot.js` 的 `stickOffsets`，設 `--bar-h`／`--stick-h`）。
 - **回到英雄筆記會還原畫面**：`js/notes/view-memory.js`（boot.js 之前載入），離開時把看到哪一頁、篩選、合作搜尋、「有筆記」、展開的組合、捲動位置、角色列英雄／羈絆記在 sessionStorage。上一頁／下一頁回到同一頁，或從頂端列點「英雄筆記」進來（網址沒有 #，2026-11-26 起）都套回去；網址有指定 #unit／#trait／#combo 就照網址。

@@ -997,13 +997,5 @@ input,textarea,select{font:inherit;}
 
 /* ---------- 召喚物：樂器、煉獄偶像（js/summons.js） ---------- */
 .hex.summon{--glow:color-mix(in srgb, var(--cyan) 55%, transparent);}
-.hex.summon.inactive .summon-avatar{opacity:.35;}
 .summon-avatar img{object-position:center;}
 .summon-avatar{font-size:12px;color:var(--text-dim);}
-.summon-tray{display:flex;justify-content:center;gap:16px;margin-top:10px;flex-wrap:wrap;}
-.summon-tray[hidden]{display:none;}
-.summon-tray.drag-over{outline:1px dashed var(--cyan);outline-offset:4px;border-radius:var(--r-ctl);}
-.summon-group{display:flex;align-items:center;gap:6px;}
-.summon-pick{width:44px;height:51px;cursor:grab;}
-.summon-pick.placed,.summon-pick.full{opacity:.3;cursor:default;}
-.summon-n{font-size:12px;color:var(--text-faint);font-variant-numeric:tabular-nums;margin-left:2px;}

@@ -15,7 +15,6 @@ function renderBoard(){
   board.style.width=(BOARD_COLS*HEX_W+HEX_W/2+10)+'px';
   board.innerHTML='';
   const comp=activeComp(); const v=activeVariation(comp);
-  const inactive=typeof inactiveSummonKeys==='function' ? inactiveSummonKeys(v) : new Set();   // 召喚物（js/summons.js）
 
   for(let col=0; col<BOARD_COLS; col++){
     for(let row=0; row<BOARD_ROWS; row++){
@@ -49,11 +48,11 @@ function renderBoard(){
           if(e.dataTransfer.dropEffect==='none'){ delete v.cells[key]; save(); renderAll(); }
         };
         hex.oncontextmenu=(e)=>{ e.preventDefault(); delete v.cells[key]; save(); renderAll(); };
-      } else if(typeof renderSummonInHex==='function') renderSummonInHex(hex, v, key, inactive);   // 同格有英雄就不畫召喚物
+      } else if(typeof renderSummonInHex==='function') renderSummonInHex(hex, v, key);   // 召喚物（js/summons.js）；同格有英雄就不畫
 
       hex.onclick=()=>onCellClick(v,'cells',key,cellData);
       wireDropTarget(hex, (data)=>{
-        if(data.type==='champion'){ if(v.summons) delete v.summons[key]; moveOrSwapChampion(v, data, 'cells', key); }   // 召喚物退回待放區
+        if(data.type==='champion'){ if(v.summons) delete v.summons[key]; moveOrSwapChampion(v, data, 'cells', key); }   // 召喚物換到別的空格（syncSummons 補）
         else if(data.type==='summon') dropSummonAt(v, data, key);
         else if(data.type==='item') attachItemAt(cellData, data.id);
       });
