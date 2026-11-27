@@ -1058,3 +1058,9 @@ span.tier-chip{cursor:default;}
 .side-panel.flash{box-shadow:0 0 0 2px var(--gold);transition:box-shadow .3s;}
 .icon-btn.clear-board{color:color-mix(in srgb,var(--danger) 75%,var(--text-dim));}
 .icon-btn.clear-board:hover{color:var(--danger);border-color:var(--danger);}
+
+.crumb-sep{font-size:20px;font-weight:300;color:var(--border);margin:0 4px;}
+.tier-chip[hidden]{display:none;}
+.version-item .ver-x{margin-left:8px;color:var(--text-faint);font-size:11px;visibility:hidden;}
+.version-item:hover .ver-x{visibility:visible;}
+.version-item .ver-x:hover{color:var(--danger);}

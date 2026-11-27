@@ -70,6 +70,11 @@ function renderVersionBar(){
     const nm=document.createElement('span'); nm.textContent=versionName(ver);
     const ct=document.createElement('span'); ct.className='count'; ct.textContent=ver.compositions.length+' 個陣容';
     row.append(nm, ct);
+    if(state.versions.length>1 && !ver.rulesVersion){   // 刪除：滑過那一列才出現的 ✕（版本沒有 ⋯，2026-11-27）
+      const x=document.createElement('span'); x.className='ver-x'; x.textContent='✕'; x.title='刪除這個版本';
+      x.onclick=(e)=>{ e.stopPropagation(); closeVersionMenu(); deleteVersion(ver); };
+      row.append(x);
+    }
     row.onclick=()=>{
       closeVersionMenu();
       if(ver===cur) return;
@@ -142,16 +147,17 @@ async function newVersion(blank){
   pendingVersionRename=true;
   save(); renderAll();
 }
-function deleteVersion(){
+function deleteVersion(ver){
   if(state.versions.length<=1) return;
-  const ver=activeVersion();
+  ver=ver||activeVersion();
   if(!confirm('確定要刪除版本「'+ver.name+'」以及裡面全部 '+ver.compositions.length+' 個陣容嗎？')) return;
+  const wasActive=ver===activeVersion();
   state.versions=state.versions.filter(v=>v!==ver);
-  state.activeVersionId=state.versions[state.versions.length-1].id;
+  if(wasActive) state.activeVersionId=state.versions[state.versions.length-1].id;
   selectedItem=null;
   save(); renderAll();
 }
-document.getElementById('versionPill').onclick=(e)=>{ e.stopPropagation(); versionWrap.classList.toggle('open'); };
+// 版本標籤的點一下／點兩下在 js/header.js（dblRename 在那邊定義，這個檔比它早載入）
 document.addEventListener('click', (e)=>{ if(!versionWrap.contains(e.target)) closeVersionMenu(); });
 document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeVersionMenu(); });
 

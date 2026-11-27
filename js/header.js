@@ -2,7 +2,7 @@
 /* ---------------- 陣容頁頂部：版本 › 陣容 路徑（2026-11-27 使用者從三案選 A＋優化） ----------------
    起因：頂部按鈕長得都一樣、層級看不出來（清空棋盤跟匯入並排、刪除陣容一直亮紅字、「未評分」像按鈕）。
    - 路徑本身就是切換器：版本（js/versions.js 的選單）› 陣容（這裡的可搜尋選單）。新增都收在各自選單最底下；組法的 ＋ 留在組法列。
-   - 每層一顆 ⋯（js/more-menu.js）：改名／複製到…／分享／刪除，順序固定、刪除在最下面。
+   - 改名一律點兩下（版本、陣容、組法）；分享只用右上「↑ 分享」。⋯ 只有陣容和組法有，只放複製到、刪除（11-27 使用者改：版本的 ⋯ 和選單裡的分享是多餘的）。
    - 評級是陣容名旁的小色塊，點了捲到右邊「陣容評分」。
    - 右上只放整頁的「匯入」（選單：TFT Academy、連結或檔案）和「分享」；清空棋盤搬到棋盤上方（index.html）。
    - 舊按鈕 btnAcademy、btnImportShare 留著但藏起來，academy.js、share.js 的流程不動，匯入選單只是去按它們。 */
@@ -55,11 +55,9 @@ function openCompMenu(){
   compPickWrap.classList.add('open');
   input.focus();
 }
-document.getElementById('compPick').onclick=(e)=>{
-  e.stopPropagation();
-  if(compPickWrap.classList.contains('open')){ compPickWrap.classList.remove('open'); return; }
-  closeMoreMenus(); openCompMenu();
-};
+dblRename(document.getElementById('compPick'),
+  ()=>{ if(compPickWrap.classList.contains('open')){ compPickWrap.classList.remove('open'); return; } closeMoreMenus(); openCompMenu(); },
+  ()=>{ compPickWrap.classList.remove('open'); startCompRename(); });
 document.addEventListener('click', (e)=>{ if(!compPickWrap.contains(e.target)) compPickWrap.classList.remove('open'); });
 document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') compPickWrap.classList.remove('open'); });
 
@@ -68,8 +66,9 @@ function renderCompPicker(){
   const comp=activeComp(), t=computeCompTier(comp);
   document.getElementById('compName').textContent=comp.name;
   const chip=document.getElementById('compTierBadge');
-  chip.className='tier-chip'+(t?' tier-'+t:' none');
-  chip.textContent=t||'–';
+  chip.className='tier-chip'+(t?' tier-'+t:'');
+  chip.textContent=t||'';
+  chip.hidden=!t;   // 沒評級就不顯示（虛線框看起來像按鈕又不知所云，使用者 11-27）
 }
 document.getElementById('compTierBadge').onclick=()=>{
   const r=document.getElementById('compRating');
@@ -77,32 +76,29 @@ document.getElementById('compTierBadge').onclick=()=>{
   if(box){ box.scrollIntoView({behavior:'smooth', block:'center'}); box.classList.add('flash'); setTimeout(()=>box.classList.remove('flash'), 1200); }
 };
 
-/* ---- 三層的 ⋯ ---- */
-const canShare=()=>typeof window.openShare==='function';
-function versionMore(){
-  const cur=activeVersion();
-  return [
-    {label:cur.rulesVersion?'✎ 補描述':'✎ 改名', fn:startVersionRename},
-    {label:'⧉ 複製成新版本', fn:()=>newVersion(false)},
-    {label:'↑ 匯出成檔案', fn:()=>openShare('ver'), hidden:!canShare()},
-    {label:'🗑 刪除版本', fn:deleteVersion, danger:true, hidden:state.versions.length<=1 || !!cur.rulesVersion},
-  ];
-}
+/* ---- 陣容的 ⋯（2026-11-27 使用者改：只留複製到、刪除。改名用點兩下；分享用右上的「↑ 分享」；版本沒有 ⋯） ---- */
 function compMore(){
   const cur=activeVersion();
   return [
-    {label:'✎ 改名', fn:startCompRename},
     {label:'⧉ 複製到…', sub:()=>[
       {label:'這裡（複製一份）', fn:()=>copyCompTo(cur)},
       ...state.versions.filter(v=>v!==cur).map(v=>({label:versionName(v), count:v.compositions.length+' 個陣容', fn:()=>copyCompTo(v)})),
     ]},
-    {label:'↑ 分享連結', fn:()=>openShare('comp'), hidden:!canShare()},
     {label:'🗑 刪除陣容', fn:deleteComp, danger:true, hidden:cur.compositions.length<=1},
   ];
 }
-document.getElementById('verMoreSlot').replaceWith(Object.assign(moreMenu('這個版本：改名、複製、匯出、刪除', versionMore), {id:'verMore'}));
-document.getElementById('compMoreSlot').replaceWith(Object.assign(moreMenu('這個陣容：改名、複製到、分享、刪除', compMore), {id:'compMore'}));
+document.getElementById('compMoreSlot').replaceWith(Object.assign(moreMenu('這個陣容：複製到、刪除', compMore), {id:'compMore'}));
 
+/* 點兩下改名（版本、陣容、組法同一套）：第一下照常開選單，400ms 內第二下就關選單改名。自己判斷，因為第一下會重畫 */
+function dblRename(el, onSingle, onDouble){
+  let last=0;
+  el.onclick=(e)=>{
+    e.stopPropagation();
+    const now=Date.now();
+    if(now-last<400){ last=0; onDouble(); return; }
+    last=now; onSingle();
+  };
+}
 /* ---- 匯入選單：TFT Academy、連結或檔案（去按原本藏起來的按鈕） ---- */
 (function(){
   const wrap=document.getElementById('importWrap'), menu=document.getElementById('importMenu');
@@ -114,9 +110,10 @@ document.getElementById('compMoreSlot').replaceWith(Object.assign(moreMenu('這�
   document.getElementById('btnImportMenu').onclick=(e)=>{
     e.stopPropagation();
     const items=[item('從 TFT Academy 匯入陣容', 'btnAcademy')];
-    if(!document.getElementById('btnImportShare').hidden || canShare()) items.push(item('貼上連結或選擇檔案', 'btnImportShare'));
+    if(!document.getElementById('btnImportShare').hidden || typeof window.openShare==='function') items.push(item('貼上連結或選擇檔案', 'btnImportShare'));
     menu.replaceChildren(...items);
     wrap.classList.toggle('open');
   };
   document.addEventListener('click', (e)=>{ if(!wrap.contains(e.target)) wrap.classList.remove('open'); });
 })();
+dblRename(document.getElementById('versionPill'), ()=>versionWrap.classList.toggle('open'), ()=>{ closeVersionMenu(); startVersionRename(); });

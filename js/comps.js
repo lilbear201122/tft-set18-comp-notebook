@@ -169,18 +169,13 @@ function renderCompBar(){
    複製到…：這個陣容／同版本其他陣容／其他版本的陣容，用 clone.js 的 cloneVariation（id 重產、拿掉 source、同名加（2））；原本那份不動。 */
 function variationMoreMenu(comp){
   const copyTo=(target)=>{ addVariationTo(target, cloneVariation(activeVariation(comp))); save(); renderAll(); };
-  const rename=()=>{
-    const chip=document.querySelector('#variationRow .var-chip.active'), nm=chip && chip.querySelector('.name');
-    if(chip && nm) startVariationRename(activeVariation(comp), chip, nm);
-  };
   const del=()=>{
     const v=activeVariation(comp);
     comp.variations=comp.variations.filter(x=>x.id!==v.id);
     comp.activeVariationId=comp.variations[0].id;
     save(); renderAll();
   };
-  return moreMenu('這個組法：改名、複製到、分享、刪除', ()=>[
-    {label:'✎ 改名', fn:rename},
+  return moreMenu('這個組法：複製到、刪除（改名點兩下）', ()=>[
     {label:'⧉ 複製到…', sub:()=>{
       const cur=activeVersion(), out=[{label:'這裡（複製一份）', fn:()=>copyTo(comp)}];
       [cur, ...state.versions.filter(v=>v!==cur)].forEach(ver=>{
@@ -191,7 +186,6 @@ function variationMoreMenu(comp){
       });
       return out;
     }},
-    {label:'↑ 分享連結', fn:()=>openShare('var'), hidden:typeof window.openShare!=='function'},
     {label:'🗑 刪除組法', fn:del, danger:true, hidden:comp.variations.length<=1},
   ]);
 }
