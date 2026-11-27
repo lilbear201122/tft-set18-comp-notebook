@@ -8,7 +8,7 @@ function setRow2(mode){
   }
   const grid=document.querySelector('.main-grid');
   grid.classList.toggle('mode-palette', mode==='palette');
-  fitUnitPalette();   // 選擇器剛顯示出來才量得到寬度
+  fitUnitPalette(); fitItemPalette();   // 選擇器剛顯示出來才量得到寬度
   document.querySelectorAll('#row2Toggle button').forEach(b=>b.classList.toggle('on', b.dataset.mode===mode));
   try{ localStorage.setItem(ROW2_KEY, mode); }catch(e){}
 }

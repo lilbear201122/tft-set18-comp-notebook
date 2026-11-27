@@ -946,7 +946,7 @@ input,textarea,select{font:inherit;}
 /* 道具：三類並排（一般裝備｜神器｜紋章），標題在上、圖示換行 */
 #itemPalette{flex-wrap:nowrap;gap:18px;}
 #itemPalette .cost-group{flex-direction:column;align-items:flex-start;gap:3px;min-width:0;}
-#itemPalette .item-swatch{width:32px;height:32px;}
+#itemPalette .item-swatch{width:var(--isw,32px);height:var(--isw,32px);}
 .main-grid{gap:12px;}
 /* 陣容列固定兩排：上排陣容選單，下排組法（一律獨立一排、不換行），組法再多也不會把整塊撐高 */
 .var-line{flex:0 0 100%;display:flex;align-items:center;gap:10px;min-height:38px;min-width:0;}

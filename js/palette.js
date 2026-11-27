@@ -13,19 +13,39 @@ function unitMatches(c, q){
 // 同名不同卡（兩隻阿卡莉）在名字後面補第一個羈絆
 const DUP_UNIT_NAMES=new Set(CHAMPIONS.map(c=>c.name).filter((n,i,a)=>a.indexOf(n)!==i));
 function unitLabel(c){ return DUP_UNIT_NAMES.has(c.name) ? c.name+'（'+(c.traits||[])[0]+'）' : c.name; }
-/* 頭像大小跟著第二排的空間變（2026-11-27 第二排放大到 270px）：3 排高，從大到小試，第一個寬高都放得下的就用；
-   最小 31px 還放不下才加排數（原本的做法）。 */
+/* 單位、道具圖示跟著第二排的空間放大到剛好填滿（2026-11-27 使用者：底下空一塊）。
+   單位：試 3～6 排、每排從大到小試大小，取寬高都放得下的最大圖示（排數多→欄數少→圖示可以更大）。
+   道具：照樣從大到小試，第一個高度放得下的就用。都放不下才照原本的做法（31px、加排數，框內捲）。 */
 function fitUnitPalette(){
   const wrap=document.getElementById('unitPalette'), box=wrap.parentElement;
-  wrap.style.setProperty('--rows', 3);
-  if(!box.clientWidth) return;   // 選擇器沒顯示（資訊模式），切換時再算
-  for(let sw=48; sw>=31; sw-=1){
-    wrap.style.setProperty('--sw', sw+'px');
-    if(box.scrollWidth<=box.clientWidth && box.scrollHeight<=box.clientHeight) return;
+  if(!wrap.offsetParent || !box.clientWidth) return;   // 選擇器沒顯示（資訊模式／道具），切換時再算
+  const key=box.clientWidth+'x'+box.clientHeight+':'+wrap.querySelectorAll('.unit-swatch').length;
+  if(wrap.dataset.fit===key) return;   // 空間和頭像數都沒變就不重算（renderAll 很常被叫）
+  wrap.dataset.fit=key;
+  let best=null;
+  for(let r=3; r<=6; r++){
+    wrap.style.setProperty('--rows', r);
+    for(let sw=60; sw>=31; sw--){
+      wrap.style.setProperty('--sw', sw+'px');
+      if(box.scrollWidth<=box.clientWidth && box.scrollHeight<=box.clientHeight){ if(!best||sw>best.sw) best={r,sw}; break; }
+    }
   }
+  if(best){ wrap.style.setProperty('--rows', best.r); wrap.style.setProperty('--sw', best.sw+'px'); return; }
+  wrap.style.setProperty('--sw', '31px'); wrap.style.setProperty('--rows', 3);
   for(let r=4; r<=8 && box.scrollWidth>box.clientWidth; r++) wrap.style.setProperty('--rows', r);
 }
-addEventListener('resize', ()=>fitUnitPalette());
+function fitItemPalette(){
+  const wrap=document.getElementById('itemPalette'), box=wrap.parentElement;
+  if(!wrap.offsetParent || !box.clientWidth) return;
+  const key=box.clientWidth+'x'+box.clientHeight+':'+wrap.querySelectorAll('.item-swatch').length;
+  if(wrap.dataset.fit===key) return;
+  wrap.dataset.fit=key;
+  for(let sw=56; sw>=28; sw--){
+    wrap.style.setProperty('--isw', sw+'px');
+    if(box.scrollHeight<=box.clientHeight) return;
+  }
+}
+addEventListener('resize', ()=>{ fitUnitPalette(); fitItemPalette(); });
 document.addEventListener('keydown', e=>{
   const t=e.target, typing=t && (t.tagName==='INPUT' || t.tagName==='TEXTAREA' || t.isContentEditable);
   const box=document.getElementById('paletteSearch');
@@ -110,6 +130,7 @@ function renderPalette(){
     group.appendChild(sw);
     itemWrap.appendChild(group);
   });
+  fitItemPalette();
 }
 
 /* ---------------- notes ---------------- */
