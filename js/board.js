@@ -52,7 +52,11 @@ function renderBoard(){
 
       hex.onclick=()=>onCellClick(v,'cells',key,cellData);
       wireDropTarget(hex, (data)=>{
-        if(data.type==='champion'){ if(v.summons) delete v.summons[key]; moveOrSwapChampion(v, data, 'cells', key); }   // 召喚物換到別的空格（syncSummons 補）
+        if(data.type==='champion'){   // 英雄拖到召喚物的格子：從棋盤拖來就互換位置，從備戰席／選角器來的召喚物換到別的空格（syncSummons 補）
+          const s=v.summons && v.summons[key];
+          if(s){ delete v.summons[key]; if(data.fromGroup==='cells' && data.fromKey!==key) v.summons[data.fromKey]=s; }
+          moveOrSwapChampion(v, data, 'cells', key);
+        }
         else if(data.type==='summon') dropSummonAt(v, data, key);
         else if(data.type==='item') attachItemAt(cellData, data.id);
       });

@@ -5,7 +5,7 @@
    分開放那些地方都不用改，隊伍代碼自然不含。召喚物不算人口、不算羈絆。
    跟遊戲一樣自己彈上棋盤（2026-11-27 使用者改，原本有待放區）：每次重畫前 syncSummons 對數量——少了就放到空格（最後排往前找），多了就收掉後放的。
    樂器沒差別（遊戲裡隨機給），照 SUMMONS 順序拿還沒放的。只能在棋盤上拖來拖去換位置，不能拿掉、不能放備戰席（遊戲裡也不行）。
-   一格只能有英雄或召喚物：英雄放上召喚物的格子，召喚物換到別的空格；畫棋盤時也再擋一次（AI 連接器會整盤換 cells、不管 summons）。
+   一格只能有英雄或召喚物：英雄和召喚物在棋盤上互拖就互換位置（2026-11-27 使用者回報原本換不了）；從備戰席／選角器放英雄上去，召喚物換到別的空格；畫棋盤時也再擋一次（AI 連接器會整盤換 cells、不管 summons）。
    載入順序：board.js 之後（用到 nextEmptyBoardKey、setCleanDragImage、traitCounts）。 */
 const SUMMON_BY_API=Object.fromEntries((typeof SUMMONS==='undefined'?[]:SUMMONS).map(s=>[s.apiName, s]));
 
@@ -64,12 +64,13 @@ function renderSummonInHex(hex, v, key){
   };
 }
 
-/* 召喚物拖到某格：空格就移過去、另一個召喚物就交換、英雄的格子不行 */
+/* 召喚物拖到某格：空格就移過去；另一個召喚物或英雄就互換位置（英雄連裝備一起搬） */
 function dropSummonAt(v, data, key){
-  if(!SUMMON_BY_API[data.id] || data.fromKey==null || v.cells[key] || data.fromKey===key || !v.summons) return;
-  const there=v.summons[key];
+  if(!SUMMON_BY_API[data.id] || data.fromKey==null || data.fromKey===key || !v.summons) return;
+  const there=v.summons[key], champ=v.cells[key];
   delete v.summons[data.fromKey];
-  if(there) v.summons[data.fromKey]=there;
+  if(champ){ v.cells[data.fromKey]=champ; delete v.cells[key]; }
+  else if(there) v.summons[data.fromKey]=there;
   v.summons[key]=data.id;
   save(); renderAll();
 }
