@@ -63,4 +63,5 @@ function renderAll(){
   renderPalette();
   renderNotes();
   renderLinks();
+  if(typeof fitRow2==='function') fitRow2();   // 上排高度可能變了（js/row2.js）
 }

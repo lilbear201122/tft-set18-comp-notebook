@@ -939,7 +939,7 @@ input,textarea,select{font:inherit;}
 .palette-card #unitPalette .unit-swatch{width:var(--sw,31px);height:var(--sw,31px);border-width:2px;}
 .unit-swatch.search-dimmed{opacity:.18;}
 .unit-swatch.search-first{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--accent);}
-.main-grid{grid-template-rows:auto 270px;}   /* 第二排固定高度：資訊／選擇器切換時版面不跳動（2026-11-27 使用者：200 太小，放大到 270） */
+.main-grid{grid-template-rows:auto var(--row2-h,270px);}   /* 第二排固定高度：資訊／選擇器切換時版面不跳動（2026-11-27 使用者：200 太小，放大到 270） */
 .population-row{align-items:center;gap:8px;}
 .population-row .spacer{display:none;}
 @media (max-width:900px){ .main-grid{grid-template-rows:none;} }
@@ -1096,3 +1096,7 @@ input.inline-edit.crumb-edit.ver{font-size:17px;color:var(--gold);}
 .topbar.nb-path .comp-menu{left:50%;transform:translateX(-50%);}
 input.inline-edit.crumb-edit{font-size:21px;}
 input.inline-edit.crumb-edit.ver{font-size:14px;font-weight:600;color:var(--text-dim);}
+/* 陣容頁上方收緊一點，讓第二排在 900 高的螢幕也能多一些高度（2026-11-27） */
+.app{padding-top:10px;gap:10px;}
+.topbar.nb-path{padding-bottom:8px;}
+.main-grid{gap:10px;}

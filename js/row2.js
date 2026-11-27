@@ -21,3 +21,15 @@ function setPaletteMode(mode){
 document.querySelectorAll('#row2Toggle button').forEach(b=>{ b.onclick=()=>setRow2(b.dataset.mode); });
 document.querySelectorAll('#paletteModeToggle button').forEach(b=>{ b.onclick=()=>setPaletteMode(b.dataset.pal); });
 try{ if(localStorage.getItem(ROW2_KEY)==='palette') setRow2('palette'); }catch(e){}
+
+/* 第二排高度跟著螢幕剩下的空間走（2026-11-27：固定 270 在矮一點的螢幕會被切掉一截）：
+   頁面在最上面時，整個陣容區（上排＋第二排）剛好在畫面裡；最少 200、最多 340。 */
+function fitRow2(){
+  const grid=document.querySelector('.main-grid'), first=document.querySelector('.board-panel');
+  if(!grid||!first||innerWidth<=900) return;
+  const top=grid.getBoundingClientRect().top+scrollY, gap=parseFloat(getComputedStyle(grid).rowGap)||12;
+  const h=Math.round(Math.max(200, Math.min(340, innerHeight-top-first.offsetHeight-gap-16)));
+  if(grid.style.getPropertyValue('--row2-h')!==h+'px'){ grid.style.setProperty('--row2-h', h+'px'); fitUnitPalette(); fitItemPalette(); }
+}
+addEventListener('resize', fitRow2);
+addEventListener('load', fitRow2);
