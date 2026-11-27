@@ -5,10 +5,11 @@ function startCompRename(){
   const comp=activeComp();
   const btn=document.getElementById('compPick');
   const input=document.createElement('input');
-  input.className='comp-name-edit';
+  input.className='comp-name-edit crumb-edit comp';
   input.value=comp.name;
   btn.hidden=true;
   btn.parentNode.insertBefore(input, btn);
+  makeInlineEdit(input);
   input.focus(); input.select();
   let done=false;
   const finish=(keep)=>{

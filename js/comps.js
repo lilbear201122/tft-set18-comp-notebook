@@ -38,6 +38,7 @@ function startVariationRename(v, chip, nm){
   input.className='var-chip-edit';
   input.value=v.name;
   chip.replaceChild(input, nm);
+  makeInlineEdit(input);
   input.focus(); input.select();
   const commit=()=>{
     const val=input.value.trim();

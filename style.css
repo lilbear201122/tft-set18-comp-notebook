@@ -1069,3 +1069,11 @@ span.tier-chip{cursor:default;}
 .copy-levels{display:flex;gap:4px;margin-bottom:4px;}
 .copy-levels .btn{flex:1;}
 .copy-levels .btn.on{border-color:var(--gold);color:var(--gold);background:var(--tint);}
+
+/* 原地改名：跟原本的字長得一樣，只多一條底線（js/inline-edit.js，2026-11-27） */
+input.inline-edit{background:transparent;border:0;border-bottom:2px solid var(--accent);border-radius:0;outline:none;
+  padding:0 2px;margin:0;min-width:2em;color:inherit;caret-color:var(--accent);box-shadow:none;}
+input.inline-edit.crumb-edit{font:700 19px var(--font-display);color:var(--text);padding:4px 8px 2px;}
+input.inline-edit.crumb-edit.ver{font-size:17px;color:var(--gold);}
+.var-seg .var-chip input.inline-edit{font:inherit;color:inherit;text-align:center;}
+.crumb-btn[hidden]{display:none;}

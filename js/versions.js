@@ -83,10 +83,11 @@ function startVersionRename(){
   const ver=activeVersion();
   const pill=document.getElementById('versionPill');
   const input=document.createElement('input');
-  input.className='version-name-edit';
+  input.className='version-name-edit crumb-edit ver';
   input.value=versionName(ver);
   pill.style.display='none';
   versionWrap.insertBefore(input, pill);
+  makeInlineEdit(input);
   input.focus(); input.select();
   let done=false;
   const commit=()=>{
