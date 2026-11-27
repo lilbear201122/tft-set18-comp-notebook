@@ -15,7 +15,7 @@ function setRow2(mode){
 function setPaletteMode(mode){
   paletteMode=mode;
   document.querySelectorAll('#paletteModeToggle button').forEach(b=>b.classList.toggle('active', b.dataset.pal===mode));
-  document.getElementById('paletteSearch').placeholder = mode==='item' ? '搜尋道具…' : '搜尋英雄或羈絆…';
+  document.getElementById('paletteSearch').placeholder = mode==='unit' ? '搜尋英雄或羈絆…' : '搜尋裝備…';
   renderPalette();
 }
 document.querySelectorAll('#row2Toggle button').forEach(b=>{ b.onclick=()=>setRow2(b.dataset.mode); });

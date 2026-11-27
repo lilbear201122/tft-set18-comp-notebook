@@ -40,7 +40,7 @@ function fitItemPalette(){
   const key=box.clientWidth+'x'+box.clientHeight+':'+wrap.querySelectorAll('.item-swatch').length;
   if(wrap.dataset.fit===key) return;
   wrap.dataset.fit=key;
-  for(let sw=56; sw>=28; sw--){
+  for(let sw=64; sw>=28; sw--){
     wrap.style.setProperty('--isw', sw+'px');
     if(box.scrollHeight<=box.clientHeight) return;
   }
@@ -59,7 +59,7 @@ function renderPalette(){
   const unitWrap=document.getElementById('unitPalette');
   const itemWrap=document.getElementById('itemPalette');
   unitWrap.style.display = paletteMode==='unit' ? '' : 'none';
-  itemWrap.style.display = paletteMode==='item' ? '' : 'none';
+  itemWrap.style.display = paletteMode!=='unit' ? '' : 'none';   // 一般裝備、其他共用同一塊，只差列哪幾類
 
   unitWrap.innerHTML='';
   const costs=[...new Set(CHAMPIONS.map(c=>c.cost))].sort((a,b)=>a-b);   // 依當季實際有的費用分組（Set 19 有 7 費）
@@ -107,7 +107,9 @@ function renderPalette(){
   itemWrap.innerHTML='';
   const catsSeen={};
   ITEMS.filter(i=>matchesSearch(i,search)).forEach(it=>{ (catsSeen[it.cat]=catsSeen[it.cat]||[]).push(it); });
-  ITEM_CATEGORY_ORDER.filter(cat=>catsSeen[cat]).forEach(cat=>{
+  // 分頁（2026-11-27 使用者：道具太小，拆成「一般裝備」「其他」兩頁，各自放大）
+  const pageCats = paletteMode==='item' ? ['completed'] : ITEM_CATEGORY_ORDER.filter(c=>c!=='completed');
+  ITEM_CATEGORY_ORDER.filter(cat=>catsSeen[cat] && pageCats.includes(cat)).forEach(cat=>{
     const items=catsSeen[cat];
     const group=document.createElement('div');
     group.className='cost-group';
