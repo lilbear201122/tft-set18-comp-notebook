@@ -298,8 +298,9 @@ let traitPage=0, traitPageOwner=null, traitListH=0;
 function renderTraitPager(total, pages){
   const pager=document.getElementById('traitPager');
   pager.innerHTML='';
-  pager.style.display=pages>1?'':'none';
-  if(pages<=1) return;
+  pager.style.display='';
+  pager.style.visibility=pages>1?'':'hidden';   // 沒用到也留位置（見 reserveTraitHeight）
+  if(pages<=1){ const ph=document.createElement('button'); ph.type='button'; ph.className='trait-pager-btn'; ph.tabIndex=-1; ph.textContent='2+'; pager.append(ph); return; }   // 隱形的佔位鈕，高度跟真的一樣
   // 跟遊戲一樣：清單底下一顆「2+」按鈕，點一下看下一頁；最後一頁點了回第一頁
   const last=traitPage>=pages-1;
   const b=document.createElement('button'); b.type='button'; b.className='trait-pager-btn';
@@ -321,6 +322,7 @@ function renderTraits(){
   if(!entries.length){
     list.innerHTML='<div class="empty-note">棋盤上還沒有單位</div>';
     renderTraitPager(0,1);
+    reserveTraitHeight();
     return;
   }
   entries.forEach(e=>{ e.current=traitCurrentTier(e.trait, e.count); });
@@ -395,6 +397,15 @@ function renderTraits(){
     row.appendChild(info);
     list.appendChild(row);
   });
-  // 翻頁時讓清單高度維持第一頁的高度，版面不會跳動
-  if(pages>1){ if(traitPage===0) traitListH=list.offsetHeight; list.style.minHeight=traitListH+'px'; } else list.style.minHeight='';
+  reserveTraitHeight();
+}
+/* 羈絆欄高度固定（2026-11-27 使用者講過很多次）：不管幾個羈絆、有沒有翻頁鈕，都佔「滿 9 個＋翻頁鈕」的高度，
+   不然羈絆一滿到出現「2+」，整排（含棋盤、評分）就被撐高一截。翻頁鈕沒用到時只是看不見，位置照留。 */
+let traitRowH=40;   // 一列羈絆的實際高度（量到就更新）；先給量過的值，空棋盤剛載入時也能先佔好高度
+function reserveTraitHeight(){
+  const list=document.getElementById('traitsList');
+  const row=list.querySelector('.trait-row');
+  if(row) traitRowH=row.offsetHeight;
+  const gap=parseFloat(getComputedStyle(list).rowGap)||5;
+  list.style.minHeight=traitRowH ? (TRAITS_PER_PAGE*traitRowH+(TRAITS_PER_PAGE-1)*gap)+'px' : '';
 }
