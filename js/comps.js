@@ -2,7 +2,6 @@
 /* ---------------- composition / variation bar ---------------- */
 /* 拖曳組法改排序：拖到另一個組法的左半邊＝放它前面，右半邊＝放它後面 */
 let draggingVarId=null;
-const VAR_PER_PAGE=7;
 let varPage=0, varPageComp=null, lastVarClick={id:null, t:0};
 function wireVariationDrag(chip, comp, v){
   chip.draggable=true;
@@ -120,14 +119,21 @@ function renderCompBar(){
   badge.className='comp-tier-badge'+(tier?' tier-'+tier:'');
   badge.textContent=tier||'未評分';
 
-  /* 組法列（2026-11-27 使用者改）：一頁最多 7 個，多的用最後面的翻頁鈕換頁（不左右捲）；
-     點一下切換、點兩下改名（拿掉 ✎）；✕ 只放在選中的那個。頁數只記在這個分頁（不存檔），預設是選中那個所在的頁。 */
+  /* 組法列（2026-11-27 使用者從三版選 C）：分段按鈕連成一條（像分頁標籤），每格一樣寬，選中的底下一條金線；
+     一頁放幾格照寬度算（每格至少 VAR_SLOT_MIN，最多 7 格），不左右捲、不換行（換行會讓下面整塊跳位置）。
+     超過一頁才出現頁點和 › 翻頁鈕；＋ 是新增。點一下切換、點兩下改名；✕ 只在選中的那格（免得按錯刪錯）。拖曳排序照舊。
+     頁數只記在這個分頁（不存檔），預設是選中那個所在的頁。 */
   const row=document.getElementById('variationRow');
   row.innerHTML='';
-  const pages=Math.max(1, Math.ceil(comp.variations.length/VAR_PER_PAGE));
+  const per=varPerPage();
+  const pages=Math.max(1, Math.ceil(comp.variations.length/per));
   const activeIdx=Math.max(0, comp.variations.findIndex(v=>v.id===comp.activeVariationId));
-  if(varPageComp!==comp.id || varPage>=pages){ varPageComp=comp.id; varPage=Math.floor(activeIdx/VAR_PER_PAGE); }
-  comp.variations.slice(varPage*VAR_PER_PAGE, (varPage+1)*VAR_PER_PAGE).forEach(v=>{
+  if(varPageComp!==comp.id || varPage>=pages){ varPageComp=comp.id; varPage=Math.floor(activeIdx/per); }
+  const seg=document.createElement('div'); seg.className='var-seg';
+  const shown=comp.variations.slice(varPage*per, (varPage+1)*per);
+  seg.style.width=(shown.length/per*100)+'%';   // 只畫有的格子，寬度照比例，按鈕位置不動
+  seg.style.gridTemplateColumns='repeat('+shown.length+', minmax(0,1fr))';
+  shown.forEach(v=>{
     const chip=document.createElement('div');
     chip.className='var-chip'+(v.id===comp.activeVariationId?' active':'');
     chip.dataset.varId=v.id;
@@ -147,7 +153,7 @@ function renderCompBar(){
       startVariationRename(v, chip, nm);
     }
     if(comp.variations.length>1 && v.id===comp.activeVariationId){
-      const x=document.createElement('span'); x.className='x'; x.textContent='✕';
+      const x=document.createElement('span'); x.className='x'; x.textContent='✕'; x.title='刪除這個組法';
       x.onclick=(e)=>{
         e.stopPropagation();
         comp.variations=comp.variations.filter(vv=>vv.id!==v.id);
@@ -156,12 +162,21 @@ function renderCompBar(){
       };
       chip.appendChild(x);
     }
-    row.appendChild(chip);
+    seg.appendChild(chip);
   });
-  const add=document.createElement('div');
-  add.className='var-chip add';
-  add.textContent='＋ 新增組法';
-  add.title='會複製第一個組法的站位當作起點，方便修改';
+  const slot=document.createElement('div'); slot.className='var-slot'; slot.appendChild(seg);
+  row.appendChild(slot);
+  const tools=document.createElement('div'); tools.className='var-tools';
+  if(pages>1){
+    const dots=document.createElement('span'); dots.className='var-dots';
+    for(let i=0;i<pages;i++){ const d=document.createElement('b'); if(i===varPage) d.className='on'; d.onclick=()=>{ varPage=i; renderCompBar(); }; dots.appendChild(d); }
+    const pg=document.createElement('button'); pg.type='button'; pg.className='icon-btn'; pg.textContent='›'; pg.title='下一頁';
+    pg.onclick=()=>{ varPage=(varPage+1)%pages; renderCompBar(); };   // 最後一頁再按回第一頁
+    tools.append(dots, pg);
+  }
+  const add=document.createElement('button'); add.type='button';
+  add.className='icon-btn plus'; add.textContent='＋';
+  add.title='新增組法（複製第一個組法的站位當起點）';
   add.onclick=()=>{
     const base=comp.variations[0];
     const nv={
@@ -174,16 +189,20 @@ function renderCompBar(){
     };
     comp.variations.push(nv);
     comp.activeVariationId=nv.id;
-    varPage=Math.floor((comp.variations.length-1)/VAR_PER_PAGE);   // 跳到新組法那一頁
+    varPage=Math.floor((comp.variations.length-1)/varPerPage());   // 跳到新組法那一頁
     pendingVariationEdit=nv.id;
     save(); renderAll();
   };
-  if(pages>1){   // 翻頁鈕：下一頁，最後一頁再按回第一頁
-    const pg=document.createElement('div');
-    pg.className='var-chip var-page';
-    pg.textContent=(varPage+1)+'/'+pages+' ›';
-    pg.onclick=()=>{ varPage=(varPage+1)%pages; renderCompBar(); };
-    row.appendChild(pg);
-  }
-  row.appendChild(add);
+  tools.appendChild(add);
+  row.appendChild(tools);
 }
+/* 一頁放幾格：組法列可用寬度（扣掉右邊按鈕）÷ 每格最小寬度，1～7 格 */
+const VAR_SLOT_MIN=130, VAR_MAX_PER_PAGE=7;
+function varPerPage(){
+  const line=document.querySelector('.var-line'), lab=line && line.querySelector('.field-label');
+  if(!line) return VAR_MAX_PER_PAGE;
+  const w=line.clientWidth-(lab?lab.offsetWidth+10:0)-110;   // 110 ≈ 頁點＋›＋＋
+  return Math.max(1, Math.min(VAR_MAX_PER_PAGE, Math.floor(w/VAR_SLOT_MIN)));
+}
+let varResizeT=null;
+addEventListener('resize', ()=>{ clearTimeout(varResizeT); varResizeT=setTimeout(()=>{ if(typeof state!=='undefined' && state) renderCompBar(); }, 120); });
