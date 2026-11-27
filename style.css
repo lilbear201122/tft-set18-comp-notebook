@@ -1064,3 +1064,8 @@ span.tier-chip{cursor:default;}
 .version-item .ver-x{margin-left:8px;color:var(--text-faint);font-size:11px;visibility:hidden;}
 .version-item:hover .ver-x{visibility:visible;}
 .version-item .ver-x:hover{color:var(--danger);}
+
+.copy-menu{left:auto;right:0;min-width:260px;max-height:420px;overflow-y:auto;padding:6px;}
+.copy-levels{display:flex;gap:4px;margin-bottom:4px;}
+.copy-levels .btn{flex:1;}
+.copy-levels .btn.on{border-color:var(--gold);color:var(--gold);background:var(--tint);}

@@ -162,32 +162,8 @@ function renderCompBar(){
     pendingVariationEdit=nv.id;
     save(); renderAll();
   };
-  tools.append(variationMoreMenu(comp), add);
+  tools.append(add);
   row.appendChild(tools);
-}
-/* 組法的 ⋯（2026-11-27 跟版本、陣容同一套，js/more-menu.js）：改名／複製到…／分享／刪除。
-   複製到…：這個陣容／同版本其他陣容／其他版本的陣容，用 clone.js 的 cloneVariation（id 重產、拿掉 source、同名加（2））；原本那份不動。 */
-function variationMoreMenu(comp){
-  const copyTo=(target)=>{ addVariationTo(target, cloneVariation(activeVariation(comp))); save(); renderAll(); };
-  const del=()=>{
-    const v=activeVariation(comp);
-    comp.variations=comp.variations.filter(x=>x.id!==v.id);
-    comp.activeVariationId=comp.variations[0].id;
-    save(); renderAll();
-  };
-  return moreMenu('這個組法：複製到、刪除（改名點兩下）', ()=>[
-    {label:'⧉ 複製到…', sub:()=>{
-      const cur=activeVersion(), out=[{label:'這裡（複製一份）', fn:()=>copyTo(comp)}];
-      [cur, ...state.versions.filter(v=>v!==cur)].forEach(ver=>{
-        const others=ver.compositions.filter(c=>c!==comp);
-        if(!others.length) return;
-        out.push({head:ver===cur?'這個版本的其他陣容':'版本 '+versionName(ver)});
-        others.forEach(c=>out.push({label:c.name, count:c.variations.length+' 個組法', fn:()=>copyTo(c)}));
-      });
-      return out;
-    }},
-    {label:'🗑 刪除組法', fn:del, danger:true, hidden:comp.variations.length<=1},
-  ]);
 }
 /* 一頁放幾格：組法列可用寬度（扣掉右邊按鈕）÷ 每格最小寬度，1～7 格 */
 const VAR_SLOT_MIN=130, VAR_MAX_PER_PAGE=7;

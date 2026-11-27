@@ -2,7 +2,8 @@
 /* ---------------- 陣容頁頂部：版本 › 陣容 路徑（2026-11-27 使用者從三案選 A＋優化） ----------------
    起因：頂部按鈕長得都一樣、層級看不出來（清空棋盤跟匯入並排、刪除陣容一直亮紅字、「未評分」像按鈕）。
    - 路徑本身就是切換器：版本（js/versions.js 的選單）› 陣容（這裡的可搜尋選單）。新增都收在各自選單最底下；組法的 ＋ 留在組法列。
-   - 改名一律點兩下（版本、陣容、組法）；分享只用右上「↑ 分享」。⋯ 只有陣容和組法有，只放複製到、刪除（11-27 使用者改：版本的 ⋯ 和選單裡的分享是多餘的）。
+   - 規則只有四條（11-27 使用者改，拿掉所有 ⋯）：切換／新增＝點名字開選單；改名＝點兩下；刪除＝選單列上滑過出現的 ✕（組法是選中那格的 ✕）；
+     分享、複製＝右上一顆按鈕，先選層級再選放哪。
    - 評級是陣容名旁的小色塊，點了捲到右邊「陣容評分」。
    - 右上只放整頁的「匯入」（選單：TFT Academy、連結或檔案）和「分享」；清空棋盤搬到棋盤上方（index.html）。
    - 舊按鈕 btnAcademy、btnImportShare 留著但藏起來，academy.js、share.js 的流程不動，匯入選單只是去按它們。 */
@@ -35,6 +36,11 @@ function renderCompList(){
       const nm=document.createElement('span'); nm.className='nm'; nm.textContent=c.name;
       const ct=document.createElement('span'); ct.className='count'; ct.textContent=c.variations.length+' 個組法';
       r.append(tierChip(computeCompTier(c)), nm, ct);
+      if(ver.compositions.length>1){   // 刪除：滑過那一列才出現的 ✕（跟版本選單一樣，2026-11-27）
+        const x=document.createElement('span'); x.className='ver-x'; x.textContent='✕'; x.title='刪除這個陣容';
+        x.onclick=(e)=>{ e.stopPropagation(); compPickWrap.classList.remove('open'); deleteComp(c); };
+        r.append(x);
+      }
       r.onclick=(e)=>{ e.stopPropagation(); compPickWrap.classList.remove('open'); if(c.id===ver.activeCompId) return; ver.activeCompId=c.id; selectedItem=null; save(); renderAll(); };
       list.appendChild(r);
     });
@@ -76,18 +82,46 @@ document.getElementById('compTierBadge').onclick=()=>{
   if(box){ box.scrollIntoView({behavior:'smooth', block:'center'}); box.classList.add('flash'); setTimeout(()=>box.classList.remove('flash'), 1200); }
 };
 
-/* ---- 陣容的 ⋯（2026-11-27 使用者改：只留複製到、刪除。改名用點兩下；分享用右上的「↑ 分享」；版本沒有 ⋯） ---- */
-function compMore(){
-  const cur=activeVersion();
-  return [
-    {label:'⧉ 複製到…', sub:()=>[
-      {label:'這裡（複製一份）', fn:()=>copyCompTo(cur)},
-      ...state.versions.filter(v=>v!==cur).map(v=>({label:versionName(v), count:v.compositions.length+' 個陣容', fn:()=>copyCompTo(v)})),
-    ]},
-    {label:'🗑 刪除陣容', fn:deleteComp, danger:true, hidden:cur.compositions.length<=1},
-  ];
+/* ---- 右上「⧉ 複製」（2026-11-27 使用者：照「分享」的模式，一顆按鈕，先選層級再選放哪；拿掉所有 ⋯） ----
+   這個組法 → 這個陣容／同版本其他陣容／其他版本的陣容；這個陣容 → 這個版本（複製一份）／其他版本。
+   用 clone.js 的 cloneVariation／cloneComp（id 重產、拿掉 source、同名加（2））；原本那份不動，畫面停在原地（複製到同一個陣容／版本時切到新的那份）。 */
+let copyLevel='var';
+function renderCopyMenu(){
+  const menu=document.getElementById('copyMenu'), comp=activeComp(), cur=activeVersion();
+  const seg=document.createElement('div'); seg.className='copy-levels';
+  [['var','這個組法'],['comp','這個陣容']].forEach(([k,t])=>{
+    const b=document.createElement('button'); b.type='button'; b.className='btn small'+(copyLevel===k?' on':''); b.textContent=t;
+    b.onclick=(e)=>{ e.stopPropagation(); copyLevel=k; renderCopyMenu(); };
+    seg.append(b);
+  });
+  const rows=[seg];
+  const done=()=>{ document.getElementById('copyWrap').classList.remove('open'); };
+  const head=(t)=>{ const h=document.createElement('div'); h.className='copy-menu-head'; h.textContent=t; return h; };
+  if(copyLevel==='var'){
+    const v=activeVariation(comp);
+    rows.push(head('「'+v.name+'」複製到'));
+    const to=(c)=>()=>{ done(); const nv=addVariationTo(c, cloneVariation(v)); if(c===comp) comp.activeVariationId=nv.id; save(); renderAll(); };
+    rows.push(copyMenuRow('這個陣容（複製一份）', '', to(comp)));
+    [cur, ...state.versions.filter(x=>x!==cur)].forEach(ver=>{
+      const others=ver.compositions.filter(c=>c!==comp);
+      if(!others.length) return;
+      rows.push(head(ver===cur?'這個版本的其他陣容':versionName(ver)));
+      others.forEach(c=>rows.push(copyMenuRow(c.name, c.variations.length+' 個組法', to(c))));
+    });
+  }else{
+    rows.push(head('「'+comp.name+'」複製到'));
+    rows.push(copyMenuRow('這個版本（複製一份）', '', ()=>{ done(); copyCompTo(cur); }));
+    state.versions.filter(x=>x!==cur).forEach(ver=>rows.push(copyMenuRow(versionName(ver), ver.compositions.length+' 個陣容', ()=>{ done(); copyCompTo(ver); })));
+  }
+  menu.replaceChildren(...rows);
 }
-document.getElementById('compMoreSlot').replaceWith(Object.assign(moreMenu('這個陣容：複製到、刪除', compMore), {id:'compMore'}));
+document.getElementById('btnCopy').onclick=(e)=>{
+  e.stopPropagation();
+  const wrap=document.getElementById('copyWrap');
+  if(!wrap.classList.contains('open')){ copyLevel='var'; renderCopyMenu(); }
+  wrap.classList.toggle('open');
+};
+document.addEventListener('click', (e)=>{ const w=document.getElementById('copyWrap'); if(!w.contains(e.target)) w.classList.remove('open'); });
 
 /* 點兩下改名（版本、陣容、組法同一套）：第一下照常開選單，400ms 內第二下就關選單改名。自己判斷，因為第一下會重畫 */
 function dblRename(el, onSingle, onDouble){

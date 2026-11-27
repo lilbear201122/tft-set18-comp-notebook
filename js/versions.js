@@ -1,9 +1,9 @@
 "use strict";
-/* ---------------- version pill: each version holds its own full set of compositions ----------------
-   筆記本版本跟資料庫規則版本一對一（version.rulesVersion，例如 "18.4"）：規則那邊新增一版，載入時這裡會自動跟著新增
-   （versionsSync）；這裡按「＋ 新版本」也會同時在規則那邊新增。名稱 = 規則版本號 + 自己補的描述（version.note）。
-   沒連上伺服器時不連動，版本照舊獨立運作。 */
-const RULES_SET=19;
+/* ---------------- 版本（一本筆記）：名字自由填（2026-11-27 使用者改） ----------------
+   原本筆記本版本跟資料庫規則版本一對一（version.rulesVersion）：資料庫多一版就自動多一本、名字就是版本號，「＋ 新版本」也會順便在資料庫新增規則。
+   使用者 11-27：別幫大家預設遊戲版本號，想怎麼取名就怎麼取（社群互相拿別人的筆記本時，同一個改版會有好幾本）；跟資料庫的連結之後再處理。
+   現在：不自動新增、「＋ 新版本」不碰資料庫、名字整個可以改。舊版本身上的 rulesVersion 留著不顯示（合作組合清單和資料庫 links.py 還在用），
+   新版本存 rulesVersion:null（null 不是 undefined：state.js 的舊存檔轉換只處理 undefined，才不會把「19.3 xx」這種名字又拆成版本號）。 */
 const natKey=v=>(v||'').split(/(\d+)/).map(x=>/^\d+$/.test(x)?+x:x);
 function natCmp(a,b){
   const x=natKey(a), y=natKey(b);
@@ -14,7 +14,7 @@ function natCmp(a,b){
   }
   return 0;
 }
-function versionName(ver){ return ver.rulesVersion ? (ver.rulesVersion+(ver.note?' '+ver.note:'')) : ver.name; }
+function versionName(ver){ return ver.name || ((ver.rulesVersion||'')+(ver.note?' '+ver.note:'')) || '未命名'; }
 /* 空白陣容／空白版本（新增陣容、新版本選「空白」共用）：版本裡至少要有一個陣容，畫面才有東西可選 */
 function blankComposition(n){
   const v={id:uid('v'), name:'標準站位', cells:{}, bench:{}, notes:''};
@@ -25,31 +25,7 @@ function emptyVersion(nv){
   nv.compositions=[c]; nv.activeCompId=c.id;
   return nv;
 }
-function cloneVersionFor(rv, blank){
-  const linked=state.versions.filter(v=>v.rulesVersion).sort((a,b)=>natCmp(a.rulesVersion,b.rulesVersion));
-  const base=blank?activeVersion():(linked.length?linked[linked.length-1]:activeVersion());
-  const nv=cloneVersion(base);   // js/clone.js：陣容、組法 id 沿用（資料庫連結靠它）
-  if(blank) emptyVersion(nv);
-  nv.rulesVersion=rv; nv.note=''; nv.name=rv;
-  state.versions.push(nv);
-  state.versions.sort((a,b)=>(a.rulesVersion&&b.rulesVersion)?natCmp(a.rulesVersion,b.rulesVersion):0);
-  return nv;
-}
-async function versionsSync(){
-  if(!storeOk) return;
-  try{
-    const r=await fetch('/api/versions/'+RULES_SET,{cache:'no-store'});
-    if(!r.ok) return;
-    const have=new Set(state.versions.map(v=>v.rulesVersion));
-    // 只補比現有最舊的版本新的（更舊的版本以前沒記過，不憑空複製新版本的內容過去）
-    const linked=state.versions.map(v=>v.rulesVersion).filter(Boolean).sort(natCmp);
-    const oldest=linked[0];
-    const missing=(await r.json()).versions.filter(v=>!have.has(v)&&(!oldest||natCmp(v,oldest)>0)).sort(natCmp);
-    if(!missing.length) return;
-    missing.forEach(rv=>cloneVersionFor(rv, false));   // 不能直接傳 cloneVersionFor：forEach 的第二個參數（索引）會被當成 blank
-    save();
-  }catch(e){}
-}
+async function versionsSync(){}   // 不再跟資料庫規則版本自動同步（2026-11-27），boot.js 還會叫它，留空
 let pendingVersionRename=false;
 const versionWrap=document.getElementById('versionWrap');
 function closeVersionMenu(){ versionWrap.classList.remove('open'); }
@@ -70,7 +46,7 @@ function renderVersionBar(){
     const nm=document.createElement('span'); nm.textContent=versionName(ver);
     const ct=document.createElement('span'); ct.className='count'; ct.textContent=ver.compositions.length+' 個陣容';
     row.append(nm, ct);
-    if(state.versions.length>1 && !ver.rulesVersion){   // 刪除：滑過那一列才出現的 ✕（版本沒有 ⋯，2026-11-27）
+    if(state.versions.length>1){   // 刪除：滑過那一列才出現的 ✕（版本沒有 ⋯，2026-11-27）
       const x=document.createElement('span'); x.className='ver-x'; x.textContent='✕'; x.title='刪除這個版本';
       x.onclick=(e)=>{ e.stopPropagation(); closeVersionMenu(); deleteVersion(ver); };
       row.append(x);
@@ -108,8 +84,7 @@ function startVersionRename(){
   const pill=document.getElementById('versionPill');
   const input=document.createElement('input');
   input.className='version-name-edit';
-  input.value=ver.rulesVersion?(ver.note||''):ver.name;
-  if(ver.rulesVersion) input.placeholder='補充描述，例如 TPC 1';
+  input.value=versionName(ver);
   pill.style.display='none';
   versionWrap.insertBefore(input, pill);
   input.focus(); input.select();
@@ -117,8 +92,7 @@ function startVersionRename(){
   const commit=()=>{
     if(done) return; done=true;
     const val=input.value.trim();
-    if(ver.rulesVersion){ ver.note=val; ver.name=versionName(ver); }
-    else if(val) ver.name=val;
+    if(val) ver.name=val;
     save(); renderAll();
   };
   input.onblur=commit;
@@ -128,20 +102,10 @@ function startVersionRename(){
   };
 }
 async function newVersion(blank){
-  if(storeOk){
-    if(!confirm('會同時在資料庫的規則分類新增一版（複製目前最新的規則），筆記本也新增對應的版本。確定嗎？')) return;
-    try{
-      const r=await fetch('/api/versions/'+RULES_SET,{method:'POST',body:JSON.stringify({})});
-      if(!r.ok) throw new Error((await r.json()).error||r.status);
-      const nv=cloneVersionFor((await r.json()).created, blank);
-      state.activeVersionId=nv.id; pendingVersionRename=true; save(); renderAll();
-    }catch(e){ alert('規則那邊新增失敗，筆記本沒有新增：'+e.message); }
-    return;
-  }
-  const base=activeVersion();
-  const nv=cloneVersion(base);   // js/clone.js：整份深拷貝，舊版本原封不動
+  const nv=cloneVersion(activeVersion());   // js/clone.js：整份深拷貝，舊版本原封不動
   if(blank) emptyVersion(nv);
-  nv.name='版本 '+(state.versions.length+1);
+  nv.rulesVersion=null; delete nv.note;
+  nv.name=uniqueName('新版本', state.versions.map(versionName));
   state.versions.push(nv);
   state.activeVersionId=nv.id;
   pendingVersionRename=true;
@@ -150,7 +114,7 @@ async function newVersion(blank){
 function deleteVersion(ver){
   if(state.versions.length<=1) return;
   ver=ver||activeVersion();
-  if(!confirm('確定要刪除版本「'+ver.name+'」以及裡面全部 '+ver.compositions.length+' 個陣容嗎？')) return;
+  if(!confirm('確定要刪除版本「'+versionName(ver)+'」以及裡面全部 '+ver.compositions.length+' 個陣容嗎？')) return;
   const wasActive=ver===activeVersion();
   state.versions=state.versions.filter(v=>v!==ver);
   if(wasActive) state.activeVersionId=state.versions[state.versions.length-1].id;
