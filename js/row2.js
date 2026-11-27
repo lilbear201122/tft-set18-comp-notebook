@@ -3,6 +3,9 @@
    切換鈕壓在第二排左上角；選擇器放在第二排，離棋盤近，不用捲到最底下。 */
 const ROW2_KEY='tftNotebookRow2';
 function setRow2(mode){
+  if(mode!=='palette' && highlightedTraits.size){   // 資訊頁看不到選角器，羈絆篩選開著沒用：清掉（2026-11-27 使用者要求）
+    highlightedTraits.clear(); renderTraits(); renderPalette();
+  }
   const grid=document.querySelector('.main-grid');
   grid.classList.toggle('mode-palette', mode==='palette');
   fitUnitPalette();   // 選擇器剛顯示出來才量得到寬度

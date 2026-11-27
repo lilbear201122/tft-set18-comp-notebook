@@ -349,6 +349,10 @@ function renderTraits(){
       const was=highlightedTraits.has(trait.name_en);
       highlightedTraits.clear();
       if(!was) highlightedTraits.set(trait.name_en, TRAIT_HIGHLIGHT_PALETTE[0]);
+      if(!was){   // 篩選只在選角器看得到：跳到「單位／道具」的單位（2026-11-27 使用者要求；切回資訊會清掉篩選，見 row2.js）
+        setRow2('palette');
+        if(paletteMode!=='unit') setPaletteMode('unit');
+      }
       renderTraits(); renderPalette();
     };
 
