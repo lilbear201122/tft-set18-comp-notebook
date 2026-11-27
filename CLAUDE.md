@@ -20,8 +20,9 @@
 - **現況寫在離程式最近的地方**：功能細節寫在程式檔開頭的說明或這份 CLAUDE.md，不要寫進 README（README 只寫不常變的事和「去哪讀」）。
   改了存檔、評分、資料更新流程，改的是 `js/state.js` 開頭、`評分標準.md`、`data/README.md`。
 - GitHub Pages 已於 2026-10-13 關閉，改完不用推上去發布；git 只當紀錄和備份。
-- **朋友版**：`python tools/export_friend.py` 產生 `../筆記本朋友版/`（當季頁面、遊戲資料、圖片＋範本 `tools/friend_template/` 的小伺服器和 Dockerfile），不帶任何存檔和舊季資料。頂端列連結、「新增版本」打規則 API 這兩處用字串替換改掉；原始檔改到那裡，匯出會報錯停下，要回來更新腳本。朋友版不要手改，改原始檔再匯出。
-- **朋友版雲端（`tools/friend_cloud/`，2026-11-23 設計）**：Cloudflare Worker＋靜態資源＋D1，網址只放行白名單 email。
+- **名稱**：2026-11-27 起叫「雲端版」（之前叫朋友版，使用者覺得怪）。程式裡的名字沿用不改：資料夾 `../筆記本朋友版/`、`tools/friend_cloud/`、git 標記 `friend-release`、skill `tft-friend-update`。使用者說「更新雲端版」（或舊說法「更新朋友版」）才推介面。
+- **雲端版**：`python tools/export_friend.py` 產生 `../筆記本朋友版/`（當季頁面、遊戲資料、圖片＋範本 `tools/friend_template/` 的小伺服器和 Dockerfile），不帶任何存檔和舊季資料。頂端列連結、「新增版本」打規則 API 這兩處用字串替換改掉；原始檔改到那裡，匯出會報錯停下，要回來更新腳本。雲端版不要手改，改原始檔再匯出。
+- **雲端版（`tools/friend_cloud/`，2026-11-23 設計）**：Cloudflare Worker＋靜態資源＋D1，網址只放行白名單 email。
   - 登入：Cloudflare Access 擋在前面；Worker 自己再驗 `Cf-Access-Jwt-Assertion`（簽章、aud、iss、期限）和白名單。**設定缺任何一項就全部拒絕（fail closed）**，連靜態頁也一樣（`run_worker_first`）。不信任任何 email 標頭。
   - 存檔：D1 表 `stores(email, name, rev, data, updated_at)`，主鍵 `(email, name)`，email 只取自驗過的 JWT，所以每人一份、互相讀不到。API 跟 `server.py` 相同（GET／POST `/api/store/<notebook|strategy|unitnotes>`、rev 對不上回 409），寫入用條件式 SQL 防同時覆蓋；另留快照表（每人每份最多 30 筆、至少隔 10 分鐘）。單筆上限 1.5MB。
   - 前端：部署時在每頁最前面插入 `cloud-guard.js`。雲端版**不把存檔留在 localStorage**（換成記憶體），否則同瀏覽器換帳號時，404「用瀏覽器內容建檔」會把 A 的資料寫進 B。存檔讀寫失敗（登入過期、斷線、伺服器錯誤）會蓋住畫面要求重新整理，不默默丟資料。
@@ -32,16 +33,16 @@
   - **部署現況（2026-11-23 上線）**：Worker 名稱、網址、資料庫 id 都在 `wrangler.local.jsonc`。Zero Trust 是 Free 方案（team `techoncc-tft`），登入方式是 One-time PIN（email 收驗證碼）。不要按後台的升級。
   - **放行名單正本在 `tools/friend_cloud/allowed_emails.local.txt`**（不進 git）。加減使用者：先改這個檔，再改兩個地方，兩邊不一致就進不去：Worker secret `ALLOWED_EMAILS`（跑 `python tools/friend_cloud/sync_allowlist.py`，整份覆蓋；secret 讀不回來，所以一定要從檔案推），以及 Zero Trust 的原則「tft-notebook allow list」（後台手動，條件用「電子郵件」）。
   - 驗收：改 `worker.js` 後跑 `node tools/friend_cloud/test_worker.mjs`（登入繞過、兩人隔離、防覆蓋、跨站、大小），全過才部署。
-  - **Riot 規定**（2026-11-26）：匯出時在三頁頂端列最右邊加 Legal Jibber Jabber 免責聲明（`export_friend.py` 的 `RIOT_NOTE`，只有朋友版有）；匯出後掃程式和遊戲資料，出現勝率／平均名次類欄位（`FORBIDDEN`）就停，Riot TFT 政策不准給別人看這些。增幅記錄器的數字不要接進筆記本。
-  - 朋友版的版面差異（匯出時加在 `style.css` 最後）：沒有資料庫，第二排的戰績和對應陣容不會出現，所以筆記拉成整排寬。頂端列的巴豆龍頭像從 `tft-comp-db/web/logo.png` 複製進去。
-- **朋友版／分享頁：內容和骨架分開出貨（2026-11-26 設計，使用者拍板）**：改版自動部署只推「內容」，介面程式（骨架）只在使用者說「更新朋友版」時才推。
+  - **Riot 規定**（2026-11-26）：匯出時在三頁頂端列最右邊加 Legal Jibber Jabber 免責聲明（`export_friend.py` 的 `RIOT_NOTE`，只有雲端版有）；匯出後掃程式和遊戲資料，出現勝率／平均名次類欄位（`FORBIDDEN`）就停，Riot TFT 政策不准給別人看這些。增幅記錄器的數字不要接進筆記本。
+  - 雲端版的版面差異（匯出時加在 `style.css` 最後）：沒有資料庫，第二排的戰績和對應陣容不會出現，所以筆記拉成整排寬。頂端列的巴豆龍頭像從 `tft-comp-db/web/logo.png` 複製進去。
+- **雲端版／分享頁：內容和骨架分開出貨（2026-11-26 設計，使用者拍板）**：改版自動部署只推「內容」，介面程式（骨架）只在使用者說「更新雲端版」時才推。
   起因：自動部署原本整包匯出筆記本當下的樣子，使用者本機還在試的介面跟著遊戲資料一起推給朋友（11-26 發生）。
-  - 骨架＝git 標記指的那個 commit（頁面、js、css；朋友版 `friend-release`、分享頁 `share-release` 各一個）。內容＝HEAD 的（`git show`，不拿工作目錄沒提交的）：`js/data-generated.js`（從 `js/data.js` 拆出來的產生資料，2026-11-26 架構師建議，整份是內容）、`js/notes/data.js`、`js/collab-data.js`、`data/augments.final.json`、`assets/`。
+  - 骨架＝git 標記指的那個 commit（頁面、js、css；雲端版 `friend-release`、分享頁 `share-release` 各一個）。內容＝HEAD 的（`git show`，不拿工作目錄沒提交的）：`js/data-generated.js`（從 `js/data.js` 拆出來的產生資料，2026-11-26 架構師建議，整份是內容）、`js/notes/data.js`、`js/collab-data.js`、`data/augments.final.json`、`assets/`。
   - 組裝在 `tools/release.py`：標記那版解到 `.build/release-src-<friend|share>`，再把 HEAD 的內容蓋上去；`export_friend.py --src <資料夾>`、`share_site/deploy.py` 用這份來源。找不到標記就停（不退回用 HEAD）。
   - 指令：`python tools/friend_cloud/deploy.py`（預設＝發布：骨架用目前 HEAD，骨架檔有沒提交的改動就停下；部署成功後把 `friend-release` 移到 HEAD）；`--content-only`（改版自動部署用，登記在 `../遊戲資料/下游.json`）。分享頁 `tools/share_site/deploy.py` 同樣有 `--content-only`。
   - 格式檢查（release.py check_format）：只推內容時跟標記那版的內容比，資料表少欄位、固定選項出新值（裝備 cat、增幅 rarity、羈絆 type）、英雄 traits_en 對不到 TRAITS → 停下不部署、印「要找 Claude」讓 check_patch 跳通知。多出欄位不擋。
   - 標記只在本機（`git tag -f`），不推到 GitHub。
-- **AI 連接器（MCP，2026-11-27 上線）**：Access 後台多一個應用程式「tft-notebook AI (mcp)」（目的地 `<朋友版網址>/mcp`，原則「略過／所有人」），上線後用暫時金鑰實測讀取通過、已刪掉那把金鑰；還沒用真的 Cursor 連過。：讓朋友自己的 AI（先以 Cursor 為準）邊聊邊直接讀寫他的朋友版筆記本。起因：朋友有 Word 筆記（Tactics.tools 陣容圖＋自己的筆記＋一組合作），貼上匯入不夠方便（使用者 11-27）。看圖認英雄和站位交給朋友的 AI，這邊只收「名字＋格子」。
+- **AI 連接器（MCP，2026-11-27 上線）**：Access 後台多一個應用程式「tft-notebook AI (mcp)」（目的地 `<雲端版網址>/mcp`，原則「略過／所有人」），上線後用暫時金鑰實測讀取通過、已刪掉那把金鑰；還沒用真的 Cursor 連過。：讓朋友自己的 AI（先以 Cursor 為準）邊聊邊直接讀寫他的雲端版筆記本。起因：朋友有 Word 筆記（Tactics.tools 陣容圖＋自己的筆記＋一組合作），貼上匯入不夠方便（使用者 11-27）。看圖認英雄和站位交給朋友的 AI，這邊只收「名字＋格子」。
   - 入口：同一個 Worker，只有 `pathname === "/mcp"` 完全相同才走金鑰驗證（`Authorization: Bearer <金鑰>`），其他路徑（含 `/mcp/xxx`）照舊只認 Access JWT，fail closed 不變。Access 對 `/mcp` 設 Bypass（後台手動）。MCP 自己手寫（無狀態 Streamable HTTP：POST JSON-RPC、回 JSON），不用 SDK。
   - 金鑰：朋友登入後在頁面按「產生 AI 金鑰」（產生／作廢的 API 在要登入的 `/api/` 底下），`tftnb_` 開頭＋32 位元組亂數，只顯示一次並附 Cursor 設定（教他放使用者層的 `~/.cursor/mcp.json`，不放專案裡）。D1 只存 SHA-256（新表 `ai_keys(email, hash, created_at, last_used, revoked_at)`），每人一把（重產＝舊的作廢），頁面顯示最後使用時間。每次用都再查 email 還在白名單；email 一律從金鑰查，不收 AI 傳來的。不記 Authorization 標頭。
   - 能做的事（工具）：讀＝版本／陣容清單、單一陣容（盤面用英雄名和「第幾排第幾格」表示）、英雄／羈絆筆記、合作組合清單、名字查詢。寫＝新增陣容或組法（盤面、裝備、合作組合、筆記）、改組法的盤面／筆記、英雄／羈絆筆記（**只能接在後面**，第一版沒有取代）。**沒有刪除工具**。
@@ -55,14 +56,14 @@
   - 驗收：`test_worker.mjs` 加「沒金鑰／作廢金鑰／移出白名單都進不來、`/mcp/xxx` 和沒 JWT 的 `/api/*` 照樣擋、A 的金鑰碰不到 B、名字對不到整筆不寫、rev 變了不准復原」；另外用 Cursor 實際連一次。
   - 提示注入：最壞只碰得到他自己的資料（金鑰綁 email）。來源不只朋友貼的，分享連結、TFT Academy 匯入的別人文字也算。
   - 先只做朋友雲端版；使用者本機版不做（本機的 Claude 直接改 json 就好）。Claude.ai／ChatGPT 的自訂連接器要 OAuth 登入，第一版不做，有人要用再加。
-- **陣容分享連結（2026-11-23 上線）**：更新分享頁跑 `python tools/share_site/deploy.py`（會重寫 `js/share-config.js`；改版時由 `../遊戲資料/下游.json` 自動跑，2026-11-26 起），朋友版要拿到新按鈕再跑 `python tools/friend_cloud/deploy.py`。羈絆計算在 `js/board-rules.js`（筆記本和分享頁共用）。一次分享一個陣容，資料壓縮後放在網址 `#` 後面（瀏覽器不會把 `#` 後面送給伺服器），沒有資料庫、沒有寫入 API。
+- **陣容分享連結（2026-11-23 上線）**：更新分享頁跑 `python tools/share_site/deploy.py`（會重寫 `js/share-config.js`；改版時由 `../遊戲資料/下游.json` 自動跑，2026-11-26 起），雲端版要拿到新按鈕再跑 `python tools/friend_cloud/deploy.py`。羈絆計算在 `js/board-rules.js`（筆記本和分享頁共用）。一次分享一個陣容，資料壓縮後放在網址 `#` 後面（瀏覽器不會把 `#` 後面送給伺服器），沒有資料庫、沒有寫入 API。
   - 誰能看：有連結的人都能看，不用登入。連結是快照，發出去收不回來，之後改陣容也不會更新。
   - 內容：站位、裝備、備戰席、增幅分級、合作組合。筆記要在分享視窗勾「附上筆記」才帶，預設不勾；英雄／羈絆筆記不分享。超過 2,000 字（Discord 一則上限）時提示太長。
-  - 分享頁放在獨立的公開 Cloudflare Worker（`tools/share_site/`，純靜態、只有分享頁和圖片），跟朋友版分開，不在 Access 門禁上開洞。
-  - 存到自己的筆記本：在筆記本按「匯入連結」貼上分享連結，確認後新增成目前版本裡的一個新陣容，不覆蓋、id 重新產生；伺服器確認存好才顯示成功。分享頁不跳轉到朋友版，這樣朋友版網址不會公開，也不受登入跳轉影響。
+  - 分享頁放在獨立的公開 Cloudflare Worker（`tools/share_site/`，純靜態、只有分享頁和圖片），跟雲端版分開，不在 Access 門禁上開洞。
+  - 存到自己的筆記本：在筆記本按「匯入連結」貼上分享連結，確認後新增成目前版本裡的一個新陣容，不覆蓋、id 重新產生；伺服器確認存好才顯示成功。分享頁不跳轉到雲端版，這樣雲端版網址不會公開，也不受登入跳轉影響。
   - 連結內容不可信：編碼／解碼／清洗放 `js/share-codec.js`（筆記本和分享頁共用），限制解壓後大小，物件重建（擋 `__proto__`），只留認得的英雄、裝備、增幅、合法格子；畫面一律用 textContent，不插 HTML。連結開頭明文帶「賽季.格式版本」，賽季不同顯示已過季、不匯入。
-  - 網址設定：`js/share-config.js`（被 gitignore，只放分享站網址，`window.SHARE_CONFIG`），缺檔就藏分享按鈕；朋友版由 `friend_cloud/deploy.py` 放進去，`export_friend.py` 不帶。
-- **匯入 TFT Academy（2026-11-25）**：頂端列「匯入 TFT Academy」按鈕（`js/academy.js`，給朋友版一開始空空的用）。瀏覽器直接抓 `tftacademy.com/api/tierlist/comps?set=<季>`（對方允許跨站讀取；那是對方網站自用的網址、沒公開保證，抓不到只顯示訊息）。
+  - 網址設定：`js/share-config.js`（被 gitignore，只放分享站網址，`window.SHARE_CONFIG`），缺檔就藏分享按鈕；雲端版由 `friend_cloud/deploy.py` 放進去，`export_friend.py` 不帶。
+- **匯入 TFT Academy（2026-11-25）**：頂端列「匯入 TFT Academy」按鈕（`js/academy.js`，給雲端版一開始空空的用）。瀏覽器直接抓 `tftacademy.com/api/tierlist/comps?set=<季>`（對方允許跨站讀取；那是對方網站自用的網址、沒公開保證，抓不到只顯示訊息）。
   勾選陣容（預設 S、A）→ 加進沒有規則版本號的「TFT Academy」版本；每個陣容兩個組法「Academy 終局」（照對方格子編號 0～27＝7×4、前排在上）「Academy 前期」（對方沒給位置，照定位自動排），推薦增幅放分級 A，星級／打法提示／替代出裝／原網址寫在終局組法的筆記（英文原文）。
   `comp.source` 記對方 id 和更新時間：再匯入只換掉 Academy 那兩個組法，自己加的組法、陣容筆記、自己排的增幅分級都留著。代號直接對 `apiName`，對不到的（樂器、神像）略過。
 - `strategy.html` 是獨立的「策略紀錄」頁（策略卡、陣容 tier、機制三個分頁），同樣拆成
@@ -73,7 +74,7 @@
 - **遊戲資料（英雄、羈絆、增幅、裝備、技能說明）全部讀根目錄 `../遊戲資料/`**（2026-11-25 接完）：官方繁中名稱、說明數字都從那裡來。
   - 陣容頁：`python data/build_from_gamedata.py --set 19` 產生 `champions|traits|augments.final.json`，`build_items.py` 產生裝備，`update_all_data_in_index.py` 灌回 `js/data-generated.js`。
     id 不變（英文小寫，存檔用的就是它，規則在 `data/gamedata.py`）；`name` 是官方繁中，`name_en`／`traits_en` 留英文（盤面羈絆計算、隊伍代碼、tft-comp-db 的 links.py 用英文對）；`apiName` 是遊戲檔的（`DA_Elise19`）。
-  - 改版不用手動跑：遊戲資料抓到新版本會叫 `data/sync_gamedata.py`（登記在 `../遊戲資料/下游.json`），全部重產並自動提交產生檔（訊息「遊戲資料自動同步 <版本>」）；產生檔本來就有沒提交的改動就不提交、跳通知。**朋友版也自動部署**（2026-11-25 使用者拍板；11-26 起只推內容，見上面「內容和骨架分開出貨」）：`tools/friend_cloud/deploy.py --content-only` 登記在 `../遊戲資料/下游.json`，排在 `sync_gamedata.py` 之後，只有「擋下游」0 筆才跑，失敗由 check_patch 補跑。
+  - 改版不用手動跑：遊戲資料抓到新版本會叫 `data/sync_gamedata.py`（登記在 `../遊戲資料/下游.json`），全部重產並自動提交產生檔（訊息「遊戲資料自動同步 <版本>」）；產生檔本來就有沒提交的改動就不提交、跳通知。**雲端版也自動部署**（2026-11-25 使用者拍板；11-26 起只推內容，見上面「內容和骨架分開出貨」）：`tools/friend_cloud/deploy.py --content-only` 登記在 `../遊戲資料/下游.json`，排在 `sync_gamedata.py` 之後，只有「擋下游」0 筆才跑，失敗由 check_patch 補跑。
   - 增幅圖只用遊戲圖示：已有的沿用 `assets/augments/`；新的由 `build_from_gamedata.py` 從 TFT Academy 圖庫補（2026-11-26，見 LESSONS），對不到就留空（畫面是圓圖示裡寫名字前兩字），**絕不用 MetaTFT 的霓虹圖**（使用者明講很噁心）。
   - 退場不再用：`build_from_metatft.py`、`scrape_metatft.py`、`scrape_tftips.py`、`translate_draft.py`、`zh_draft_*.json`、`scrape_tactics_tools.py`。`data/metatft_set19/` 還被 tft-comp-db 的 `static.py` 讀，遊戲資料第 4 步接完才能刪。
 - **裝備（Set 19 起）來自根目錄的小資料庫 `../遊戲資料/`**：`python data/build_items.py --set 19` 產生 `items.final.json`（官方繁中名、分類含輔助裝、屬性、說明數字、合成），再灌回 `js/data-generated.js`。不要再用 Community Dragon 或 build_from_metatft.py 產生裝備。
