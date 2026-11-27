@@ -1,28 +1,15 @@
-/* 公開分享頁自己的版面；棋盤、羈絆、按鈕的樣子沿用筆記本的 style.css */
+/* 公開分享頁：版面整個沿用筆記本的 style.css（2026-11-27 使用者要求格式統一），這裡只留唯讀和分享專屬的小東西 */
 #shareMain{display:flex;flex-direction:column;gap:12px;}
 #shareMain[hidden]{display:none;}
-.share-vars{display:flex;flex-wrap:wrap;gap:6px;}
-.share-vars[hidden]{display:none;}
-.share-vars .btn.on{background:var(--accent);border-color:transparent;color:var(--on-accent);}
-.share-grid{display:grid;grid-template-columns:240px minmax(0,1fr);gap:12px;align-items:start;}
-.share-grid .board-wrap{overflow-x:auto;}
-#shareBoard{margin:0 auto;}
-#shareBoard .hex{cursor:default;}
+#shareBoard .hex,#shareBench .bench-slot,.traits-panel .trait-row,.var-seg .var-chip,.tier-aug{cursor:default;}
 #shareBoard .hex:hover{transform:none;}
-#shareBench{display:flex;flex-wrap:wrap;gap:6px;}
-.share-grid .bench-slot{cursor:default;}
-.share-grid .trait-row{cursor:default;}
-.share-notes{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;}
+#shareBoard{margin:0 auto;}
+#shareBench{display:flex;flex-wrap:nowrap;gap:8px;justify-content:center;}
+.tier-aug:hover .tier-aug-icon{transform:none;border-color:var(--border);}
+.share-note{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;font-size:13px;color:var(--text);
+  background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r-ctl);padding:8px 10px;min-height:80px;box-sizing:border-box;}
 .share-error{padding:40px 16px;text-align:center;color:var(--text-dim,var(--text));}
 .share-error[hidden]{display:none;}
-.share-aug-row{display:flex;gap:10px;align-items:flex-start;padding:6px 0;}
-.share-aug-tier{flex:none;width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:var(--radius);font-weight:700;color:#14161c;}
-.share-aug-tier.tier-s{background:var(--tier-s);}
-.share-aug-tier.tier-a{background:var(--tier-a);}
-.share-aug-tier.tier-b{background:var(--tier-b);}
-.share-aug-tier.tier-c{background:var(--tier-c);}
-.share-aug-tier.tier-d{background:var(--tier-d);}
-.share-aug-list{display:flex;flex-wrap:wrap;gap:6px;}
-.share-aug{display:flex;align-items:center;gap:6px;padding:3px 8px 3px 3px;background:var(--surface-2);border-radius:var(--radius);font-size:12px;}
-.share-aug img{width:24px;height:24px;border-radius:4px;}
-@media (max-width:820px){ .share-grid{grid-template-columns:minmax(0,1fr);} }
+/* 分享頁的羈絆列全部攤開（沒有翻頁），所以不套陣容頁那個「清單自己捲」的規則 */
+.main-grid .traits-panel{overflow:visible;}
+.main-grid .traits-panel .traits-list{flex:none;overflow:visible;}

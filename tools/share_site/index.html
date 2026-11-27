@@ -11,25 +11,56 @@
 <body>
 <header class="tft-bar"><span class="brand"><img src="assets/logo.png" alt=""><b>TFT</b></span><span class="tool">陣容分享</span></header>
 
+<!-- 版面跟陣容頁一模一樣（2026-11-27 使用者要求）：同樣的頂部路徑、組法列、三欄兩排、底下海克斯分級。
+     分享沒有的東西（戰績、規則連結、陣容評分）照樣留著那一格，裡面空的。 -->
 <div class="app">
-  <div class="topbar">
-    <div class="brand"><span class="mark"></span><h1 id="shareName">陣容</h1></div>
+  <div class="topbar nb-path">
+    <div class="crumbs"></div>
+    <div class="crumb-center"><span class="crumb-btn comp"><span class="crumb-name" id="shareName">陣容</span></span></div>
     <div class="top-actions"><button class="btn primary" id="btnSaveShared" hidden>存到我的筆記本</button></div>
   </div>
 
   <div class="share-error" id="shareError" hidden></div>
 
   <main id="shareMain" hidden>
-    <div class="share-vars" id="shareVars"></div>
-    <div class="share-grid">
-      <section class="traits-panel"><h3>目前羈絆</h3><div class="traits-list" id="shareTraits"></div></section>
-      <section class="board-panel">
-        <div class="board-wrap"><div id="shareBoard"></div></div>
-        <div class="bench-panel"><div class="section-label">備戰席</div><div id="shareBench"></div></div>
-      </section>
+    <div class="comp-bar">
+      <div class="var-line"><div class="chip-row" id="shareVars"></div></div>
     </div>
-    <section class="side-panel" id="shareNotesPanel" hidden><h3>筆記</h3><div class="share-notes" id="shareNotes"></div></section>
-    <section class="side-panel" id="shareAugPanel" hidden><h3>海克斯</h3><div id="shareAugs"></div></section>
+
+    <div class="main-grid">
+      <div class="left-col">
+        <div class="traits-panel">
+          <div class="traits-head"><h3>目前羈絆</h3></div>
+          <div class="traits-list" id="shareTraits"></div>
+        </div>
+        <div class="side-panel" id="shareStatsPanel"><h3>戰績</h3></div>
+      </div>
+
+      <div class="center-col">
+        <div class="board-panel">
+          <div class="population-row"><span class="spacer"></span><span class="population-badge" id="sharePop">人口 0</span></div>
+          <div class="board-wrap"><div id="shareBoard"></div></div>
+          <div class="bench-panel"><div class="section-label">備戰席</div><div id="shareBench"></div></div>
+        </div>
+        <div class="side-panel notes-card">
+          <h3>筆記</h3>
+          <div class="notes-split">
+            <div class="share-note note-shared" id="shareNotesComp"></div>
+            <div class="share-note note-variant" id="shareNotesVar"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar">
+        <div class="side-panel"><h3>陣容評分</h3><div id="shareRating"></div></div>
+        <div class="side-panel"><h3>規則陣容連結</h3></div>
+      </div>
+    </div>
+
+    <div class="tabbed">
+      <div class="tabs"><button class="tab-btn active" type="button">海克斯</button></div>
+      <div class="tab-body"><div id="shareAugs"></div></div>
+    </div>
   </main>
 </div>
 

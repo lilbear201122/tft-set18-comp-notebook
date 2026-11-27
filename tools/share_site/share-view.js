@@ -4,7 +4,6 @@ const $=id=>document.getElementById(id);
 const champById=new Map(CHAMPIONS.map(c=>[c.id,c]));
 const itemById=new Map(ITEMS.map(i=>[i.id,i]));
 const summonById=new Map((typeof SUMMONS!=='undefined'?SUMMONS:[]).map(s=>[s.apiName,s]));
-const TIER_ORDER=['S','A','B','C','D'];
 let comp=null, current=null;
 
 function el(tag, className, text){
@@ -101,34 +100,42 @@ function renderTraits(v){
   });
 }
 function renderNotes(v){
-  const parts=[comp.sharedNotes,v.notes].filter(t=>t&&t.trim());
-  $('shareNotesPanel').hidden=!parts.length;
-  $('shareNotes').textContent=parts.join('\n\n');
+  $('shareNotesComp').textContent=(comp.sharedNotes||'').trim();   // 左＝陣容共用、右＝這個組法，位置跟陣容頁一樣；沒有就留空
+  $('shareNotesVar').textContent=(v.notes||'').trim();
 }
+const EXTRA_POPULATION_COST={elder_dragon:2};   // 跟 js/board.js 同一份（分享頁不載那支）
+function renderPopulation(v){
+  let n=0;
+  Object.values(v.cells).forEach(cell=>{ n+=EXTRA_POPULATION_COST[cell.champ]||1; });
+  $('sharePop').textContent='人口 '+n;
+}
+/* 海克斯分級：用跟陣容頁一樣的分級表（S～D 一列一列，沒放東西的分級也留著空白列） */
+const TIER_DEFS=[{key:'S',color:'var(--tier-s)'},{key:'A',color:'var(--tier-a)'},{key:'B',color:'var(--tier-b)'},
+                 {key:'C',color:'var(--tier-c)'},{key:'D',color:'var(--tier-d)'}];
 function renderAugments(){
   const wrap=$('shareAugs');
   wrap.replaceChildren();
-  let any=false;
-  TIER_ORDER.forEach(tier=>{
-    const augs=AUGMENTS.filter(a=>comp.augmentTiers[a.id]===tier);
-    if(!augs.length) return;
-    any=true;
-    const row=el('div','share-aug-row'), list=el('div','share-aug-list');
-    row.append(el('div','share-aug-tier tier-'+tier.toLowerCase(),tier));
-    augs.forEach(a=>{
-      const item=el('div','share-aug');
-      if(a.file) item.append(image(a.file,a.name));
-      item.append(el('span','',a.name));
-      list.append(item);
+  const board=el('div','tier-board');
+  TIER_DEFS.forEach(def=>{
+    const row=el('div','tier-row'), label=el('div','tier-label',def.key);
+    label.style.background=def.color;
+    const chips=el('div','tier-chips-row');
+    AUGMENTS.filter(a=>comp.augmentTiers[a.id]===def.key).forEach(a=>{
+      const item=el('div','tier-aug'), icon=el('div','tier-aug-icon');
+      if(a.file) icon.append(image(a.file,a.name));
+      else icon.append(el('span','',a.name.slice(0,2)));
+      item.title=a.name;
+      item.append(icon, el('div','tier-aug-name',a.name));
+      chips.append(item);
     });
-    row.append(list);
-    wrap.append(row);
+    row.append(label, chips);
+    board.append(row);
   });
-  $('shareAugPanel').hidden=!any;
+  wrap.append(board);
 }
 function renderVariation(){
-  $('shareVars').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.id===current.id));
-  renderBoard(current); renderBench(current); renderTraits(current); renderNotes(current);
+  $('shareVars').querySelectorAll('.var-chip').forEach(b=>b.classList.toggle('active',b.dataset.id===current.id));
+  renderBoard(current); renderBench(current); renderTraits(current); renderNotes(current); renderPopulation(current);
 }
 function showError(message){
   $('shareMain').hidden=true;
@@ -150,15 +157,18 @@ async function show(){
   $('shareError').hidden=true;
   $('shareMain').hidden=false;
   $('btnSaveShared').hidden=false;
-  const vars=$('shareVars');
+  const vars=$('shareVars');   // 組法列：跟陣容頁一樣的分段按鈕
   vars.replaceChildren();
-  vars.hidden=comp.variations.length<2;
+  const slot=el('div','var-slot'), seg=el('div','var-seg');
+  seg.style.gridTemplateColumns='repeat('+comp.variations.length+', minmax(0,1fr))';
   comp.variations.forEach(v=>{
-    const b=el('button','btn small',v.name);
-    b.type='button'; b.dataset.id=v.id;
-    b.onclick=()=>{ current=v; renderVariation(); };
-    vars.append(b);
+    const chip=el('div','var-chip');
+    chip.dataset.id=v.id;
+    chip.append(el('span','name',v.name));
+    chip.onclick=()=>{ current=v; renderVariation(); };
+    seg.append(chip);
   });
+  slot.append(seg); vars.append(slot);
   renderVariation();
   renderAugments();
 }
