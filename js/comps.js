@@ -2,6 +2,8 @@
 /* ---------------- composition / variation bar ---------------- */
 /* 拖曳組法改排序：拖到另一個組法的左半邊＝放它前面，右半邊＝放它後面 */
 let draggingVarId=null;
+const VAR_PER_PAGE=7;
+let varPage=0, varPageComp=null, lastVarClick={id:null, t:0};
 function wireVariationDrag(chip, comp, v){
   chip.draggable=true;
   chip.ondragstart=(e)=>{
@@ -118,25 +120,33 @@ function renderCompBar(){
   badge.className='comp-tier-badge'+(tier?' tier-'+tier:'');
   badge.textContent=tier||'未評分';
 
+  /* 組法列（2026-11-27 使用者改）：一頁最多 7 個，多的用最後面的翻頁鈕換頁（不左右捲）；
+     點一下切換、點兩下改名（拿掉 ✎）；✕ 只放在選中的那個。頁數只記在這個分頁（不存檔），預設是選中那個所在的頁。 */
   const row=document.getElementById('variationRow');
   row.innerHTML='';
-  comp.variations.forEach(v=>{
+  const pages=Math.max(1, Math.ceil(comp.variations.length/VAR_PER_PAGE));
+  const activeIdx=Math.max(0, comp.variations.findIndex(v=>v.id===comp.activeVariationId));
+  if(varPageComp!==comp.id || varPage>=pages){ varPageComp=comp.id; varPage=Math.floor(activeIdx/VAR_PER_PAGE); }
+  comp.variations.slice(varPage*VAR_PER_PAGE, (varPage+1)*VAR_PER_PAGE).forEach(v=>{
     const chip=document.createElement('div');
     chip.className='var-chip'+(v.id===comp.activeVariationId?' active':'');
+    chip.dataset.varId=v.id;
     wireVariationDrag(chip, comp, v);
     const nm=document.createElement('span'); nm.className='name'; nm.textContent=v.name;
-    nm.title='點擊切換組法';
-    nm.onclick=()=>{ comp.activeVariationId=v.id; save(); renderAll(); };
+    nm.title=v.name;
+    nm.onclick=()=>{
+      const now=Date.now(), dbl=lastVarClick.id===v.id && now-lastVarClick.t<400;   // 自己判斷雙擊：第一下切換會重畫，瀏覽器的 dblclick 會跟丟
+      lastVarClick={id:v.id, t:now};
+      if(dbl){ startVariationRename(v, chip, nm); return; }
+      if(comp.activeVariationId===v.id) return;
+      comp.activeVariationId=v.id; save(); renderAll();
+    };
     chip.appendChild(nm);
     if(v.id===pendingVariationEdit){
       pendingVariationEdit=null;
       startVariationRename(v, chip, nm);
     }
-    const edit=document.createElement('span'); edit.className='edit'; edit.textContent='✎';
-    edit.title='重新命名';
-    edit.onclick=(e)=>{ e.stopPropagation(); startVariationRename(v, chip, nm); };
-    chip.appendChild(edit);
-    if(comp.variations.length>1){
+    if(comp.variations.length>1 && v.id===comp.activeVariationId){
       const x=document.createElement('span'); x.className='x'; x.textContent='✕';
       x.onclick=(e)=>{
         e.stopPropagation();
@@ -164,11 +174,16 @@ function renderCompBar(){
     };
     comp.variations.push(nv);
     comp.activeVariationId=nv.id;
+    varPage=Math.floor((comp.variations.length-1)/VAR_PER_PAGE);   // 跳到新組法那一頁
     pendingVariationEdit=nv.id;
     save(); renderAll();
   };
+  if(pages>1){   // 翻頁鈕：下一頁，最後一頁再按回第一頁
+    const pg=document.createElement('div');
+    pg.className='var-chip var-page';
+    pg.textContent=(varPage+1)+'/'+pages+' ›';
+    pg.onclick=()=>{ varPage=(varPage+1)%pages; renderCompBar(); };
+    row.appendChild(pg);
+  }
   row.appendChild(add);
-  // 組法多到放不下時，把目前的組法捲到中間（捲軸是藏起來的）
-  const act=row.querySelector('.var-chip.active');
-  if(act) row.scrollLeft=Math.max(0, act.offsetLeft-(row.clientWidth-act.offsetWidth)/2);
 }
