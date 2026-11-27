@@ -110,7 +110,7 @@ function renderPalette(){
   // 分頁（2026-11-27 使用者：道具太小，拆成「一般裝備」「其他」兩頁，各自放大）
   const pageCats = paletteMode==='item' ? ['completed'] : ITEM_CATEGORY_ORDER.filter(c=>c!=='completed');
   ITEM_CATEGORY_ORDER.filter(cat=>catsSeen[cat] && pageCats.includes(cat)).forEach(cat=>{
-    const items=catsSeen[cat];
+    const items=cat==='completed' ? [...catsSeen[cat]].sort((x,y)=>itemRoleRank(x)-itemRoleRank(y)) : catsSeen[cat];   // 一般裝備：坦→AD→AP（js/data.js）
     const group=document.createElement('div');
     group.className='cost-group';
     group.style.flex=items.length+' 1 0';   // 三類並排，寬度依件數分配，換行數大致相同
