@@ -935,6 +935,9 @@ input,textarea,select{font:inherit;}
    羈絆欄自己不捲：捲的是中間的清單，標題固定在上、「2+」翻頁鈕浮在右下角，所以多一顆按鈕也不會把欄位變長。 */
 /* 只套在陣容頁的兩排格線裡：分享頁共用這份 style.css，但它的羈絆欄是自己長高的，套下去會變成一個矮框在捲（2026-11-27 使用者回報） */
 .main-grid .traits-panel,.main-grid .sidebar>.side-panel{min-height:0;overflow:hidden;}
+/* 羈絆欄本身不能 overflow:hidden：「選擇合作組合」的彈出清單（.collab-pop，340px 寬）是掛在羈絆欄裡、要浮出欄外的，被切掉就只剩搜尋框和一排頭像塞在欄裡（2026-11-28 使用者回報「ui 跑掉」）。
+   不會變長：欄高由格線決定、min-height:0，真正捲的是 .traits-list。 */
+.main-grid .traits-panel{overflow:visible;}
 .main-grid .traits-panel .traits-head,.main-grid .traits-panel .collab-strip,.main-grid .traits-panel .trait-pager{flex:none;}
 .main-grid .traits-panel .traits-list{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;}
 .main-grid .sidebar>.side-panel{overflow:auto;}   /* 第二排固定高度：資訊／選擇器切換時版面不跳動（2026-11-27 使用者：200 太小，放大到 270） */
