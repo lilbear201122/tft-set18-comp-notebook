@@ -117,7 +117,7 @@ function shareUnits(raw, validKey, champs, items){
   Object.entries(raw).forEach(([k,u])=>{
     if(!validKey(k)||!Array.isArray(u)||!champs.has(u[0])) return;
     const kept=[];
-    u.slice(1).forEach(id=>{ if(items.has(id)&&!kept.includes(id)&&kept.length<3) kept.push(id); });
+    u.slice(1).forEach(id=>{ if(items.has(id)&&kept.length<3) kept.push(id); });   // 同樣的裝可以帶兩件（2026-11-28），這裡不要去重
     out[k]={champ:u[0], items:kept};
   });
   return out;

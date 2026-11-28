@@ -482,20 +482,24 @@ input,textarea,select{font:inherit;}
 }
 .hex{
   --glow:transparent;
+  --hex-clip:polygon(50% 1%,99% 25.5%,99% 74.5%,50% 99%,1% 74.5%,1% 25.5%);
   position:absolute;
   width:80px;height:92px;
-  clip-path:polygon(50% 1%,99% 25.5%,99% 74.5%,50% 99%,1% 74.5%,1% 25.5%);
-  background:var(--surface-2);
-  box-shadow:0 0 0 2px var(--glow);
   display:flex;
   align-items:center;
   justify-content:center;
   cursor:pointer;
-  transition:transform .12s ease, box-shadow .12s ease, background .12s ease;
+  transition:transform .12s ease;
 }
-.hex:hover{background:var(--surface-3);transform:translateY(-2px);}
+/* 六角形分成「外框」和「底色」兩層自己去切（2026-11-28）：原本是整個 .hex 套 clip-path，
+   連裡面的裝備小圖、✕ 都被六角形的斜邊切掉，所以改成只有背景被切、內容不切。 */
+.hex::before,.hex::after{content:'';position:absolute;clip-path:var(--hex-clip);pointer-events:none;transition:background .12s ease;}
+.hex::before{inset:0;background:var(--glow);}
+.hex::after{inset:2px;background:var(--surface-2);}
+.hex:hover::after{background:var(--surface-3);}
+.hex:hover{transform:translateY(-2px);}
 .hex.drag-over{--glow:var(--cyan);transform:translateY(-2px);}
-.unit-slot{position:relative;}
+.unit-slot{position:relative;z-index:1;}
 .unit-avatar{
   position:relative;
   width:72px;height:83px;   /* 頭像幾乎填滿六角格（格子 80×92），2026-11-26 從 58×67 放大 */
@@ -517,6 +521,7 @@ input,textarea,select{font:inherit;}
   bottom:-1px;left:50%;
   transform:translateX(-50%);
   display:flex;gap:2px;
+  z-index:2;   /* 蓋在六角形上面，不被下一排的格子壓到 */
 }
 .item-dot{
   width:20px;height:20px;   /* 2026-11-26 從 15px 放大：1440 寬時幾乎看不到裝備 */

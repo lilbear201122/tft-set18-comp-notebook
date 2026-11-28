@@ -122,6 +122,8 @@
   - 程式：新檔 `js/summons.js`（board.js 之後載入）：判斷幾個、自動放、拖放；board.js 畫格子時沒英雄就交給 `renderSummonInHex`，找空格（`nextEmptyBoardKey*`）跳過有召喚物的格子；盤面羈絆計數抽成 `board-rules.js` 的 `traitCounts(v)`。
   - 匯入 TFT Academy：對方陣容裡的樂器／偶像改成放進 `v.summons`（原本略過）。分享連結和 AI 連接器第一版不帶召喚物，之後要再加。
   - 架構師審（2026-11-27）補的：「＋新增組法」（comps.js）要連 summons（和本來就漏的 collab）一起複製；清盤（events.js）也清 summons；「一格只放一個」畫格子時再擋一次（同格有英雄就不畫召喚物，syncSummons 也會把它挪走，因為 AI 連接器會整盤換 cells、不管 summons）；`tools/release.py` check_format 的 tables 加 `SUMMONS`；第一次上線要完整發布（骨架＋內容）。
+- **裝備（2026-11-28）**：同一隻身上可以放兩件一樣的裝（遊戲本來就允許），只有紋章和神器擋重複（`js/board.js` 的 `ITEM_NO_DUPLICATE`）；分享連結也不再去重（`share-codec.js` shareUnits）。
+  六角格改成底色和外框兩層自己切形狀（`style.css` `.hex::before/::after`），`.hex` 本身不再 clip-path，否則格子裡的裝備小圖和 ✕ 會被斜邊切掉。
 - **上排高度固定**（2026-11-27，使用者反覆提）：上排高度＝棋盤那塊的自然高度（`js/row2.js` fitRow1，量的時候先把棋盤那塊設成 align-self:start，不然量到被羈絆撐高的值），羈絆欄和評分欄再高也只是自己捲，不會把整排和第二排擠掉。另外「2+」翻頁鈕一律存在（沒用到時看不見），羈絆剛好滿到要翻頁時也不會多一截。不用算「9 列的高度」去預留，那樣反而多出空白（試過，使用者打回）。
 - **羈絆篩選 ⇄ 第二排分頁**（2026-11-27 使用者要求）：點羈絆篩選會跳到「單位／道具」的單位（`js/board.js` 羈絆列 onclick）；切回「資訊」就清掉篩選（`js/row2.js` setRow2）。因為篩選只在選角器看得到。
 - **跨版本（2026-11-27，雲端版朋友想把 TFT Academy 的陣容放進自己的版本）**：陣容的 ⋯ →「複製到…」把目前陣容整份複製到另一個版本（id 重產、拿掉 `comp.source`，所以 Academy 再匯入不會蓋到複製出去的那份）；版本選單「＋ 新版本」先選「複製目前版本」或「空白版本」（空白＝一個空陣容）。程式在 `js/versions.js`。

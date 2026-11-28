@@ -182,13 +182,17 @@ function placeChampionNext(champId){
   const benchKey=nextEmptyBenchKey(v);
   if(benchKey!=null){ placeChampionAt(v, 'bench', benchKey, champId); }
 }
+/* 同一隻身上可以帶兩件一樣的裝（例如兩把無盡之刃），遊戲本來就允許，2026-11-28 解開。
+   只有紋章和神器還是不能重複：遊戲裡同一個紋章不會疊、神器每局每件唯一。 */
+const ITEM_NO_DUPLICATE=['emblem','artifact'];
 function attachItemAt(existing, itemId){
   if(!existing) return;
   existing.items = existing.items||[];
-  if(existing.items.length<3 && !existing.items.includes(itemId)){
-    existing.items.push(itemId);
-    save(); renderAll();
-  }
+  if(existing.items.length>=3) return;
+  const it=ITEMS.find(i=>i.id===itemId);
+  if(it && ITEM_NO_DUPLICATE.includes(it.cat) && existing.items.includes(itemId)) return;
+  existing.items.push(itemId);
+  save(); renderAll();
 }
 
 function onCellClick(v, group, key, existing){
