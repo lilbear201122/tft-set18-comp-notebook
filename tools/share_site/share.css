@@ -13,3 +13,11 @@
 /* 分享頁的羈絆列全部攤開（沒有翻頁），所以不套陣容頁那個「清單自己捲」的規則 */
 .main-grid .traits-panel{overflow:visible;}
 .main-grid .traits-panel .traits-list{flex:none;overflow:visible;}
+/* 跟雲端版一樣：沒有戰績和規則陣容連結，所以筆記拉成整排寬（2026-11-28 使用者要求對齊） */
+.center-col>.side-panel.notes-card{grid-area:2/1/3/4;}
+@media (max-width:900px){ .center-col>.side-panel.notes-card{grid-area:auto;} }
+/* 評分：唯讀，選中的那格亮起來 */
+.share-rating .rating-row{pointer-events:none;}
+.share-collab{display:flex;align-items:center;gap:6px;margin-bottom:10px;flex-wrap:wrap;}
+.share-collab img{width:34px;height:34px;border-radius:50%;border:2px solid var(--cc,var(--border));object-fit:cover;}
+.share-collab .cs-icon{width:22px;height:22px;border:0;border-radius:0;}

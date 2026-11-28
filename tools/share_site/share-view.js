@@ -99,6 +99,49 @@ function renderTraits(v){
     list.append(row);
   });
 }
+/* 評分（2026-11-28 起分享會帶）：唯讀，樣子跟陣容頁一樣。維度定義是 js/comps.js COMP_RATING_DIMS 的精簡版，
+   那邊加維度時這裡也要加（share-codec.js 的 SHARE_RATING_MAX 同樣要加）。 */
+const RATING_DIMS=[
+  {key:'ceiling', label:'上限', max:5, lowHint:'普通', highHint:'版本最強'},
+  {key:'floor', label:'下限', max:5, lowHint:'缺牌就崩', highHint:'缺牌也撐得住'},
+  {key:'popularity', label:'熱門度', max:3, lowHint:'冷門', highHint:'熱門常被搶'},
+  {key:'economy', label:'經濟要求', max:3, lowHint:'便宜', highHint:'要三星5費/頂裝'},
+  {key:'augmentDep', label:'強化裝備依賴度', max:3, lowHint:'不挑', highHint:'有點挑', extraX:true},
+];
+function renderRating(){
+  const wrap=$('shareRating');
+  wrap.className='share-rating';
+  wrap.replaceChildren();
+  const r=comp.rating||{};
+  RATING_DIMS.forEach(dim=>{
+    const row=el('div','rating-row');
+    row.append(el('span','rlabel',dim.label));
+    const scale=el('div','rating-scale');
+    scale.append(el('span','rating-end',dim.lowHint));
+    const btns=el('div','rating-btns');
+    for(let n=1;n<=dim.max;n++) btns.append(el('span','rating-btn'+(r[dim.key]===n?' on':''),String(n)));
+    if(dim.extraX) btns.append(el('span','rating-btn rating-btn-x'+(r[dim.key]==='X'?' on':''),'X'));
+    scale.append(btns, el('span','rating-end',dim.highHint));
+    row.append(scale);
+    wrap.append(row);
+  });
+}
+/* 這個組法選了哪一組合作：照陣容頁的合作列，列出成員頭像（索娜本來就有，不另外畫） */
+function renderCollab(v){
+  const old=document.querySelector('.share-collab');
+  if(old) old.remove();
+  if(!Array.isArray(v.collab) || !v.collab.length) return;
+  const strip=el('div','share-collab');
+  const ct=TRAITS.find(t=>t.name_en===COLLAB);
+  if(ct){ const icon=image((ct.variants&&ct.variants.gold)||ct.file, '合作'); icon.className='cs-icon'; strip.append(icon); }
+  v.collab.map(id=>champById.get(id)).filter(Boolean).sort((a,b)=>a.cost-b.cost).forEach(c=>{
+    const img=image(c.file, c.name);
+    img.style.setProperty('--cc', COST_COLORS[c.cost]);
+    strip.append(img);
+  });
+  const head=document.querySelector('.traits-head');
+  head.after(strip);
+}
 function renderNotes(v){
   $('shareNotesComp').textContent=(comp.sharedNotes||'').trim();   // 左＝陣容共用、右＝這個組法，位置跟陣容頁一樣；沒有就留空
   $('shareNotesVar').textContent=(v.notes||'').trim();
@@ -135,7 +178,7 @@ function renderAugments(){
 }
 function renderVariation(){
   $('shareVars').querySelectorAll('.var-chip').forEach(b=>b.classList.toggle('active',b.dataset.id===current.id));
-  renderBoard(current); renderBench(current); renderTraits(current); renderNotes(current); renderPopulation(current);
+  renderBoard(current); renderBench(current); renderTraits(current); renderNotes(current); renderPopulation(current); renderCollab(current);
 }
 function showError(message){
   $('shareMain').hidden=true;
@@ -171,6 +214,7 @@ async function show(){
   slot.append(seg); vars.append(slot);
   renderVariation();
   renderAugments();
+  renderRating();
 }
 $('btnSaveShared').onclick=async()=>{
   const btn=$('btnSaveShared');
