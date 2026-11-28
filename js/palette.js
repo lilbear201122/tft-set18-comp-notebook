@@ -139,6 +139,7 @@ function renderPalette(){
 function wireNotesField(target, field, areaId){   // target: 陣容（共用筆記）或目前組法（組法筆記）
   const area=document.getElementById(areaId);
   if(document.activeElement!==area) area.value=target[field]||'';
+  if(!NB_FEAT.edit){ area.readOnly=true; area.placeholder=''; area.oninput=null; return; }   // 唯讀（分享頁）
   area.oninput=()=>{
     target[field]=area.value;
     save();

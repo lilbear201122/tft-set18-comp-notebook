@@ -112,14 +112,14 @@ function renderCompBar(){
     const chip=document.createElement('div');
     chip.className='var-chip'+(v.id===comp.activeVariationId?' active':'');
     chip.dataset.varId=v.id;
-    wireVariationDrag(chip, comp, v);
+    if(NB_FEAT.edit) wireVariationDrag(chip, comp, v);
     const nm=document.createElement('span'); nm.className='name'; nm.textContent=v.name;
     nm.title=v.name;
     chip.onclick=()=>{   // 整格都能點（原本掛在文字上，要剛好點到字才會切換，2026-11-28 使用者回報）；✕ 和改名輸入框自己擋掉冒泡
       if(!chip.contains(nm)) return;   // 改名中（文字已換成輸入框）不切換
       const now=Date.now(), dbl=lastVarClick.id===v.id && now-lastVarClick.t<400;   // 自己判斷雙擊：第一下切換會重畫，瀏覽器的 dblclick 會跟丟
       lastVarClick={id:v.id, t:now};
-      if(dbl){ startVariationRename(v, chip, nm); return; }
+      if(dbl && NB_FEAT.edit){ startVariationRename(v, chip, nm); return; }
       if(comp.activeVariationId===v.id) return;
       comp.activeVariationId=v.id; save(); renderAll();
     };
@@ -128,7 +128,7 @@ function renderCompBar(){
       pendingVariationEdit=null;
       startVariationRename(v, chip, nm);
     }
-    if(comp.variations.length>1 && v.id===comp.activeVariationId){
+    if(NB_FEAT.edit && comp.variations.length>1 && v.id===comp.activeVariationId){
       const x=document.createElement('span'); x.className='x'; x.textContent='✕'; x.title='刪除這個組法';
       x.onclick=(e)=>{
         e.stopPropagation();
@@ -153,7 +153,7 @@ function renderCompBar(){
   const add=document.createElement('button'); add.type='button';
   add.className='icon-btn plus'; add.textContent='＋';
   add.title='新增組法（複製目前這個組法當起點）';
-  add.onclick=()=>{
+  if(NB_FEAT.edit) add.onclick=()=>{   // 唯讀時按鈕還在（visibility:hidden 佔位，格子寬度才跟雲端版一樣），只是不接
     // 複製「目前選的」組法（原本固定第一個：選第三個按新增卻拿到第一個的站位，容易搞錯）。clone.js 會連召喚物、合作一起帶。
     const base=activeVariation(comp);
     const nv=base ? cloneVariation(base) : {id:uid('v'), cells:{}, bench:{}, notes:''};

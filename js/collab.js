@@ -51,6 +51,7 @@ function renderCollabBtn(){
   const icon=document.createElement('img'); icon.className='cs-icon'; icon.alt='合作'; icon.draggable=false;
   const ct=TRAITS.find(t=>t.name_en===COLLAB); icon.src=(ct&&ct.variants&&ct.variants.gold)||(ct&&ct.file)||'';
   collabBtn.appendChild(icon);
+  if(!set && !NB_FEAT.edit){ collabBtn.hidden=true; return; }   // 唯讀：沒選合作就整條不顯示（照原本分享頁）
   if(!set){
     const ph=document.createElement('span'); ph.className='cs-empty'; ph.textContent='選擇合作組合';
     collabBtn.appendChild(ph); return;
@@ -61,7 +62,7 @@ function renderCollabBtn(){
     const img=document.createElement('img'); img.className='cs-u'+(onBoard.has(c.id)?' on':''); img.src=c.file; img.alt=c.name; img.draggable=false;
     img.style.setProperty('--cc', COST_COLORS[c.cost]);
     if(c.apiName) img.dataset.unit=c.apiName;   // 滑鼠資訊卡
-    if(!onBoard.has(c.id)) img.onclick=(e)=>{ e.stopPropagation(); closeCollabPop(); selectedItem=null; placeChampionNext(c.id); };
+    if(NB_FEAT.edit && !onBoard.has(c.id)) img.onclick=(e)=>{ e.stopPropagation(); closeCollabPop(); selectedItem=null; placeChampionNext(c.id); };
     collabBtn.appendChild(img);
   });
 }
@@ -159,7 +160,7 @@ function closeCollabPop(){
   collabPop.hidden=true;
   collabBtn.setAttribute('aria-expanded','false');
 }
-collabBtn.onclick=(e)=>{ e.stopPropagation(); collabPop.hidden ? openCollabPop() : closeCollabPop(); };
+if(NB_FEAT.edit) collabBtn.onclick=(e)=>{ e.stopPropagation(); collabPop.hidden ? openCollabPop() : closeCollabPop(); };
 collabBtn.onkeydown=(e)=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); collabBtn.click(); } };
 document.addEventListener('click', (e)=>{ if(!collabPop.hidden && !collabPop.contains(e.target) && !collabBtn.contains(e.target)) closeCollabPop(); });
 document.addEventListener('keydown', (e)=>{ if(e.key==='Escape' && !collabPop.hidden) closeCollabPop(); });

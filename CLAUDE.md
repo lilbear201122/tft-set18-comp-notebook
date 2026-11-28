@@ -8,9 +8,15 @@
 
 - 頁面由幾個檔案組成：`index.html`（只有結構）、`style.css`（樣式，最前面一段是共用外觀，
   正本在 `Z:\tft\theme`，用 `apply_theme.py` 更新）、`js/*.js`（依功能分檔，載入順序寫在
-  `index.html` 最下面：data → state → board → augments → palette → comps → links → render →
-  versions → events → row2 → save → boot）。沒有建置流程，改完存檔就能直接用瀏覽器開來測試。
+  `index.html` 最下面：mode-config → mode → data → state → board → augments → palette → comps → links → render →
+  versions → events → row2 → save → share-boot → boot）。沒有建置流程，改完存檔就能直接用瀏覽器開來測試。
   JS 檔共用同一個全域範圍（沒有 IIFE），新增檔案要放進 `index.html` 的 script 清單，順序要對。
+- **本機、雲端版、分享頁是同一份頁面和程式，只差模式**（2026-11-29，設計與理由見 [介面三處共用.md](介面三處共用.md)）：
+  `js/mode.js` 的 `NB_MODES` 是三種模式的開關表（能不能編輯、有沒有戰績／選單／選擇器／分頁／資訊卡、資料從存檔或網址來），
+  模式寫在 `js/mode-config.js`（本機＝local；`export_friend.py` 換成 cloud、`share_site/deploy.py` 換成 share，`tools/release.py` write_mode）。
+  HTML 上 `data-feat="X"`＝開關 X 關掉時藏起來，`data-hold`＝藏但留位置，`data-only="share"`＝只有分享頁有；JS 裡改資料的事件看 `NB_FEAT.edit`。
+  分享頁另有一道放行名單（mode.js `RO_OK`）：唯讀時所有點擊／拖放預設擋掉，新加的按鈕要能在分享頁按，就加進 RO_OK。
+  **改了版面跑 `node tools/compare_modes.mjs`**（三處用同一個陣容量寬高、羈絆清單、滾輪停點，分享頁再亂點一輪確認唯讀）；用法寫在檔案開頭，本機開 `?mode=cloud`／`?mode=share` 就能比。
 - 測試時用 `mcp__Claude_Browser__preview_start` 開一個本地 http server（不要用
   `file://` 直接測，這個工具對外部檔案只會顯示靜態快照，JS 不會執行）；每次測完
   記得把臨時建立的 `.claude/launch.json` 刪掉。
@@ -33,8 +39,8 @@
   - **部署現況（2026-11-23 上線）**：Worker 名稱、網址、資料庫 id 都在 `wrangler.local.jsonc`。Zero Trust 是 Free 方案（team `techoncc-tft`），登入方式是 One-time PIN（email 收驗證碼）。不要按後台的升級。Access 應用程式的工作階段時間 2026-11-28 從預設 24 小時改成 1 個月（朋友反映每天收驗證碼很煩，使用者拍板）；安全靠 Worker 每次請求重驗白名單，移除人立即生效。同日決定加 Google 登入（使用者在 Google Cloud 建 OAuth 用戶端後，貼到 Zero Trust 的登入方式）。
   - **放行名單正本在 `tools/friend_cloud/allowed_emails.local.txt`**（不進 git）。加減使用者：先改這個檔，再改兩個地方，兩邊不一致就進不去：Worker secret `ALLOWED_EMAILS`（跑 `python tools/friend_cloud/sync_allowlist.py`，整份覆蓋；secret 讀不回來，所以一定要從檔案推），以及 Zero Trust 的原則「tft-notebook allow list」（後台手動，條件用「電子郵件」）。
   - 驗收：改 `worker.js` 後跑 `node tools/friend_cloud/test_worker.mjs`（登入繞過、兩人隔離、防覆蓋、跨站、大小），全過才部署。
-  - **Riot 規定**（2026-11-26）：匯出時在三頁頂端列最右邊加 Legal Jibber Jabber 免責聲明（`export_friend.py` 的 `RIOT_NOTE`，只有雲端版有）；匯出後掃程式和遊戲資料，出現勝率／平均名次類欄位（`FORBIDDEN`）就停，Riot TFT 政策不准給別人看這些。增幅記錄器的數字不要接進筆記本。
-  - 雲端版的版面差異（匯出時加在 `style.css` 最後）：沒有資料庫，第二排的戰績和對應陣容不會出現，所以筆記拉成整排寬。頂端列的巴豆龍頭像從 `tft-comp-db/web/logo.png` 複製進去。
+  - **Riot 規定**（2026-11-26）：匯出時在三頁頂端列最右邊加 Legal Jibber Jabber 免責聲明（`export_friend.py` 的 `RIOT_NOTE`，只有雲端版有；分享頁 2026-11-29 使用者決定照舊不加）；匯出後掃程式和遊戲資料，出現勝率／平均名次類欄位（`tools/release.py` 的 `FORBIDDEN`，雲端版和分享頁部署都掃）就停，Riot TFT 政策不准給別人看這些。增幅記錄器的數字不要接進筆記本。
+  - 雲端版的版面差異：沒有資料庫，第二排的戰績和對應陣容不會出現，所以筆記拉成整排寬（2026-11-29 起是 style.css 的 `html:not(.feat-stats)` 規則，不再由匯出另外加 CSS）。頂端列的巴豆龍頭像從 `tft-comp-db/web/logo.png` 複製進去。
 - **雲端版／分享頁：內容和骨架分開出貨（2026-11-26 設計，使用者拍板）**：改版自動部署只推「內容」，介面程式（骨架）只在使用者說「更新雲端版」時才推。
   起因：自動部署原本整包匯出筆記本當下的樣子，使用者本機還在試的介面跟著遊戲資料一起推給朋友（11-26 發生）。
   - 骨架＝git 標記指的那個 commit（頁面、js、css；雲端版 `friend-release`、分享頁 `share-release` 各一個）。內容＝HEAD 的（`git show`，不拿工作目錄沒提交的）：`js/data-generated.js`（從 `js/data.js` 拆出來的產生資料，2026-11-26 架構師建議，整份是內容）、`js/notes/data.js`、`js/collab-data.js`、`data/augments.final.json`、`assets/`。
@@ -58,11 +64,13 @@
   - 先只做朋友雲端版；使用者本機版不做（本機的 Claude 直接改 json 就好）。Claude.ai／ChatGPT 的自訂連接器要 OAuth 登入，第一版不做，有人要用再加。
 - **陣容分享連結（2026-11-23 上線）**：更新分享頁跑 `python tools/share_site/deploy.py`（會重寫 `js/share-config.js`；改版時由 `../遊戲資料/下游.json` 自動跑，2026-11-26 起），雲端版要拿到新按鈕再跑 `python tools/friend_cloud/deploy.py`。羈絆計算在 `js/board-rules.js`（筆記本和分享頁共用）。一次分享一個陣容，資料壓縮後放在網址 `#` 後面（瀏覽器不會把 `#` 後面送給伺服器），沒有資料庫、沒有寫入 API。
   - 誰能看：有連結的人都能看，不用登入。連結是快照，發出去收不回來，之後改陣容也不會更新。
-  - 內容：站位、裝備、備戰席、增幅分級、合作組合、**陣容評分**（2026-11-28 使用者加的；欄位和上限在 `share-codec.js` 的 `SHARE_RATING_MAX`，`comps.js` 加維度時兩邊都要加，分享頁的精簡定義在 `share-view.js` 的 `RATING_DIMS`）。筆記要在分享視窗勾「附上筆記」才帶，預設不勾；英雄／羈絆筆記不分享。超過 2,000 字（Discord 一則上限）時提示太長。
-  - **版面跟陣容頁一模一樣**（2026-11-27 使用者要求「不要搞不一樣的」）：同樣的頂部、組法分段列、三欄兩排、底下海克斯分級表。海克斯分級用跟陣容頁一樣的分級表畫，筆記分左右兩格（陣容共用／這個組法）。分享頁專屬樣式只剩唯讀游標那幾條（`share.css`）。
-    2026-11-28 補齊漏抄的（使用者：「像複製過去但失敗的版本」）：組法列寬度照陣容頁比例（每格 ≥130px、一頁 ≤7 格、超過有頁點）、路徑旁的評級色塊（`share-view.js` shareTier，跟 comps.js computeCompTier 同算法，權重改那邊要跟著改）、評分欄用同一個 `#compRating`（吃 style.css 的平均分開排法）、滾輪分段 `section-scroll.js`（deploy.py JS_FILES）。
-    2026-11-28 再調成跟**雲端版**一致：沒有戰績和規則陣容連結那兩格（分享本來就沒這些資料），**基準一律是雲端版，不是本機筆記本**（2026-11-29 使用者：「就說了要跟著線上版的」）：筆記拉成整排寬（同 export_friend.py 的 EXTRA_CSS）；第二排高度照 js/row2.js 算（share-view.js fitRows，雲端版也跑那支），否則滾輪停點會不一樣；羈絆一頁 9 個＋「2+」翻頁（跟雲端版一樣，不然羈絆多會超出框）；右邊的陣容評分改成真的顯示（唯讀）；羈絆欄標題下面多一條合作列，列出這個組法選了哪一組合作。
-  - 分享頁放在獨立的公開 Cloudflare Worker（`tools/share_site/`，純靜態、只有分享頁和圖片），跟雲端版分開，不在 Access 門禁上開洞。
+  - 內容：站位、裝備、備戰席、增幅分級、合作組合、**陣容評分**（2026-11-28 使用者加的；欄位和上限在 `share-codec.js` 的 `SHARE_RATING_MAX`，`comps.js` 加維度時兩邊都要加）。筆記要在分享視窗勾「附上筆記」才帶，預設不勾；英雄／羈絆筆記不分享。超過 2,000 字（Discord 一則上限）時提示太長。
+  - **版面＝雲端版，因為跑的就是同一份頁面**（2026-11-29 起，見 [介面三處共用.md](介面三處共用.md)）：分享頁部署時帶 `index.html`、`style.css`、整個 `js/`，模式設成 share，
+    資料由 `js/share-boot.js` 從網址解開後交給同一個 `renderAll()`。之前分享頁自己抄一份（`tools/share_site/index.html`、`share-view.js`、`share.css`），11-27～11-29 連續對不齊四次，已刪掉。
+    分享模式顯示什麼（使用者：「現在的分享頁的內容就是對的」）：頂端只有陣容名、評級色塊、「存到我的筆記本」；組法列只能切換；羈絆＋翻頁、合作頭像（沒選就不顯示）；棋盤、備戰席、人口、複製陣容代碼（使用者：可以留）；兩格筆記、評分（唯讀）；海克斯分級 S～D 全部稀有度一起列、沒有未分級列。
+    沒有：資訊卡、清空棋盤、筆記／英雄裝備切換、頂端分頁、版本／陣容選單、匯入分享複製、銀金彩切換、搜尋。基準一律是**雲端版**（2026-11-29 使用者：「就說了要跟著線上版的」）。
+  - 分享頁放在獨立的公開 Cloudflare Worker（`tools/share_site/`，純靜態：筆記本的頁面和程式＋圖片，自己的只有 `_headers`、`privacy.html`），跟雲端版分開，不在 Access 門禁上開洞。CSP 不准 inline script，所以模式用檔案（mode-config.js）。
+  - 第一次上線新介面（2026-11-29 合併後）兩邊都要完整發布（不帶 `--content-only`），先分享頁再雲端版。發布前改版自動部署照樣能跑：骨架還是舊標記那版時，`release.has_modes` 為假，deploy.py／export_friend.py 走舊做法（`build_legacy`、`LEGACY_EXTRA_CSS`）；兩邊都發布過後把這兩段刪掉。
   - 分享站另有 `privacy.html`（2026-11-29）：雲端版 Google 登入的 OAuth 同意畫面要首頁和隱私權政策網址才能發布，就指向分享站首頁和這頁。改了登入或存資料的方式要回來更新這頁。Google Cloud 專案 `tft-login`，用戶端密鑰備份在 `tools/friend_cloud/google_oauth_client.local.json`（不進 git）。
   - 存到自己的筆記本：在筆記本按「匯入連結」貼上分享連結，確認後新增成目前版本裡的一個新陣容，不覆蓋、id 重新產生；伺服器確認存好才顯示成功。分享頁不跳轉到雲端版，這樣雲端版網址不會公開，也不受登入跳轉影響。
   - 連結內容不可信：編碼／解碼／清洗放 `js/share-codec.js`（筆記本和分享頁共用），限制解壓後大小，物件重建（擋 `__proto__`），只留認得的英雄、裝備、增幅、合法格子；畫面一律用 textContent，不插 HTML。連結開頭明文帶「賽季.格式版本」，賽季不同顯示已過季、不匯入。
@@ -143,7 +151,7 @@
     | AI 連接器 | 只讀清單 | `create_comp`（可指定版本） | `add_variation`／`update_variation` |
 
     另外：分享連結和 AI 連接器不帶召喚物（`v.summons`）；`＋ 新增組法` 曾漏複製 summons／collab（11-27 才補）。病根是每個功能各自寫一份「深拷貝＋換 id」，新欄位加一次就要記得改四、五處。
-  - 共用核心（新檔 `js/clone.js`，只給筆記本用，**分享頁不載**：分享頁只顯示、不複製）：`cloneVariation(v)`、`cloneComp(c)`、`cloneVersion(ver)`。組法、陣容：整份深拷貝＋**id 全部重產**＋拿掉 `source`。版本：**只換版本 id，陣容和組法 id 刻意沿用**（架構師以為是 bug，其實資料庫連結 links.js 用組法 id、跨頁網址 `#comp=` 用陣容 id 接到新版本；匯入的版本由 shareBuildComp 重產 id）。同名加（2）在 `uniqueName`，放進去用 `addCompTo`／`addVariationTo`。複製、匯入、新版本全部走它。它只處理自己筆記本裡的可信資料，**不負責清洗**，外來資料一定先過 `shareBuildComp`。
+  - 共用核心（新檔 `js/clone.js`，只有筆記本會呼叫；分享頁 2026-11-29 起也會載入但唯讀、不會用到）：`cloneVariation(v)`、`cloneComp(c)`、`cloneVersion(ver)`。組法、陣容：整份深拷貝＋**id 全部重產**＋拿掉 `source`。版本：**只換版本 id，陣容和組法 id 刻意沿用**（架構師以為是 bug，其實資料庫連結 links.js 用組法 id、跨頁網址 `#comp=` 用陣容 id 接到新版本；匯入的版本由 shareBuildComp 重產 id）。同名加（2）在 `uniqueName`，放進去用 `addCompTo`／`addVariationTo`。複製、匯入、新版本全部走它。它只處理自己筆記本裡的可信資料，**不負責清洗**，外來資料一定先過 `shareBuildComp`。
   - 欄位清單測試：`share-codec.js` 的 `SHARE_FIELDS` 列出組法、陣容、版本的每個欄位分享帶不帶；`node tools/test_share_fields.mjs` 拿真的存檔比對，出現沒列的欄位就失敗。這樣以後加欄位（像這次的 summons）不用靠人記得改分享和複製。
   - 連結格式：陣容連結維持格式 1，只多一個選填的召喚物欄位（舊的解碼器只留認得的欄位，會直接丟掉，不會出錯）。組法連結用格式 2（資料多一個 `k:'var'`，附陣容名、增幅分級當參考）；解碼改成 1、2 都收。上限沿用現在的。**部署順序寫進 `tools/release.py`**：分享頁標記那版能解的格式比 HEAD 會產的舊，就不准發布雲端版（不靠人記）。
   - 版本層不用連結，用檔案：整個版本一定超過 Discord 2,000 字（Discord 會自動轉成文字檔，對方點不開連結），而且要放寬上限等於放大被塞爆的風險。改成「下載成檔案」（同一套編碼，存成 `.tftnb` 文字檔）＋匯入視窗可以選檔案；檔案的上限放寬到陣容 40 個、解壓後 256KB，只有讀檔案這條路用這個上限。分享頁不用看版本檔。

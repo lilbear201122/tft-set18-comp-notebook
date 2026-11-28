@@ -31,13 +31,15 @@ MARKER = ".friend-export"                    # 標記檔：證明這個資料夾
 KEEP = {".git", "data", MARKER}              # 重跑時不刪
 FRIEND_DATA = {"notebook-state.json", "strategy-state.json", "unit-notes.json", "history"}
 
-BRAND = re.compile(r'<a class="brand" href="http://127\.0\.0\.1:8765/"[^>]*>.*?</a>', re.S)
+sys.path.insert(0, str(NOTEBOOK / "tools"))
+import release  # noqa: E402  頂端列替換、Riot 掃描、模式設定檔（分享頁也用同一套）
+
 PATCHES = {  # 檔案 → [(原字串, 新字串)]，每個原字串必須剛好出現一次
 }
 LOGO = NOTEBOOK.parent / "tft-comp-db" / "web" / "logo.png"   # 頂端列的巴豆龍頭像（原本從資料庫網站讀）
-BRAND_HTML = '<span class="brand"><img src="assets/logo.png" alt=""><b>TFT</b></span>'
-# 朋友版沒有資料庫，第二排左右的「戰績」「對應陣容」不會出現，筆記改成整排寬、左右對齊上一排
-EXTRA_CSS = """
+# 朋友版沒有資料庫，第二排左右的「戰績」「對應陣容」不會出現，筆記改成整排寬、左右對齊上一排。
+# 2026-11-29 起這條寫在 style.css（html:not(.feat-stats)，模式在 js/mode.js），這裡只給舊骨架（--content-only、還沒發布新介面時）用；兩邊都發布過後刪掉。
+LEGACY_EXTRA_CSS = """
 /* ---- 朋友版（export_friend.py 加的）：第二排只有筆記，拉成整排寬 ---- */
 .center-col>.side-panel.notes-card{grid-area:2/1/3/4;}
 @media (max-width:900px){ .center-col>.side-panel.notes-card{grid-area:auto;} }
@@ -46,8 +48,6 @@ EXTRA_CSS = """
 RIOT_NOTE = ('<span class="riot-note" style="margin-left:auto;max-width:430px;font-size:10.5px;line-height:1.35;'
              'color:var(--muted,#8d96a6);text-align:right">陣容筆記本 was created under Riot Games\' "Legal Jibber Jabber" '
              'policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.</span>')
-# 朋友版不准出現的數據（Riot TFT 政策：不能顯示增幅／英雄的勝率、平均名次）。匯出後掃一遍程式和遊戲資料，出現這類欄位名就停。
-FORBIDDEN = re.compile(r"""["']?(win_?rate|avg_?place(ment)?|average_?place(ment)?|top_?4_?rate|placement_avg)["']?\s*:""", re.I)
 GITIGNORE ="data/*.json\n!data/augments.final.json\ndata/history/\ndata/*.tmp\n__pycache__/\n"
 
 
@@ -83,15 +83,16 @@ def main():
         shutil.copy2(p, OUT / p.name)
     (OUT / ".gitignore").write_text(GITIGNORE, encoding="utf-8")
     shutil.copy2(LOGO, OUT / "assets" / "logo.png")
-    with open(OUT / "style.css", "a", encoding="utf-8") as f:
-        f.write(EXTRA_CSS)
+    if release.has_modes(SRC):
+        release.write_mode(OUT, "cloud")   # 三處共用一份介面，雲端版＝cloud 模式（js/mode.js）
+    else:
+        with open(OUT / "style.css", "a", encoding="utf-8") as f:
+            f.write(LEGACY_EXTRA_CSS)
 
     for html in ("index.html", "strategy.html", "notes.html"):
         path = OUT / html
         text = path.read_text(encoding="utf-8")
-        text, n = BRAND.subn(BRAND_HTML, text)
-        if n != 1:
-            raise SystemExit(f"{html}：頂端列連結應該剛好 1 處，找到 {n} 處，先更新 export_friend.py")
+        text = release.patch_brand(text, html)
         text, n = re.subn(r"</header>", RIOT_NOTE + "</header>", text, count=1)
         if n != 1:
             raise SystemExit(f"{html}：找不到頂端列的 </header>，免責聲明放不進去")
@@ -103,18 +104,10 @@ def main():
             text = replace_once(text, old, new, rel)
         path.write_text(text, encoding="utf-8")
 
-    shipped = [p for p in OUT.rglob("*") if p.is_file() and p.suffix in (".js", ".json")
-               and ".git" not in p.parts and p.relative_to(OUT).parts[0] != "data"]   # data/ 是朋友自己的存檔，不掃
-    shipped.append(OUT / "data" / "augments.final.json")
-    bad = [str(p.relative_to(OUT)) for p in shipped
-           if p.is_file() and FORBIDDEN.search(p.read_text(encoding="utf-8", errors="ignore"))]
-    if bad:
-        raise SystemExit("朋友版裡出現勝率／平均名次類的欄位（Riot 規定不能給別人看）：" + "、".join(bad))
-    left = [str(p.relative_to(OUT)) for p in OUT.rglob("*")
-            if p.is_file() and p.suffix in (".html", ".js", ".css")
-            and ".git" not in p.parts and "127.0.0.1:8765" in p.read_text(encoding="utf-8", errors="ignore")]
-    if left:
-        raise SystemExit("還有指向本機資料庫網站的連結：" + "、".join(left))
+    release.scan_shipped(OUT)   # 勝率類欄位（Riot）、指向本機資料庫網站的連結；data/ 是朋友自己的存檔，不掃
+    aug = OUT / "data" / "augments.final.json"
+    if release.FORBIDDEN.search(aug.read_text(encoding="utf-8", errors="ignore")):
+        raise SystemExit("朋友版裡出現勝率／平均名次類的欄位（Riot 規定不能給別人看）：data/augments.final.json")
     size = sum(p.stat().st_size for p in OUT.rglob("*") if p.is_file() and ".git" not in p.parts)
     print(f"匯出完成：{OUT}（{size / 1e6:.1f} MB）")
 

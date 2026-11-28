@@ -29,8 +29,8 @@ function renderAugmentTierBoard(){
 
   // rarityFiltered drives the tier rows (S/A/B/C/D always show everything you've assigned, search shouldn't hide them);
   // visible additionally applies the text search and only drives the unranked pool below.
-  const rarityFiltered = AUGMENTS
-    .filter(a=>a.rarity===augmentRarityFilter);
+  // 唯讀（分享頁）：沒有銀／金／彩切換，全部稀有度一起列；也沒有「未分級」那列（2026-11-29 使用者：照原本分享頁）
+  const rarityFiltered = NB_FEAT.edit ? AUGMENTS.filter(a=>a.rarity===augmentRarityFilter) : AUGMENTS;
   const visible = rarityFiltered.filter(a=>matchesSearch(a,q));
 
   function makeAugEl(a){
@@ -48,6 +48,7 @@ function renderAugmentTierBoard(){
     el.title=a.name;
     el.appendChild(nm);
     el.dataset.aug=a.id;   // 滑鼠資訊卡
+    if(!NB_FEAT.edit) return el;
     el.draggable=true;
     el.ondragstart=(e)=>{
       e.dataTransfer.setData('text/plain', JSON.stringify({type:'augment', id:a.id}));
@@ -81,16 +82,17 @@ function renderAugmentTierBoard(){
     const chips=document.createElement('div');
     chips.className='tier-chips-row';
     const augs=rarityFiltered.filter(a=>comp.augmentTiers[a.id]===def.key);
-    if(!augs.length){
+    if(!augs.length && NB_FEAT.edit){
       const e=document.createElement('span'); e.className='tier-empty-hint'; e.textContent='（空）';
       chips.appendChild(e);
     }
     augs.forEach(a=>chips.appendChild(makeAugEl(a)));
-    wireDropTarget(chips, (data)=>{ if(data.type==='augment') setTier(data.id, def.key); });
+    if(NB_FEAT.edit) wireDropTarget(chips, (data)=>{ if(data.type==='augment') setTier(data.id, def.key); });
     row.appendChild(chips);
     board.appendChild(row);
   });
 
+  if(!NB_FEAT.edit){ wrap.appendChild(board); return; }
   const unrankedRow=document.createElement('div');
   unrankedRow.className='tier-row unranked';
   const unrankedLabel=document.createElement('div');

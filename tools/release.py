@@ -168,3 +168,47 @@ def require_share_decodes(friend_ref: str):
 def mark_released(target: str):
     git("tag", "-f", TAGS[target], "HEAD")
     print(f"已發布：{TAGS[target]} → {git('rev-parse', '--short', 'HEAD').decode().strip()}")
+
+
+# ---- 三處共用一份介面（2026-11-29，介面三處共用.md）：模式設定檔、舊骨架相容 ----
+def has_modes(src: Path) -> bool:
+    """這份來源（工作目錄或標記那版）是不是已經是「三處共用、靠模式切換」的介面。
+    還沒完整發布前，--content-only 用的是舊標記的骨架（沒有 js/mode.js），匯出／部署要照舊的做法組（見各支的 legacy 段）。
+    兩邊都完整發布過一次之後，舊做法就可以刪掉。"""
+    return (src / "js" / "mode.js").is_file()
+
+
+def write_mode(site: Path, mode: str):
+    """把模式寫進建出來的網站（js/mode-config.js 整份換掉；不用 inline script：雲端版 cloud-guard 要是第一支、分享站 CSP 不准 inline）。"""
+    path = site / "js" / "mode-config.js"
+    path.write_text('"use strict";\n/* 由部署工具產生（tools/release.py write_mode），不要手改 */\nwindow.NB_MODE="' + mode + '";\n',
+                    encoding="utf-8")
+
+
+# ---- 雲端版和分享頁都要做的檢查與替換（原本只寫在 export_friend.py，分享頁改跑同一份頁面後兩邊共用） ----
+# 頂端列「回到所有工具」連的是本機資料庫網站，雲端版和分享頁都沒有：換成不連結的 TFT 頭像（logo 由各自的部署複製進 assets/）
+BRAND = re.compile(r'<a class="brand" href="http://127\.0\.0\.1:8765/"[^>]*>.*?</a>', re.S)
+BRAND_HTML = '<span class="brand"><img src="assets/logo.png" alt=""><b>TFT</b></span>'
+# Riot TFT 政策：不能給別人看增幅／英雄的勝率、平均名次。推出去的程式和遊戲資料出現這類欄位名就停。
+FORBIDDEN = re.compile(r"""["']?(win_?rate|avg_?place(ment)?|average_?place(ment)?|top_?4_?rate|placement_avg)["']?\s*:""", re.I)
+
+
+def patch_brand(text: str, where: str) -> str:
+    text, n = BRAND.subn(BRAND_HTML, text)
+    if n != 1:
+        raise SystemExit(f"{where}：頂端列連結應該剛好 1 處，找到 {n} 處，先更新 tools/release.py 的 BRAND")
+    return text
+
+
+def scan_shipped(site: Path, skip_top=("data",)):
+    """推出去之前掃一遍：勝率類欄位（Riot）、還指著本機資料庫網站的連結。skip_top：不掃的第一層資料夾（雲端版 data/ 是朋友自己的存檔）。"""
+    files = [p for p in site.rglob("*") if p.is_file() and ".git" not in p.parts
+             and p.relative_to(site).parts[0] not in skip_top]
+    bad = [str(p.relative_to(site)) for p in files if p.suffix in (".js", ".json")
+           and FORBIDDEN.search(p.read_text(encoding="utf-8", errors="ignore"))]
+    if bad:
+        raise SystemExit("出現勝率／平均名次類的欄位（Riot 規定不能給別人看）：" + "、".join(bad))
+    left = [str(p.relative_to(site)) for p in files if p.suffix in (".html", ".js", ".css")
+            and "127.0.0.1:8765" in p.read_text(encoding="utf-8", errors="ignore")]
+    if left:
+        raise SystemExit("還有指向本機資料庫網站的連結：" + "、".join(left))

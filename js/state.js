@@ -172,6 +172,7 @@ async function load(){
   else if(seedStore) storeSend(false);
 }
 function save(){
+  if(!NB_FEAT.edit) return;   // 唯讀（分享頁）不存（js/mode.js；undo.js 外層也擋）
   try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){}
   storePush();
 }

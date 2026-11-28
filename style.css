@@ -1123,3 +1123,31 @@ input.inline-edit.crumb-edit.ver{font-size:14px;font-weight:600;color:var(--text
 .app{padding-top:10px;gap:10px;}
 .topbar.nb-path{padding-bottom:8px;}
 .main-grid{gap:10px;}
+
+/* ---- 模式開關（js/mode.js；本機／雲端版／分享頁共用這份 style.css，設計見 介面三處共用.md） ----
+   開關關掉的元素藏起來但還在（程式照樣抓得到）。要佔位的（組法列的 ＋）用 visibility，格子寬度才跟雲端版一樣。 */
+html:not(.feat-edit) [data-feat~="edit"],
+html:not(.feat-menus) [data-feat~="menus"],
+html:not(.feat-palette) [data-feat~="palette"],
+html:not(.feat-nav) [data-feat~="nav"],
+html:not(.mode-share) [data-only~="share"]{display:none !important;}
+html:not(.feat-palette) [data-hold~="palette"]{visibility:hidden !important;}   /* data-hold：藏起來但留位置（不然那一排矮 2px，滾輪停點就偏） */
+.comp-bar[hidden],.main-grid[hidden],.tabbed[hidden],.crumb-center[hidden],#btnSaveShared[hidden],.share-error[hidden]{display:none !important;}
+/* 沒有資料庫（雲端版、分享頁）：第二排沒有戰績和規則陣容連結，筆記拉成整排寬、左右對齊上一排（2026-11-29 前寫在 export_friend.py 的 EXTRA_CSS 和 share.css，兩份） */
+html:not(.feat-stats) .center-col>.side-panel.notes-card{grid-area:2/1/3/4;}
+@media (max-width:900px){ html:not(.feat-stats) .center-col>.side-panel.notes-card{grid-area:auto;} }
+/* 唯讀（分享頁） */
+html:not(.feat-edit) .var-tools .plus{visibility:hidden;}
+html:not(.feat-menus) .crumb-btn{pointer-events:none;}
+html:not(.feat-menus) .crumb-btn .caret{display:none;}
+html:not(.feat-edit) textarea{resize:none !important;}
+html:not(.feat-edit) textarea:focus{outline:none;box-shadow:none;border-color:var(--border);}
+html:not(.feat-edit) #board .hex,html:not(.feat-edit) #bench .bench-slot,html:not(.feat-edit) .trait-row,
+html:not(.feat-edit) .tier-aug,html:not(.feat-edit) .rating-btn,html:not(.feat-edit) .collab-strip{cursor:default;}
+html:not(.feat-edit) #board .hex:hover{transform:none;}
+html:not(.feat-edit) .tier-aug:hover .tier-aug-icon{transform:none;}
+html:not(.feat-edit) .rating-btn:not(.on):hover{background:inherit;border-color:inherit;color:inherit;}
+.share-error{padding:40px 16px;text-align:center;color:var(--text-dim,var(--text));}
+/* 海克斯區至少一個畫面高：滾輪第三段要停在海克斯區上緣（js/section-scroll.js），區塊比畫面矮時頁面捲不到那裡，停點會偏上。
+   原本只有分享頁有（它只列有分級的增幅，2026-11-28 使用者回報）；2026-11-29 三處共用後發現大螢幕（1080 高）的雲端版／本機也停不到，一起補。 */
+.tabbed{min-height:calc(100vh - 12px);box-sizing:border-box;}

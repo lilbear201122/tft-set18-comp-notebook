@@ -24,7 +24,7 @@ function renderCompRating(){
       b.title=dim.levels
         ? n+'分：'+dim.levels[n-1]
         : n+'分'+(n===1?'（'+dim.lowHint+'）':n===dim.max?'（'+dim.highHint+'）':'');
-      b.onclick=()=>{
+      if(NB_FEAT.edit) b.onclick=()=>{
         comp.rating[dim.key] = (comp.rating[dim.key]===n) ? null : n;
         save(); renderCompRating(); renderCompBar();
       };
@@ -36,7 +36,7 @@ function renderCompRating(){
       x.className='rating-btn rating-btn-x'+(comp.rating[dim.key]==='X'?' on':'');
       x.textContent='X';
       x.title='要特定強化才成立，太看運氣，直接歸 X 級';
-      x.onclick=()=>{
+      if(NB_FEAT.edit) x.onclick=()=>{
         comp.rating[dim.key] = (comp.rating[dim.key]==='X') ? null : 'X';
         save(); renderCompRating(); renderCompBar();
       };

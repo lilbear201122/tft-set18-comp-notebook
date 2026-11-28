@@ -5,6 +5,7 @@
    「我的筆記」唯讀，從伺服器的 /api/store/unitnotes 讀一次；沒開伺服器就不顯示。
    包在函式裡：筆記本自己也有 TRAITS 之類的全域名稱，避免撞名。 */
 (() => {
+  if (!NB_FEAT.hover) return;   // 分享頁不跳資訊卡（js/mode.js）
   const U = Object.fromEntries(NOTES_DATA.units.map(u => [u.id, u]));
   const T = Object.fromEntries(NOTES_DATA.traits.map(t => [t.id, t]));
   const T_BY_NAME = Object.fromEntries(NOTES_DATA.traits.map(t => [t.name_en, t]));   // data-trait-name 是英文羈絆名

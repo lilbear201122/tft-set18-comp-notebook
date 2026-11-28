@@ -11,6 +11,7 @@ function undoTyping(){ const a=document.activeElement; return !!a && (a.tagName=
 {
   const baseSave=save;
   save=function(){
+    if(!NB_FEAT.edit) return;   // 唯讀（分享頁）：什麼都不存、不記復原（js/mode.js）
     baseSave();
     if(undoRestoring || !state) return;
     const snap=undoSnap(), now=Date.now();

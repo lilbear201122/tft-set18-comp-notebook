@@ -7,15 +7,17 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="tft-bar"><a class="brand" href="http://127.0.0.1:8765/" title="回到所有工具（需要資料庫網站在跑）"><img src="http://127.0.0.1:8765/logo.png" alt="" onerror="this.remove()"><b>TFT 工具</b></a><span class="tool">筆記本</span><nav><a href="strategy.html#tier" data-tab="tier">分級</a><a href="index.html" class="on">陣容</a><a href="notes.html">英雄筆記</a><a href="strategy.html#strategy" data-tab="strategy">策略紀錄</a><a href="strategy.html#mech" data-tab="mech">機制</a></nav></header>
+<header class="tft-bar"><a class="brand" href="http://127.0.0.1:8765/" title="回到所有工具（需要資料庫網站在跑）"><img src="http://127.0.0.1:8765/logo.png" alt="" onerror="this.remove()"><b>TFT 工具</b></a><span class="tool">筆記本</span><nav data-feat="nav"><a href="strategy.html#tier" data-tab="tier">分級</a><a href="index.html" class="on">陣容</a><a href="notes.html">英雄筆記</a><a href="strategy.html#strategy" data-tab="strategy">策略紀錄</a><a href="strategy.html#mech" data-tab="mech">機制</a></nav></header>
 
 <div class="app">
 
+  <!-- 三處（本機／雲端版／分享頁）共用這一份頁面，只差模式（js/mode.js，設計見 介面三處共用.md）：
+       data-feat="X"＝那個開關關掉時藏起來；data-only="share"＝只有分享頁有。藏起來的元素還在，程式照樣抓得到。 -->
   <!-- 頂部（2026-11-27 使用者從三案選 A＋優化）：版本 › 陣容 一條路徑當標題，每層一顆 ⋯（改名／複製到／分享／刪除），
        右邊只放整頁的 匯入／分享；組法在下一排。程式：js/header.js（路徑、陣容選單、⋯）、js/more-menu.js（⋯ 選單）。 -->
   <div class="topbar nb-path">
     <div class="crumbs">
-      <div class="version-wrap" id="versionWrap">
+      <div class="version-wrap" id="versionWrap" data-feat="menus">
         <button type="button" class="crumb-btn ver" id="versionPill" title="點一下切換／新增版本，點兩下改名"></button>
         <div class="version-menu" id="versionMenu"></div>
       </div>
@@ -28,12 +30,13 @@
       <button type="button" class="tier-chip" id="compTierBadge" title="評級（依右側「陣容評分」算出）：點了跳到評分"></button>
     </div>
     <div class="top-actions">
-      <div class="version-wrap" id="importWrap">
+      <button class="btn primary" id="btnSaveShared" data-only="share">存到我的筆記本</button>
+      <div class="version-wrap" id="importWrap" data-feat="menus">
         <button type="button" class="btn" id="btnImportMenu">↓ 匯入</button>
         <div class="version-menu" id="importMenu"></div>
       </div>
-      <button class="btn" id="btnShare" hidden>↑ 分享</button>
-      <div class="version-wrap" id="copyWrap">
+      <button class="btn" id="btnShare" data-feat="menus" hidden>↑ 分享</button>
+      <div class="version-wrap" id="copyWrap" data-feat="menus">
         <button type="button" class="btn" id="btnCopy" title="把這個組法或陣容複製到別的地方">⧉ 複製</button>
         <div class="version-menu copy-menu" id="copyMenu"></div>
       </div>
@@ -41,6 +44,8 @@
       <button class="btn" id="btnImportShare" hidden>匯入連結或檔案</button>
     </div>
   </div>
+
+  <div class="share-error" id="shareError" data-only="share" hidden></div>
 
   <div class="comp-bar">
     <div class="var-line">
@@ -65,10 +70,10 @@
 
     <div class="center-col">
     <div class="board-panel">
-      <div class="population-row"><div class="row2-toggle" id="row2Toggle">
+      <div class="population-row"><div class="row2-toggle" id="row2Toggle" data-hold="palette">
       <button type="button" data-mode="info" class="on" title="戰績、筆記、規則陣容連結（快捷鍵 `）">筆記</button>
       <button type="button" data-mode="palette" title="英雄／裝備選擇（快捷鍵 `）">英雄／裝備</button>
-    </div><span class="spacer"></span><span class="population-badge" id="populationBadge" title="棋盤上的人口數（遠古巨龍佔 2 人口）">人口 0</span><button class="btn small" id="btnTeamCode" title="把棋盤上目前的英雄（不看站位、最多10隻）轉成隊伍規劃器代碼，貼進遊戲「隊伍規劃器」的匯入欄就能用">複製陣容代碼</button><button type="button" class="icon-btn clear-board" id="btnClearBoard" title="清空棋盤（目前組法的棋盤和備戰席）">⌫</button></div>
+    </div><span class="spacer"></span><span class="population-badge" id="populationBadge" title="棋盤上的人口數（遠古巨龍佔 2 人口）">人口 0</span><button class="btn small" id="btnTeamCode" title="把棋盤上目前的英雄（不看站位、最多10隻）轉成隊伍規劃器代碼，貼進遊戲「隊伍規劃器」的匯入欄就能用">複製陣容代碼</button><button type="button" class="icon-btn clear-board" id="btnClearBoard" data-feat="edit" title="清空棋盤（目前組法的棋盤和備戰席）">⌫</button></div>
       <div class="board-wrap"><div id="board"></div></div>
       <div class="bench-panel">
         <div class="section-label">備戰席</div>
@@ -95,7 +100,7 @@
         <div id="linksBody"></div>
       </div>
     </div>
-    <div class="side-panel palette-card" id="paletteCard">
+    <div class="side-panel palette-card" id="paletteCard" data-feat="palette">
       <div class="palette-controls">
         <div class="mode-toggle" id="paletteModeToggle">
           <button type="button" data-pal="unit" class="active">英雄</button>
@@ -118,8 +123,8 @@
     <div class="tab-body">
 
       <div class="tab-panel active" id="tab-augments">
-        <div class="hint">這個陣容的海克斯強化分級表。把強化拖曳到想要的分級，右鍵點擊可移回未分級。</div>
-        <div class="palette-controls">
+        <div class="hint" data-feat="edit">這個陣容的海克斯強化分級表。把強化拖曳到想要的分級，右鍵點擊可移回未分級。</div>
+        <div class="palette-controls" data-feat="edit">
           <div class="mode-toggle" id="rarityToggle">
             <button data-rarity="silver" class="active">銀</button>
             <button data-rarity="gold">金</button>
@@ -195,6 +200,8 @@
   </div>
 </div>
 
+<script src="js/mode-config.js"></script>
+<script src="js/mode.js"></script>
 <script src="js/data-generated.js"></script>
 <script src="js/data.js"></script>
 <script src="js/aliases.js"></script>
@@ -221,6 +228,7 @@
 <script src="js/share-codec.js"></script>
 <script src="js/share.js"></script>
 <script src="js/header.js"></script>
+<script src="js/share-boot.js"></script>
 <script src="js/boot.js"></script>
 <script src="js/section-scroll.js"></script>
 <script src="js/no-contextmenu.js"></script>

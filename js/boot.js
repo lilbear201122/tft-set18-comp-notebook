@@ -16,8 +16,11 @@ function openFromHash(){
   history.replaceState(null,'',location.pathname+location.search);
   return true;
 }
-addEventListener('hashchange',()=>{ if(openFromHash()) renderAll(); });
-load().then(versionsSync).then(openFromHash)
-  .then(()=>{ if(typeof academyRenameOld==='function' && academyRenameOld()) save(); })   // js/academy.js：舊的「S｜英文名」改成繁中
-  .then(renderAll);
-linksLoad().then(renderLinks);
+/* 資料從存檔來（本機、雲端版）才跑這段；分享頁的資料在網址裡，由 js/share-boot.js 接手（js/mode.js NB_FEAT.source） */
+if(NB_FEAT.source==='store'){
+  addEventListener('hashchange',()=>{ if(openFromHash()) renderAll(); });
+  load().then(versionsSync).then(openFromHash)
+    .then(()=>{ if(typeof academyRenameOld==='function' && academyRenameOld()) save(); })   // js/academy.js：舊的「S｜英文名」改成繁中
+    .then(renderAll);
+  if(NB_FEAT.stats) linksLoad().then(renderLinks);   // 戰績、規則陣容連結只有本機有資料庫
+}

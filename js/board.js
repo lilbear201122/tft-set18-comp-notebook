@@ -34,6 +34,7 @@ function renderBoard(){
         const champ=CHAMPIONS.find(c=>c.id===cellData.champ);
         hex.style.setProperty('--glow', COST_COLORS[champ?champ.cost:1]);
         hex.appendChild(renderUnitAvatar(cellData));
+        if(NB_FEAT.edit){   // 唯讀（分享頁）不接拖放、點擊（js/mode.js）
         hex.draggable=true;
         hex.ondragstart=(e)=>{
           e.dataTransfer.setData('text/plain', JSON.stringify({type:'champion', id:cellData.champ, fromGroup:'cells', fromKey:key}));
@@ -44,10 +45,11 @@ function renderBoard(){
           if(e.dataTransfer.dropEffect==='none'){ delete v.cells[key]; save(); renderAll(); }
         };
         hex.oncontextmenu=(e)=>{ e.preventDefault(); delete v.cells[key]; save(); renderAll(); };
+        }
       } else if(typeof renderSummonInHex==='function') renderSummonInHex(hex, v, key);   // 召喚物（js/summons.js）；同格有英雄就不畫
 
-      hex.onclick=()=>onCellClick(v,'cells',key,cellData);
-      wireDropTarget(hex, (data)=>{
+      if(NB_FEAT.edit) hex.onclick=()=>onCellClick(v,'cells',key,cellData);
+      if(NB_FEAT.edit) wireDropTarget(hex, (data)=>{
         if(data.type==='champion'){   // 英雄拖到召喚物的格子：從棋盤拖來就互換位置，從備戰席／選角器來的召喚物換到別的空格（syncSummons 補）
           const s=v.summons && v.summons[key];
           if(s){ delete v.summons[key]; if(data.fromGroup==='cells' && data.fromKey!==key) v.summons[data.fromKey]=s; }
@@ -127,7 +129,7 @@ function renderUnitAvatar(cellData){
         img.src=it.file; img.alt=it.name; img.draggable=false;
         dot.appendChild(img);
       }
-      dot.onclick=(e)=>{
+      if(NB_FEAT.edit) dot.onclick=(e)=>{
         e.stopPropagation();
         cellData.items.splice(idx,1);
         save(); renderAll();
@@ -288,6 +290,7 @@ function renderBench(){
     if(cellData){
       slot.classList.add('filled');
       slot.appendChild(renderUnitAvatar(cellData));
+      if(NB_FEAT.edit){
       slot.draggable=true;
       slot.ondragstart=(e)=>{
         e.dataTransfer.setData('text/plain', JSON.stringify({type:'champion', id:cellData.champ, fromGroup:'bench', fromKey:key}));
@@ -298,9 +301,10 @@ function renderBench(){
         if(e.dataTransfer.dropEffect==='none'){ delete v.bench[key]; save(); renderAll(); }
       };
       slot.oncontextmenu=(e)=>{ e.preventDefault(); delete v.bench[key]; save(); renderAll(); };
+      }
     }
-    slot.onclick=()=>onCellClick(v,'bench',key,cellData);
-    wireDropTarget(slot, (data)=>{
+    if(NB_FEAT.edit) slot.onclick=()=>onCellClick(v,'bench',key,cellData);
+    if(NB_FEAT.edit) wireDropTarget(slot, (data)=>{
       if(data.type==='champion') moveOrSwapChampion(v, data, 'bench', key);
       else if(data.type==='item') attachItemAt(cellData, data.id);
     });
@@ -364,7 +368,7 @@ function renderTraits(){
     row.className='trait-row'+(current?'':' inactive')+(hlColor?' highlighted':'');
     if(hlColor) row.style.setProperty('--hl-color', hlColor);
     row.dataset.traitName=trait.name_en;   // 滑鼠資訊卡
-    row.onclick=()=>{   // 一次只篩一個羈絆：點別的就換過去，點同一個就取消
+    if(NB_FEAT.palette) row.onclick=()=>{   // 一次只篩一個羈絆（篩選只在選角器有用，沒有選角器就不接）：點別的就換過去，點同一個就取消
       const was=highlightedTraits.has(trait.name_en);
       highlightedTraits.clear();
       if(!was) highlightedTraits.set(trait.name_en, TRAIT_HIGHLIGHT_PALETTE[0]);

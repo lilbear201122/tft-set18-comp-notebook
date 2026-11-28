@@ -19,8 +19,10 @@ HERE = Path(__file__).resolve().parent
 NOTEBOOK = HERE.parent.parent
 SITE = HERE / ".build" / "site"
 FRIEND_CONFIG = HERE.parent / "friend_cloud" / "wrangler.local.jsonc"
-OWN_FILES = ["index.html", "share.css", "share-view.js", "_headers", "privacy.html"]   # privacy.html：Google 登入（OAuth 同意畫面）要的隱私權說明
-JS_FILES = ["data-generated.js", "data.js", "collab-data.js", "board-rules.js", "share-codec.js", "section-scroll.js"]   # section-scroll：滾輪分段，跟陣容頁同一支
+# 2026-11-29 起分享頁跟筆記本跑同一份頁面和程式（介面三處共用.md），只差模式：js/mode-config.js 寫 share。
+OWN_FILES = ["_headers", "privacy.html"]   # 分享站自己的：安全標頭；privacy.html 是 Google 登入（OAuth 同意畫面）要的隱私權說明
+PAGE_FILES = ["index.html", "style.css"]
+JS_SKIP = ["strategy", "__pycache__", "share-config.js", "mode-config.js"]   # 整個 js/ 都帶（index.html 載入的每一支），扣掉這些；設定檔由這支自己寫
 ASSET_DIRS = ["champions", "items", "traits", "augments", "summons"]   # summons：組法上的樂器、煉獄偶像
 LOGO = NOTEBOOK.parent / "tft-comp-db" / "web" / "logo.png"
 sys.path.insert(0, str(NOTEBOOK / "tools"))
@@ -39,18 +41,45 @@ def build(src: Path = NOTEBOOK):
     own = src / "tools" / "share_site"
     if SITE.exists():
         shutil.rmtree(SITE)
-    (SITE / "js").mkdir(parents=True)
-    (SITE / "assets").mkdir()
+    if not release.has_modes(src):
+        return build_legacy(src)
+    (SITE / "assets").mkdir(parents=True)
     for name in OWN_FILES:
         shutil.copy2(own / name, SITE / name)
-    shutil.copy2(src / "style.css", SITE / "style.css")
-    for name in JS_FILES:
-        shutil.copy2(src / "js" / name, SITE / "js" / name)
+    for name in PAGE_FILES:
+        shutil.copy2(src / name, SITE / name)
+    shutil.copytree(src / "js", SITE / "js", ignore=shutil.ignore_patterns(*JS_SKIP))
     for name in ASSET_DIRS:
         shutil.copytree(src / "assets" / name, SITE / "assets" / name)
     shutil.copy2(LOGO, SITE / "assets" / "logo.png")
+    page = SITE / "index.html"
+    page.write_text(release.patch_brand(page.read_text(encoding="utf-8"), "index.html"), encoding="utf-8")
     (SITE / "js" / "share-config.js").write_text(config_js(""), encoding="utf-8")
+    release.write_mode(SITE, "share")
+    release.scan_shipped(SITE, skip_top=())
     print(f"建置完成：{SITE}")
+
+
+def build_legacy(src: Path):
+    """舊骨架（share-release 還指在 2026-11-29 前、分享頁自己一份 share-view.js 的那版）：照舊的做法組。
+    只會在「還沒完整發布過新介面」時的 --content-only 走到；兩邊都發布過一次後刪掉這段。"""
+    own = src / "tools" / "share_site"
+    (SITE / "js").mkdir(parents=True)
+    (SITE / "assets").mkdir()
+    for name in ["index.html", "share.css", "share-view.js", "_headers", "privacy.html"]:
+        if (own / name).is_file():
+            shutil.copy2(own / name, SITE / name)
+    shutil.copy2(src / "style.css", SITE / "style.css")
+    for name in ["data-generated.js", "data.js", "collab-data.js", "board-rules.js", "share-codec.js", "section-scroll.js"]:
+        if (src / "js" / name).is_file():
+            shutil.copy2(src / "js" / name, SITE / "js" / name)
+    for name in ASSET_DIRS:
+        if (src / "assets" / name).is_dir():
+            shutil.copytree(src / "assets" / name, SITE / "assets" / name)
+    shutil.copy2(LOGO, SITE / "assets" / "logo.png")
+    (SITE / "js" / "share-config.js").write_text(config_js(""), encoding="utf-8")
+    release.scan_shipped(SITE, skip_top=())
+    print(f"建置完成（舊骨架）：{SITE}")
 
 
 def write_notebook_config(base):
