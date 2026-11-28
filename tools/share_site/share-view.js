@@ -66,6 +66,19 @@ function renderBench(v){
     bench.append(slot);
   }
 }
+const TRAITS_PER_PAGE=9;
+let traitPage=0, traitPageOwner=null;
+function renderTraitPager(pages){
+  const pager=$('sharePager');
+  pager.replaceChildren();
+  pager.style.visibility=pages>1?'':'hidden';   // 沒用到也留位置，跟陣容頁一樣
+  const last=traitPage>=pages-1;
+  const b=el('button','trait-pager-btn', pages<=1?'2+':(last?'1':(traitPage+2)+'+'));
+  b.type='button';
+  if(pages>1){ b.title=last?'回第一頁':'看下一頁（第 '+(traitPage+2)+' 頁）'; b.onclick=()=>{ traitPage=last?0:traitPage+1; renderTraits(current); }; }
+  else b.tabIndex=-1;
+  pager.append(b);
+}
 function renderTraits(v){
   const counts={};
   Object.values(v.cells).forEach(cell=>{
@@ -81,8 +94,14 @@ function renderTraits(v){
   });
   const list=$('shareTraits');
   list.replaceChildren();
-  if(!entries.length){ list.append(el('div','empty-note','棋盤上還沒有單位')); return; }
-  entries.forEach(({trait,count,current:tier})=>{
+  if(!entries.length){ list.append(el('div','empty-note','棋盤上還沒有單位')); renderTraitPager(1); return; }
+  /* 跟陣容頁一樣一頁 9 個、右下角「2+」翻頁（js/board.js renderTraitPager）。
+     2026-11-28 前分享頁是全部攤開，第二排高度改成照陣容頁固定後，羈絆多的陣容會超出框（使用者回報）。 */
+  const pages=Math.ceil(entries.length/TRAITS_PER_PAGE);
+  if(traitPageOwner!==v){ traitPageOwner=v; traitPage=0; }
+  traitPage=Math.min(traitPage,pages-1);
+  renderTraitPager(pages);
+  entries.slice(traitPage*TRAITS_PER_PAGE,(traitPage+1)*TRAITS_PER_PAGE).forEach(({trait,count,current:tier})=>{
     const row=el('div','trait-row'+(tier?'':' inactive'));
     row.append(el('div','trait-count-badge'+(tier?' tier-'+tier.color:''),count));
     const icon=image((trait.variants&&trait.variants[tier?tier.color:'gray'])||trait.file, trait.name);
