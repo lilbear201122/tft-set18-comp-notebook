@@ -30,7 +30,7 @@
   - 更新：`python tools/friend_cloud/deploy.py` 先跑匯出，再只把網頁白名單檔案傳上去；更新只換網頁和遊戲資料，不碰 D1 的存檔（會順便跑一次 `schema.sql`，全是 IF NOT EXISTS）。Worker 程式和 cloud-guard／ai-key 也算骨架，`--content-only` 時從 `friend-release` 那版拿。上傳設定是從 `wrangler.local.jsonc` 產生的 `.build/wrangler.deploy.jsonc`。
   - 這個 repo 是公開的：**email、帳號 id、資料庫 id 不進 git**。白名單放 Worker secret，實際的 wrangler 設定放被 gitignore 的 `wrangler.local.jsonc`。
   - 管理者（有 Cloudflare 帳號的人）技術上看得到 D1 內容，這是已知限制，要跟使用的人講清楚。
-  - **部署現況（2026-11-23 上線）**：Worker 名稱、網址、資料庫 id 都在 `wrangler.local.jsonc`。Zero Trust 是 Free 方案（team `techoncc-tft`），登入方式是 One-time PIN（email 收驗證碼）。不要按後台的升級。
+  - **部署現況（2026-11-23 上線）**：Worker 名稱、網址、資料庫 id 都在 `wrangler.local.jsonc`。Zero Trust 是 Free 方案（team `techoncc-tft`），登入方式是 One-time PIN（email 收驗證碼）。不要按後台的升級。Access 應用程式的工作階段時間 2026-11-28 從預設 24 小時改成 1 個月（朋友反映每天收驗證碼很煩，使用者拍板）；安全靠 Worker 每次請求重驗白名單，移除人立即生效。同日決定加 Google 登入（使用者在 Google Cloud 建 OAuth 用戶端後，貼到 Zero Trust 的登入方式）。
   - **放行名單正本在 `tools/friend_cloud/allowed_emails.local.txt`**（不進 git）。加減使用者：先改這個檔，再改兩個地方，兩邊不一致就進不去：Worker secret `ALLOWED_EMAILS`（跑 `python tools/friend_cloud/sync_allowlist.py`，整份覆蓋；secret 讀不回來，所以一定要從檔案推），以及 Zero Trust 的原則「tft-notebook allow list」（後台手動，條件用「電子郵件」）。
   - 驗收：改 `worker.js` 後跑 `node tools/friend_cloud/test_worker.mjs`（登入繞過、兩人隔離、防覆蓋、跨站、大小），全過才部署。
   - **Riot 規定**（2026-11-26）：匯出時在三頁頂端列最右邊加 Legal Jibber Jabber 免責聲明（`export_friend.py` 的 `RIOT_NOTE`，只有雲端版有）；匯出後掃程式和遊戲資料，出現勝率／平均名次類欄位（`FORBIDDEN`）就停，Riot TFT 政策不准給別人看這些。增幅記錄器的數字不要接進筆記本。
@@ -63,6 +63,7 @@
     2026-11-28 補齊漏抄的（使用者：「像複製過去但失敗的版本」）：組法列寬度照陣容頁比例（每格 ≥130px、一頁 ≤7 格、超過有頁點）、路徑旁的評級色塊（`share-view.js` shareTier，跟 comps.js computeCompTier 同算法，權重改那邊要跟著改）、評分欄用同一個 `#compRating`（吃 style.css 的平均分開排法）、滾輪分段 `section-scroll.js`（deploy.py JS_FILES）。
     2026-11-28 再調成跟**雲端版**一致：沒有戰績和規則陣容連結那兩格（分享本來就沒這些資料），所以筆記拉成整排寬；右邊的陣容評分改成真的顯示（唯讀）；羈絆欄標題下面多一條合作列，列出這個組法選了哪一組合作。
   - 分享頁放在獨立的公開 Cloudflare Worker（`tools/share_site/`，純靜態、只有分享頁和圖片），跟雲端版分開，不在 Access 門禁上開洞。
+  - 分享站另有 `privacy.html`（2026-11-29）：雲端版 Google 登入的 OAuth 同意畫面要首頁和隱私權政策網址才能發布，就指向分享站首頁和這頁。改了登入或存資料的方式要回來更新這頁。Google Cloud 專案 `tft-login`，用戶端密鑰備份在 `tools/friend_cloud/google_oauth_client.local.json`（不進 git）。
   - 存到自己的筆記本：在筆記本按「匯入連結」貼上分享連結，確認後新增成目前版本裡的一個新陣容，不覆蓋、id 重新產生；伺服器確認存好才顯示成功。分享頁不跳轉到雲端版，這樣雲端版網址不會公開，也不受登入跳轉影響。
   - 連結內容不可信：編碼／解碼／清洗放 `js/share-codec.js`（筆記本和分享頁共用），限制解壓後大小，物件重建（擋 `__proto__`），只留認得的英雄、裝備、增幅、合法格子；畫面一律用 textContent，不插 HTML。連結開頭明文帶「賽季.格式版本」，賽季不同顯示已過季、不匯入。
   - 網址設定：`js/share-config.js`（被 gitignore，只放分享站網址，`window.SHARE_CONFIG`），缺檔就藏分享按鈕；雲端版由 `friend_cloud/deploy.py` 放進去，`export_friend.py` 不帶。

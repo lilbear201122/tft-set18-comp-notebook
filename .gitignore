@@ -15,3 +15,4 @@ __pycache__/
 
 # 出貨組裝（tools/release.py）
 .build/
+tools/friend_cloud/google_oauth_client.local.json
