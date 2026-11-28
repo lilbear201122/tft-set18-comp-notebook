@@ -217,10 +217,27 @@ function renderVarBar(){
     tools.append(dots, pg); vars.append(tools);
   }
 }
+/* 上下兩排的高度：照抄 js/row2.js 的 fitRow1／fitRow2（分享頁不載那支，它綁著選角器），兩邊算法要一致，
+   不然筆記欄高度不同、滾輪停點就跟陣容頁不一樣（2026-11-28 使用者回報）。
+   上排＝棋盤那塊的自然高度；第二排＝滾到陣容名稱貼著畫面上緣時剩下的空間，最少 200、最多 360。 */
+function fitRows(){
+  const grid=document.querySelector('.main-grid'), board=document.querySelector('.board-panel');
+  if(!grid||!board||innerWidth<=900){ if(grid){ grid.style.removeProperty('--row1-h'); grid.style.removeProperty('--row2-h'); } return; }
+  grid.style.setProperty('--row1-h','auto');
+  board.style.alignSelf='start';
+  const h1=board.offsetHeight;
+  board.style.alignSelf='';
+  if(h1) grid.style.setProperty('--row1-h', h1+'px');
+  const bar=document.querySelector('.topbar');
+  const top=grid.getBoundingClientRect().top-(bar?bar.getBoundingClientRect().top-6:0), gap=parseFloat(getComputedStyle(grid).rowGap)||12;
+  grid.style.setProperty('--row2-h', Math.round(Math.max(200, Math.min(360, innerHeight-top-board.offsetHeight-gap-10)))+'px');
+}
 let varResizeT=null;
-addEventListener('resize', ()=>{ clearTimeout(varResizeT); varResizeT=setTimeout(()=>{ if(comp) renderVarBar(); }, 120); });
+addEventListener('resize', ()=>{ clearTimeout(varResizeT); varResizeT=setTimeout(()=>{ if(comp){ renderVarBar(); fitRows(); } }, 120); });
+addEventListener('load', ()=>{ if(comp) fitRows(); });
 function renderVariation(){
   renderBoard(current); renderBench(current); renderTraits(current); renderNotes(current); renderPopulation(current); renderCollab(current);
+  fitRows();
 }
 function showError(message){
   $('shareMain').hidden=true;
