@@ -21,17 +21,19 @@ function setPaletteMode(mode){
 document.querySelectorAll('#row2Toggle button').forEach(b=>{ b.onclick=()=>setRow2(b.dataset.mode); });
 document.querySelectorAll('#paletteModeToggle button').forEach(b=>{ b.onclick=()=>setPaletteMode(b.dataset.pal); });
 try{ if(localStorage.getItem(ROW2_KEY)==='palette') setRow2('palette'); }catch(e){}
-/* 快捷鍵（2026-11-29 使用者要求）：1＝筆記、2＝英雄／裝備，跟按鈕順序一樣。
+/* 快捷鍵 `（數字 1 左邊那顆）：筆記 ⇄ 英雄／裝備來回切換（2026-11-29 使用者要求，原本是 1／2）。
+   打字中也照樣切（使用者說輸入到一半也會想跳），代價是輸入框裡打不出 ` 這個字。
+   認實體鍵位 e.code，注音輸入法開著時 e.key 會變成別的字，用 key 會失靈。
    不用 Tab：Tab 是網頁移動焦點的鍵，搶走它鍵盤就跳不到下一個欄位。
-   打字中（輸入框、筆記框）、按著 Ctrl／Alt／Meta（瀏覽器的 Ctrl+1 切分頁）、有彈出視窗時都不觸發。 */
+   按著 Ctrl／Alt／Meta、有彈出視窗時不觸發。切走後原本的輸入框被藏起來就放掉焦點，不然繼續打字會打進看不到的框。 */
 document.addEventListener('keydown', e=>{
-  if(e.ctrlKey || e.altKey || e.metaKey || e.repeat) return;
-  const mode = e.key==='1' ? 'info' : e.key==='2' ? 'palette' : null;
-  if(!mode) return;
-  const t=e.target;
-  if(t && (t.tagName==='INPUT' || t.tagName==='TEXTAREA' || t.tagName==='SELECT' || t.isContentEditable)) return;
+  if(e.code!=='Backquote' && e.key!=='`') return;
+  if(e.ctrlKey || e.altKey || e.metaKey || e.repeat || e.isComposing) return;
   if(document.querySelector('.modal-backdrop.open')) return;
-  e.preventDefault(); setRow2(mode);
+  e.preventDefault();
+  setRow2(document.querySelector('.main-grid').classList.contains('mode-palette') ? 'info' : 'palette');
+  const a=document.activeElement;
+  if(a && a!==document.body && !a.offsetParent) a.blur();
 });
 
 /* 第二排高度跟著螢幕剩下的空間走（2026-11-27：固定 270 在矮一點的螢幕會被切掉一截）：
