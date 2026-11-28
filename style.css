@@ -951,7 +951,7 @@ input,textarea,select{font:inherit;}
 .var-line .chip-row{flex:1;flex-wrap:nowrap;min-width:0;gap:10px;}   /* 組法列 C 版：分段按鈕＋右邊圖示鈕（js/comps.js） */
 .var-slot{flex:1;min-width:0;}
 .var-seg{display:grid;max-width:100%;border:1px solid var(--border);border-radius:var(--r-ctl);overflow:hidden;}
-.var-seg .var-chip{border:0;border-right:1px solid var(--border-soft);border-radius:0;background:var(--surface-2);justify-content:center;padding:5px 10px;min-width:0;}
+.var-seg .var-chip{cursor:pointer;border:0;border-right:1px solid var(--border-soft);border-radius:0;background:var(--surface-2);justify-content:center;padding:5px 10px;min-width:0;}
 .var-seg .var-chip:last-child{border-right:0;}
 .var-seg .var-chip.active{background:var(--tint);color:var(--gold);box-shadow:inset 0 -2px 0 var(--gold);}
 .var-seg .var-chip:not(.active):hover{color:var(--text);background:var(--surface-3);}
@@ -1053,8 +1053,8 @@ span.tier-chip{cursor:default;}
 .version-item.add-item{color:var(--cyan);border-top:1px solid var(--border-soft);border-radius:0;margin-top:4px;padding-top:8px;}
 #btnAcademy,#btnImportShare{display:none !important;}   /* 從「↓ 匯入」選單進去，原本的按鈕只留著給流程用 */
 .side-panel.flash{box-shadow:0 0 0 2px var(--gold);transition:box-shadow .3s;}
-.icon-btn.clear-board{color:color-mix(in srgb,var(--danger) 75%,var(--text-dim));}
-.icon-btn.clear-board:hover{color:var(--danger);border-color:var(--danger);}
+.icon-btn.clear-board{border:none;background:none;font-size:18px;color:color-mix(in srgb,var(--danger) 75%,var(--text-dim));}   /* 只留圖示、不套圓框（使用者 2026-11-28）；寬高沿用 .icon-btn 的 28px，可點範圍不變 */
+.icon-btn.clear-board:hover{color:var(--danger);}
 
 .crumb-sep{font-size:20px;font-weight:300;color:var(--border);margin:0 4px;}
 .tier-chip[hidden]{display:none;}
