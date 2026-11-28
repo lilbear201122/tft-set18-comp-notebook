@@ -1,9 +1,9 @@
 "use strict";
-/* ---------------- 第二排切換：資訊（戰績／筆記／連結）⇄ 單位／道具選擇 ----------------
+/* ---------------- 第二排切換：筆記（戰績／筆記／連結；2026-11-29 前叫「資訊」）⇄ 單位／道具選擇 ----------------
    切換鈕壓在第二排左上角；選擇器放在第二排，離棋盤近，不用捲到最底下。 */
 const ROW2_KEY='tftNotebookRow2';
 function setRow2(mode){
-  if(mode!=='palette' && highlightedTraits.size){   // 資訊頁看不到選角器，羈絆篩選開著沒用：清掉（2026-11-27 使用者要求）
+  if(mode!=='palette' && highlightedTraits.size){   // 筆記頁看不到選角器，羈絆篩選開著沒用：清掉（2026-11-27 使用者要求）
     highlightedTraits.clear(); renderTraits(); renderPalette();
   }
   const grid=document.querySelector('.main-grid');
@@ -21,6 +21,18 @@ function setPaletteMode(mode){
 document.querySelectorAll('#row2Toggle button').forEach(b=>{ b.onclick=()=>setRow2(b.dataset.mode); });
 document.querySelectorAll('#paletteModeToggle button').forEach(b=>{ b.onclick=()=>setPaletteMode(b.dataset.pal); });
 try{ if(localStorage.getItem(ROW2_KEY)==='palette') setRow2('palette'); }catch(e){}
+/* 快捷鍵（2026-11-29 使用者要求）：1＝筆記、2＝英雄／裝備，跟按鈕順序一樣。
+   不用 Tab：Tab 是網頁移動焦點的鍵，搶走它鍵盤就跳不到下一個欄位。
+   打字中（輸入框、筆記框）、按著 Ctrl／Alt／Meta（瀏覽器的 Ctrl+1 切分頁）、有彈出視窗時都不觸發。 */
+document.addEventListener('keydown', e=>{
+  if(e.ctrlKey || e.altKey || e.metaKey || e.repeat) return;
+  const mode = e.key==='1' ? 'info' : e.key==='2' ? 'palette' : null;
+  if(!mode) return;
+  const t=e.target;
+  if(t && (t.tagName==='INPUT' || t.tagName==='TEXTAREA' || t.tagName==='SELECT' || t.isContentEditable)) return;
+  if(document.querySelector('.modal-backdrop.open')) return;
+  e.preventDefault(); setRow2(mode);
+});
 
 /* 第二排高度跟著螢幕剩下的空間走（2026-11-27：固定 270 在矮一點的螢幕會被切掉一截）：
    滾到第二段（陣容名稱貼著畫面上緣）時，陣容名稱到第二排底部剛好在畫面裡；最少 200、最多 360。 */
