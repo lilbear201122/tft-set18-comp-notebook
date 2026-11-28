@@ -20,7 +20,7 @@ NOTEBOOK = HERE.parent.parent
 SITE = HERE / ".build" / "site"
 FRIEND_CONFIG = HERE.parent / "friend_cloud" / "wrangler.local.jsonc"
 OWN_FILES = ["index.html", "share.css", "share-view.js", "_headers"]
-JS_FILES = ["data-generated.js", "data.js", "collab-data.js", "board-rules.js", "share-codec.js"]
+JS_FILES = ["data-generated.js", "data.js", "collab-data.js", "board-rules.js", "share-codec.js", "section-scroll.js"]   # section-scroll：滾輪分段，跟陣容頁同一支
 ASSET_DIRS = ["champions", "items", "traits", "augments", "summons"]   # summons：組法上的樂器、煉獄偶像
 LOGO = NOTEBOOK.parent / "tft-comp-db" / "web" / "logo.png"
 sys.path.insert(0, str(NOTEBOOK / "tools"))

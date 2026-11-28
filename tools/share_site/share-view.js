@@ -4,7 +4,7 @@ const $=id=>document.getElementById(id);
 const champById=new Map(CHAMPIONS.map(c=>[c.id,c]));
 const itemById=new Map(ITEMS.map(i=>[i.id,i]));
 const summonById=new Map((typeof SUMMONS!=='undefined'?SUMMONS:[]).map(s=>[s.apiName,s]));
-let comp=null, current=null;
+let comp=null, current=null, varPage=0;
 
 function el(tag, className, text){
   const node=document.createElement(tag);
@@ -102,14 +102,23 @@ function renderTraits(v){
 /* 評分（2026-11-28 起分享會帶）：唯讀，樣子跟陣容頁一樣。維度定義是 js/comps.js COMP_RATING_DIMS 的精簡版，
    那邊加維度時這裡也要加（share-codec.js 的 SHARE_RATING_MAX 同樣要加）。 */
 const RATING_DIMS=[
-  {key:'ceiling', label:'上限', max:5, lowHint:'普通', highHint:'版本最強'},
-  {key:'floor', label:'下限', max:5, lowHint:'缺牌就崩', highHint:'缺牌也撐得住'},
-  {key:'popularity', label:'熱門度', max:3, lowHint:'冷門', highHint:'熱門常被搶'},
-  {key:'economy', label:'經濟要求', max:3, lowHint:'便宜', highHint:'要三星5費/頂裝'},
-  {key:'augmentDep', label:'強化裝備依賴度', max:3, lowHint:'不挑', highHint:'有點挑', extraX:true},
+  {key:'ceiling', label:'上限', weight:4.5, max:5, lowHint:'普通', highHint:'版本最強'},
+  {key:'floor', label:'下限', weight:4.5, max:5, lowHint:'缺牌就崩', highHint:'缺牌也撐得住'},
+  {key:'popularity', label:'熱門度', weight:0.3125, max:3, invert:true, lowHint:'冷門', highHint:'熱門常被搶'},
+  {key:'economy', label:'經濟要求', weight:0.375, max:3, invert:true, lowHint:'便宜', highHint:'要三星5費/頂裝'},
+  {key:'augmentDep', label:'強化裝備依賴度', weight:0.3125, max:3, invert:true, lowHint:'不挑', highHint:'有點挑', extraX:true},
 ];
+/* 評級色塊（S/A/B/C/X）：跟 js/comps.js computeCompTier 同一套算法（權重、反向也要跟那邊一致），分享頁不載 comps.js 所以抄一份 */
+function shareTier(r){
+  if(RATING_DIMS.some(d=>!r[d.key])) return null;
+  if(r.augmentDep==='X') return 'X';
+  const total=RATING_DIMS.reduce((s,d)=>s+d.weight,0);
+  const frac=RATING_DIMS.reduce((s,d)=>s+((d.invert?d.max+1-r[d.key]:r[d.key])-1)/(d.max-1)*d.weight,0);
+  const avg=1+4*(frac/total);
+  return avg>=3.75?'S':avg>=3.25?'A':avg>=2.5?'B':'C';
+}
 function renderRating(){
-  const wrap=$('shareRating');
+  const wrap=$('compRating');   // 用陣容頁同一個 id，排法（整欄平均分開）直接吃 style.css
   wrap.className='share-rating';
   wrap.replaceChildren();
   const r=comp.rating||{};
@@ -176,8 +185,41 @@ function renderAugments(){
   });
   wrap.append(board);
 }
+/* 組法列：照 js/comps.js renderCompBar 的排法（2026-11-28 補，原本漏了寬度那行，只有一個組法時整條撐滿）：
+   每格至少 VAR_SLOT_MIN，一頁最多 7 格，整條寬度照「這頁幾格／一頁幾格」的比例；超過一頁才有頁點和 ›。 */
+const VAR_SLOT_MIN=130, VAR_MAX_PER_PAGE=7;
+function varPerPage(){
+  const w=$('shareVars').clientWidth-110;   // 110 跟陣容頁一樣扣掉右邊按鈕的位置，格子才會一樣寬
+  return Math.max(1, Math.min(VAR_MAX_PER_PAGE, Math.floor(w/VAR_SLOT_MIN)));
+}
+function renderVarBar(){
+  const vars=$('shareVars');
+  vars.replaceChildren();
+  const per=varPerPage(), pages=Math.max(1, Math.ceil(comp.variations.length/per));
+  if(varPage<0 || varPage>=pages) varPage=Math.floor(Math.max(0, comp.variations.indexOf(current))/per);
+  const shown=comp.variations.slice(varPage*per, (varPage+1)*per);
+  const slot=el('div','var-slot'), seg=el('div','var-seg');
+  seg.style.width=(shown.length/per*100)+'%';
+  seg.style.gridTemplateColumns='repeat('+shown.length+', minmax(0,1fr))';
+  shown.forEach(v=>{
+    const chip=el('div','var-chip'+(v===current?' active':''));
+    const nm=el('span','name',v.name); nm.title=v.name;
+    chip.append(nm);
+    chip.onclick=()=>{ current=v; renderVarBar(); renderVariation(); };
+    seg.append(chip);
+  });
+  slot.append(seg); vars.append(slot);
+  if(pages>1){
+    const tools=el('div','var-tools'), dots=el('span','var-dots');
+    for(let i=0;i<pages;i++){ const d=el('b', i===varPage?'on':''); d.onclick=()=>{ varPage=i; renderVarBar(); }; dots.append(d); }
+    const pg=el('button','icon-btn','›'); pg.type='button'; pg.title='下一頁';
+    pg.onclick=()=>{ varPage=(varPage+1)%pages; renderVarBar(); };
+    tools.append(dots, pg); vars.append(tools);
+  }
+}
+let varResizeT=null;
+addEventListener('resize', ()=>{ clearTimeout(varResizeT); varResizeT=setTimeout(()=>{ if(comp) renderVarBar(); }, 120); });
 function renderVariation(){
-  $('shareVars').querySelectorAll('.var-chip').forEach(b=>b.classList.toggle('active',b.dataset.id===current.id));
   renderBoard(current); renderBench(current); renderTraits(current); renderNotes(current); renderPopulation(current); renderCollab(current);
 }
 function showError(message){
@@ -200,21 +242,13 @@ async function show(){
   $('shareError').hidden=true;
   $('shareMain').hidden=false;
   $('btnSaveShared').hidden=false;
-  const vars=$('shareVars');   // 組法列：跟陣容頁一樣的分段按鈕
-  vars.replaceChildren();
-  const slot=el('div','var-slot'), seg=el('div','var-seg');
-  seg.style.gridTemplateColumns='repeat('+comp.variations.length+', minmax(0,1fr))';
-  comp.variations.forEach(v=>{
-    const chip=el('div','var-chip');
-    chip.dataset.id=v.id;
-    chip.append(el('span','name',v.name));
-    chip.onclick=()=>{ current=v; renderVariation(); };
-    seg.append(chip);
-  });
-  slot.append(seg); vars.append(slot);
+  varPage=-1;   // 換陣容：翻到選中組法那頁
+  renderVarBar();
   renderVariation();
   renderAugments();
   renderRating();
+  const tier=shareTier(comp.rating||{}), chip=$('shareTier');
+  chip.className='tier-chip'+(tier?' tier-'+tier:''); chip.textContent=tier||''; chip.hidden=!tier;
 }
 $('btnSaveShared').onclick=async()=>{
   const btn=$('btnSaveShared');

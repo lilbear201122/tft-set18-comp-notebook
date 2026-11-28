@@ -1,7 +1,7 @@
 /* 公開分享頁：版面整個沿用筆記本的 style.css（2026-11-27 使用者要求格式統一），這裡只留唯讀和分享專屬的小東西 */
 #shareMain{display:flex;flex-direction:column;gap:12px;}
 #shareMain[hidden]{display:none;}
-#shareBoard .hex,#shareBench .bench-slot,.traits-panel .trait-row,.var-seg .var-chip,.tier-aug{cursor:default;}
+#shareBoard .hex,#shareBench .bench-slot,.traits-panel .trait-row,.tier-aug{cursor:default;}   /* 組法格可以點（切換組法），所以不在這裡 */
 #shareBoard .hex:hover{transform:none;}
 #shareBoard{margin:0 auto;}
 #shareBench{display:flex;flex-wrap:nowrap;gap:8px;justify-content:center;}

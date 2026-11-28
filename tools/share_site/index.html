@@ -12,11 +12,12 @@
 <header class="tft-bar"><span class="brand"><img src="assets/logo.png" alt=""><b>TFT</b></span><span class="tool">陣容分享</span></header>
 
 <!-- 版面跟陣容頁一模一樣（2026-11-27 使用者要求）：同樣的頂部路徑、組法列、三欄兩排、底下海克斯分級。
-     分享沒有的東西（戰績、規則連結、陣容評分）照樣留著那一格，裡面空的。 -->
+     分享沒有的東西（戰績、規則連結）不放。
+     2026-11-28 補齊漏抄的：組法格寬度照比例、評級色塊、評分用同一個 #compRating（吃同一套排法）、滾輪分段（section-scroll.js）。 -->
 <div class="app">
   <div class="topbar nb-path">
     <div class="crumbs"></div>
-    <div class="crumb-center"><span class="crumb-btn comp"><span class="crumb-name" id="shareName">陣容</span></span></div>
+    <div class="crumb-center"><span class="crumb-btn comp"><span class="crumb-name" id="shareName">陣容</span></span><span class="tier-chip" id="shareTier" hidden></span></div>
     <div class="top-actions"><button class="btn primary" id="btnSaveShared" hidden>存到我的筆記本</button></div>
   </div>
 
@@ -51,7 +52,7 @@
       </div>
 
       <div class="sidebar">
-        <div class="side-panel"><h3>陣容評分</h3><div id="shareRating"></div></div>
+        <div class="side-panel"><h3>陣容評分</h3><div id="compRating" class="share-rating"></div></div>
       </div>
     </div>
 
@@ -69,5 +70,6 @@
 <script src="js/share-config.js"></script>
 <script src="js/share-codec.js"></script>
 <script src="share-view.js"></script>
+<script src="js/section-scroll.js"></script>
 </body>
 </html>
