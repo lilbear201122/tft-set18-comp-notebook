@@ -95,6 +95,7 @@ for (const compId of comps) {
     await page.waitForTimeout(1200);
     results.share = await page.evaluate(measure);
     if (errs.length) { console.log('[share] 主控台錯誤：', errs); failed = true; }
+    if (shot) await page.screenshot({ path: `${shot}/${compId}-share.png`, fullPage: true });   // 亂點測試之前拍，畫面才是原樣
     // 唯讀檢查：亂點、亂拖、打字、Ctrl+Z 一輪，資料要一模一樣；不准打 /api/、不准寫瀏覽器存放區
     const apiCalls = []; page.on('request', r => { if (r.url().includes('/api/')) apiCalls.push(r.url()); });
     const snap = () => page.evaluate(() => { const c = JSON.parse(JSON.stringify(activeComp())); delete c.activeVariationId; return JSON.stringify(c); });
@@ -121,7 +122,6 @@ for (const compId of comps) {
     if (apiCalls.length) { console.log('✗ 分享頁打了 /api/：', apiCalls); failed = true; }
     if (real.length) { console.log('✗ 分享頁寫了 localStorage：', JSON.stringify(real)); failed = true; }
     if (before === after && !apiCalls.length && !real.length) console.log('✓ 分享頁唯讀：亂點一輪資料沒變、沒打 /api/、沒寫 localStorage');
-    if (shot) await page.screenshot({ path: `${shot}/${compId}-share.png`, fullPage: true });
     await page.close();
   }
   console.log(`\n=== 陣容 ${compId}（基準：${base}）===`);
