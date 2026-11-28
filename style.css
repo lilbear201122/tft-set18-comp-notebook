@@ -861,8 +861,9 @@ input,textarea,select{font:inherit;}
 .stat-cap{font-size:11px;color:var(--text-faint);margin-top:6px;}
 .stat-note{font-size:11.5px;color:var(--text-faint);margin-top:8px;line-height:1.5;}
 .center-col{display:flex;flex-direction:column;gap:14px;align-self:stretch;min-width:0;}
-.trait-pager{display:flex;align-items:center;justify-content:flex-start;gap:6px;margin-top:6px;padding-top:6px;border-top:1px solid var(--border-soft);font-size:11.5px;color:var(--text-faint);}
-.trait-pager-btn{background:var(--surface-2);border:1px solid var(--border);color:var(--text);border-radius:8px;width:40px;height:30px;cursor:pointer;font-size:14px;font-weight:700;line-height:1;flex:none;}
+/* 「2+」翻頁鈕：浮在羈絆欄右下角，不佔一整排高度，一頁 9 條羈絆才放得下不用捲（2026-11-28 使用者要求縮小、靠右） */
+.trait-pager{position:absolute;right:8px;bottom:7px;z-index:2;display:flex;pointer-events:none;}
+.trait-pager-btn{background:var(--surface-2);border:1px solid var(--border);color:var(--text);border-radius:6px;width:30px;height:20px;padding:0;cursor:pointer;font-size:11.5px;font-weight:700;line-height:1;flex:none;pointer-events:auto;box-shadow:0 1px 4px rgba(0,0,0,.35);}
 .trait-pager-btn:hover{border-color:var(--gold);}
 .trait-pager-btn:disabled{opacity:.35;cursor:default;}
 .btn:disabled{opacity:.4;cursor:not-allowed;}   /* 例：匯入 TFT Academy 讀取中時的「匯入」 */
@@ -931,7 +932,7 @@ input,textarea,select{font:inherit;}
 .unit-swatch.search-first{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--accent);}
 .main-grid{grid-template-rows:var(--row1-h,auto) var(--row2-h,270px);}
 /* 上排高度照棋盤那塊算（js/row2.js fitRow1）：羈絆再多也不會把整排撐高（2026-11-27 使用者反覆提）。
-   羈絆欄自己不捲：捲的是中間的清單，標題和「2+」翻頁鈕固定在上下，所以多一顆按鈕也不會把欄位變長。 */
+   羈絆欄自己不捲：捲的是中間的清單，標題固定在上、「2+」翻頁鈕浮在右下角，所以多一顆按鈕也不會把欄位變長。 */
 /* 只套在陣容頁的兩排格線裡：分享頁共用這份 style.css，但它的羈絆欄是自己長高的，套下去會變成一個矮框在捲（2026-11-27 使用者回報） */
 .main-grid .traits-panel,.main-grid .sidebar>.side-panel{min-height:0;overflow:hidden;}
 .main-grid .traits-panel .traits-head,.main-grid .traits-panel .collab-strip,.main-grid .traits-panel .trait-pager{flex:none;}
