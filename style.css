@@ -1066,6 +1066,28 @@ span.tier-chip{cursor:default;}
 .copy-levels{display:flex;gap:4px;margin-bottom:4px;}
 .copy-levels .btn{flex:1;}
 .copy-levels .btn.on{border-color:var(--gold);color:var(--gold);background:var(--tint);}
+/* 複製選單的三層顏色（2026-11-28）：版本＝綠、陣容＝藍紫、組法＝橘（跟 .note-shared／.note-variant 同一套） */
+.copy-menu{--lv-ver:var(--s4);--lv-comp:var(--accent);--lv-var:var(--pop);}
+.copy-levels .btn.lv-var.on{border-color:var(--lv-var);color:var(--lv-var);background:color-mix(in srgb,var(--lv-var) 14%,transparent);}
+.copy-levels .btn.lv-comp.on{border-color:var(--lv-comp);color:var(--lv-comp);background:color-mix(in srgb,var(--lv-comp) 14%,transparent);}
+.lv-tag{flex:none;font-size:10px;font-weight:700;line-height:1;padding:3px 6px;border-radius:var(--r-pill);color:var(--on-color);}
+.lv-tag.lv-ver{background:var(--lv-ver);}
+.lv-tag.lv-comp{background:var(--lv-comp);color:var(--on-accent);}
+.lv-tag.lv-var{background:var(--lv-var);}
+.copy-menu-title{display:flex;align-items:center;gap:6px;padding:8px 8px 6px;font-size:12px;color:var(--text-faint);}
+.copy-menu-title .copy-src{color:var(--text);font-weight:700;font-size:13px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.copy-ver-head{display:flex;align-items:center;gap:6px;margin:8px 0 2px;padding:6px 8px;border-radius:var(--r-sm);
+  background:color-mix(in srgb,var(--lv-ver) 14%,transparent);border-left:3px solid var(--lv-ver);}
+.copy-ver-head .copy-ver-name{flex:1;min-width:0;font-size:12px;font-weight:700;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.copy-here{flex:none;font-size:10px;color:var(--lv-ver);border:1px solid var(--lv-ver);border-radius:var(--r-pill);padding:1px 6px;}
+.version-item.copy-row{border-left:3px solid transparent;}
+.version-item.copy-row.lv-comp{margin-left:12px;border-left-color:color-mix(in srgb,var(--lv-comp) 45%,transparent);border-radius:0 var(--r-sm) var(--r-sm) 0;}
+.version-item.copy-row.lv-comp:hover{border-left-color:var(--lv-comp);background:color-mix(in srgb,var(--lv-comp) 12%,transparent);}
+.version-item.copy-row.lv-ver{border-left-color:color-mix(in srgb,var(--lv-ver) 55%,transparent);border-radius:0 var(--r-sm) var(--r-sm) 0;margin-top:2px;}
+.version-item.copy-row.lv-ver:hover{border-left-color:var(--lv-ver);background:color-mix(in srgb,var(--lv-ver) 12%,transparent);}
+.version-item.copy-row.is-here{color:var(--text);}
+.version-item.copy-new{color:var(--lv-comp);font-weight:600;}
+.version-item.copy-new .count{color:var(--text-faint);font-weight:400;}
 
 /* 原地改名：跟原本的字長得一樣，只多一條底線（js/inline-edit.js，2026-11-27） */
 input.inline-edit{background:transparent;border:0;border-bottom:2px solid var(--accent);border-radius:0;outline:none;

@@ -123,6 +123,12 @@ ok(!("source" in cc) && cc.variations.every((v) => !("source" in v)), "複製陣
 ok(cc.variations.every((v, j) => sameVar(v, src.variations[j])), "複製陣容後組法內容不一樣（召喚物、合作也要在）");
 const cv = run("cloneVariation(__src.variations[0])");
 ok(cv.id !== src.variations[0].id && sameVar(cv, src.variations[0]), "複製組法不對");
+const lastVi = src.variations.length - 1;
+const nc = run(`compFromVariation(__src, __src.variations[${lastVi}])`);
+ok(JSON.stringify(src) === before, "組法開成新陣容改到了原本那份");
+ok(nc.id !== src.id && nc.variations.length === 1 && nc.variations[0].id !== src.variations[lastVi].id && nc.activeVariationId === nc.variations[0].id, "組法開成新陣容：應該只有一個組法、id 全換、目前組法指得到");
+ok(sameVar(nc.variations[0], src.variations[lastVi]) && nc.name === (src.variations[lastVi].name || src.name) && !("source" in nc), "組法開成新陣容：內容、名字或 source 不對");
+ok(JSON.stringify(nc.augmentTiers || {}) === JSON.stringify(src.augmentTiers || {}), "組法開成新陣容：陣容層的海克斯分級沒帶過去");
 ctx.__ver2 = state.versions[0];
 const cver = run("cloneVersion(__ver2)");
 ok(cver.id !== state.versions[0].id && cver.compositions[0].id === state.versions[0].compositions[0].id, "複製版本應該只換版本 id（陣容、組法 id 沿用給資料庫連結）");

@@ -19,6 +19,13 @@ function cloneComp(comp){
   });
   return c;
 }
+/* 把一個組法單獨開成新陣容（「⧉ 複製 → 這個組法 → ＋ 開成新陣容」，2026-11-28 使用者）：
+   陣容層的東西（評分、海克斯分級、陣容筆記）照原陣容帶過去，組法只留這一個；名字用組法名，放進去時同名加（2）。 */
+function compFromVariation(comp, v){
+  const c=cloneComp(Object.assign({}, comp, {variations:[v], activeVariationId:v.id}));
+  c.name=v.name||comp.name;
+  return c;
+}
 function cloneVersion(ver){
   const nv=deepCopy(ver);
   nv.id=uid('ver');

@@ -84,35 +84,54 @@ document.getElementById('compTierBadge').onclick=()=>{
 };
 
 /* ---- 右上「⧉ 複製」（2026-11-27 使用者：照「分享」的模式，一顆按鈕，先選層級再選放哪；拿掉所有 ⋯） ----
-   這個組法 → 這個陣容／同版本其他陣容／其他版本的陣容；這個陣容 → 這個版本（複製一份）／其他版本。
-   用 clone.js 的 cloneVariation／cloneComp（id 重產、拿掉 source、同名加（2））；原本那份不動，畫面停在原地（複製到同一個陣容／版本時切到新的那份）。 */
+   這個組法 → 每個版本底下：＋ 開成新陣容／這個陣容／其他陣容；這個陣容 → 這個版本（複製一份）／其他版本。
+   三層用顏色分（2026-11-28 使用者：分層太少）：版本＝綠、陣容＝藍紫、組法＝橘（跟筆記兩格「陣容共用／這個組法」同一套色），
+   選單裡的版本是一條有色底的標題列，底下的陣容往內縮、左邊一條藍紫線。
+   用 clone.js 的 cloneVariation／cloneComp／compFromVariation（id 重產、拿掉 source、同名加（2））；原本那份不動，畫面停在原地（複製到同一個陣容／版本時切到新的那份）。 */
 let copyLevel='var';
 function renderCopyMenu(){
   const menu=document.getElementById('copyMenu'), comp=activeComp(), cur=activeVersion();
   const seg=document.createElement('div'); seg.className='copy-levels';
   [['var','這個組法'],['comp','這個陣容']].forEach(([k,t])=>{
-    const b=document.createElement('button'); b.type='button'; b.className='btn small'+(copyLevel===k?' on':''); b.textContent=t;
+    const b=document.createElement('button'); b.type='button'; b.className='btn small lv-'+k+(copyLevel===k?' on':''); b.textContent=t;
     b.onclick=(e)=>{ e.stopPropagation(); copyLevel=k; renderCopyMenu(); };
     seg.append(b);
   });
   const rows=[seg];
   const done=()=>{ document.getElementById('copyWrap').classList.remove('open'); };
-  const head=(t)=>{ const h=document.createElement('div'); h.className='copy-menu-head'; h.textContent=t; return h; };
+  const el=(cls, text)=>{ const x=document.createElement('span'); x.className=cls; x.textContent=text; return x; };
+  /* 標題：「<色塊 組法> 婕莉 複製到」 */
+  const title=(lv, word, name)=>{ const h=document.createElement('div'); h.className='copy-menu-title'; h.append(el('lv-tag lv-'+lv, word), el('copy-src', name), el('copy-to', '複製到')); return h; };
+  /* 版本標題列（只是分段，不能點） */
+  const verHead=(ver)=>{ const h=document.createElement('div'); h.className='copy-ver-head'; h.append(el('lv-tag lv-ver','版本'), el('copy-ver-name', versionName(ver))); if(ver===cur) h.append(el('copy-here','目前')); return h; };
+  const ordered=[cur, ...state.versions.filter(x=>x!==cur)];
   if(copyLevel==='var'){
     const v=activeVariation(comp);
-    rows.push(head('「'+v.name+'」複製到'));
+    rows.push(title('var','組法', v.name));
     const to=(c)=>()=>{ done(); const nv=addVariationTo(c, cloneVariation(v)); if(c===comp) comp.activeVariationId=nv.id; save(); renderAll(); };
-    rows.push(copyMenuRow('這個陣容（複製一份）', '', to(comp)));
-    [cur, ...state.versions.filter(x=>x!==cur)].forEach(ver=>{
-      const others=ver.compositions.filter(c=>c!==comp);
-      if(!others.length) return;
-      rows.push(head(ver===cur?'這個版本的其他陣容':versionName(ver)));
-      others.forEach(c=>rows.push(copyMenuRow(c.name, c.variations.length+' 個組法', to(c))));
+    const asNew=(ver)=>()=>{
+      done();
+      const nc=addCompTo(ver, compFromVariation(comp, v));
+      if(ver===cur){ ver.activeCompId=nc.id; save(); renderAll(); startCompRename(); }   // 開在目前版本就切過去、直接改名
+      else { save(); renderAll(); }
+    };
+    ordered.forEach(ver=>{
+      rows.push(verHead(ver));
+      const r=copyMenuRow('＋ 開成新陣容', '只放這個組法', asNew(ver)); r.classList.add('copy-row','lv-comp','copy-new'); rows.push(r);
+      const comps=ver===cur ? [comp, ...ver.compositions.filter(c=>c!==comp)] : ver.compositions;
+      comps.forEach(c=>{
+        const r=copyMenuRow(c===comp ? c.name+'（這個陣容）' : c.name, c.variations.length+' 個組法', to(c));
+        r.classList.add('copy-row','lv-comp'); if(c===comp) r.classList.add('is-here');
+        rows.push(r);
+      });
     });
   }else{
-    rows.push(head('「'+comp.name+'」複製到'));
-    rows.push(copyMenuRow('這個版本（複製一份）', '', ()=>{ done(); copyCompTo(cur); }));
-    state.versions.filter(x=>x!==cur).forEach(ver=>rows.push(copyMenuRow(versionName(ver), ver.compositions.length+' 個陣容', ()=>{ done(); copyCompTo(ver); })));
+    rows.push(title('comp','陣容', comp.name));
+    ordered.forEach(ver=>{
+      const r=copyMenuRow(ver===cur ? versionName(ver)+'（這個版本）' : versionName(ver), ver.compositions.length+' 個陣容', ()=>{ done(); copyCompTo(ver); });
+      r.classList.add('copy-row','lv-ver'); if(ver===cur) r.classList.add('is-here');
+      rows.push(r);
+    });
   }
   menu.replaceChildren(...rows);
 }
