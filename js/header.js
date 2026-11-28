@@ -76,10 +76,11 @@ function renderCompPicker(){
   chip.textContent=t||'';
   chip.hidden=!t;   // 沒評級就不顯示（虛線框看起來像按鈕又不知所云，使用者 11-27）
 }
+/* 點評級色塊只讓「陣容評分」那塊亮一下邊框，不捲動（2026-11-28 使用者：捲過去會把滾動停點弄亂） */
 document.getElementById('compTierBadge').onclick=()=>{
   const r=document.getElementById('compRating');
   const box=r && (r.closest('.side-panel')||r);
-  if(box){ box.scrollIntoView({behavior:'smooth', block:'center'}); box.classList.add('flash'); setTimeout(()=>box.classList.remove('flash'), 1200); }
+  if(box){ box.classList.add('flash'); setTimeout(()=>box.classList.remove('flash'), 1200); }
 };
 
 /* ---- 右上「⧉ 複製」（2026-11-27 使用者：照「分享」的模式，一顆按鈕，先選層級再選放哪；拿掉所有 ⋯） ----

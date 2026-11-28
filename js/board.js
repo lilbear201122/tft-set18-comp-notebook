@@ -34,10 +34,6 @@ function renderBoard(){
         const champ=CHAMPIONS.find(c=>c.id===cellData.champ);
         hex.style.setProperty('--glow', COST_COLORS[champ?champ.cost:1]);
         hex.appendChild(renderUnitAvatar(cellData));
-        const rx=document.createElement('div');
-        rx.className='remove-x'; rx.textContent='✕';
-        rx.onclick=(e)=>{e.stopPropagation(); delete v.cells[key]; save(); renderAll();};
-        hex.appendChild(rx);
         hex.draggable=true;
         hex.ondragstart=(e)=>{
           e.dataTransfer.setData('text/plain', JSON.stringify({type:'champion', id:cellData.champ, fromGroup:'cells', fromKey:key}));
@@ -102,6 +98,7 @@ function generateTeamCode(v){
   return {code, overflow};
 }
 
+/* 棋子沒有右上角的 ✕（2026-11-28 使用者：點不到）：拿掉棋子＝點它本身，或右鍵。 */
 function renderUnitAvatar(cellData){
   const champ=CHAMPIONS.find(c=>c.id===cellData.champ);
   const outer=document.createElement('div');
@@ -271,10 +268,6 @@ function renderBench(){
     if(cellData){
       slot.classList.add('filled');
       slot.appendChild(renderUnitAvatar(cellData));
-      const rx=document.createElement('div');
-      rx.className='remove-x'; rx.textContent='✕';
-      rx.onclick=(e)=>{e.stopPropagation(); delete v.bench[key]; save(); renderAll();};
-      slot.appendChild(rx);
       slot.draggable=true;
       slot.ondragstart=(e)=>{
         e.dataTransfer.setData('text/plain', JSON.stringify({type:'champion', id:cellData.champ, fromGroup:'bench', fromKey:key}));

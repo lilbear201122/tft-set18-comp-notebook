@@ -533,21 +533,6 @@ input,textarea,select{font:inherit;}
   cursor:pointer;
 }
 .item-dot img{width:100%;height:100%;object-fit:cover;pointer-events:none;}
-.remove-x{
-  position:absolute;
-  top:-8px;right:-6px;
-  width:15px;height:15px;
-  border-radius:50%;
-  background:var(--surface-3);
-  border:1px solid var(--border);
-  color:var(--text-faint);
-  font-size:11px;
-  line-height:1;
-  display:none;
-  align-items:center;justify-content:center;
-}
-.hex:hover .remove-x{display:flex;}
-.remove-x:hover{color:var(--danger);border-color:var(--danger);}
 
 .bench-panel{margin-top:10px;}
 .bench-panel .section-label{
