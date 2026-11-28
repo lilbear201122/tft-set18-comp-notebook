@@ -29,7 +29,7 @@ function wireVariationDrag(chip, comp, v){
     const at=comp.variations.findIndex(x=>x.id===v.id);
     comp.variations.splice(before?at:at+1,0,moving);
     draggingVarId=null;
-    save(); renderAll();
+    afterDragEnds(()=>{ save(); renderAll(); });   // 等拖曳結束才重畫，原因見 board.js afterDragEnds
   };
 }
 function startVariationRename(v, chip, nm){

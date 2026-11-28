@@ -225,9 +225,29 @@ function wireDropTarget(el, onDrop){
     e.preventDefault();
     el.classList.remove('drag-over');
     restoreZ();
-    onDrop(readDragPayload(e));
+    const data=readDragPayload(e);
+    afterDragEnds(()=>onDrop(data));
   };
 }
+/* 放下後等拖曳整個結束才改資料、重畫（2026-11-28，棋子又間歇拖不動）。
+   原本在 drop 當下就 renderAll，被拖的那格（備戰席、棋盤格）還在拖曳中就被整個換掉，
+   Chrome 收不到它的 dragend，拖曳狀態沒收乾淨，之後偶爾整頁都拖不起來，要重開瀏覽器才好（LESSONS 11-26 那條的真正原因）。
+   備戰席最常中：從備戰席拖上棋盤，來源那格每次都會被重畫掉。
+   做法：頁面內開始的拖曳，放下的動作排到 dragend 之後才做；dragend 沒來的話 1 秒後照做，不會吃掉動作。
+   從頁面外拖進來的東西（沒有 dragstart）照舊立刻處理。 */
+let dndActive=false, dndQueued=null, dndTimer=null;
+function flushDrop(){
+  dndActive=false; clearTimeout(dndTimer);
+  const fn=dndQueued; dndQueued=null;
+  if(fn) fn();
+}
+function afterDragEnds(fn){
+  if(!dndActive){ fn(); return; }
+  dndQueued=fn;
+  clearTimeout(dndTimer); dndTimer=setTimeout(flushDrop, 1000);
+}
+document.addEventListener('dragstart', ()=>{ dndActive=true; dndQueued=null; }, true);
+document.addEventListener('dragend', flushDrop, true);
 function clearDragSource(v, data, destGroup, destKey){
   if(!data.fromGroup) return;
   if(data.fromGroup===destGroup && data.fromKey===destKey) return;
