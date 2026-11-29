@@ -1137,6 +1137,13 @@ input.inline-edit.crumb-edit.ver{font-size:14px;font-weight:600;color:var(--text
 /* 陣容頁上方收緊一點，讓第二排在 900 高的螢幕也能多一些高度（2026-11-27） */
 .app{padding-top:10px;gap:10px;}
 .topbar.nb-path{padding-bottom:8px;}
+/* 陣容名那一排壓矮（2026-11-29 使用者：頂端列收起後要一屏塞滿、滾輪只停一段，選擇器底部原本被切掉一點；展開時也一起壓，切換不跳） */
+.topbar.nb-path{padding-bottom:5px;}
+.topbar.nb-path .top-actions .btn{height:30px;padding-top:0;padding-bottom:0;}
+.topbar.nb-path .crumb-btn{padding-top:2px;padding-bottom:2px;}
+.topbar.nb-path .crumb-btn.comp{font-size:19px;}
+input.inline-edit.crumb-edit{font-size:19px;}
+html.bar-folded .app{padding-top:0;}   /* 收起後細把手下面已經留了 14px 給拉片 */
 .main-grid{gap:10px;}
 
 /* ---- 模式開關（js/mode.js；本機／雲端版／分享頁共用這份 style.css，設計見 介面三處共用.md） ----

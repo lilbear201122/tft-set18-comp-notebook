@@ -16,7 +16,9 @@
     // 三段（2026-11-27 使用者講清楚）：頁首 → 「陣容名稱到英雄／裝備那塊底部」（陣容名稱貼著畫面上緣）→ 海克斯區
     const work = top(document.querySelector('.topbar')) - 6;
     const augments = top(document.querySelector('.tabbed')) - 12;   // 停在海克斯區上緣再往上一點，看得到框線
-    return [0, work, augments].map(y => Math.round(Math.max(0, Math.min(max, y))));
+    // 頂端列收起時（js/bar-toggle.js）頁首跟陣容區只差一條細把手，合成一段：最上面就是工作區，第二排高度也照這樣算（row2.js fitRow2）
+    const list = document.documentElement.classList.contains('bar-folded') ? [0, augments] : [0, work, augments];
+    return list.map(y => Math.round(Math.max(0, Math.min(max, y))));
   }
 
   // 滑鼠底下有能往這個方向捲的小框（道具清單、筆記框、選單）就讓它自己捲
@@ -50,7 +52,7 @@
 
     // 動畫還沒到位時，從「要去的那段」算下一段，不然連滾兩下會停在同一段
     if(Math.abs(scrollY - aimY) <= EPS) aimUntil = 0;
-    const y = now < aimUntil ? aimY : scrollY, list = stops(), augments = list[2];
+    const y = now < aimUntil ? aimY : scrollY, list = stops(), augments = list[list.length-1];
     if(y > augments + EPS){               // 在海克斯區裡面
       if(dir > 0) return;
       if(y + e.deltaY > augments) return;

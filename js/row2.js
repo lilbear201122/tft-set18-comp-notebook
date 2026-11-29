@@ -54,8 +54,9 @@ function fitRow2(){
   const grid=document.querySelector('.main-grid'), first=document.querySelector('.board-panel');
   if(!grid||!first||innerWidth<=900) return;
   // 量的是「陣容名稱上緣到陣容區底部」：滾輪第二段停在陣容名稱貼著畫面上緣（js/section-scroll.js），那時整塊剛好塞滿畫面
-  const bar=document.querySelector('.topbar');
-  const top=grid.getBoundingClientRect().top-(bar?bar.getBoundingClientRect().top-6:0), gap=parseFloat(getComputedStyle(grid).rowGap)||12;
+  // 頂端列收起時（js/bar-toggle.js）滾輪只停頁首一段，改量「頁面最上面到陣容區底部」，停在最上面就整塊塞滿畫面
+  const bar=document.querySelector('.topbar'), folded=document.documentElement.classList.contains('bar-folded');
+  const top=grid.getBoundingClientRect().top-(folded ? -scrollY : bar?bar.getBoundingClientRect().top-6:0), gap=parseFloat(getComputedStyle(grid).rowGap)||12;
   const h=Math.round(Math.max(200, Math.min(360, innerHeight-top-first.offsetHeight-gap-10)));
   if(grid.style.getPropertyValue('--row2-h')!==h+'px'){ grid.style.setProperty('--row2-h', h+'px'); fitUnitPalette(); fitItemPalette(); }
 }
