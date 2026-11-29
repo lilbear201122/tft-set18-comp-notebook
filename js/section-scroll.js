@@ -16,8 +16,9 @@
     // 三段（2026-11-27 使用者講清楚）：頁首 → 「陣容名稱到英雄／裝備那塊底部」（陣容名稱貼著畫面上緣）→ 海克斯區
     const work = top(document.querySelector('.topbar')) - 6;
     const augments = top(document.querySelector('.tabbed')) - 12;   // 停在海克斯區上緣再往上一點，看得到框線
-    // 頂端列收起時（js/bar-toggle.js）頁首跟陣容區只差一條細把手，合成一段：最上面就是工作區，第二排高度也照這樣算（row2.js fitRow2）
-    const list = document.documentElement.classList.contains('bar-folded') ? [0, augments] : [0, work, augments];
+    // 頂端列收起時（js/bar-toggle.js）只分兩段（2026-11-29 使用者）：最上面＝工作區（頁首跟陣容區只差一條細把手，第二排高度也照這樣算，row2.js fitRow2）
+    // → 直接到頁面最底（海克斯區停在區頂會切到底下的未分級池）。max 也當「海克斯區」用，區內不再另外捲。
+    const list = document.documentElement.classList.contains('bar-folded') ? [0, max] : [0, work, augments];
     return list.map(y => Math.round(Math.max(0, Math.min(max, y))));
   }
 
