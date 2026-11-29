@@ -5,8 +5,9 @@ const TIER_DEFS=[
   {key:'A', color:'var(--tier-a)'},
   {key:'B', color:'var(--tier-b)'},
   {key:'C', color:'var(--tier-c)'},
-  {key:'D', color:'var(--tier-d)'},
 ];
+/* 2026-11-29 使用者：分級只留 S A B C（騰出高度，滾到底一屏塞得下）。舊存檔、舊分享連結裡的 D 一律當 C（D 本來就是最低級，併進去意思不變） */
+const AUG_TIER_ALIAS={D:'C'};
 const RARITY_ORDER={silver:0, gold:1, prism:2};
 
 function augIconEl(aug){
@@ -23,6 +24,9 @@ function augIconEl(aug){
 function renderAugmentTierBoard(){
   const comp=activeComp();
   comp.augmentTiers = comp.augmentTiers || {};
+  let moved=false;
+  for(const [id,t] of Object.entries(comp.augmentTiers)) if(AUG_TIER_ALIAS[t]){ comp.augmentTiers[id]=AUG_TIER_ALIAS[t]; moved=true; }
+  if(moved && NB_FEAT.edit) save();
   const q=document.getElementById('augmentSearch').value.trim().toLowerCase();
   const wrap=document.getElementById('augmentTierBoard');
   wrap.innerHTML='';
@@ -130,15 +134,16 @@ function pageAugPool(){
   const items=[...row.querySelectorAll('.tier-aug')];
   items.forEach(el=>{ el.hidden=false; });
   if(!items.length) return;
+  // 池子永遠撐到 5 排高（加翻頁鈕的位置）：從池子拖一個上去少一排時，上面 S～C 四列的高度才不會跟著變（它們平分剩下的空間）
+  const gap=parseFloat(getComputedStyle(chips).rowGap)||8, pad=parseFloat(getComputedStyle(chips).paddingTop)||8;
+  chips.style.boxSizing='border-box';
+  chips.style.minHeight=(pad+AUG_POOL_ROWS*(items[0].offsetHeight+gap)-gap+30)+'px';
   const top0=items[0].offsetTop, per=items.findIndex(el=>el.offsetTop!==top0);
   if(per<=0) return;                       // 一排就放得下（或還沒排版，量不到）
   const size=per*AUG_POOL_ROWS, pages=Math.ceil(items.length/size);
   if(pages<=1) return;
   augPoolPage=Math.max(0, Math.min(augPoolPage, pages-1));
-  // 先用滿的第一頁量高度，之後每頁都撐到這麼高：最後一頁比較少時版面不縮，滾到底的位置也不跳
   row.classList.add('paged');
-  items.forEach((el,i)=>{ el.hidden=i>=size; });
-  chips.style.boxSizing='border-box'; chips.style.minHeight=chips.offsetHeight+'px';
   items.forEach((el,i)=>{ el.hidden=Math.floor(i/size)!==augPoolPage; });
   const pager=document.createElement('div');
   pager.className='aug-pager';

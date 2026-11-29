@@ -17,8 +17,8 @@
     const work = top(document.querySelector('.topbar')) - 6;
     const augments = top(document.querySelector('.tabbed')) - 12;   // 停在海克斯區上緣再往上一點，看得到框線
     // 頂端列收起時（js/bar-toggle.js）只分兩段（2026-11-29 使用者）：最上面＝工作區（頁首跟陣容區只差一條細把手，第二排高度也照這樣算，row2.js fitRow2）
-    // → 直接到頁面最底（海克斯區停在區頂會切到底下的未分級池）。max 也當「海克斯區」用，區內不再另外捲。
-    const list = document.documentElement.classList.contains('bar-folded') ? [0, max] : [0, work, augments];
+    // → 海克斯區（區頂上面留 12px，「海克斯」標題才不會貼著畫面上緣；區塊剛好一個畫面高，底下也不留黑邊，style.css 的 .tabbed）
+    const list = document.documentElement.classList.contains('bar-folded') ? [0, augments] : [0, work, augments];
     return list.map(y => Math.round(Math.max(0, Math.min(max, y))));
   }
 

@@ -648,7 +648,7 @@ input,textarea,select{font:inherit;}
 .tier-row.unranked{border-style:dashed;position:relative;}
 .tier-aug[hidden]{display:none;}
 /* 未分級池翻頁鈕（js/augments.js pageAugPool）：浮在池子右下角，不佔一排高度 */
-.tier-row.unranked.paged .tier-chips-row{padding-bottom:30px;align-content:flex-start;}   /* 留位置給翻頁鈕，不然會壓到右下角那個；最後一頁比較少時排在上面，不要被撐開散成一排一排 */
+.tier-row.unranked .tier-chips-row{padding-bottom:30px;align-content:flex-start;}   /* 留位置給翻頁鈕，不然會壓到右下角那個；最後一頁比較少時排在上面，不要被撐開散成一排一排 */
 .aug-pager{position:absolute;right:8px;bottom:7px;z-index:2;display:flex;align-items:center;gap:4px;}
 .aug-pager-num{font-size:11.5px;font-weight:700;color:var(--text-dim,var(--text));min-width:34px;text-align:center;}
 .tier-label{
@@ -1178,4 +1178,13 @@ html:not(.feat-edit) .rating-btn:not(.on):hover{background:inherit;border-color:
 /* 海克斯區至少一個畫面高：滾輪第三段要停在海克斯區上緣（js/section-scroll.js），區塊比畫面矮時頁面捲不到那裡，停點會偏上。
    原本只有分享頁有（它只列有分級的增幅，2026-11-28 使用者回報）；2026-11-29 三處共用後發現大螢幕（1080 高）的雲端版／本機也停不到，一起補。 */
 .tabbed{min-height:calc(100vh - 12px);box-sizing:border-box;}
-html.bar-folded .tabbed{min-height:0;}   /* 頂端列收起時第二段停在頁面最底、不停區頂，不用撐高；撐高的話區塊底下會多一截空白 */
+/* 海克斯區剛好一個畫面高，多的高度平分給 S～C 四列（2026-11-29 使用者：四級就好、留空間調整；丟海克斯上去不能把列撐高）：
+   列高由畫面決定、不由內容決定，丟進去不會跳；一列放不下時在列裡面捲。未分級池照自己的高度（一頁最多 5 排，js/augments.js）。 */
+.tabbed{display:flex;flex-direction:column;}
+.tabbed>.tab-body{flex:1;display:flex;flex-direction:column;min-height:0;}
+#tab-augments.active{flex:1;display:flex;flex-direction:column;min-height:0;}
+#augmentTierBoard{flex:1;display:flex;flex-direction:column;min-height:0;}
+#augmentTierBoard .tier-board{flex:1;}
+#augmentTierBoard .tier-row:not(.unranked){flex:1 1 0;min-height:76px;}
+#augmentTierBoard .tier-row:not(.unranked) .tier-chips-row{overflow-y:auto;align-content:flex-start;}
+#augmentTierBoard .tier-row.unranked{flex:none;}

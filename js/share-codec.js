@@ -146,7 +146,7 @@ function shareBuildComp(raw){
   if(!variations.length) return null;
   const tiers={};
   if(raw.t&&typeof raw.t==='object'&&!Array.isArray(raw.t)){
-    Object.entries(raw.t).forEach(([id,tier])=>{ if(augs.has(id)&&SHARE_TIERS.has(tier)) tiers[id]=tier; });
+    Object.entries(raw.t).forEach(([id,tier])=>{ if(augs.has(id)&&SHARE_TIERS.has(tier)) tiers[id]=tier==='D'?'C':tier; });   // 2026-11-29 起沒有 D 級，舊連結的 D 併進 C
   }
   const active=Number.isInteger(raw.a)&&variations[raw.a] ? variations[raw.a] : variations[0];
   const rating={};
