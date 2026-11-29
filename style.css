@@ -1148,7 +1148,7 @@ input.inline-edit.crumb-edit.ver{font-size:14px;font-weight:600;color:var(--text
 .topbar.nb-path .crumb-btn{padding-top:2px;padding-bottom:2px;}
 .topbar.nb-path .crumb-btn.comp{font-size:19px;}
 input.inline-edit.crumb-edit{font-size:19px;}
-html.bar-folded .app{padding-top:0;padding-bottom:14px;}   /* 收起後細把手下面已經留了 14px 給拉片；底部原本留 60px，滾到底時海克斯區下面會空一大塊黑（使用者：剛好卡到區塊底最好） */
+html.bar-folded .app{padding-top:0;padding-bottom:0;}   /* 收起後細把手下面已經留了 14px 給拉片；底部不留：海克斯區剛好一個畫面高（上面留 12px），停在第二段時就是頁面最底，不能再往下捲一小段（使用者 2026-11-29） */
 .main-grid{gap:10px;}
 
 /* ---- 模式開關（js/mode.js；本機／雲端版／分享頁共用這份 style.css，設計見 介面三處共用.md） ----
