@@ -645,7 +645,12 @@ input,textarea,select{font:inherit;}
   overflow:hidden;
   min-height:66px;
 }
-.tier-row.unranked{border-style:dashed;}
+.tier-row.unranked{border-style:dashed;position:relative;}
+.tier-aug[hidden]{display:none;}
+/* 未分級池翻頁鈕（js/augments.js pageAugPool）：浮在池子右下角，不佔一排高度 */
+.tier-row.unranked.paged .tier-chips-row{padding-bottom:30px;align-content:flex-start;}   /* 留位置給翻頁鈕，不然會壓到右下角那個；最後一頁比較少時排在上面，不要被撐開散成一排一排 */
+.aug-pager{position:absolute;right:8px;bottom:7px;z-index:2;display:flex;align-items:center;gap:4px;}
+.aug-pager-num{font-size:11.5px;font-weight:700;color:var(--text-dim,var(--text));min-width:34px;text-align:center;}
 .tier-label{
   width:44px;flex:none;
   display:flex;align-items:center;justify-content:center;

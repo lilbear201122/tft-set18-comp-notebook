@@ -112,4 +112,46 @@ function renderAugmentTierBoard(){
   board.appendChild(unrankedRow);
 
   wrap.appendChild(board);
+  const key=augmentRarityFilter+'|'+q;   // 換稀有度、改搜尋就回第一頁；拖走一個、重畫時留在原頁
+  if(key!==augPoolKey){ augPoolKey=key; augPoolPage=0; }
+  pageAugPool();
 }
+
+/* ---- 未分級池翻頁（2026-11-29 使用者：金色太多，一頁最多 5 排） ----
+   一排放幾個看實際排版（量第一排有幾個同高度的），所以視窗寬窄都是剛好 5 排；翻頁鈕浮在池子右下角，跟羈絆欄「2+」同一套樣式。 */
+const AUG_POOL_ROWS=5;
+let augPoolPage=0, augPoolKey='';
+function pageAugPool(){
+  const row=document.querySelector('#augmentTierBoard .tier-row.unranked');
+  if(!row) return;
+  row.querySelector('.aug-pager')?.remove(); row.classList.remove('paged');
+  const chips=row.querySelector('.tier-chips-row');
+  chips.style.minHeight='';
+  const items=[...row.querySelectorAll('.tier-aug')];
+  items.forEach(el=>{ el.hidden=false; });
+  if(!items.length) return;
+  const top0=items[0].offsetTop, per=items.findIndex(el=>el.offsetTop!==top0);
+  if(per<=0) return;                       // 一排就放得下（或還沒排版，量不到）
+  const size=per*AUG_POOL_ROWS, pages=Math.ceil(items.length/size);
+  if(pages<=1) return;
+  augPoolPage=Math.max(0, Math.min(augPoolPage, pages-1));
+  // 先用滿的第一頁量高度，之後每頁都撐到這麼高：最後一頁比較少時版面不縮，滾到底的位置也不跳
+  row.classList.add('paged');
+  items.forEach((el,i)=>{ el.hidden=i>=size; });
+  chips.style.boxSizing='border-box'; chips.style.minHeight=chips.offsetHeight+'px';
+  items.forEach((el,i)=>{ el.hidden=Math.floor(i/size)!==augPoolPage; });
+  const pager=document.createElement('div');
+  pager.className='aug-pager';
+  const btn=(text, title, to)=>{
+    const b=document.createElement('button');
+    b.type='button'; b.className='trait-pager-btn'; b.textContent=text; b.title=title;
+    b.disabled=to<0 || to>=pages;
+    b.onclick=()=>{ augPoolPage=to; pageAugPool(); };
+    return b;
+  };
+  const label=document.createElement('span');
+  label.className='aug-pager-num'; label.textContent=(augPoolPage+1)+' / '+pages;
+  pager.append(btn('‹','上一頁',augPoolPage-1), label, btn('›','下一頁',augPoolPage+1));
+  row.appendChild(pager);
+}
+addEventListener('resize', pageAugPool);   // 視窗變寬變窄，一排放的個數會變
