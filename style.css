@@ -1143,7 +1143,7 @@ input.inline-edit.crumb-edit.ver{font-size:14px;font-weight:600;color:var(--text
 .topbar.nb-path .crumb-btn{padding-top:2px;padding-bottom:2px;}
 .topbar.nb-path .crumb-btn.comp{font-size:19px;}
 input.inline-edit.crumb-edit{font-size:19px;}
-html.bar-folded .app{padding-top:0;}   /* 收起後細把手下面已經留了 14px 給拉片 */
+html.bar-folded .app{padding-top:0;padding-bottom:14px;}   /* 收起後細把手下面已經留了 14px 給拉片；底部原本留 60px，滾到底時海克斯區下面會空一大塊黑（使用者：剛好卡到區塊底最好） */
 .main-grid{gap:10px;}
 
 /* ---- 模式開關（js/mode.js；本機／雲端版／分享頁共用這份 style.css，設計見 介面三處共用.md） ----
@@ -1173,3 +1173,4 @@ html:not(.feat-edit) .rating-btn:not(.on):hover{background:inherit;border-color:
 /* 海克斯區至少一個畫面高：滾輪第三段要停在海克斯區上緣（js/section-scroll.js），區塊比畫面矮時頁面捲不到那裡，停點會偏上。
    原本只有分享頁有（它只列有分級的增幅，2026-11-28 使用者回報）；2026-11-29 三處共用後發現大螢幕（1080 高）的雲端版／本機也停不到，一起補。 */
 .tabbed{min-height:calc(100vh - 12px);box-sizing:border-box;}
+html.bar-folded .tabbed{min-height:0;}   /* 頂端列收起時第二段停在頁面最底、不停區頂，不用撐高；撐高的話區塊底下會多一截空白 */
