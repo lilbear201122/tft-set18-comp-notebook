@@ -75,6 +75,21 @@ html { scrollbar-gutter: stable; }
 .tft-bar nav a { padding: 5px 12px; border-radius: var(--r-ctl); color: var(--ink2); font-size: 14px; font-weight: 600; line-height: 1.2; }
 .tft-bar nav a:hover { color: var(--ink); background: var(--press); }
 .tft-bar nav a.on { background: var(--tint); color: var(--accent-ink); }
+/* 頂端列收闔（選用，見 DESIGN.md）：工具的程式在頂端列最右邊加 .bar-fold，<html> 加上 bar-folded 就收起，
+   只留 .tft-bar-handle 一條 8px 細把手＋右邊垂下的拉片。下面留 14px 給拉片：不留的話拉片會蓋到下一排最右邊的按鈕（筆記本的「複製」） */
+.tft-bar .bar-fold { margin-left: auto; width: 30px; height: 30px; padding: 0; display: grid; place-items: center; flex: none;
+  border: var(--bw) solid var(--border); border-radius: var(--r-ctl); background: transparent; color: var(--ink2); cursor: pointer; }
+.tft-bar .bar-fold:hover { background: var(--press); color: var(--ink); }
+.tft-bar .bar-fold svg { width: 16px; height: 16px; }
+.tft-bar-handle svg { width: 14px; height: 14px; }
+html.bar-folded .tft-bar { display: none; }
+.tft-bar-handle { display: none; }
+html.bar-folded .tft-bar-handle { display: block; position: relative; z-index: 60; height: 8px; margin-bottom: 14px; cursor: pointer;
+  background: var(--card); border-bottom: var(--bw) solid var(--border); }
+.tft-bar-handle .tab { position: absolute; top: 7px; right: 12px;   /* 貼齊視窗右邊（使用者 2026-11-29 要更右邊），寬螢幕上就不會壓在內容的按鈕上 */
+  width: 48px; height: 15px; display: grid; place-items: center; color: var(--ink2);
+  background: var(--card); border: var(--bw) solid var(--border); border-top: none; border-radius: 0 0 10px 10px; }
+.tft-bar-handle:hover, .tft-bar-handle:hover .tab { background: var(--press); color: var(--ink); }
 /* 下拉選單展開的清單：原生清單不認半透明的底，沒指定的話會變成白底淺字，看不到 */
 select option, select optgroup { background-color: var(--card); color: var(--ink); }
 /* 頁面標題列（頂端列下面那一行）：六角形標記＋標題＋（版本標籤）＋副標，右邊放動作按鈕。
