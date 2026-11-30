@@ -124,7 +124,7 @@ function renderAugmentTierBoard(){
 /* ---- 未分級池翻頁（2026-11-29 使用者：金色太多，一頁最多 5 排） ----
    一排放幾個看實際排版（量第一排有幾個同高度的），所以視窗寬窄都是剛好 5 排；翻頁鈕浮在池子右下角，跟羈絆欄「2+」同一套樣式。 */
 const AUG_POOL_ROWS=5;
-let augPoolPage=0, augPoolKey='';
+let augPoolPage=0, augPoolKey='', augItemH=0;   // augItemH：一個海克斯的高度（量到就記住，搜尋沒結果時拿來撐池子）
 function pageAugPool(){
   const row=document.querySelector('#augmentTierBoard .tier-row.unranked');
   if(!row) return;
@@ -133,11 +133,20 @@ function pageAugPool(){
   chips.style.minHeight='';
   const items=[...row.querySelectorAll('.tier-aug')];
   items.forEach(el=>{ el.hidden=false; });
-  if(!items.length) return;
   // 池子永遠撐到 5 排高（加翻頁鈕的位置）：從池子拖一個上去少一排時，上面 S～C 四列的高度才不會跟著變（它們平分剩下的空間）
+  // 搜尋沒結果（池子是空的）也要撐：2026-11-30 用注音打字時，打到一半的「ㄐㄧ」對不到任何海克斯，
+  // 池子縮成一排、S～C 四列一起變高，下一個字對到了又縮回去，每打一鍵整塊上下跳（使用者：畫面狂動）。
+  // 所以一個海克斯的高度量到就記住；一開始就空（全分級完）時，放一個看不見的假海克斯量。
   const gap=parseFloat(getComputedStyle(chips).rowGap)||8, pad=parseFloat(getComputedStyle(chips).paddingTop)||8;
+  if(items.length) augItemH=items[0].offsetHeight;
+  else if(!augItemH){
+    const probe=document.createElement('div'); probe.className='tier-aug'; probe.style.visibility='hidden';
+    probe.innerHTML='<div class="tier-aug-icon"><div class="aug-icon-fallback">字</div></div><div class="tier-aug-name">字</div>';
+    chips.appendChild(probe); augItemH=probe.offsetHeight; probe.remove();
+  }
   chips.style.boxSizing='border-box';
-  chips.style.minHeight=(pad+AUG_POOL_ROWS*(items[0].offsetHeight+gap)-gap+30)+'px';
+  chips.style.minHeight=(pad+AUG_POOL_ROWS*(augItemH+gap)-gap+30)+'px';
+  if(!items.length) return;
   const top0=items[0].offsetTop, per=items.findIndex(el=>el.offsetTop!==top0);
   if(per<=0) return;                       // 一排就放得下（或還沒排版，量不到）
   const size=per*AUG_POOL_ROWS, pages=Math.ceil(items.length/size);
