@@ -10,6 +10,103 @@
   const shareBtn=$('btnShare'), importBtn=$('btnImportShare');
   shareBtn.hidden=false; importBtn.hidden=false;
 
+  const BASE=cfg.base.replace(/\/*$/,'/');
+
+  /* ---- 短網址（2026-11-30，設計見 短網址與預覽圖.md） ----
+     連結先顯示長的（# 後面整份分享碼），再去換短的：分享站網址/<8 碼>。換不到就留長的，分享照樣能用。
+     - 雲端版：POST /api/share（已登入）。
+     - 本機：沒登入 Cloudflare，改帶「分享金鑰」POST 到分享站 /api/short，分享站轉給雲端版驗。金鑰在雲端版分享視窗產生，貼到本機這裡，
+       存在本機瀏覽器（localStorage tft-share-key）；只能產短網址，不能讀寫筆記本。
+     - 預覽標題＝陣容名（組法連結加「｜組法名」），說明＝評級、有開的羈絆、幾隻、幾個組法；不放筆記、不放帳號。 */
+  const KEY_STORE='tft-share-key', KEY_RE=/^tftsh_[A-Za-z0-9_-]{43}$/;
+  const shortCache=new Map();
+  let keyShown=false;
+  const readKey=()=>{ try{ return localStorage.getItem(KEY_STORE)||''; }catch(e){ return ''; } };
+  function previewInfo(comp, lvl){
+    const v=activeVariation(comp);
+    const title=lvl==='var' ? comp.name+'｜'+v.name : comp.name;
+    const parts=[];
+    const tier=typeof computeCompTier==='function' ? computeCompTier(comp) : '';
+    if(tier) parts.push('評級 '+tier);
+    const traits=Object.entries(traitCounts(v)).map(([en,n])=>{
+      const t=TRAITS.find(x=>x.name_en===en), on=t && traitCurrentTier(t,n);
+      return on && on.color!=='unique' ? {name:t.name, n} : null;
+    }).filter(Boolean).sort((a,b)=>b.n-a.n).slice(0,5);
+    if(traits.length) parts.push(traits.map(t=>t.name+' '+t.n).join('、'));
+    const units=Object.keys(v.cells||{}).length;
+    if(units) parts.push(units+' 隻');
+    if(lvl==='comp' && comp.variations.length>1) parts.push(comp.variations.length+' 個組法');
+    return {title, desc:parts.join('｜')};
+  }
+  /* 回傳 {url} 或 {need:'key'|'bad-key', message}；網路錯誤只給 message */
+  async function makeShort(code, info){
+    if(shortCache.has(code)) return {url:shortCache.get(code)};
+    const body=JSON.stringify({code, title:info.title, desc:info.desc});
+    let r;
+    try{
+      if(NB_MODE==='cloud') r=await fetch('/api/share', {method:'POST', headers:{'Content-Type':'application/json'}, body});
+      else if(NB_MODE==='local'){
+        const key=readKey();
+        if(!KEY_RE.test(key)) return {need:'key'};
+        r=await fetch(BASE+'api/short', {method:'POST', headers:{'Content-Type':'application/json', Authorization:'Bearer '+key}, body});
+      }
+      else return {};
+    }catch(e){ return {message:'連不到分享站，先給長連結（一樣能用）。'}; }
+    if(r.status===401) return {need:'bad-key', message:'分享金鑰失效了，先給長連結（一樣能用）。'};
+    if(r.status===429) return {message:'今天產的短網址太多了，先給長連結（一樣能用）。'};
+    let data={};
+    try{ data=await r.json(); }catch(e){}
+    if(!r.ok || !/^[A-Za-z0-9]{8}$/.test(data.id||'')) return {message:'短網址暫時產生不了，先給長連結（一樣能用）。'};
+    const url=BASE+data.id;
+    shortCache.set(code, url);
+    return {url};
+  }
+  /* 分享視窗底下那一行：雲端版＝產生給本機用的金鑰；本機＝沒金鑰／金鑰失效時貼上 */
+  function renderKeyBox(need){
+    const box=$('shareKeyBox'), text=$('shareKeyText'), input=$('shareKeyInput'), btn=$('shareKeyBtn');
+    if(keyShown){ box.hidden=false; return; }   // 剛產生的金鑰只顯示這一次，切層級／勾筆記不要把它洗掉
+    input.hidden=true; input.readOnly=false; input.value='';
+    if(NB_MODE==='cloud'){
+      box.hidden=false;
+      text.textContent='本機筆記本也想要短網址？';
+      btn.textContent='產生本機分享金鑰';
+      btn.onclick=createKey;
+      return;
+    }
+    if(NB_MODE!=='local' || !need){ box.hidden=true; return; }
+    box.hidden=false;
+    text.textContent=need==='bad-key' ? '分享金鑰失效了，請到雲端版的分享視窗重新產生，貼在這裡：' : '要短網址：到雲端版的分享視窗按「產生本機分享金鑰」，貼在這裡：';
+    input.hidden=false; input.placeholder='tftsh_ 開頭的金鑰';
+    btn.textContent='儲存';
+    btn.onclick=()=>{
+      const key=input.value.trim();
+      if(!KEY_RE.test(key)){ text.textContent='這不是分享金鑰（要 tftsh_ 開頭），請重新貼上：'; return; }
+      try{ localStorage.setItem(KEY_STORE, key); }catch(e){ text.textContent='存不進瀏覽器，請再試一次：'; return; }
+      shortCache.clear();
+      refresh();
+    };
+  }
+  async function createKey(){
+    const text=$('shareKeyText'), input=$('shareKeyInput'), btn=$('shareKeyBtn');
+    let status={};
+    try{ status=await (await fetch('/api/sharekey', {cache:'no-store'})).json(); }catch(e){}
+    if(status.active && !confirm('已經有一把分享金鑰，產生新的會讓舊的立刻失效（本機要重貼），確定？')) return;
+    let data={};
+    try{
+      const r=await fetch('/api/sharekey', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({action:'create'})});
+      if(r.ok) data=await r.json();
+    }catch(e){}
+    if(!KEY_RE.test(data.key||'')){ text.textContent='產生失敗，請重新整理再試。'; return; }
+    keyShown=true;
+    text.textContent='金鑰只顯示這一次，貼到本機筆記本的分享視窗（不要貼到聊天或 Discord）：';
+    input.hidden=false; input.readOnly=true; input.value=data.key;
+    btn.textContent='複製金鑰';
+    btn.onclick=async()=>{
+      try{ await navigator.clipboard.writeText(data.key); btn.textContent='已複製'; }
+      catch(e){ input.focus(); input.select(); }
+    };
+  }
+
   /* ---- 分享 ---- */
   let level='comp', buildNo=0, fileText='';
   function fileName(){ return (versionName(activeVersion())||'筆記本').replace(/[\\/:*?"<>|]/g,'_')+'.tftnb'; }
@@ -19,6 +116,7 @@
     $('shareLink').hidden=level==='ver';
     $('shareCopy').textContent=level==='ver'?'下載檔案':'複製連結';
     $('shareStatus').textContent='';
+    if(level==='ver') $('shareKeyBox').hidden=true;
     if(level==='var') $('shareWhat').textContent='「'+comp.name+'」的組法「'+activeVariation(comp).name+'」';
     else if(level==='comp') $('shareWhat').textContent='「'+comp.name+'」，'+comp.variations.length+' 個組法';
     else $('shareWhat').textContent='版本「'+versionName(ver)+'」，'+ver.compositions.length+' 個陣容。存成檔案傳給對方，對方在「匯入」選這個檔案。';
@@ -28,13 +126,20 @@
     else code=await shareEncodeVersion(ver, versionName(ver), cfg.season, notes);
     if(no!==buildNo) return;
     if(level==='ver'){ fileText=code; return; }
-    const link=cfg.base.replace(/\/*$/,'/')+'#'+code;
+    const link=BASE+'#'+code;
     $('shareLink').value=link;
-    if(link.length>SHARE_DISCORD_LIMIT) $('shareStatus').textContent='連結 '+link.length+' 字，超過 Discord 一則 2,000 字的上限。';
+    const tooLong=()=>{ if(link.length>SHARE_DISCORD_LIMIT) $('shareStatus').textContent='連結 '+link.length+' 字，超過 Discord 一則 2,000 字的上限。'; };
+    tooLong();
+    const short=await makeShort(code, previewInfo(comp, level));
+    if(no!==buildNo) return;
+    if(short.url){ $('shareLink').value=short.url; $('shareStatus').textContent=''; }
+    else if(short.message){ $('shareStatus').textContent=short.message; }
+    renderKeyBox(short.need);
   }
   /* 三層各自的「⋯ → 分享」直接開到那一層（js/header.js、comps.js 呼叫）；頂端「分享」預設陣容 */
   window.openShare=(lvl)=>{
     level=lvl||'comp';
+    keyShown=false;
     $('shareWithNotes').checked=false;
     $('shareBackdrop').classList.add('open');
     refresh();
@@ -98,9 +203,27 @@
     if(r.kind==='var') return '「'+r.comp.name+'」的組法「'+r.comp.variations[0].name+'」，'+units+' 隻。';
     return '陣容「'+r.comp.name+'」，'+r.comp.variations.length+' 個組法，最多 '+units+' 隻。';
   }
+  /* 貼的是短網址（分享站網址/<8 碼>）：先跟分享站換回分享碼。只認自己的分享站，不去抓別的網址。 */
+  async function expandShort(text){
+    const t=text.trim();
+    if(!t.startsWith(BASE)) return text;
+    const id=t.slice(BASE.length).replace(/\/$/,'');
+    if(!/^[A-Za-z0-9]{8}$/.test(id)) return text;
+    try{
+      const r=await fetch(BASE+id+'/code', {cache:'no-store'});
+      const data=await r.json();
+      return r.ok && typeof data.code==='string' ? '#'+data.code : null;
+    }catch(e){ return null; }
+  }
   async function read(text, file){
     const no=++readNo;
     if(!text.trim()){ setImport(null,''); return; }
+    if(!file){
+      const expanded=await expandShort(text);
+      if(no!==readNo) return;
+      if(expanded===null){ setImport(null,'讀不到這個短網址（連不到分享站，或連結已經失效）。'); return; }
+      text=expanded;
+    }
     const result=await shareDecode(text, cfg.season, {file});
     if(no!==readNo) return;
     if(result.error){ setImport(null, shareErrorText(result)); return; }

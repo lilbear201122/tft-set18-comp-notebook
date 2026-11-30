@@ -50,3 +50,14 @@ CREATE TABLE IF NOT EXISTS daily_snapshots (
   data  TEXT NOT NULL,
   PRIMARY KEY (email, name, day)
 );
+
+-- 分享金鑰（短網址，見 share-route.js）：本機筆記本沒登入 Access，帶這把金鑰經分享站轉來產短網址。
+-- 只存 SHA-256，每人同時只有一把有效（重產＝舊的作廢）；只能產短網址，不能讀寫筆記本。
+CREATE TABLE IF NOT EXISTS share_keys (
+  hash       TEXT    PRIMARY KEY,
+  email      TEXT    NOT NULL,
+  created_at INTEGER NOT NULL,
+  last_used  INTEGER,
+  revoked_at INTEGER
+);
+CREATE INDEX IF NOT EXISTS share_keys_owner ON share_keys (email);

@@ -167,6 +167,12 @@
     <label class="share-check"><input type="checkbox" id="shareWithNotes"> 附上筆記</label>
     <input type="text" class="share-input" id="shareLink" readonly>
     <div class="share-status" id="shareStatus"></div>
+    <!-- 短網址的分享金鑰（2026-11-30，js/share.js）：雲端版在這裡產生、本機在這裡貼上。設計見 短網址與預覽圖.md -->
+    <div class="share-key" id="shareKeyBox" hidden>
+      <span id="shareKeyText"></span>
+      <input type="text" class="share-input" id="shareKeyInput" autocomplete="off" spellcheck="false" hidden>
+      <button class="btn small" id="shareKeyBtn"></button>
+    </div>
     <div class="modal-actions">
       <button class="btn" id="shareClose">關閉</button>
       <button class="btn primary" id="shareCopy">複製連結</button>

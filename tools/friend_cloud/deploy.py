@@ -8,6 +8,7 @@ Worker 程式（worker.js、mcp-route.js、mcp-tools.js）、cloud-guard.js、ai
 --content-only 時從 friend-release 那版拿，不拿工作目錄（不然本機試到一半的 Worker 會跟著改版被推出去，2026-11-27 架構師指出）。
 上傳用的設定是從 wrangler.local.jsonc 產生的 .build/wrangler.deploy.jsonc（只改 main 和 assets 路徑）。
 """
+import json
 import re
 import shutil
 import subprocess
@@ -28,7 +29,8 @@ DIRS = ["js", "assets"]
 PAGES = ["index.html", "strategy.html", "notes.html"]
 GUARD = '<script src="js/cloud-guard.js"></script>'
 AI_KEY = '<script src="js/ai-key.js"></script>'
-WORKER_FILES = ["worker.js", "mcp-route.js", "mcp-tools.js", "package.json"]
+WORKER_FILES = ["worker.js", "mcp-route.js", "mcp-tools.js", "share-route.js", "short-store.js", "package.json"]
+SHARE_DB_FILE = HERE.parent / "share_site" / "share_db.local.json"   # 短網址的 D1，share_site/deploy.py 建好後寫的
 
 
 sys.path.insert(0, str(NOTEBOOK / "tools"))
@@ -111,6 +113,14 @@ def deploy_config() -> str:
         text, c = re.subn(r"\}\s*$", lambda m: limit, text.rstrip(), count=1)
         if c != 1:
             raise SystemExit(f"{CONFIG.name} 結尾不是 }}，加不進限流設定")
+    if SHARE_DB_FILE.is_file() and '"SHARE_DB"' not in text:   # 短網址（share-route.js）：沒有這個綁定時，雲端版照舊給長連結
+        share = json.loads(SHARE_DB_FILE.read_text(encoding="utf-8"))
+        bind = '"d1_databases": [\n    { "binding": "SHARE_DB", "database_name": "%s", "database_id": "%s" },' % (share["database_name"], share["database_id"])
+        text, d = re.subn(r'"d1_databases"\s*:\s*\[', lambda m: bind, text, count=1)
+        if d != 1:
+            raise SystemExit(f"{CONFIG.name} 找不到 d1_databases，加不進短網址資料庫")
+    elif not SHARE_DB_FILE.is_file():
+        print("還沒有短網址資料庫（先跑 python tools/share_site/deploy.py）：雲端版分享照舊給長連結")
     DEPLOY_CONFIG.write_text(text, encoding="utf-8")
     return db.group(1)
 

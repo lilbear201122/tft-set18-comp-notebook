@@ -4,8 +4,11 @@
      ACCESS_AUD          Access 應用程式的 AUD
      ALLOWED_EMAILS      逗號分隔的白名單（放 secret，不進 git）
    綁定：DB（D1）、ASSETS（靜態檔）。
-   例外只有一條：pathname 完全等於 "/mcp" 給 AI 連接器用，改驗個人金鑰（mcp-route.js），Access 對這條路徑設 Bypass。 */
+   例外只有一條：pathname 完全等於 "/mcp" 給 AI 連接器用，改驗個人金鑰（mcp-route.js），Access 對這條路徑設 Bypass。
+   另有 "/short"（短網址，share-route.js）也不靠 Access 登入、改驗分享金鑰，但 Access 沒有對它開 Bypass：
+   外面打不進來，只有分享站經服務綁定（不經過 Access）轉進來。綁定 SHARE_DB（短網址的 D1「tft-share」）沒設時，短網址相關都回 503。 */
 import { handleMcp, handleKeyApi } from "./mcp-route.js";
+import { handleShareApi, handleShareKeyApi, handleShortWithKey } from "./share-route.js";
 
 const STORES = new Set(["notebook", "strategy", "unitnotes"]);
 const MAX_BYTES = 1_500_000;
@@ -140,12 +143,20 @@ export default {
       try { return await handleMcp(request, env, allowedEmails(env)); }
       catch { return json({ error: "server error" }, 500); }
     }
+    if (new URL(request.url).pathname === "/short") {
+      try { return await handleShortWithKey(request, env, allowedEmails(env)); }
+      catch { return json({ error: "server error" }, 500); }
+    }
     const email = await verifiedEmail(request, env);
     if (!email) return new Response("Forbidden", { status: 403, headers: { "Cache-Control": "no-store" } });
 
     const url = new URL(request.url);
     if (url.pathname === "/api/aikey") {
       try { return await handleKeyApi(request, env, email); } catch { return json({ error: "storage error" }, 500); }
+    }
+    if (url.pathname === "/api/share" || url.pathname === "/api/sharekey") {
+      try { return await (url.pathname === "/api/share" ? handleShareApi : handleShareKeyApi)(request, env, email); }
+      catch { return json({ error: "storage error" }, 500); }
     }
     if (url.pathname.startsWith("/api/")) {
       const m = url.pathname.match(/^\/api\/store\/([a-z]+)$/);

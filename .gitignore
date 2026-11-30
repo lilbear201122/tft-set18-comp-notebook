@@ -11,6 +11,7 @@ tools/friend_cloud/.wrangler/
 js/share-config.js
 tools/share_site/.build/
 tools/share_site/.wrangler/
+tools/share_site/share_db.local.json
 __pycache__/
 
 # 出貨組裝（tools/release.py）
