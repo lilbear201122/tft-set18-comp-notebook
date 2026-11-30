@@ -63,7 +63,7 @@
   - 提示注入：最壞只碰得到他自己的資料（金鑰綁 email）。來源不只朋友貼的，分享連結、TFT Academy 匯入的別人文字也算。
   - 先只做朋友雲端版；使用者本機版不做（本機的 Claude 直接改 json 就好）。Claude.ai／ChatGPT 的自訂連接器要 OAuth 登入，第一版不做，有人要用再加。
 - **陣容分享連結（2026-11-23 上線）**：更新分享頁跑 `python tools/share_site/deploy.py`（會重寫 `js/share-config.js`；改版時由 `../遊戲資料/下游.json` 自動跑，2026-11-26 起），雲端版要拿到新按鈕再跑 `python tools/friend_cloud/deploy.py`。羈絆計算在 `js/board-rules.js`（筆記本和分享頁共用）。一次分享一個陣容，資料壓縮後放在網址 `#` 後面（瀏覽器不會把 `#` 後面送給伺服器），沒有資料庫、沒有寫入 API。
-  - **短網址＋預覽圖（2026-11-30 使用者選方案 A，已做好、還沒發布）**：設計、方案比較、上線步驟見 [短網址與預覽圖.md](短網址與預覽圖.md)。
+  - **短網址＋預覽圖（2026-11-30 使用者選方案 A，2026-11-30 上線）**：設計、方案比較、上線步驟見 [短網址與預覽圖.md](短網址與預覽圖.md)。
     連結變成 `分享站/<8 碼>`，分享碼存在獨立的 D1「tft-share」；分享站從純靜態改成「靜態檔＋一小段 Worker」（`tools/share_site/worker.js`），短網址頁插 Open Graph 預覽標籤，分享碼放 `<meta name="share-code">`。
     寫入只在雲端版 Worker（`tools/friend_cloud/share-route.js`、`short-store.js`）：雲端版登入後 `/api/share`；本機帶「分享金鑰」打分享站 `/api/short`，經服務綁定轉到雲端版 `/short` 驗金鑰和白名單。
     分享站只綁 tft-share（只讀）和服務綁定，不綁有 email 的筆記本資料庫；tft-share 不存 email（owner 是雜湊，只拿來限流每天 200 個）。換不到短碼就照舊給長連結，舊的 `#` 連結永遠能開。
