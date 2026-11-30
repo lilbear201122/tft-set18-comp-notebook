@@ -574,6 +574,9 @@ input,textarea,select{font:inherit;}
 }
 .bench-slot:hover{border-color:var(--text-faint);}
 .bench-slot.drag-over{border-color:var(--cyan);border-style:solid;background:var(--surface-3);}
+/* 備戰席的頭像要縮到格子裡（2026-11-30）：棋盤頭像 11-26 放大成 72×83 後，備戰席格子只有 64×66，
+   頭像往下超出 17px，裝備列貼在頭像底部，就掉到 #bench 的 overflow-y:hidden 外面被切掉。 */
+.bench-slot .unit-avatar{width:54px;height:62px;}
 
 /* ---------- sidebar ---------- */
 .sidebar{display:flex;flex-direction:column;gap:12px;align-self:start;}
