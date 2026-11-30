@@ -21,6 +21,7 @@ if(NB_FEAT.source==='store'){
   addEventListener('hashchange',()=>{ if(openFromHash()) renderAll(); });
   load().then(versionsSync).then(openFromHash)
     .then(()=>{ if(typeof academyRenameOld==='function' && academyRenameOld()) save(); })   // js/academy.js：舊的「S｜英文名」改成繁中
-    .then(renderAll);
+    .then(renderAll)
+    .then(()=>{ if(typeof shareImportFromUrl==='function') shareImportFromUrl(); });   // js/share.js：從分享頁連過來就打開匯入視窗
   if(NB_FEAT.stats) linksLoad().then(renderLinks);   // 戰績、規則陣容連結只有本機有資料庫
 }

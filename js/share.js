@@ -71,20 +71,21 @@
     const o=document.createElement('option'); o.value=value; o.textContent=text; o.selected=!!selected;
     return o;
   }
-  /* 「放到哪」：陣容→選版本；組法→選目前版本的陣容，或另開成新陣容；版本→不用選 */
-  function renderTarget(){
-    const where=$('importWhere');
-    where.replaceChildren();
-    $('importTarget').hidden=!pending||pending.kind==='ver';
-    if(!pending) return;
-    if(pending.kind==='comp'){
-      state.versions.forEach(v=>where.append(option(v.id, '版本 '+versionName(v), v===activeVersion())));
-    }else if(pending.kind==='var'){
-      const ver=activeVersion();
-      ver.compositions.forEach(c=>where.append(option(c.id, '陣容「'+c.name+'」', c.id===ver.activeCompId)));
-      where.append(option(NEW_COMP, '另開成新陣容「'+pending.comp.name+'」'));
-    }
+  /* 「放到哪」：先選版本，再選陣容（另開成新陣容，或加進某個現有陣容的組法）；版本檔→不用選。
+     預設：陣容連結→目前版本、另開新陣容；組法連結→目前版本、目前陣容。一律新增，加進現有陣容也只是多幾個組法，不動那個陣容本來的東西。 */
+  function renderComps(){
+    const where=$('importWhere'), ver=state.versions.find(v=>v.id===$('importVer').value) || activeVersion();
+    where.replaceChildren(option(NEW_COMP, '另開成新陣容「'+pending.comp.name+'」', pending.kind==='comp'));
+    ver.compositions.forEach(c=>where.append(option(c.id, '加進「'+c.name+'」（多 '+pending.comp.variations.length+' 個組法）',
+      pending.kind==='var' && ver===activeVersion() && c.id===ver.activeCompId)));
   }
+  function renderTarget(){
+    $('importTarget').hidden=!pending||pending.kind==='ver';
+    if(!pending||pending.kind==='ver') return;
+    $('importVer').replaceChildren(...state.versions.map(v=>option(v.id, versionName(v), v===activeVersion())));
+    renderComps();
+  }
+  $('importVer').onchange=()=>{ if(pending) renderComps(); };
   function setImport(result, message){
     pending=result;
     $('importConfirm').disabled=!result;
@@ -132,17 +133,16 @@
       state.activeVersionId=nv.id;
       return;
     }
-    const target=$('importWhere').value;
-    if(r.kind==='comp' || target===NEW_COMP){
-      const ver=state.versions.find(v=>v.id===target) || activeVersion();
+    const ver=state.versions.find(v=>v.id===$('importVer').value) || activeVersion();
+    const comp=ver.compositions.find(c=>c.id===$('importWhere').value);
+    state.activeVersionId=ver.id;
+    if(!comp){
       addCompTo(ver, r.comp);
       ver.activeCompId=r.comp.id;
-      state.activeVersionId=ver.id;
       return;
     }
-    const ver=activeVersion(), comp=ver.compositions.find(c=>c.id===target);
-    const v=addVariationTo(comp, r.comp.variations[0]);
-    comp.activeVariationId=v.id;
+    const added=r.comp.variations.map(v=>addVariationTo(comp, v));   // 解碼時 id 已全部重產（shareBuildComp），直接放
+    comp.activeVariationId=added[0].id;
     ver.activeCompId=comp.id;
   }
   $('importConfirm').onclick=async()=>{
@@ -163,5 +163,20 @@
     pending=null;
     $('importBackdrop').classList.remove('open');
     renderAll();
+  };
+
+  /* 從分享頁「存到我的筆記本」連過來：網址 ?import=<分享連結 # 後面那段>。打開匯入視窗、填好，讓人選版本／陣容再按加入。
+     用 ?（不是 #）：雲端版沒登入時 Cloudflare Access 會轉去登入頁再轉回來，# 後面那段在這一圈會掉，? 會保留。
+     內容一樣不可信，照常走 shareDecode 清洗；讀完馬上從網址拿掉，重新整理不會再跳一次。 */
+  window.shareImportFromUrl=()=>{
+    const params=new URLSearchParams(location.search), code=params.get('import');
+    if(code===null) return;
+    params.delete('import');
+    const rest=params.toString();
+    history.replaceState(null, '', location.pathname+(rest?'?'+rest:'')+location.hash);
+    if(!code.trim()) return;
+    importBtn.onclick();
+    $('importLink').value='#'+code.replace(/^#/,'');
+    read($('importLink').value, false);
   };
 })();

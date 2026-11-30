@@ -72,7 +72,10 @@
   - 分享頁放在獨立的公開 Cloudflare Worker（`tools/share_site/`，純靜態：筆記本的頁面和程式＋圖片，自己的只有 `_headers`、`privacy.html`），跟雲端版分開，不在 Access 門禁上開洞。CSP 不准 inline script，所以模式用檔案（mode-config.js）。
   - 第一次上線新介面（2026-11-29 合併後）兩邊都要完整發布（不帶 `--content-only`），先分享頁再雲端版。發布前改版自動部署照樣能跑：骨架還是舊標記那版時，`release.has_modes` 為假，deploy.py／export_friend.py 走舊做法（`build_legacy`、`LEGACY_EXTRA_CSS`）；兩邊都發布過後把這兩段刪掉。
   - 分享站另有 `privacy.html`（2026-11-29）：雲端版 Google 登入的 OAuth 同意畫面要首頁和隱私權政策網址才能發布，就指向分享站首頁和這頁。改了登入或存資料的方式要回來更新這頁。Google Cloud 專案 `tft-login`，用戶端密鑰備份在 `tools/friend_cloud/google_oauth_client.local.json`（不進 git）。
-  - 存到自己的筆記本：在筆記本按「匯入連結」貼上分享連結，確認後新增成目前版本裡的一個新陣容，不覆蓋、id 重新產生；伺服器確認存好才顯示成功。分享頁不跳轉到雲端版，這樣雲端版網址不會公開，也不受登入跳轉影響。
+  - 存到自己的筆記本（2026-11-29 改）：分享頁「存到我的雲端筆記本」直接開**看的人自己的**雲端版（同一個網址，登入的 email 決定是誰的筆記本；分享者的筆記本別人寫不進去，也不該寫），網址帶 `?import=<分享碼>`；雲端版載完存檔後自動打開匯入視窗並填好（`js/share.js` shareImportFromUrl，boot.js 呼叫），先選「版本」再選「陣容」（另開成新陣容，或加進現有陣容當組法），按加入才存。一律新增不覆蓋、id 重產，伺服器確認存好才算成功。
+    - 用 `?` 不用 `#`：沒登入時 Cloudflare Access 轉去登入頁再轉回來，`#` 後面在這一圈會掉。分享碼本來就是公開連結的內容，送到自己的 Worker 沒差；讀完立刻從網址拿掉，重新整理不會再跳。
+    - 雲端版網址放在分享站的 `js/share-config.js`（`notebook` 欄位），`share_site/deploy.py` 的 `notebook_url()` 用 `friend_cloud/wrangler.local.jsonc` 的 Worker 名＋分享站同一個 workers.dev 子網域組出來，並先確認沒登入會轉到 `*.cloudflareaccess.com` 且 `?import=` 有帶過去；確認不了就不放，按鈕退回舊的「複製連結」。**代價：雲端版網址公開**（之前刻意不公開）；路人點了只看到 Cloudflare 登入頁，放行名單在 Access 和 Worker 各擋一次。沒有雲端版的人用旁邊的「複製連結」，到自己的筆記本按「匯入」貼上。
+    - 本機筆記本也認 `?import=`（測試用）；分享頁不連本機，因為它不知道看的人有沒有本機版。
   - 連結內容不可信：編碼／解碼／清洗放 `js/share-codec.js`（筆記本和分享頁共用），限制解壓後大小，物件重建（擋 `__proto__`），只留認得的英雄、裝備、增幅、合法格子；畫面一律用 textContent，不插 HTML。連結開頭明文帶「賽季.格式版本」，賽季不同顯示已過季、不匯入。
   - 網址設定：`js/share-config.js`（被 gitignore，只放分享站網址，`window.SHARE_CONFIG`），缺檔就藏分享按鈕；雲端版由 `friend_cloud/deploy.py` 放進去，`export_friend.py` 不帶。
 - **匯入 TFT Academy（2026-11-25）**：頂端列「↓ 匯入」選單的「從 TFT Academy 匯入陣容」（2026-11-27 前是獨立按鈕）（`js/academy.js`，給雲端版一開始空空的用）。瀏覽器直接抓 `tftacademy.com/api/tierlist/comps?set=<季>`（對方允許跨站讀取；那是對方網站自用的網址、沒公開保證，抓不到只顯示訊息）。

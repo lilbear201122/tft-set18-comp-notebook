@@ -22,7 +22,7 @@ const NB_FEAT=NB_MODES[NB_MODE];
 document.documentElement.classList.add('mode-'+NB_MODE, ...Object.keys(NB_FEAT).filter(k=>NB_FEAT[k]===true).map(k=>'feat-'+k));
 
 /* ---- 唯讀防線（分享頁）：放行名單，新功能沒列進來就自動擋，不用記得回來加判斷 ---- */
-const RO_OK='.var-chip, .var-dots b, .var-tools .icon-btn:not(.plus), .trait-pager, .tier-chip, #btnTeamCode, #btnSaveShared, a';
+const RO_OK='.var-chip, .var-dots b, .var-tools .icon-btn:not(.plus), .trait-pager, .tier-chip, #btnTeamCode, #btnSaveShared, #btnCopyShared, a';
 if(!NB_FEAT.edit){
   const block=e=>{
     const t=e.target;

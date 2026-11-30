@@ -8,6 +8,9 @@
 只帶白名單檔案，不帶任何存檔。換季後要重跑，賽季號來自 data/season.py。
 """
 import json
+import urllib.error
+import urllib.parse
+import urllib.request
 import os
 import re
 import shutil
@@ -32,8 +35,42 @@ sys.path.insert(0, str(NOTEBOOK / "data"))
 from season import DEFAULT_SET  # noqa: E402
 
 
-def config_js(base):
-    return "window.SHARE_CONFIG=" + json.dumps({"base": base, "season": DEFAULT_SET}) + ";\n"
+def config_js(base, notebook=""):
+    cfg = {"base": base, "season": DEFAULT_SET}
+    if notebook:
+        cfg["notebook"] = notebook
+    return "window.SHARE_CONFIG=" + json.dumps(cfg) + ";\n"
+
+
+def notebook_url():
+    """分享頁「存到我的雲端筆記本」要開的雲端版網址（2026-11-29，CLAUDE.md「存到自己的筆記本」）。
+    Worker 名從 friend_cloud/wrangler.local.jsonc 讀，子網域跟分享站同一個（同一個 Cloudflare 帳號）。
+    放上公開頁之前先確認它真的被 Cloudflare Access 擋著（沒登入會轉去 cloudflareaccess.com，而且 ?import= 會跟著帶過去）；
+    確認不了就回空字串，按鈕退回「複製連結」，不讓沒上鎖的網址或會掉資料的轉址出現在公開頁。"""
+    try:
+        name = re.search(r'"name"\s*:\s*"([^"]+)"', FRIEND_CONFIG.read_text(encoding="utf-8")).group(1)
+        base = json.loads(re.search(r"=\s*(\{.*\})", (NOTEBOOK / "js" / "share-config.js").read_text(encoding="utf-8")).group(1))["base"]
+        sub = re.match(r"https://[\w-]+\.([\w.-]+\.workers\.dev)/", base).group(1)
+    except (OSError, AttributeError, KeyError, ValueError):
+        print("找不到雲端版或分享站網址：分享頁只放「複製連結」")
+        return ""
+    url = f"https://{name}.{sub}/"
+
+    class NoFollow(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, *a, **k):
+            return None
+    try:
+        urllib.request.build_opener(NoFollow).open(url + "?import=check", timeout=15)
+        where = ""   # 沒轉址＝沒上鎖
+    except urllib.error.HTTPError as e:
+        where = e.headers.get("Location", "") if e.code in (301, 302, 303, 307) else ""
+    except OSError:
+        where = ""
+    host = urllib.parse.urlparse(where).hostname or ""
+    if not host.endswith(".cloudflareaccess.com") or "import" not in urllib.parse.unquote(where):
+        print(f"雲端版 {url} 沒轉到 Cloudflare 登入頁（或 ?import= 沒帶過去）：分享頁只放「複製連結」")
+        return ""
+    return url
 
 
 def build(src: Path = NOTEBOOK):
@@ -54,7 +91,7 @@ def build(src: Path = NOTEBOOK):
     shutil.copy2(LOGO, SITE / "assets" / "logo.png")
     page = SITE / "index.html"
     page.write_text(release.patch_brand(page.read_text(encoding="utf-8"), "index.html"), encoding="utf-8")
-    (SITE / "js" / "share-config.js").write_text(config_js(""), encoding="utf-8")
+    (SITE / "js" / "share-config.js").write_text(config_js("", notebook_url()), encoding="utf-8")
     release.write_mode(SITE, "share")
     release.scan_shipped(SITE, skip_top=())
     print(f"建置完成：{SITE}")

@@ -31,6 +31,7 @@
     </div>
     <div class="top-actions">
       <button class="btn primary" id="btnSaveShared" data-only="share">存到我的筆記本</button>
+      <button class="btn" id="btnCopyShared" data-only="share" hidden title="沒有雲端版的話：複製這個連結，到自己的筆記本按「匯入」貼上">複製連結</button>
       <div class="version-wrap" id="importWrap" data-feat="menus">
         <button type="button" class="btn" id="btnImportMenu">↓ 匯入</button>
         <div class="version-menu" id="importMenu"></div>
@@ -179,7 +180,10 @@
     <input type="text" class="share-input" id="importLink" placeholder="貼上分享連結">
     <div class="import-file"><button class="btn small" id="importPick">或選版本檔案…</button><input type="file" id="importFile" accept=".tftnb,.txt" hidden></div>
     <div class="share-status" id="importStatus"></div>
-    <label class="import-target" id="importTarget" hidden><span>放到</span><select id="importWhere"></select></label>
+    <div class="import-target" id="importTarget" hidden>
+      <label><span>版本</span><select id="importVer"></select></label>
+      <label><span>陣容</span><select id="importWhere"></select></label>
+    </div>
     <div class="modal-actions">
       <button class="btn" id="importClose">關閉</button>
       <button class="btn primary" id="importConfirm" disabled>加入筆記本</button>

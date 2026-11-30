@@ -28,11 +28,28 @@ if(NB_FEAT.source==='hash'){
     document.title=comp.name+'｜陣容分享';
     renderAll();
   };
-  document.getElementById('btnSaveShared').onclick=async()=>{
-    const btn=document.getElementById('btnSaveShared');
+  /* 「存到我的筆記本」：有雲端版網址（share-config.js 的 notebook，share_site/deploy.py 寫）就直接開「看的人自己的」雲端版，
+     網址帶 ?import=<分享碼>，雲端版開好會自動跳出匯入視窗讓人選版本、陣容（js/share.js shareImportFromUrl）。
+     用 ?（不用 #）：沒登入時要繞去 Cloudflare 登入頁再回來，# 後面那段會掉。沒有雲端版的人用旁邊的「複製連結」。 */
+  const copyLink=async btn=>{
     try{ await navigator.clipboard.writeText(location.href); btn.textContent='已複製，到筆記本按「匯入」貼上'; }
     catch(e){ btn.textContent='請複製網址，到筆記本按「匯入」貼上'; }
   };
+  const notebook=window.SHARE_CONFIG && window.SHARE_CONFIG.notebook;
+  const saveBtn=document.getElementById('btnSaveShared'), copyBtn=document.getElementById('btnCopyShared');
+  if(notebook && /^https:\/\//.test(notebook)){
+    saveBtn.textContent='存到我的雲端筆記本';
+    saveBtn.title='開你自己的雲端版筆記本，選要存進哪個版本、陣容（要先登入）';
+    saveBtn.onclick=()=>{
+      const code=location.hash.slice(1);
+      if(code) window.open(notebook+'?import='+encodeURIComponent(code), '_blank', 'noopener');
+    };
+    SHARE_PARTS.push('#btnCopyShared');   // 連結壞掉時跟著藏
+    copyBtn.hidden=false;
+    copyBtn.onclick=()=>copyLink(copyBtn);
+  }else{
+    saveBtn.onclick=()=>copyLink(saveBtn);
+  }
   addEventListener('hashchange', showShared);
   showShared();
 }
