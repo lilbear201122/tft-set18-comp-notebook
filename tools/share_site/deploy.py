@@ -60,7 +60,12 @@ def notebook_url():
         def redirect_request(self, *a, **k):
             return None
     try:
-        urllib.request.build_opener(NoFollow).open(url + "?import=check", timeout=15)
+        # 要帶瀏覽器標頭：Cloudflare 會把 Python 預設的 User-Agent 當機器人直接回 403（error 1010），
+        # 根本走不到 Access 登入頁，檢查就誤判成「沒上鎖」（2026-11-30）。
+        req = urllib.request.Request(url + "?import=check", headers={
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36",
+            "Accept": "text/html"})
+        urllib.request.build_opener(NoFollow).open(req, timeout=15)
         where = ""   # 沒轉址＝沒上鎖
     except urllib.error.HTTPError as e:
         where = e.headers.get("Location", "") if e.code in (301, 302, 303, 307) else ""
