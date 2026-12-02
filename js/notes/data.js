@@ -1,4 +1,4 @@
-/* 自動產生（data/build_notes_data.py --set 19），不要手改。來源：遊戲資料 19.1.0.6056524_pbe */
+/* 自動產生（data/build_notes_data.py --set 19），不要手改。來源：遊戲資料 19.1.0.6056524_live */
 const NOTES_DATA = {
 set: 19,
 release: "rls-19.1.0.6056524.Set19.Shipping.pbe",
