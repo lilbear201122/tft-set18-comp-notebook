@@ -68,6 +68,9 @@ function openCompMenu(){
   menu.append(head, box, list);
   renderCompList();
   compPickWrap.classList.add('open');
+  /* 打開時捲到目前這個陣容（放在清單中間），不然選到後面的陣容每次都要自己往下找（2026-12-03 使用者） */
+  const act=list.querySelector('.comp-item.active');
+  if(act) list.scrollTop=act.offsetTop-list.offsetTop-(list.clientHeight-act.offsetHeight)/2;
   input.focus();
 }
 dblRename(document.getElementById('compPick'),

@@ -44,6 +44,8 @@
     if(e.target.closest && e.target.closest('.modal-backdrop')) return;
     const dir = Math.sign(e.deltaY);
     if(innerCanScroll(e.target, dir)) return;
+    // 滑鼠在下拉選單上（陣容、版本、複製、匯入）：選單捲到底／頂就停在那裡，不要換成整頁往下跳一段（2026-12-03 使用者回報）
+    if(e.target.closest && e.target.closest('.version-menu, .more-menu')){ e.preventDefault(); return; }
 
     const now = performance.now();
     const continuing = now - lastWheel < STREAM_GAP;

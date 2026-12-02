@@ -1080,6 +1080,8 @@ span.tier-chip{cursor:default;}
 .comp-menu input{width:100%;box-sizing:border-box;background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:6px 9px;color:var(--text);font-size:13px;margin-bottom:4px;outline:none;}
 .comp-menu input:focus{border-color:var(--cyan);}
 .comp-list{max-height:340px;overflow-y:auto;}
+/* 選單捲到底不帶著整頁捲（小螢幕沒有滾輪分段時靠這個；大螢幕在 js/section-scroll.js 擋） */
+.version-menu,.comp-list,.copy-menu,.more-menu{overscroll-behavior:contain;}
 .comp-item{align-items:center;justify-content:flex-start;gap:8px;}
 .comp-item .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .version-item.add-item{color:var(--cyan);border-top:1px solid var(--border-soft);border-radius:0;margin-top:4px;padding-top:8px;}
