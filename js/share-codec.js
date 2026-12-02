@@ -23,7 +23,7 @@ const SHARE_FIELDS={
   variation:{id:'重產', name:'帶', cells:'帶', bench:'帶', notes:'帶（勾附上筆記）', collab:'帶', summons:'帶',
              source:'不帶（TFT Academy 同步用）'},
   comp:{id:'重產', name:'帶', variations:'帶', activeVariationId:'帶（存成第幾個）', augmentTiers:'帶',
-        sharedNotes:'帶（勾附上筆記）', rating:'帶（2026-11-28 使用者：評分也一起分享）', source:'不帶（TFT Academy 同步用）'},
+        sharedNotes:'帶（勾附上筆記）', rating:'帶（2026-11-28 使用者：評分也一起分享）', tierOverride:'帶（2026-12-03：自訂評級，欄位 o）', source:'不帶（TFT Academy 同步用）'},
   version:{id:'重產', name:'帶', compositions:'帶', activeCompId:'不帶（匯入後選第一個）',
            rulesVersion:'不帶（規則版本號是自己資料庫的）', note:'不帶（跟規則版本號一組）'},
 };
@@ -71,9 +71,10 @@ function sharePackVariation(v, withNotes){
   return o;
 }
 /* 陣容 → 資料物件（格式 1 的內容，也是版本檔裡的每一個陣容）。withNotes=false 時完全不放筆記。 */
-/* 評分的欄位和上限：分享頁也要用，所以放這裡（筆記本自己的完整定義在 js/comps.js 的 COMP_RATING_DIMS，
+/* 評分的欄位和上限：分享頁也要用，所以放這裡（筆記本自己的完整定義在 js/comp-tier.js 的 COMP_RATING_DIMS，
    新增維度時兩邊都要加；多出來或超過上限的值解碼時會被丟掉） */
 const SHARE_RATING_MAX={ceiling:5, floor:5, popularity:3, economy:3, augmentDep:3};
+const SHARE_COMP_TIERS=new Set(['S','A','B','C','X']);   // 自訂評級 comp.tierOverride（欄位 o）；舊分享頁不認得會丟掉，只顯示照評分算的
 function sharePackRating(rating){
   const out={};
   Object.entries(rating||{}).forEach(([k,v])=>{ if(SHARE_RATING_MAX[k] && (v===( 'X')||Number.isInteger(v))) out[k]=v; });
@@ -87,6 +88,7 @@ function sharePackComp(comp, withNotes){
     v:vars.map(v=>sharePackVariation(v, withNotes)),
   };
   if(Object.keys(rating).length) payload.r=rating;
+  if(SHARE_COMP_TIERS.has(comp.tierOverride)) payload.o=comp.tierOverride;
   if(withNotes && comp.sharedNotes) payload.s=comp.sharedNotes;
   return payload;
 }
@@ -99,6 +101,7 @@ function shareEncodeVariation(comp, v, season, withNotes){
   const payload={k:'var', n:comp.name||'', a:0, t:comp.augmentTiers||{}, v:[sharePackVariation(v, withNotes)]};
   const rating=sharePackRating(comp.rating);
   if(Object.keys(rating).length) payload.r=rating;
+  if(SHARE_COMP_TIERS.has(comp.tierOverride)) payload.o=comp.tierOverride;
   if(withNotes && comp.sharedNotes) payload.s=comp.sharedNotes;
   return sharePack(season, 2, payload);
 }
@@ -160,6 +163,7 @@ function shareBuildComp(raw){
   }
   const comp={id:shareId('comp'), name:shareText(raw.n,SHARE_MAX_NAME)||'分享的陣容', rating, augmentTiers:tiers,
     activeVariationId:active.id, variations};
+  if(SHARE_COMP_TIERS.has(raw.o)) comp.tierOverride=raw.o;
   const shared=shareText(raw.s,SHARE_MAX_NOTES);
   if(shared) comp.sharedNotes=shared;
   return comp;

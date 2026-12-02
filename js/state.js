@@ -132,6 +132,16 @@ function storePush(){
   clearTimeout(storeTimer);
   storeTimer=setTimeout(()=>{ storeTimer=null; storeSend(false); },400);
 }
+/* 切回這個分頁時，檔案在別處被改過（例如在分級頁拖曳換評級）、這邊又沒有還沒存的修改，就重新整理，
+   不然這邊下次存檔會帶舊版本號撞 409、整個分頁存不進去（2026-12-03）。 */
+document.addEventListener('visibilitychange', async ()=>{
+  if(document.visibilityState!=='visible' || !storeOk || storeConflict || storeRev===null || storeTimer || storeQueued) return;
+  try{
+    const r=await fetch(STORE_URL,{cache:'no-store'}); if(!r.ok) return;
+    const j=await r.json();
+    if(j.rev!==storeRev && !storeTimer && !storeQueued) location.reload();
+  }catch(e){}
+});
 /* 關掉分頁時還沒送出的修改，立刻送出去 */
 addEventListener('pagehide',()=>{ if(storeTimer){ clearTimeout(storeTimer); storeTimer=null; storeSend(true); } });
 async function load(){

@@ -380,6 +380,22 @@ input,textarea,select{font:inherit;}
 .rating-btn.on{background:var(--accent);color:var(--on-accent);border-color:transparent;font-weight:800;box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 35%,transparent);}
 .rating-btn-x{margin-left:3px;}
 .rating-btn-x.on{background:var(--danger);color:#fff;border-color:transparent;}
+/* 評級列（js/render.js renderCompGrade）：實心＝現在用的；跟建議不同時建議那格虛線＋「建議」小字 */
+.grade-row{padding-bottom:6px;border-bottom:1px solid var(--border-soft);}
+.grade-row.differs{padding-bottom:16px;}
+.grade-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;}
+.grade-head .rlabel{font-size:11.5px;font-weight:600;color:var(--text-dim);}
+.grade-back{border:0;background:none;padding:0;font:600 11.5px var(--font-display);color:var(--cyan);cursor:pointer;}
+.grade-back:hover{text-decoration:underline;}
+.grade-btns{display:flex;gap:6px;}
+.grade-btn{position:relative;flex:1;max-width:44px;height:30px;border-radius:var(--r-sm);border:1px solid var(--border);background:var(--surface-2);
+  color:var(--text-faint);font:800 13px var(--font-display);cursor:pointer;display:grid;place-items:center;padding:0;}
+.grade-btn:hover{border-color:var(--cyan);color:var(--text);}
+.grade-btn.g-S{--g:var(--tier-s);}.grade-btn.g-A{--g:var(--tier-a);}.grade-btn.g-B{--g:var(--tier-b);}.grade-btn.g-C{--g:var(--tier-c);}.grade-btn.g-X{--g:var(--rarity-prism);}
+.grade-btn.on{background:var(--g);color:var(--on-color);border-color:transparent;box-shadow:0 0 0 2px color-mix(in srgb,var(--g) 35%,transparent);}
+.grade-btn.sug{border:2px dashed var(--g);color:var(--g);}
+.grade-sug{position:absolute;top:calc(100% + 1px);left:50%;transform:translateX(-50%);font:600 10px var(--font-display);color:var(--text-faint);white-space:nowrap;pointer-events:none;}
+html:not(.feat-edit) .grade-btn{cursor:default;}
 
 /* ---------- main grid ---------- */
 .main-grid{

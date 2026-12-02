@@ -1,10 +1,40 @@
 "use strict";
 /* ---------------- global render ---------------- */
+/* 評分欄最上面的「評級」一列（2026-12-03 琛）：實心＝現在用的評級；只有跟建議不同時，建議那格才是虛線框＋「建議」小字，右上出現「↺ 用建議」。
+   點一格＝改評級（js/comp-tier.js setCompTier：選到建議就等於沒自訂）。分享頁唯讀。 */
+function renderCompGrade(comp){
+  const cur=computeCompTier(comp), sug=suggestedCompTier(comp), diff=compTierDiffers(comp);
+  const box=document.createElement('div'); box.className='grade-row'+(diff?' differs':'');
+  const head=document.createElement('div'); head.className='grade-head';
+  const label=document.createElement('span'); label.className='rlabel'; label.textContent='評級';
+  label.title='點一格直接定評級；選回建議那一級就照下面五項算。';
+  head.appendChild(label);
+  if(diff && NB_FEAT.edit){
+    const back=document.createElement('button'); back.type='button'; back.className='grade-back';
+    back.textContent='↺ 用建議'; back.title='改回下面五項算出來的 '+sug;
+    back.onclick=()=>{ if(setCompTier(comp, null)){ save(); renderCompRating(); renderCompBar(); } };
+    head.appendChild(back);
+  }
+  box.appendChild(head);
+  const btns=document.createElement('div'); btns.className='grade-btns';
+  COMP_TIERS.forEach(t=>{
+    const b=document.createElement('button'); b.type='button';
+    b.className='grade-btn g-'+t+(t===cur?' on':'')+(diff && t===sug?' sug':'');
+    b.textContent=t;
+    if(diff && t===sug){ const s=document.createElement('span'); s.className='grade-sug'; s.textContent='建議'; b.appendChild(s); }
+    b.title=t===sug ? '建議（下面五項算出來的）' : '定成 '+t;
+    if(NB_FEAT.edit) b.onclick=()=>{ if(setCompTier(comp, t)){ save(); renderCompRating(); renderCompBar(); } };
+    btns.appendChild(b);
+  });
+  box.appendChild(btns);
+  return box;
+}
 function renderCompRating(){
   const comp=activeComp();
   comp.rating=comp.rating||{};
   const wrap=document.getElementById('compRating');
   wrap.innerHTML='';
+  wrap.appendChild(renderCompGrade(comp));
   COMP_RATING_DIMS.forEach(dim=>{
     const row=document.createElement('div'); row.className='rating-row';
     const label=document.createElement('span'); label.className='rlabel'; label.textContent=dim.label;

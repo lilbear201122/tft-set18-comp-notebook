@@ -251,3 +251,12 @@ select{width:auto;}
 .cat-head .n{color:var(--text-faint);font-weight:400;}
 .cat-head:first-child{margin-top:0;}
 .cards.grouped .card.wc .cat{display:none;}   /* 分區時標題已經寫了大類 */
+/* 分級頁拖曳換等級（js/strategy/tier.js，2026-12-03）：只在實際評級跟建議不同時，名字旁標虛線「建議 B」，滑過出現 ↺ */
+.tier-card[draggable="true"]{cursor:grab;}
+.tier-card.dragging{opacity:.4;}
+.tier-row-c.drag-over{box-shadow:inset 0 0 0 2px var(--accent);}
+.tier-sug{font:600 10px var(--font-ui);color:var(--muted);white-space:nowrap;display:inline-flex;align-items:center;gap:2px;}
+.tier-sug i{font-style:normal;display:inline-grid;place-items:center;min-width:15px;height:15px;border-radius:4px;border:1px dashed currentColor;}
+.tier-back{position:absolute;right:4px;top:4px;width:20px;height:20px;padding:0;border-radius:50%;background:var(--card);border:1px solid var(--accent);
+  color:var(--accent-ink);font-size:12px;line-height:1;display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .1s;}
+.tier-card:hover .tier-back,.tier-back:focus-visible{opacity:1;}
