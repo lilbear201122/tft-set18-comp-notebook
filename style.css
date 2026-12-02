@@ -1076,10 +1076,11 @@ span.tier-chip{cursor:default;}
 .var-tools .more-menu{left:auto;right:0;}
 .version-item.danger{color:var(--danger);}
 .more-sep{border-top:1px solid var(--border-soft);margin:4px 0;}
-.comp-menu{width:320px;padding:6px;}
+.comp-menu{width:400px;padding:8px;}   /* 2026-12-03 使用者：選單做大一點（原本 320px、清單 340px 高） */
 .comp-menu input{width:100%;box-sizing:border-box;background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:6px 9px;color:var(--text);font-size:13px;margin-bottom:4px;outline:none;}
 .comp-menu input:focus{border-color:var(--cyan);}
-.comp-list{max-height:340px;overflow-y:auto;}
+.comp-list{max-height:min(560px,calc(100vh - 220px));overflow-y:auto;}
+.comp-menu .comp-item{font-size:14px;padding:8px 10px;}
 /* 選單捲到底不帶著整頁捲（小螢幕沒有滾輪分段時靠這個；大螢幕在 js/section-scroll.js 擋） */
 .version-menu,.comp-list,.copy-menu,.more-menu{overscroll-behavior:contain;}
 .comp-item{align-items:center;justify-content:flex-start;gap:8px;}
@@ -1096,7 +1097,8 @@ span.tier-chip{cursor:default;}
 .version-item:hover .ver-x{visibility:visible;}
 .version-item .ver-x:hover{color:var(--danger);}
 
-.copy-menu{left:auto;right:0;min-width:260px;max-height:420px;overflow-y:auto;padding:6px;}
+.version-menu.copy-menu{left:auto;right:0;min-width:360px;max-height:min(640px,calc(100vh - 140px));overflow-y:auto;padding:8px;}   /* 2026-12-03 放大（原本 260px 寬、420px 高） */
+.copy-menu .version-item{font-size:14px;padding:8px 10px;}
 .copy-levels{display:flex;gap:4px;margin-bottom:4px;}
 .copy-levels .btn{flex:1;}
 .copy-levels .btn.on{border-color:var(--gold);color:var(--gold);background:var(--tint);}
