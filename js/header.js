@@ -1,16 +1,19 @@
 "use strict";
 /* ---------------- 陣容頁頂部：版本 › 陣容 路徑（2026-11-27 使用者從三案選 A＋優化） ----------------
    起因：頂部按鈕長得都一樣、層級看不出來（清空棋盤跟匯入並排、刪除陣容一直亮紅字、「未評分」像按鈕）。
-   - 路徑本身就是切換器：版本（js/versions.js 的選單）› 陣容（這裡的可搜尋選單）。新增都收在各自選單最底下；組法的 ＋ 留在組法列。
-   - 規則只有四條（11-27 使用者改，拿掉所有 ⋯）：切換／新增＝點名字開選單；改名＝點兩下；刪除＝選單列上滑過出現的 ✕（組法是選中那格的 ✕）；
-     分享、複製＝右上一顆按鈕，先選層級再選放哪。
-   - 評級是陣容名旁的小色塊，點了捲到右邊「陣容評分」。
+   - 路徑本身就是切換器：版本（js/versions.js 的選單）› 陣容（這裡的可搜尋選單）。版本的「＋ 新版本」在版本選單最底下；組法的 ＋ 在組法列。
+   - 規則（11-27 拿掉所有 ⋯；12-03 使用者改：搜尋框被當成改名欄、雙擊不直覺、新增陣容藏在選單最底）：
+     切換＝點名字開選單（陣容選單只做切換＋篩選）；新增陣容＝陣容名右邊的方形 ＋；
+     改名＝名字右邊的 ✎（版本、陣容；組法是選中那格的 ✎），版本、陣容名點兩下也行（熟手捷徑，組法格不行：單擊會重畫，雙擊會跟丟）；
+     刪除＝選單列上滑過出現的 ✕（組法是選中那格的 ✕）；分享、複製＝右上一顆按鈕，先選層級再選放哪。
+   - 評級是陣容名左邊的小色塊（12-03 從右邊搬過來），點了讓「陣容評分」亮一下。
    - 右上只放整頁的「匯入」（選單：TFT Academy、連結或檔案）和「分享」；清空棋盤搬到棋盤上方（index.html）。
    - 舊按鈕 btnAcademy、btnImportShare 留著但藏起來，academy.js、share.js 的流程不動，匯入選單只是去按它們。 */
 const compPickWrap=document.getElementById('compPickWrap');
 let compQuery='';
 
-/* 陣容選單：搜尋（陣容名，加上盤面英雄中英文和俗稱）＋照評級分組，最底下「＋ 新增陣容」 */
+/* 陣容選單：最上面「切換陣容　共 N 個」，篩選框（陣容名，加上盤面英雄中英文和俗稱）＋照評級分組。
+   2026-12-03：新增陣容搬到頂部的 ＋；篩選框加 🔍、淡色、不自動亮框，免得被當成改名欄。 */
 function compMatches(c, q){
   if(!q) return true;
   if(c.name.toLowerCase().includes(q)) return true;
@@ -50,13 +53,19 @@ function renderCompList(){
 function openCompMenu(){
   const menu=document.getElementById('compMenu');
   menu.replaceChildren();
-  const input=document.createElement('input'); input.type='search'; input.placeholder='搜尋陣容（名字、英雄中英文）'; input.value=compQuery;
+  const head=document.createElement('div'); head.className='comp-menu-head';
+  const ht=document.createElement('span'); ht.className='t'; ht.textContent='切換陣容';
+  const hn=document.createElement('span'); hn.textContent='共 '+activeVersion().compositions.length+' 個';
+  head.append(ht, hn);
+  const box=document.createElement('label'); box.className='comp-filter';
+  const ic=document.createElement('span'); ic.className='ic'; ic.textContent='🔍';
+  const input=document.createElement('input'); input.type='search'; input.placeholder='篩選：陣容名或英雄（中英文、俗稱）'; input.value=compQuery;
   input.oninput=()=>{ compQuery=input.value; renderCompList(); };
   input.onclick=(e)=>e.stopPropagation();
+  box.append(ic, input);
+  box.onclick=(e)=>e.stopPropagation();
   const list=document.createElement('div'); list.id='compList'; list.className='comp-list';
-  const add=document.createElement('div'); add.className='version-item add-item'; add.textContent='＋ 新增陣容';
-  add.onclick=(e)=>{ e.stopPropagation(); compPickWrap.classList.remove('open'); newComp(); };
-  menu.append(input, list, add);
+  menu.append(head, box, list);
   renderCompList();
   compPickWrap.classList.add('open');
   input.focus();
@@ -66,6 +75,12 @@ dblRename(document.getElementById('compPick'),
   ()=>{ compPickWrap.classList.remove('open'); startCompRename(); });
 document.addEventListener('click', (e)=>{ if(!compPickWrap.contains(e.target)) compPickWrap.classList.remove('open'); });
 document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') compPickWrap.classList.remove('open'); });
+/* 名字右邊的 ✎ 和方形 ＋（2026-12-03）：唯讀模式（分享頁）由 data-feat="edit" 藏起來，這裡也不接 */
+if(NB_FEAT.edit){
+  document.getElementById('compEdit').onclick=(e)=>{ e.stopPropagation(); compPickWrap.classList.remove('open'); startCompRename(); };
+  document.getElementById('compAdd').onclick=(e)=>{ e.stopPropagation(); compPickWrap.classList.remove('open'); newComp(); };
+  document.getElementById('versionEdit').onclick=(e)=>{ e.stopPropagation(); closeVersionMenu(); startVersionRename(); };
+}
 
 /* 路徑上的陣容名和評級色塊（renderCompBar 每次重畫時叫） */
 function renderCompPicker(){
@@ -143,7 +158,7 @@ document.getElementById('btnCopy').onclick=(e)=>{
 };
 document.addEventListener('click', (e)=>{ const w=document.getElementById('copyWrap'); if(!w.contains(e.target)) w.classList.remove('open'); });
 
-/* 點兩下改名（版本、陣容、組法同一套）：第一下照常開選單，400ms 內第二下就關選單改名。自己判斷，因為第一下會重畫 */
+/* 點兩下改名（版本、陣容；組法格 12-03 起只用 ✎）：第一下照常開選單，400ms 內第二下就關選單改名。自己判斷，因為第一下會重畫 */
 function dblRename(el, onSingle, onDouble){
   let last=0;
   el.onclick=(e)=>{

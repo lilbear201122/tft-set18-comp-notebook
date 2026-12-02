@@ -2,7 +2,7 @@
 /* ---------------- composition / variation bar ---------------- */
 /* 拖曳組法改排序：拖到另一個組法的左半邊＝放它前面，右半邊＝放它後面 */
 let draggingVarId=null;
-let varPage=0, varPageComp=null, lastVarClick={id:null, t:0};
+let varPage=0, varPageComp=null;
 function wireVariationDrag(chip, comp, v){
   chip.draggable=true;
   chip.ondragstart=(e)=>{
@@ -96,7 +96,7 @@ function renderCompBar(){
 
   /* 組法列（2026-11-27 使用者從三版選 C）：分段按鈕連成一條（像分頁標籤），每格一樣寬，選中的底下一條金線；
      一頁放幾格照寬度算（每格至少 VAR_SLOT_MIN，最多 7 格），不左右捲、不換行（換行會讓下面整塊跳位置）。
-     超過一頁才出現頁點和 › 翻頁鈕；＋ 是新增。點一下（整格都算，不用剛好點到字）切換、點兩下改名；✕ 只在選中的那格（免得按錯刪錯）。拖曳排序照舊。
+     超過一頁才出現頁點和 › 翻頁鈕；＋ 是新增。點一下（整格都算，不用剛好點到字）切換；改名＝選中那格的 ✎（2026-12-03 拿掉雙擊：單擊會重畫，雙擊常跟丟，見 LESSONS）；✕ 也只在選中的那格（免得按錯刪錯）。拖曳排序照舊。
      頁數只記在這個分頁（不存檔），預設是選中那個所在的頁。 */
   const row=document.getElementById('variationRow');
   row.innerHTML='';
@@ -117,9 +117,6 @@ function renderCompBar(){
     nm.title=v.name;
     chip.onclick=()=>{   // 整格都能點（原本掛在文字上，要剛好點到字才會切換，2026-11-28 使用者回報）；✕ 和改名輸入框自己擋掉冒泡
       if(!chip.contains(nm)) return;   // 改名中（文字已換成輸入框）不切換
-      const now=Date.now(), dbl=lastVarClick.id===v.id && now-lastVarClick.t<400;   // 自己判斷雙擊：第一下切換會重畫，瀏覽器的 dblclick 會跟丟
-      lastVarClick={id:v.id, t:now};
-      if(dbl && NB_FEAT.edit){ startVariationRename(v, chip, nm); return; }
       if(comp.activeVariationId===v.id) return;
       comp.activeVariationId=v.id; save(); renderAll();
     };
@@ -127,6 +124,11 @@ function renderCompBar(){
     if(v.id===pendingVariationEdit){
       pendingVariationEdit=null;
       startVariationRename(v, chip, nm);
+    }
+    if(NB_FEAT.edit && v.id===comp.activeVariationId){   // 改名 ✎：只在選中那格（跟 ✕ 同一條規則）
+      const pen=document.createElement('span'); pen.className='edit'; pen.textContent='✎'; pen.title='改組法名';
+      pen.onclick=(e)=>{ e.stopPropagation(); startVariationRename(v, chip, nm); };
+      chip.appendChild(pen);
     }
     if(NB_FEAT.edit && comp.variations.length>1 && v.id===comp.activeVariationId){
       const x=document.createElement('span'); x.className='x'; x.textContent='✕'; x.title='刪除這個組法';

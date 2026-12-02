@@ -13,21 +13,25 @@
 
   <!-- 三處（本機／雲端版／分享頁）共用這一份頁面，只差模式（js/mode.js，設計見 介面三處共用.md）：
        data-feat="X"＝那個開關關掉時藏起來；data-only="share"＝只有分享頁有。藏起來的元素還在，程式照樣抓得到。 -->
-  <!-- 頂部（2026-11-27 使用者從三案選 A＋優化）：版本 › 陣容 一條路徑當標題，每層一顆 ⋯（改名／複製到／分享／刪除），
-       右邊只放整頁的 匯入／分享；組法在下一排。程式：js/header.js（路徑、陣容選單、⋯）、js/more-menu.js（⋯ 選單）。 -->
+  <!-- 頂部（2026-11-27 使用者從三案選 A＋優化）：版本 › 陣容 一條路徑當標題，名字本身是切換選單；
+       改名＝名字右邊的 ✎（也可以點兩下名字）、新增陣容＝陣容名右邊的方形 ＋（2026-12-03 使用者選）。
+       右邊只放整頁的 匯入／分享／複製；組法在下一排。程式：js/header.js。 -->
   <div class="topbar nb-path">
     <div class="crumbs">
       <div class="version-wrap" id="versionWrap" data-feat="menus">
         <button type="button" class="crumb-btn ver" id="versionPill" title="點一下切換／新增版本，點兩下改名"></button>
         <div class="version-menu" id="versionMenu"></div>
       </div>
+      <button type="button" class="crumb-pen ver" id="versionEdit" data-feat="edit menus" title="改版本名（也可以點兩下名字）">✎</button>
     </div>
     <div class="crumb-center">
+      <button type="button" class="tier-chip" id="compTierBadge" title="評級（依右側「陣容評分」算出）：點了讓評分那塊亮一下"></button>
       <div class="version-wrap" id="compPickWrap">
-        <button type="button" class="crumb-btn comp" id="compPick" title="點一下切換／新增陣容，點兩下改名"><span class="crumb-name" id="compName"></span><span class="caret">▾</span></button>
+        <button type="button" class="crumb-btn comp" id="compPick" title="點一下切換陣容，點兩下改名"><span class="crumb-name" id="compName"></span><span class="caret">▾</span></button>
         <div class="version-menu comp-menu" id="compMenu"></div>
       </div>
-      <button type="button" class="tier-chip" id="compTierBadge" title="評級（依右側「陣容評分」算出）：點了跳到評分"></button>
+      <button type="button" class="crumb-pen comp" id="compEdit" data-feat="edit menus" title="改陣容名（也可以點兩下名字）">✎</button>
+      <button type="button" class="crumb-add" id="compAdd" data-feat="edit menus" title="新增陣容"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v10M2 7h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     </div>
     <div class="top-actions">
       <button class="btn primary" id="btnSaveShared" data-only="share">存到我的筆記本</button>
