@@ -37,7 +37,7 @@ SHARE_DB_FILE = HERE / "share_db.local.json"   # {"database_name", "database_id"
 WORKER_FILES = {"share_site/worker.js": "tools/share_site/worker.js", "friend_cloud/short-store.js": "tools/friend_cloud/short-store.js"}
 PAGE_FILES = ["index.html", "style.css"]
 JS_SKIP = ["strategy", "__pycache__", "share-config.js", "mode-config.js"]   # 整個 js/ 都帶（index.html 載入的每一支），扣掉這些；設定檔由這支自己寫
-ASSET_DIRS = ["champions", "items", "traits", "augments", "summons"]   # summons：組法上的樂器、煉獄偶像
+ASSET_DIRS = ["champions", "items", "traits", "augments", "summons", "favicon"]   # summons：組法上的樂器、煉獄偶像；favicon：分頁小圖標（巴豆龍）
 LOGO = NOTEBOOK.parent / "tft-comp-db" / "web" / "logo.png"
 sys.path.insert(0, str(NOTEBOOK / "tools"))
 import release  # noqa: E402
