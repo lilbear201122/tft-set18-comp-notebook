@@ -609,7 +609,8 @@ html:not(.feat-edit) .grade-btn{cursor:default;}
   font-weight:600;
   letter-spacing:.02em;
 }
-.traits-list{display:flex;flex-direction:column;gap:5px;}
+/* 羈絆列點一下是篩選，連點兩下（開→關）瀏覽器會把整段文字反白；這裡的字不需要複製，直接關掉選取（2026-12-10 使用者回報） */
+.traits-list{display:flex;flex-direction:column;gap:5px;user-select:none;}
 .trait-row{
   display:flex;align-items:center;gap:9px;
   font-size:13px;
