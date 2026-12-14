@@ -230,7 +230,7 @@ select{width:auto;}
 
 /* 字卡（2026-11-26 一句話字卡；2026-12-14 版面改善）：排成格子，上緣色條＝大類。
    字的層次：標題 14.5px 粗體白字 → 內容 13.5px 一般字重淺灰（--ink2）→ 數字加粗回白字 → 日期等附註 11px 最淡。
-   同一列的卡一樣高：內容超過 --wc-max 就收起來，底部淡出＋「展開全部」。 */
+   一列一張、內容全部攤開，不收合（琛 2026-12-14）。 */
 .chip .n{opacity:.6;font-weight:400;}
 .chip.zero{opacity:.38;cursor:default;}
 .chip.zero:hover{border-color:var(--c,var(--border));}
@@ -255,7 +255,7 @@ select{width:auto;}
 .sdlg .cmp-text{min-height:120px;}
 .sdlg-tools{display:flex;gap:8px;align-items:center;margin:-4px 0 8px;}
 
-#cards.cards{--wc-max:236px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;align-items:stretch;}
+#cards.cards{display:grid;grid-template-columns:1fr;gap:12px;}
 #cards .empty{grid-column:1/-1;}
 .card.wc{position:relative;border-left-width:1px;border-top:3px solid var(--c,var(--border));padding:10px 12px 10px;gap:8px;}
 .wc-head{display:flex;align-items:center;gap:8px;min-height:24px;}
@@ -271,14 +271,6 @@ select{width:auto;}
 .wc-act .btn{padding:2px 8px;font-weight:500;color:var(--ink2);border-color:transparent;}
 .wc-act .btn:hover{color:var(--ink);border-color:var(--border);}
 .wc-act .btn.danger{color:var(--crit-ink);}
-.wc-body{position:relative;max-height:var(--wc-max);overflow:hidden;}
-.card.wc.long:not(.open) .wc-body::after{content:"";position:absolute;left:0;right:0;bottom:0;height:44px;
-  background:linear-gradient(transparent,var(--surface));pointer-events:none;}
-.card.wc.open .wc-body{max-height:none;}
-.card.wc.open{grid-column:1/-1;}   /* 展開的卡獨佔一列：箭頭序列比較不會折行，旁邊的卡也不會被撐出一大塊空白 */
-.wc-more{display:none;align-self:flex-start;background:none;border:0;padding:0;font-size:12px;font-weight:600;color:var(--accent-ink);}
-.wc-more:hover{text-decoration:underline;}
-.card.wc.long .wc-more{display:block;}
 .wc-foot{margin-top:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--border-soft);}
 .wc-augs{display:flex;gap:4px;flex-wrap:wrap;}
 .wc-date{margin-left:auto;font-size:11px;color:var(--text-faint);white-space:nowrap;}

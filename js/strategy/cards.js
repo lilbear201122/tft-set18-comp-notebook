@@ -1,8 +1,7 @@
 "use strict";
 /* ---------- 字卡列表：沒篩選時照大類分區，一張一張排成格子 ----------
    卡片：上面一列＝大類／（選填）標題＋滑過才出現的 編輯・複製・刪除；中間＝排好版的內容（js/strategy/format.js）；
-   下面一列＝關聯海克斯＋日期。內容太長先收起來（同一列的卡一樣高），按「展開全部」才整張攤開。 */
-const openCards=new Set();   // 這次瀏覽展開的卡（不存檔）
+   下面一列＝關聯海克斯＋日期。一列一張、內容全部攤開（琛 2026-12-14：不要收合、不要並排）。 */
 function renderCards(){
   const box=document.getElementById('cards'); box.textContent='';
   const list=visibleCards();
@@ -20,25 +19,15 @@ function renderCards(){
       part.forEach(c=>box.append(viewCard(c)));
     });
   } else list.forEach(c=>box.append(viewCard(c)));
-  requestAnimationFrame(markOverflow);
-}
-/* 收起狀態下內容超出高度的卡，才顯示「展開全部」 */
-function markOverflow(){
-  document.querySelectorAll('#cards .card.wc').forEach(card=>{
-    const body=card.querySelector('.wc-body');
-    const over=card.classList.contains('open')||body.scrollHeight>body.clientHeight+2;
-    card.classList.toggle('long',over);
-  });
 }
 const shortDate=d=>d?d.slice(5).replace('-','/'):'';
 function viewCard(c){
   const k=catOf(c);
-  const isOpen=openCards.has(c.id);
   const act=(text,title,onclick,cls)=>el('button',{class:'btn small ghost'+(cls?' '+cls:''),type:'button',text,title,onclick});
   const dateText=c.created&&c.created!==c.updated?'建立 '+shortDate(c.created)+'・更新 '+shortDate(c.updated)
     :c.created?'建立 '+shortDate(c.created):c.updated?'更新 '+shortDate(c.updated):'';
   const augs=(c.augs||[]).filter(Boolean);
-  return el('article',{class:'card wc'+(isOpen?' open':''),style:'--c:'+k.color},
+  return el('article',{class:'card wc',style:'--c:'+k.color},
     el('header',{class:'wc-head'+(c.head?'':' bare')},
       el('span',{class:'chip tag dim cat',style:'--c:'+k.color,text:k.name}),
       c.head?el('h4',{class:'wc-title',text:tidyText(c.head)}):null,
@@ -47,8 +36,6 @@ function viewCard(c){
         act('複製','複製內容到剪貼簿',e=>copyCard(c,e.currentTarget)),
         act('刪除','刪除（6 秒內可以復原）',()=>delCard(c),'danger'))),
     el('div',{class:'wc-body'},noteView([c.title,c.body].filter(Boolean).join('\n')||'（空白）')),
-    el('button',{class:'wc-more',type:'button',text:isOpen?'收起 ▴':'展開全部 ▾',onclick:()=>{
-      if(openCards.has(c.id)) openCards.delete(c.id); else openCards.add(c.id); renderCards(); }}),
     (augs.length||dateText)?el('footer',{class:'wc-foot'},
       augs.length?el('span',{class:'wc-augs'},augs.map(id=>{
         const a=augById(id);
