@@ -228,29 +228,87 @@ select{width:auto;}
 .td-items img{width:16px;height:16px;border-radius:3px;}
 .td-notes{white-space:pre-wrap;font-size:13px;color:var(--text-dim,var(--text));max-height:9.5em;overflow:auto;line-height:1.55;}
 
-/* 字卡（2026-11-26）：一句話一張，排成格子；上緣色條＝大類，編輯／刪除滑過才出現 */
+/* 字卡（2026-11-26 一句話字卡；2026-12-14 版面改善）：排成格子，上緣色條＝大類。
+   字的層次：標題 14.5px 粗體白字 → 內容 13.5px 一般字重淺灰（--ink2）→ 數字加粗回白字 → 日期等附註 11px 最淡。
+   同一列的卡一樣高：內容超過 --wc-max 就收起來，底部淡出＋「展開全部」。 */
 .chip .n{opacity:.6;font-weight:400;}
-.quickadd{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px;padding:12px;background:var(--surface);border:1px solid var(--border-soft);border-radius:var(--radius);}
-.quickadd .qa-text{flex:1 1 320px;min-width:0;}
-.quickadd .tagedit{flex:1 1 100%;}
-.quickadd .tagedit input{width:300px;max-width:100%;}
+.chip.zero{opacity:.38;cursor:default;}
+.chip.zero:hover{border-color:var(--c,var(--border));}
+.quickadd{margin-bottom:14px;padding:12px;background:var(--surface);border:1px solid var(--border-soft);border-radius:var(--radius);}
+.composer{display:flex;flex-direction:column;gap:8px;}
+.cmp-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.cmp-row .cmp-head{flex:1 1 220px;width:auto;min-width:0;font-weight:600;}
+.composer .cmp-text{font-size:14px;line-height:1.6;padding:8px 12px;min-height:40px;resize:none;overflow:auto;}
+.cmp-foot{justify-content:space-between;}
+.cmp-foot .tagedit{flex:1 1 300px;}
+.cmp-foot .tagedit input{width:260px;max-width:100%;}
+.cmp-btns{display:flex;gap:8px;align-items:center;margin-left:auto;}
+.cmp-msg.warn{color:var(--crit-ink);}
 .catpick{display:flex;gap:4px;flex-wrap:wrap;}
-.qa-text{font-size:14px;padding:8px 12px;box-sizing:border-box;}
-#cards.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;align-items:start;}
+.chip.augchip{display:inline-flex;gap:4px;align-items:center;}
+.chip.augchip img{border-radius:3px;}
+/* 編輯對話框 */
+.sdlg{width:min(720px,calc(100vw - 32px));padding:16px;background:var(--surface);color:var(--text);
+  border:1px solid var(--border);border-radius:var(--r-card);box-shadow:0 12px 40px rgba(0,0,0,.5);}
+.sdlg::backdrop{background:rgba(0,0,0,.55);}
+.sdlg-title{margin:0 0 12px;font-size:15px;font-weight:700;}
+.sdlg .cmp-text{min-height:120px;}
+.sdlg-tools{display:flex;gap:8px;align-items:center;margin:-4px 0 8px;}
+
+#cards.cards{--wc-max:236px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;align-items:stretch;}
 #cards .empty{grid-column:1/-1;}
-.card.wc{position:relative;border-left-width:1px;border-top:3px solid var(--c,var(--border));padding:10px 12px 12px;gap:6px;}
-.card.wc .cat{align-self:flex-start;cursor:default;}
-.card.wc .wc-main{display:flex;flex-direction:column;gap:6px;min-width:0;}
-.card.wc .title{font-size:14.5px;font-weight:600;line-height:1.55;margin:0;word-break:break-word;}
-.card.wc .wc-act{position:absolute;top:8px;right:8px;gap:4px;opacity:0;transition:opacity .12s;}
+.card.wc{position:relative;border-left-width:1px;border-top:3px solid var(--c,var(--border));padding:10px 12px 10px;gap:8px;}
+.wc-head{display:flex;align-items:center;gap:8px;min-height:24px;}
+.card.wc .cat{flex:none;cursor:default;}
+.cards.grouped .card.wc .cat{display:none;}   /* 分區時標題已經寫了大類 */
+/* 沒標題又分區時，上面那列只剩動作按鈕：改浮在右上角，不佔一列空白 */
+.cards.grouped .wc-head.bare{position:absolute;top:6px;right:8px;min-height:0;z-index:1;}
+.cards.grouped .wc-head.bare .wc-act{background:var(--surface);border-radius:var(--r-ctl);}
+.wc-title{margin:0;font-size:14.5px;font-weight:700;line-height:1.4;color:var(--ink);flex:1;min-width:0;}
+.wc-act{display:flex;gap:2px;margin-left:auto;opacity:0;transition:opacity .12s;}
 .card.wc:hover .wc-act,.card.wc:focus-within .wc-act{opacity:1;}
-.card.wc.editing{grid-column:1/-1;border-top-color:var(--accent);}
-.card.wc.editing .qa-text{width:100%;}
+@media (hover:none){ .wc-act{opacity:.8;} }   /* 平板手機沒有滑過，直接顯示 */
+.wc-act .btn{padding:2px 8px;font-weight:500;color:var(--ink2);border-color:transparent;}
+.wc-act .btn:hover{color:var(--ink);border-color:var(--border);}
+.wc-act .btn.danger{color:var(--crit-ink);}
+.wc-body{position:relative;max-height:var(--wc-max);overflow:hidden;}
+.card.wc.long:not(.open) .wc-body::after{content:"";position:absolute;left:0;right:0;bottom:0;height:44px;
+  background:linear-gradient(transparent,var(--surface));pointer-events:none;}
+.card.wc.open .wc-body{max-height:none;}
+.card.wc.open{grid-column:1/-1;}   /* 展開的卡獨佔一列：箭頭序列比較不會折行，旁邊的卡也不會被撐出一大塊空白 */
+.wc-more{display:none;align-self:flex-start;background:none;border:0;padding:0;font-size:12px;font-weight:600;color:var(--accent-ink);}
+.wc-more:hover{text-decoration:underline;}
+.card.wc.long .wc-more{display:block;}
+.wc-foot{margin-top:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--border-soft);}
+.wc-augs{display:flex;gap:4px;flex-wrap:wrap;}
+.wc-date{margin-left:auto;font-size:11px;color:var(--text-faint);white-space:nowrap;}
+
+/* 內容排版（js/strategy/format.js）：一段一行；「N 階段」標在左邊，箭頭序列各一行 */
+.note{display:flex;flex-direction:column;gap:6px;font-size:13.5px;line-height:1.6;color:var(--ink2);font-weight:400;word-break:break-word;}
+.note .num{color:var(--ink);font-weight:700;}
+.note-row{display:flex;gap:8px;align-items:baseline;}
+.note-row:not(.staged)::before{content:"";flex:none;width:5px;height:5px;border-radius:50%;background:var(--c,var(--muted));transform:translateY(-2px);}
+.note-label{flex:none;min-width:3.6em;font-weight:700;color:var(--ink);font-size:13px;}
+.note-main{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1;}
+.chains{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px;}
+.chain{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;}
+.seq{display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px;}
+.seq .arr{font-style:normal;color:var(--muted);font-size:11px;opacity:.7;}
+.step{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 3px;border-radius:5px;font-size:12px;font-weight:600;
+  color:var(--ink);background:var(--press);}
+.step.buy{color:var(--good-ink);background:color-mix(in srgb,var(--good) 16%,transparent);}
+.step.sell{color:var(--crit-ink);background:color-mix(in srgb,var(--crit) 16%,transparent);}
+.step.roll{color:var(--accent-ink);background:color-mix(in srgb,var(--accent) 18%,transparent);}
+.step.xp{color:var(--warn-ink);background:color-mix(in srgb,var(--warn) 16%,transparent);}
+.aside{font-size:12px;color:var(--muted);}
+.aside .num{color:var(--ink2);}
+
+.s-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:100;display:flex;gap:12px;align-items:center;
+  padding:8px 10px 8px 14px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-ctl);box-shadow:0 8px 24px rgba(0,0,0,.4);font-size:13px;}
 .cat-head{grid-column:1/-1;margin:6px 0 0;font-size:13px;font-weight:700;color:var(--c);display:flex;align-items:center;gap:6px;}
 .cat-head::after{content:"";flex:1;height:1px;background:color-mix(in srgb,var(--c) 35%,transparent);}
 .cat-head .n{color:var(--text-faint);font-weight:400;}
 .cat-head:first-child{margin-top:0;}
-.cards.grouped .card.wc .cat{display:none;}   /* 分區時標題已經寫了大類 */
 /* 分級頁拖曳換等級（js/strategy/tier.js，2026-12-03）：只在實際評級跟建議不同時，名字旁標虛線「建議 B」，滑過出現 ↺ */
 .tier-card[draggable="true"]{cursor:grab;}
 .tier-card.dragging{opacity:.4;}

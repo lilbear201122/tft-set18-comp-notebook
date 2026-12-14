@@ -6,7 +6,7 @@ function visibleCards(){
     if(filter.cat && catOf(c).key!==filter.cat) return false;
     for(const a of filter.augs) if(!(c.augs||[]).includes(a)) return false;
     if(q){
-      const hay=[c.title, c.body, ...(c.augs||[]).flatMap(id=>{ const a=augById(id); return a?[a.name,a.name_en]:[id]; })]
+      const hay=[c.head, c.title, c.body, ...(c.augs||[]).flatMap(id=>{ const a=augById(id); return a?[a.name,a.name_en]:[id]; })]
         .filter(Boolean).join(' ').toLowerCase();
       if(!hay.includes(q)) return false;
     }
@@ -15,8 +15,11 @@ function visibleCards(){
   list.sort((a,b)=>(b.updated||'').localeCompare(a.updated||''));
   return list;
 }
+/* 數字是 0 的分類（還沒有卡）淡化、不能點，免得被當成可以點進去看的內容；正在篩選中的那顆除外 */
 function chip(label,on,count,cls,onclick,color){
-  const b=el('button',{class:'chip '+(cls||'')+(on?' on':''),onclick,type:'button'},label,count!=null?el('span',{class:'n',text:' '+count}):null);
+  const zero=count===0&&!on;
+  const b=el('button',{class:'chip '+(cls||'')+(on?' on':'')+(zero?' zero':''),onclick,type:'button'},label,count!=null?el('span',{class:'n',text:' '+count}):null);
+  if(zero){ b.disabled=true; b.title='這一類還沒有卡'; }
   if(color){ b.classList.add('dim'); b.style.setProperty('--c',color); }
   return b;
 }

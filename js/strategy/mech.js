@@ -61,11 +61,14 @@ function renderMech(){
     });
   });
 }
+/* 標題旁的淺灰副標：一句話說這個分頁在做什麼（原本是英文「Strategy Notes — Set 19 Prismatic Tour」，2026-12-14 改中文） */
+const TAB_SUB={strategy:'只記特殊、容易忘的打法；一張卡一件事',tier:'陣容分級；拖曳卡片可以改評級',mech:'開局、組件數這類機制研究'};
 function showTab(t){
   document.getElementById('strategyView').hidden=t!=='strategy';
   document.getElementById('tierView').hidden=t!=='tier';
   document.getElementById('mechView').hidden=t!=='mech';
   document.querySelector('.topbar h1').textContent={strategy:'策略紀錄',tier:'分級',mech:'機制'}[t]||'策略紀錄';
+  document.querySelector('.topbar .sub').textContent=TAB_SUB[t]||TAB_SUB.strategy;
   if(t==='mech') renderMech();
   if(t==='tier'){ renderTier(); if(!tierLoaded) loadNotebook().then(renderTier); }
 }
