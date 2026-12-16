@@ -37,7 +37,7 @@ function deleteComp(comp){
   const ver=activeVersion();
   comp=comp||activeComp();
   if(ver.compositions.length<=1){ alert('至少要保留一個陣容。'); return; }
-  if(!confirm('確定要刪除「'+comp.name+'」嗎？')) return;
+  // 不跳確認（琛 2026-12-17 要求）：誤刪按 Ctrl+Z 復原（js/undo.js）
   ver.compositions=ver.compositions.filter(c=>c!==comp);
   if(!ver.compositions.some(c=>c.id===ver.activeCompId)) ver.activeCompId=ver.compositions[0].id;
   save(); renderAll();
