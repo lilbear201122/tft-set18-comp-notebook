@@ -261,6 +261,11 @@ input,textarea,select{font:inherit;}
 }
 .version-item:hover{background:var(--surface-2);color:var(--text);}
 .version-item.active{color:var(--gold);}
+/* 版本選單拖曳排序（js/versions.js wireVersionDrag）：上下一條主色線標出會放在哪 */
+.version-menu .version-item[draggable="true"]{cursor:grab;}
+.version-item.dragging{opacity:.45;}
+.version-item.drop-before{box-shadow:inset 0 2px 0 var(--accent);}
+.version-item.drop-after{box-shadow:inset 0 -2px 0 var(--accent);}
 .version-item .count{color:var(--text-faint);font-size:11px;}
 .version-actions{display:flex;gap:4px;border-top:1px solid var(--border-soft);margin-top:4px;padding-top:4px;}
 .version-actions .btn{flex:1;white-space:nowrap;}

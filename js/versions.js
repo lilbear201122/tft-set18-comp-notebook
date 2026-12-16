@@ -51,6 +51,7 @@ function renderVersionBar(){
       x.onclick=(e)=>{ e.stopPropagation(); closeVersionMenu(); deleteVersion(ver); };
       row.append(x);
     }
+    if(NB_FEAT.edit) wireVersionDrag(row, ver);
     row.onclick=()=>{
       closeVersionMenu();
       if(ver===cur) return;
@@ -78,6 +79,44 @@ function renderVersionBar(){
   menu.appendChild(actions);
 
   if(pendingVersionRename){ pendingVersionRename=false; startVersionRename(); }
+}
+/* 拖曳版本改排序（2026-12-16 使用者：想排自己的版本號）：拖到另一列的上半＝放它前面，下半＝放它後面。
+   順序就是 state.versions 陣列的順序，存檔照常存；策略紀錄的版本選單本來就照筆記本的順序列，不用另外改。
+   跟組法排序（js/comps.js wireVariationDrag）同一套；放下後等 dragend 才改資料、重畫（afterDragEnds，見 LESSONS 拖曳卡住那條）。 */
+let draggingVerId=null;
+function wireVersionDrag(row, ver){
+  row.draggable=true;
+  const clear=()=>versionWrap.querySelectorAll('.version-item').forEach(r=>r.classList.remove('dragging','drop-before','drop-after'));
+  const isBefore=(e)=>{ const r=row.getBoundingClientRect(); return e.clientY<r.top+r.height/2; };
+  row.ondragstart=(e)=>{
+    e.stopPropagation();
+    draggingVerId=ver.id;
+    e.dataTransfer.setData('application/x-version', ver.id);
+    e.dataTransfer.effectAllowed='move';
+    row.classList.add('dragging');
+  };
+  row.ondragend=()=>{ draggingVerId=null; clear(); };
+  row.ondragover=(e)=>{
+    if(!draggingVerId || draggingVerId===ver.id) return;
+    e.preventDefault(); e.dataTransfer.dropEffect='move';
+    const b=isBefore(e);
+    row.classList.toggle('drop-before',b); row.classList.toggle('drop-after',!b);
+  };
+  row.ondragleave=()=>row.classList.remove('drop-before','drop-after');
+  row.ondrop=(e)=>{
+    if(!draggingVerId || draggingVerId===ver.id) return;
+    e.preventDefault(); e.stopPropagation();
+    const b=isBefore(e), movingId=draggingVerId;
+    draggingVerId=null;
+    afterDragEnds(()=>{
+      const moving=state.versions.find(x=>x.id===movingId);
+      if(!moving) return;
+      state.versions=state.versions.filter(x=>x!==moving);
+      const at=state.versions.indexOf(ver);
+      state.versions.splice(b?at:at+1, 0, moving);
+      save(); renderAll();   // 選單維持開著（versionWrap 的 open 沒拿掉），可以連續排
+    });
+  };
 }
 function startVersionRename(){
   const ver=activeVersion();
