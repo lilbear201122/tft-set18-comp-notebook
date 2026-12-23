@@ -22,7 +22,7 @@ function blankComposition(n){
 }
 function emptyVersion(nv){
   const c=blankComposition(1);
-  nv.compositions=[c]; nv.activeCompId=c.id;
+  nv.compositions=[c]; nv.activeCompId=c.id; nv.folders=[];
   return nv;
 }
 async function versionsSync(){}   // 不再跟資料庫規則版本自動同步（2026-11-27），boot.js 還會叫它，留空

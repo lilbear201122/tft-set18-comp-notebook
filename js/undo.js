@@ -7,7 +7,7 @@
 const UNDO_MAX=100, UNDO_MERGE_MS=1000;
 let undoStack=[], redoStack=[], undoLastAt=0, undoRestoring=false;
 function undoSnap(){ return JSON.stringify(state); }
-function undoTyping(){ const a=document.activeElement; return !!a && (a.tagName==='TEXTAREA' || (a.tagName==='INPUT' && a.type==='text')); }
+function undoTyping(){ const a=document.activeElement; return !!a && (a.tagName==='TEXTAREA' || (a.tagName==='INPUT' && /^(text|search)$/.test(a.type))); }
 {
   const baseSave=save;
   save=function(){

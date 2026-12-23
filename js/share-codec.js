@@ -23,9 +23,9 @@ const SHARE_FIELDS={
   variation:{id:'重產', name:'帶', cells:'帶', bench:'帶', notes:'帶（勾附上筆記）', collab:'帶', summons:'帶',
              source:'不帶（TFT Academy 同步用）'},
   comp:{id:'重產', name:'帶', variations:'帶', activeVariationId:'帶（存成第幾個）', augmentTiers:'帶',
-        sharedNotes:'帶（勾附上筆記）', rating:'帶（2026-11-28 使用者：評分也一起分享）', tierOverride:'帶（2026-12-03：自訂評級，欄位 o）', source:'不帶（TFT Academy 同步用）'},
+        sharedNotes:'帶（勾附上筆記）', rating:'帶（2026-11-28 使用者：評分也一起分享）', tierOverride:'帶（2026-12-03：自訂評級，欄位 o）', folderId:'不帶（左側陣容欄的分類是自己的整理方式）', source:'不帶（TFT Academy 同步用）'},
   version:{id:'重產', name:'帶', compositions:'帶', activeCompId:'不帶（匯入後選第一個）',
-           rulesVersion:'不帶（規則版本號是自己資料庫的）', note:'不帶（跟規則版本號一組）'},
+           rulesVersion:'不帶（規則版本號是自己資料庫的）', note:'不帶（跟規則版本號一組）', folders:'不帶（自己的分類夾；匯入的版本照評級重新分）'},
 };
 
 function shareBytesToB64(bytes){

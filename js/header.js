@@ -74,7 +74,8 @@ function openCompMenu(){
   input.focus();
 }
 dblRename(document.getElementById('compPick'),
-  ()=>{ if(compPickWrap.classList.contains('open')){ compPickWrap.classList.remove('open'); return; } closeMoreMenus(); openCompMenu(); },
+  ()=>{ if(sidePinned()){ startCompRename(); return; }   // 左側陣容欄釘住時清單就在旁邊，名字只拿來改名（js/comp-sidebar.js）
+    if(compPickWrap.classList.contains('open')){ compPickWrap.classList.remove('open'); return; } closeMoreMenus(); openCompMenu(); },
   ()=>{ compPickWrap.classList.remove('open'); startCompRename(); });
 document.addEventListener('click', (e)=>{ if(!compPickWrap.contains(e.target)) compPickWrap.classList.remove('open'); });
 document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') compPickWrap.classList.remove('open'); });
@@ -93,6 +94,7 @@ function renderCompPicker(){
   chip.className='tier-chip'+(t?' tier-'+t:'');
   chip.textContent=t||'';
   chip.hidden=!t;   // 沒評級就不顯示（虛線框看起來像按鈕又不知所云，使用者 11-27）
+  renderCompSide();   // 左側陣容欄（js/comp-sidebar.js）
 }
 /* 點評級色塊只讓「陣容評分」那塊亮一下邊框，不捲動（2026-11-28 使用者：捲過去會把滾動停點弄亂） */
 document.getElementById('compTierBadge').onclick=()=>{

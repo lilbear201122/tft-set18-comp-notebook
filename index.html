@@ -10,6 +10,21 @@
 <body>
 <header class="tft-bar"><a class="brand" href="http://127.0.0.1:8765/" title="回到所有工具（需要資料庫網站在跑）"><img src="http://127.0.0.1:8765/logo.png" alt="" onerror="this.remove()"><b>TFT 工具</b></a><span class="tool">筆記本</span><nav data-feat="nav"><a href="strategy.html#tier" data-tab="tier">分級</a><a href="index.html" class="on">陣容</a><a href="notes.html">英雄筆記</a><a href="strategy.html#strategy" data-tab="strategy">策略紀錄</a><a href="strategy.html#mech" data-tab="mech">機制</a></nav></header>
 
+<!-- 左側常駐陣容欄（2026-12-23，js/comp-sidebar.js）；分享頁沒有 -->
+<aside id="compSide" data-feat="menus" aria-label="陣容清單">
+  <div class="side-head">
+    <div class="side-ver" id="sideVer"><span class="side-ver-name" id="sideVerName"></span></div>
+    <button type="button" class="side-btn" id="sidePin" title="固定在左邊（Ctrl+\）"><svg viewBox="0 0 16 16"><path d="M3 3v10M7 4l4 4-4 4M11 4l4 4-4 4" transform="translate(-1 0)"/></svg></button>
+    <button type="button" class="side-btn" id="sideClose" title="收起（Ctrl+\）"><svg viewBox="0 0 16 16"><path d="M8 4L4 8l4 4M13 4L9 8l4 4"/></svg></button>
+  </div>
+  <div class="side-tools"><input type="search" id="sideFilter" placeholder="篩選陣容或英雄" aria-label="篩選陣容或英雄" autocomplete="off"></div>
+  <div class="side-title"><b>陣容</b><button type="button" class="side-btn" id="sideAdd" title="新增陣容"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg></button></div>
+  <div id="sideList"></div>
+  <button type="button" class="side-new" id="sideNewFolder">＋ 新增分類</button>
+</aside>
+<button type="button" class="side-btn" id="sideOpen" data-feat="menus" title="固定在左邊（Ctrl+\）" aria-label="打開陣容清單"><svg viewBox="0 0 16 16"><path d="M2.5 4h11M2.5 8h11M2.5 12h11"/></svg></button>
+<div id="sideEdge" data-feat="menus"></div>
+
 <div class="app">
 
   <!-- 三處（本機／雲端版／分享頁）共用這一份頁面，只差模式（js/mode.js，設計見 介面三處共用.md）：
@@ -244,6 +259,7 @@
 <script src="js/share-codec.js"></script>
 <script src="js/share.js"></script>
 <script src="js/header.js"></script>
+<script src="js/comp-sidebar.js"></script>
 <script src="js/share-boot.js"></script>
 <script src="js/boot.js"></script>
 <script src="js/section-scroll.js"></script>

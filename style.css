@@ -1241,3 +1241,71 @@ html:not(.feat-edit) .rating-btn:not(.on):hover{background:inherit;border-color:
 #augmentTierBoard .tier-row:not(.unranked){flex:1 1 0;min-height:76px;}
 #augmentTierBoard .tier-row:not(.unranked) .tier-chips-row{overflow-y:auto;align-content:flex-start;}
 #augmentTierBoard .tier-row.unranked{flex:none;}
+
+/* ---------- 左側常駐陣容欄（2026-12-23，js/comp-sidebar.js；放最後一段，雲端版／分享頁的檔案清單就不用改） ---------- */
+:root{--side-w:256px;}
+/* 內容照舊最寬 1400px。螢幕夠寬時，欄放進左邊本來就空著的地方，內容一格都不動；不夠寬才往右讓，讓多少剛好夠 */
+html.side-pinned body{padding-left:clamp(0px, calc(2 * var(--side-w) + 1400px - 100vw), var(--side-w));}
+#compSide{position:fixed;inset:0 auto 0 0;width:var(--side-w);z-index:70;display:none;flex-direction:column;box-sizing:border-box;
+  background:var(--card);border-right:1px solid var(--border);font-family:var(--font-ui);}
+html.side-pinned #compSide,html.side-peek #compSide{display:flex;}
+html.side-peek #compSide{top:52px;bottom:12px;left:8px;border:1px solid var(--border);border-radius:var(--r-ctl);box-shadow:0 18px 48px rgba(0,0,0,.45);}
+.side-head{display:flex;align-items:center;gap:4px;min-height:56px;padding:0 8px 0 10px;flex:none;}
+.side-ver{flex:1;min-width:0;display:flex;align-items:center;}
+.side-ver .version-wrap{min-width:0;}
+.side-ver .crumb-btn.ver{display:block;max-width:100%;font-size:14px;font-weight:600;color:var(--text);padding:5px 8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.side-ver .crumb-pen.ver{margin-left:0;}
+.side-ver input.inline-edit.crumb-edit.ver{width:100%;min-width:0;box-sizing:border-box;}
+.side-ver-name{padding:5px 8px;font-size:14px;font-weight:600;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+html.side-pinned .side-ver-name{display:none;}
+.side-btn{width:30px;height:30px;padding:0;display:grid;place-items:center;flex:none;border:none;border-radius:var(--r-sm);background:transparent;color:var(--text-dim);cursor:pointer;}
+.side-btn:hover{background:var(--press);color:var(--text);}
+.side-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
+html.side-pinned #sidePin,html:not(.side-pinned) #sideClose{display:none;}
+.side-tools{padding:0 10px 8px;flex:none;}
+.side-tools input{width:100%;box-sizing:border-box;height:32px;padding:0 10px;border:1px solid var(--border-soft);border-radius:var(--r-sm);background:transparent;color:var(--text);font:13px var(--font-ui);outline:none;}
+.side-tools input:focus{border-color:var(--border);background:var(--press);}
+.side-title{display:flex;align-items:center;gap:6px;padding:0 8px 4px 18px;font-size:12px;color:var(--text-faint);flex:none;}
+.side-title b{font-weight:600;color:var(--text-dim);}
+.side-title .side-btn{margin-left:auto;color:var(--cyan);}
+#sideList{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 8px 16px;scrollbar-width:thin;}
+.side-group{position:relative;display:flex;align-items:center;gap:6px;height:28px;box-sizing:border-box;padding:0 6px 0 8px;border:none;border-radius:var(--r-sm);background:transparent;color:var(--text-faint);font:12px var(--font-ui);cursor:pointer;}
+.side-sec{padding-top:6px;}
+.side-sec:first-child{padding-top:0;}
+.side-group:hover{background:var(--press);}
+.side-group .tier-chip{min-width:18px;height:18px;font-size:11px;padding:0 3px;cursor:pointer;}
+.side-group .car{width:12px;text-align:center;font-size:11px;flex:none;}
+.side-group .lbl{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;}
+.side-group.folded .car{transform:rotate(-90deg);}
+.side-item{position:relative;display:flex;align-items:center;gap:8px;height:32px;padding:0 6px 0 26px;border-radius:var(--r-sm);color:var(--text-dim);font-size:14px;cursor:pointer;user-select:none;}
+.side-item .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.side-item:hover{background:var(--press);color:var(--text);}
+.side-item.active{background:var(--tint);color:var(--accent-ink);font-weight:600;}
+.side-item:focus-visible,.side-group:focus-visible,.side-btn:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px;}
+.side-item .x,.side-group .x{width:22px;height:22px;padding:0;border:none;border-radius:6px;background:transparent;color:var(--text-faint);font-size:11px;cursor:pointer;opacity:0;flex:none;}
+.side-item:hover .x,.side-group:hover .x,.x:focus-visible{opacity:1;}
+.side-item .x:hover,.side-group .x:last-child:hover{color:var(--danger);background:var(--press);}
+.side-empty{padding:12px;font-size:13px;color:var(--text-faint);}
+/* 收起時：左上角 ☰ 和左邊緣的感應區 */
+#sideOpen{position:fixed;top:13px;left:12px;z-index:65;background:var(--card);}
+html.side-pinned #sideOpen,html.side-pinned #sideEdge{display:none;}
+#sideEdge{position:fixed;inset:56px auto 0 0;width:8px;z-index:64;}
+@media (max-width:1520px){ html.has-side:not(.side-pinned) .tft-bar{padding-left:54px;} }   /* 窄一點的螢幕讓出 ☰ 的位置，不蓋到 logo */
+@media (max-width:1520px){ html.bar-folded.has-side:not(.side-pinned) .topbar.nb-path{padding-left:34px;} }
+/* 釘住時，頂部不重複放切換和新增 */
+html.side-pinned #compPick .caret,html.side-pinned #compAdd{display:none;}
+@media (max-width:1479px){ #sidePin{display:none;} }   /* 排不下就不能固定，不放按了沒反應的鈕 */
+.side-item .tier-chip{min-width:18px;height:18px;font-size:11px;padding:0 3px;flex:none;cursor:inherit;}
+.side-new{flex:none;margin:0 8px 6px;padding:7px 10px;border:none;border-radius:var(--r-sm);background:transparent;color:var(--text-faint);font:13px var(--font-ui);text-align:left;cursor:pointer;}
+.side-new:hover{background:var(--press);color:var(--text);}
+.side-rename{flex:1;min-width:0;height:22px;padding:0 4px;border:none;border-bottom:1px solid var(--cyan);background:transparent;color:var(--text);font:600 13px var(--font-ui);outline:none;}
+/* 拖曳：插入線畫在列的上緣或下緣；放進分類夾就亮整條標題。空的「未分類」平常藏著，拖曳時才出現 */
+.side-sec.only-dnd{display:none;}
+#compSide.dnd-comp .side-sec.only-dnd{display:block;}
+.side-item.dragging,.side-group.dragging{opacity:.4;}
+#compSide.dnd .x{visibility:hidden;}
+.side-item.drop-before::before,.side-item.drop-after::before,.side-group.drop-before::before,.side-group.drop-after::before{content:'';position:absolute;left:8px;right:8px;height:2px;background:var(--accent);pointer-events:none;}
+.drop-before::before{top:-1px;}
+.drop-after::before{bottom:-1px;}
+.side-group.drop-in{background:var(--tint);color:var(--accent-ink);box-shadow:inset 0 0 0 1px var(--accent);}
+.modal-backdrop{z-index:80;}   /* 彈出視窗要蓋過左側欄（70） */
