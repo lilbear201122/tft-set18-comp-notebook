@@ -94,7 +94,7 @@ function sideRow(c, ver, g){
   r.title=c.name; r.tabIndex=0; r.setAttribute('role','button');
   r.append(tierChip(computeCompTier(c)));
   const nm=document.createElement('span'); nm.className='nm'; nm.textContent=c.name;
-  r.append(nm);
+  r.append(nm, coreFaces(c));
   if(ver.compositions.length>1) r.append(sideIcon('✕', '刪除這個陣容（Ctrl+Z 復原）', ()=>deleteComp(c)));
   const go=()=>{
     if(c.id===ver.activeCompId) return;

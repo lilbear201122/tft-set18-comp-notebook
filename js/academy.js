@@ -122,6 +122,7 @@
       return comp;
     }
     const keep = (old.variations || []).filter(v => !String(v.source || '').startsWith('academy:'));
+    vs.forEach(v => { const was = (old.variations || []).find(x => x.source === v.source); if(was && was.roles) v.roles = was.roles; });   // 自己標的主C／主T 留著
     old.variations = [...vs, ...keep];
     if(!old.variations.some(v => v.id === old.activeVariationId)) old.activeVariationId = vs[0].id;
     Object.entries(augs).forEach(([id, t]) => { if(old.augmentTiers[id] === undefined) old.augmentTiers[id] = t; });

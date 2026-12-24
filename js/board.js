@@ -30,7 +30,7 @@ function renderBoard(){
 
       const cellData = v.cells[key];
       if(cellData){
-        hex.classList.add('filled');
+        hex.classList.add('filled'); hex.dataset.champ=cellData.champ;
         const champ=CHAMPIONS.find(c=>c.id===cellData.champ);
         hex.style.setProperty('--glow', COST_COLORS[champ?champ.cost:1]);
         hex.appendChild(renderUnitAvatar(cellData));
@@ -44,8 +44,7 @@ function renderBoard(){
         hex.ondragend=(e)=>{
           if(e.dataTransfer.dropEffect==='none'){ delete v.cells[key]; save(); renderAll(); }
         };
-        hex.oncontextmenu=(e)=>{ e.preventDefault(); delete v.cells[key]; save(); renderAll(); };
-        }
+        }   // 右鍵＝標記選單（js/core-roles.js）
       } else if(typeof renderSummonInHex==='function') renderSummonInHex(hex, v, key);   // 召喚物（js/summons.js）；同格有英雄就不畫
 
       if(NB_FEAT.edit) hex.onclick=()=>onCellClick(v,'cells',key,cellData);
@@ -71,7 +70,7 @@ function championPopulationCost(champId){
 
 function renderPopulation(v){
   const total=Object.values(v.cells||{}).reduce((sum,cd)=>sum+championPopulationCost(cd.champ),0);
-  document.getElementById('populationBadge').textContent='人口 '+total;
+  document.getElementById('populationBadge').textContent=total+' 人口';
 }
 
 /* 棋盤上目前的英雄（不管站位）-> 隊伍規劃器代碼。裝備/星級不含在代碼裡，
@@ -100,7 +99,7 @@ function generateTeamCode(v){
   return {code, overflow};
 }
 
-/* 棋子沒有右上角的 ✕（2026-11-28 使用者：點不到）：拿掉棋子＝點它本身，或右鍵。 */
+/* 棋子沒有右上角的 ✕（2026-11-28 使用者：點不到）：拿掉棋子＝點它本身；備戰席也可以右鍵，棋盤的右鍵是標記選單（js/core-roles.js）。 */
 function renderUnitAvatar(cellData){
   const champ=CHAMPIONS.find(c=>c.id===cellData.champ);
   const outer=document.createElement('div');

@@ -20,7 +20,7 @@ const SHARE_TIERS=new Set(['S','A','B','C','D']);
 /* 存檔的每個欄位分享帶不帶（tools/test_share_fields.mjs 會拿真的存檔比對：出現沒列在這裡的欄位就失敗，
    免得新欄位沒人記得處理，像召喚物那次）。'帶'＝編碼時放進去、解碼還原；其他寫原因。 */
 const SHARE_FIELDS={
-  variation:{id:'重產', name:'帶', cells:'帶', bench:'帶', notes:'帶（勾附上筆記）', collab:'帶', summons:'帶',
+  variation:{id:'重產', name:'帶', cells:'帶', bench:'帶', notes:'帶（勾附上筆記）', collab:'帶', summons:'帶', roles:'帶（主C／主T 標記，欄位 h；舊分享頁不認得會丟掉）',
              source:'不帶（TFT Academy 同步用）'},
   comp:{id:'重產', name:'帶', variations:'帶', activeVariationId:'帶（存成第幾個）', augmentTiers:'帶',
         sharedNotes:'帶（勾附上筆記）', rating:'帶（2026-11-28 使用者：評分也一起分享）', tierOverride:'帶（2026-12-03：自訂評級，欄位 o）', folderId:'不帶（左側陣容欄的分類是自己的整理方式）', source:'不帶（TFT Academy 同步用）'},
@@ -67,6 +67,8 @@ function sharePackVariation(v, withNotes){
   const o={n:v.name||'', c:sharePackUnits(v.cells), b:sharePackUnits(v.bench)};
   if(Array.isArray(v.collab)) o.l=v.collab;
   if(v.summons&&Object.keys(v.summons).length) o.m=v.summons;
+  const roles=shareRoles(v.roles, v.cells);
+  if(roles) o.h=roles;
   if(withNotes && v.notes) o.o=v.notes;
   return o;
 }
@@ -132,6 +134,13 @@ function shareSummons(raw, validKey, cells){
   Object.entries(raw).slice(0,8).forEach(([k,id])=>{ if(validKey(k)&&!cells[k]&&known.has(id)) out[k]=id; });
   return Object.keys(out).length ? out : null;
 }
+/* 主C／副C／主T／副T：只留還在棋盤上的英雄，一隻只能有一個標記（打包、解碼共用；cells 解碼時已經清洗過） */
+function shareRoles(raw, cells){
+  if(!raw||typeof raw!=='object'||Array.isArray(raw)) return null;
+  const out={}, used=new Set(), champs=new Set(Object.values(cells||{}).map(cd=>cd.champ));
+  ['mc','sc','mt','st'].forEach(k=>{ const id=raw[k]; if(typeof id==='string'&&champs.has(id)&&!used.has(id)){ out[k]=id; used.add(id); } });
+  return used.size ? out : null;
+}
 /* 把不可信的資料重建成筆記本的陣容格式；id 全部新產生 */
 function shareBuildComp(raw){
   if(!raw||typeof raw!=='object'||!Array.isArray(raw.v)||!raw.v.length) return null;
@@ -144,6 +153,8 @@ function shareBuildComp(raw){
     if(Array.isArray(v.l)) out.collab=[...new Set(v.l.filter(id=>champs.has(id)))].slice(0,12);
     const summons=shareSummons(v.m, cellKey, out.cells);
     if(summons) out.summons=summons;
+    const roles=shareRoles(v.h, out.cells);
+    if(roles) out.roles=roles;
     return out;
   });
   if(!variations.length) return null;

@@ -45,9 +45,14 @@ for (const [level, keys] of Object.entries(seen))
 
 // 2. 編了再解
 const units = (g) => Object.fromEntries(Object.entries(g || {}).filter(([, cd]) => cd && cd.champ).map(([k, cd]) => [k, { champ: cd.champ, items: cd.items || [] }]));
-const sameVar = (a, b) => JSON.stringify([a.name, units(a.cells), units(a.bench), a.notes || "", a.collab || null, a.summons || null])
-  === JSON.stringify([b.name, units(b.cells), units(b.bench), b.notes || "", b.collab || null, b.summons || null]);
+const sameVar = (a, b) => JSON.stringify([a.name, units(a.cells), units(a.bench), a.notes || "", a.collab || null, a.summons || null, a.roles || null])
+  === JSON.stringify([b.name, units(b.cells), units(b.bench), b.notes || "", b.collab || null, b.summons || null, b.roles || null]);
 const allComps = state.versions.flatMap((v) => v.compositions);
+// 不在場的標記分享不帶，比之前先拿掉
+for (const v of allComps.flatMap((c) => c.variations)) if (v.roles) { const on = new Set(Object.values(v.cells || {}).map((x) => x.champ)); v.roles = Object.fromEntries(['mc', 'sc', 'mt', 'st'].filter((k) => on.has(v.roles[k])).map((k) => [k, v.roles[k]])); if (!Object.keys(v.roles).length) delete v.roles; }
+// 存檔裡還沒標主C／主T 也要測到：第一個英雄夠多的組法補上標記（只在記憶體）
+const roleVar = allComps.flatMap((c) => c.variations).find((v) => new Set(Object.values(v.cells || {}).map((x) => x.champ)).size >= 2);
+if (roleVar && !roleVar.roles) { const [a, b] = new Set(Object.values(roleVar.cells).map((x) => x.champ)); roleVar.roles = { mc: a, mt: b }; }
 ctx.__comps = allComps;
 let compared = 0;
 for (let i = 0; i < allComps.length; i++) {
@@ -106,6 +111,8 @@ if (evil.comp) {
   ok(!("9-9" in v.cells) && !Object.prototype.hasOwnProperty.call(v.cells, "__proto__"), "不合法的格子沒被清掉");
   ok(v.summons && v.summons["1-0"] === "TFT19_Bongos" && !("2-0" in v.summons) && !v.summons["0-0"] === !!v.cells["0-0"], "召喚物沒照規則清洗（認得的、合法格子、那格沒英雄）");
 }
+const badRoles = await run(`shareRoles({mc:'${roleVar?.roles.mc}', sc:'${roleVar?.roles.mc}', mt:'<img>', st:['x'], __proto__:{a:1}, zz:'x'}, {a:{champ:'${roleVar?.roles.mc}'}})`);
+ok(JSON.stringify(badRoles) === JSON.stringify({ mc: roleVar.roles.mc }), "標記沒清乾淨（重複的、不認得的、多的欄位）");
 for (const bad of ["19.3.abc", "19.2.!!!", "18.1.abc", "", "19.2." + "A".repeat(20000)]) {
   const r = await run(`shareDecode(${JSON.stringify(bad)}, ${SEASON})`);
   ok(r.error, `壞資料「${bad.slice(0, 12)}…」沒有擋下`);
